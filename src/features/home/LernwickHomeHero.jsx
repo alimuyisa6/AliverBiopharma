@@ -23,13 +23,16 @@ export default function LernwickHomeHero({
     ? `/curriculum/${encodeURIComponent(activeGroupId)}`
     : '/resources';
 
-  const headingLead = heroContent.headingLead || 'Study smarter.';
-  const headingAccent = heroContent.headingAccent || 'Achieve more.';
+  const scope = `${activeLevelName || ''} ${activeGroupName || ''}`.toLowerCase();
+  const isPharmacy = /pharmacy|pharmaceut/.test(scope);
+  const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
+  const headingLead = heroContent.headingLead || (isPharmacy ? 'Understand medicines.' : isALevel ? 'Explore advanced Biology.' : 'Build Biology foundations.');
+  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : 'Grow your confidence.');
   const description = heroContent.description
-    || 'Expert learning resources, a structured curriculum and powerful study tools to help you master biopharma with confidence.';
+    || (isPharmacy ? 'Explore your Pharmacy programme through course units, pharmaceutical concepts, applied practice and progress tools.' : isALevel ? 'Study advanced Biology topics with structured explanations, challenging questions and focused revision.' : 'Study Biology topics for your class with clear explanations, practice questions and focused revision.');
   const benefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length
     ? heroContent.benefits
-    : defaultBenefits;
+    : isPharmacy ? [{ title: 'Study', detail: 'Course units' }, { title: 'Practise', detail: 'Applied questions' }, { title: 'Understand', detail: 'Medicines science' }, { title: 'Progress', detail: 'Track learning' }] : isALevel ? [{ title: 'Study', detail: 'Advanced topics' }, { title: 'Practise', detail: 'Challenging questions' }, { title: 'Apply', detail: 'Biological concepts' }, { title: 'Progress', detail: 'Track learning' }] : defaultBenefits;
   const primaryLabel = heroContent.primaryLabel || 'Explore curriculum';
   const secondaryLabel = heroContent.secondaryLabel || 'Browse resources';
   const primaryHref = heroContent.primaryHref || curriculumHref;
