@@ -9,8 +9,8 @@ export default function ClassroomTeaser() {
   const pharmacy = /pharmacy|pharmaceut/i.test(displayName || "");
   return (
     <SectionTeaser
-      title="Find a live room"
-      intro="Step into live sessions with verified tutors — ask, discuss, and learn in real time."
+      title={pharmacy ? "Join a Pharmacy learning room" : displayName ? "Join a Biology learning room" : "Find a live learning room"}
+      intro={`Meet tutors and learners for live ${pharmacy ? "course-unit discussions, medicine-related questions and applied learning" : displayName ? "topic discussions, questions and class-focused revision" : "study discussions and collaborative sessions"}${class_name ? ` for ${class_name}` : ""}.`}
       illustrationType="collaboration"
       ctaLabel="Find a live room"
       onCtaClick={() => navigate('/classroom')}
