@@ -13,7 +13,7 @@ export default function TutorMarketplaceTeaser({ activeLevelName = "", activeGro
 
   return (
     <SectionTeaser
-      title={displayName || className ? `Find an ${aLevel ? "A-Level Biology" : pharmacy ? "Pharmacy" : "O-Level Biology"} tutor` : "Find a tutor"}
+      title={displayName || className ? `Find ${aLevel ? "an A-Level Biology" : pharmacy ? "a Pharmacy" : "an O-Level Biology"} tutor` : "Find a tutor"}
       intro={`Connect with tutors relevant to your ${pharmacy ? "Pharmacy programme and course units" : displayName ? "Biology level and topics" : "learning needs"}${className ? ` · ${className}` : ""}, subject needs and availability.`}
       illustrationType="tutor"
       ctaLabel="Find your tutor"
