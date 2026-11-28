@@ -1,9 +1,9 @@
 /* features/tutor-marketplace/TutorMarketplaceTeaser.jsx */
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';\nimport { useLevelFilter } from '../../hooks/useLevelFilter';
 import { SectionTeaser } from '../home/SectionTeaser';
 
 export default function TutorMarketplaceTeaser() {
-  const navigate = useNavigate();
+  const navigate = useNavigate();\n  const { displayName, class_name } = useLevelFilter();\n  const pharmacy = /pharmacy|pharmaceut/i.test(displayName || "");
 
   return (
     <SectionTeaser
