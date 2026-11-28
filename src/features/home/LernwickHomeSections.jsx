@@ -221,7 +221,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
 export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGroupId, user }) {
   const studio = resolveStudio(activeLevelName, activeGroupName);
   if (user) {
-    if (studio) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} />;
+    if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} />;
     return (
       <section className="w-full bg-primary-50 px-5 py-8 sm:px-8 lg:px-12" id="pathways">
         <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
