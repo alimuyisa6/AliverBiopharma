@@ -123,13 +123,16 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '');
         const href = `/curriculum/${node.group_id}/${nodeSlug}`;
+        const details = [childNodes.length ? `${childNodes.length} next steps` : null, node.quiz_question_count ? `${node.quiz_question_count} quiz questions` : null, node.recall_question_count ? `${node.recall_question_count} recall questions` : null, node.pdf_count ? `${node.pdf_count} resources` : null].filter(Boolean);
         return (
           <article key={node.id} className="flex min-w-0 flex-col rounded-lg border border-secondary-100 bg-white p-3 transition-colors hover:border-primary-300">
             <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
               <Icon name={node.icon || 'book-open'} className="h-5 w-5" />
             </div>
-            <h3 className="text-base font-bold leading-6 text-primary-900 sm:text-lg">{node.name}</h3>
-            <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
+            <h3 className="text-sm font-bold leading-5 text-primary-900 sm:text-base">{node.name}</h3>
+            {details.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{details.map((detail) => <span key={detail} className="rounded-md bg-primary-50 px-2 py-1 text-[11px] font-semibold text-primary-800">{detail}</span>)}</div>}
+            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(node.progress_percent)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>
+  
             <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (
                 <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-9 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
@@ -178,7 +181,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           <p className={`${UI.sectionHeadingDescription} mt-3`}>{description}</p>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl rounded-2xl border border-secondary-100 bg-white p-4 shadow-sm sm:p-6">
+      <div className="mx-auto max-w-7xl rounded-lg border border-secondary-100 bg-white p-3 sm:p-4">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <Breadcrumb
             className="flex-1"
@@ -225,7 +228,7 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
     <section className="w-full bg-primary-50 py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:px-8">
         <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
-        <div className="grid gap-5 rounded-2xl border border-border bg-white p-5 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
+        <div className="grid gap-3 rounded-lg border border-border bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
           {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
           <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
         </div>
