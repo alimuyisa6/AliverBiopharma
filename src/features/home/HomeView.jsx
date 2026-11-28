@@ -267,9 +267,9 @@ export default function HomeView(props) {
         <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={sections.testimonials.quotes} /></Suspense></DeferredHomeContent>
       </section>}
 
-      <section className="w-full" aria-label="Platform statistics">
-        <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
-      </section>
+      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics">
+        <DeferredHomeContent className="min-h-[22rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
+      </section>}
 
       <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
       <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser /></Suspense></DeferredHomeContent></section>
