@@ -48,12 +48,13 @@ function DeferredHomeContent({ children, className = '' }) {
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
 }
 
-function filterClassTestimonials(quotes, groupName, groupId) {
+function filterClassTestimonials(quotes, groupName, groupId, requireGroupMatch = false) {
   if (!Array.isArray(quotes)) return [];
   return quotes.filter((quote) => {
     if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;
     const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;
-    return !taggedGroup || (Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase());
+    if (taggedGroup) return Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase();
+    return !requireGroupMatch;
   });
 }
 
@@ -246,7 +247,7 @@ export default function HomeView(props) {
     return () => media.removeEventListener('change', updateViewport);
   }, []);
   const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, onOpenChallenge } = props;
-  const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId);
+  const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
