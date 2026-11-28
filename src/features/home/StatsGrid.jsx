@@ -117,7 +117,7 @@ function LearningActivity({ stats }) {
   );
 }
 
-function PerformanceRankings({ failed, passed }) {
+function PerformanceRankings({ failed, passed, scope }) {
   const renderRanking = (items, metric) => (
     items.length ? (
       <ol className="m-0 grid list-none gap-2 p-0">
@@ -133,7 +133,7 @@ function PerformanceRankings({ failed, passed }) {
         ))}
       </ol>
     ) : (
-      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">{items.length ? "" : "Class-specific rankings will appear when enough activity is available."}</p>
+      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">{scope === "group" ? "Class-specific rankings will appear when enough activity is available." : "There is not enough recorded activity to show a ranking yet."}</p>
     )
   );
 
@@ -168,7 +168,7 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
         <div className="grid gap-5">
           <LibraryImpact stats={stats} />
           <LearningActivity stats={stats} />
-          <PerformanceRankings failed={failedItems} passed={passedItems} />
+          <PerformanceRankings failed={failedItems} passed={passedItems} scope={stats.scope} />
         </div>
       </div>
     </section>
