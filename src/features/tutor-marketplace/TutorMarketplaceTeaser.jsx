@@ -9,7 +9,7 @@ export default function TutorMarketplaceTeaser({ activeLevelName = "", activeGro
   const scope = `${displayName} ${className}`;
   const pharmacy = /pharmacy|pharmaceut/i.test(scope);
   const aLevel = /a[ -]?level|advanced level|form 5|form 6/i.test(scope);
-  const programmeLabel = pharmacy ? "Pharmacy" : aLevel ? "A-Level Biology" : displayName ? "O-Level Biology" : "learning";
+
 
   return (
     <SectionTeaser
