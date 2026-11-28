@@ -255,9 +255,9 @@ export default function HomeView(props) {
 
       <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
 
-      {user && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
+      {user && activeGroupId && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
 
-      <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
+      {(!user || activeGroupId) && <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />}
 
       {user && (
         <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
@@ -273,7 +273,7 @@ export default function HomeView(props) {
       </section>}
 
       {sections?.testimonials?.quotes?.length > 0 && <section className="w-full" id="testimonials">
-        <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={sections.testimonials.quotes} /></Suspense></DeferredHomeContent>
+        <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
       {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics">
