@@ -176,7 +176,7 @@ export default function Home() {
       if (!cancelled) setPublicStats(null);
     });
     return () => { cancelled = true; };
-  }, [activeGroupId, user];
+  }, [activeGroupId, user]);
 
   useEffect(() => {
     let cancelled = false;
