@@ -164,6 +164,10 @@ export default function Home() {
 
   useEffect(() => {
     let cancelled = false;
+    if (user && !activeGroupId) {
+      setPublicStats(null);
+      return () => { cancelled = true; };
+    }
     const cachedStats = getCachedStale(`public_stats_${activeGroupId || 'all'}`);
     if (cachedStats) setPublicStats(cachedStats);
     getPublicStats(activeGroupId).then((stats) => {
