@@ -71,7 +71,7 @@ function LibraryImpact({ stats }) {
         
         <h3 id="stats-library-title" className="mt-3 text-2xl font-bold text-white sm:text-3xl">Knowledge that keeps growing.</h3>
         <p className="mt-3 max-w-xl text-sm leading-6 text-primary-100">Explore a connected library of learning materials designed to support every stage of your programme.</p>
-        <div className="mt-7">
+        <div className="mt-4">
           <strong className="block text-4xl font-extrabold tracking-tight text-white sm:text-5xl"><AnimatedNumber value={stats.resources_count} /></strong>
           <span className="mt-1 block text-sm font-semibold text-primary-100">learning resources in this scope</span>
         </div>
@@ -89,16 +89,16 @@ function LibraryImpact({ stats }) {
 function LearningActivity({ stats }) {
   return (
     <section className="rounded-lg border border-primary-100 bg-primary-50 p-4 sm:p-5" aria-labelledby="stats-activity-title">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           
           <h3 id="stats-activity-title" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Practice. Test. Improve.</h3>
         </div>
-        <p className="mt-8 max-w-xl text-sm leading-7 text-slate-600">See how learners are engaging with practice and assessment.</p>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">See how learners are engaging with practice and assessment.</p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-2 lg:grid-cols-2">
         <div className="rounded-lg border border-primary-100 bg-white p-3">
-          <h4 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-primary-900">Active recall</h4>
+          <h4 className="mb-4 text-sm font-bold text-primary-900">Active recall</h4>
           <div className="grid gap-3 sm:grid-cols-2">
             <MetricValue value={stats.recall_active_users} label="Active Recall learners" variant="light" />
           </div>
@@ -133,7 +133,7 @@ function PerformanceRankings({ failed, passed }) {
         ))}
       </ol>
     ) : (
-      <p className="rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-500">There is not enough recorded activity to show a ranking yet.</p>
+      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">There is not enough recorded activity to show a ranking yet.</p>
     )
   );
 
@@ -144,7 +144,7 @@ function PerformanceRankings({ failed, passed }) {
         <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest failed activity in this learning scope.</p>
         {renderRanking(failed, 'failed')}
       </section>
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="stats-most-passed-title">
+      <section className="rounded-lg border border-slate-200 bg-white p-3" aria-labelledby="stats-most-passed-title">
         <h3 className="text-xl font-bold text-primary-900" id="stats-most-passed-title">Most passed</h3>
         <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest-performing activity in this learning scope.</p>
         {renderRanking(passed, 'passed')}
