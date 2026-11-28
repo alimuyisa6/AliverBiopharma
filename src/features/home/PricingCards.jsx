@@ -25,9 +25,13 @@ function planFeatures(features) {
 
 export function PricingCards({ plans = [], user = null, activeLevelName = "", activeLevelId = null, activeGroupName = "", activeGroupId = null }) {
   const navigate = useNavigate();
-  const matchesScope = (plan, keys, values) => {\n    const restriction = keys.map((key) => plan?.[key]).find((value) => Array.isArray(value) && value.length);\n    const singleKey = keys.find((key) => !key.endsWith('s') && plan?.[key] != null) || keys.map((key) => key.slice(0, -1)).find((key) => plan?.[key] != null);
+  const matchesScope = (plan, keys, values) => {
+    const restriction = keys.map((key) => plan?.[key]).find((value) => Array.isArray(value) && value.length);
+    const singleKey = keys.find((key) => !key.endsWith('s') && plan?.[key] != null) || keys.map((key) => key.slice(0, -1)).find((key) => plan?.[key] != null);
     const single = singleKey ? plan[singleKey] : null;
-    return (!restriction && !single) || values.some((value) => value && (restriction ? restriction.map(String).includes(String(value)) : String(single) === String(value)));\n  };\n  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id && matchesScope(plan, ['level_ids', 'allowed_levels', 'applicable_levels', 'target_levels'], [activeLevelId, activeLevelName]) && matchesScope(plan, ['group_ids', 'allowed_groups', 'applicable_groups', 'target_groups'], [activeGroupId, activeGroupName])) : [];
+    return (!restriction && !single) || values.some((value) => value && (restriction ? restriction.map(String).includes(String(value)) : String(single) === String(value)));
+  };
+  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id && matchesScope(plan, ['level_ids', 'allowed_levels', 'applicable_levels', 'target_levels'], [activeLevelId, activeLevelName]) && matchesScope(plan, ['group_ids', 'allowed_groups', 'applicable_groups', 'target_groups'], [activeGroupId, activeGroupName])) : [];
   const planBadges = {
     'monthly-access': 'Flexible access',
     'quarterly-access': 'Best balance',
