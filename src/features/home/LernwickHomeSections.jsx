@@ -105,7 +105,7 @@ function PublicPathways() {
             </ul>
           </div>
           <Link to="/register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Choose this programme <Icon name="arrow-right" />
+            Continue to registration <Icon name="arrow-right" />
           </Link>
         </div>
       </div>
