@@ -103,8 +103,8 @@ function LearningActivity({ stats }) {
             <MetricValue value={stats.recall_active_users} label="Active Recall learners" variant="light" />
           </div>
         </div>
-        <div className="rounded-2xl border border-primary-100 bg-white p-5">
-          <h4 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-primary-900">Quizzes</h4>
+        <div className="rounded-lg border border-primary-100 bg-white p-3">
+          <h4 className="mb-4 text-sm font-bold text-primary-900">Quizzes</h4>
           <div className="grid gap-3 sm:grid-cols-2">
             <MetricValue value={stats.quiz_users} label="Quiz learners" variant="light" />
             <MetricValue value={stats.quiz_active_users} label="Active quiz learners" variant="light" />
