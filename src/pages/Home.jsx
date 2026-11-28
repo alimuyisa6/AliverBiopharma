@@ -355,6 +355,7 @@ export default function Home() {
       user={user}
       navigate={navigate}
       activeLevelName={level?.display_name || user?.profile?.track || ''}
+      activeLevelId={level?.id || null}
       activeGroupName={activeGroupName}
       activeGroupId={activeGroupId}
       publicStats={publicStats}
