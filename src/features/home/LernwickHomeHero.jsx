@@ -27,7 +27,7 @@ export default function LernwickHomeHero({
   const isPharmacy = /pharmacy|pharmaceut/.test(scope);
   const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
   const isOLevel = /o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(scope);
-  const hasAssignedScope = Boolean(activeLevelName || activeGroupName);
+  const hasAssignedScope = Boolean(activeGroupId);
   const headingLead = heroContent.headingLead || (isPharmacy ? 'Understand medicines.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build Biology foundations.' : user && !hasAssignedScope ? 'Complete your learning assignment.' : 'Find your learning path.');
   const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your programme comes first.' : 'Choose where to begin.');
   const description = heroContent.description
