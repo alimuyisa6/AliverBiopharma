@@ -61,12 +61,12 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="w-full bg-primary-50 py-16 sm:py-20" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-9 grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
           <div>
             <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Choose your programme</h2>
-            <p className="mt-8 max-w-2xl text-base leading-7 text-slate-700">Explore the distinct subject focus of each programme before choosing where to begin.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-700">Explore the distinct subject focus of each programme before choosing where to begin.</p>
           </div>
           <StorysetIllustration name="onlineLearning" alt="Student taking part in online learning" className="mx-auto w-full max-w-[240px] origin-center scale-110 object-contain md:max-w-[260px] md:scale-125" />
         </div>
@@ -123,13 +123,13 @@ function ProgrammeStudio({ studio, activeGroupId }) {
           <div className="max-w-3xl">
             
             <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
-            <p className="mt-8 text-base leading-7 text-slate-700">{studio.description}</p>
+            <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
           </div>
           <StorysetIllustration name="studying" alt="Learner exploring a structured curriculum" className="mx-auto w-full max-w-[240px] object-contain" />
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
           {studio.focus.map((item, index) => (
-            <div key={item} className="flex items-start gap-3 rounded-lg border border-secondary-200 bg-white p-3">
+            <div key={item} className="flex items-start gap-2 border-b border-secondary-200 py-2 last:border-0">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-sm font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
               <strong className="text-sm leading-6 text-primary-900">{item}</strong>
             </div>
