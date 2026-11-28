@@ -129,7 +129,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
               <Icon name={node.icon || 'book-open'} className="h-5 w-5" />
             </div>
             <h3 className="text-base font-bold leading-6 text-primary-900 sm:text-lg">{node.name}</h3>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+            <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
             <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (
                 <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-9 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
@@ -175,7 +175,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
         <div className="min-w-0">
           
           <h2 id="home-curriculum-heading" className={`${UI.sectionHeadingTitle} mt-2`}>{selectedNode ? selectedNode.name : `Choose a ${firstStepLabel}`}</h2>
-          <p className={`${UI.sectionHeadingDescription} mt-8`}>{description}</p>
+          <p className={`${UI.sectionHeadingDescription} mt-3`}>{description}</p>
         </div>
       </div>
       <div className="mx-auto max-w-7xl rounded-2xl border border-secondary-100 bg-white p-4 shadow-sm sm:p-6">
@@ -189,7 +189,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           />
           {selectedNode && <button type="button" onClick={() => setCurrentParent(selectedNode.parent_id || null)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"><Icon name="arrow-left" className="h-4 w-4" />Back</button>}
         </div>
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">{levelLabel}</p>
+        
         <CurriculumNodeList nodes={nodes} parentId={visibleParentId} isPharmacy={isPharmacy} onSelect={setCurrentParent} />
       </div>
     </section>
@@ -244,6 +244,7 @@ export default function HomeView(props) {
     return () => media.removeEventListener('change', updateViewport);
   }, []);
   const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, onOpenChallenge } = props;
+  const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -281,8 +282,8 @@ export default function HomeView(props) {
       </section>}
 
       <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeLevelId={activeLevelId} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
-      {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser /></Suspense></DeferredHomeContent></section>}
-      {(!user || activeGroupId) && <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser /></Suspense></DeferredHomeContent></section>
+      {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
+      {(!user || activeGroupId) && <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>
       <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><AdSlot placement="homepage" pageContext="home" /></DeferredHomeContent></section>
       <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm activeLevelName={activeLevelName} activeGroupName={activeGroupName} email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
       <Suspense fallback={null}><ChatWidget chatOpen={chatOpen} chatMessages={chatMessages} chatInput={chatInput} adminOnline={adminOnline} onToggle={() => setChatOpen(!chatOpen)} onSend={sendChat} onInputChange={setChatInput} onDeleteMsg={deleteChatMsg} sending={chatSending} deletingId={chatDeletingId} requestLoading={chatRequestLoading} chatBodyRef={chatBodyRef} /></Suspense>
