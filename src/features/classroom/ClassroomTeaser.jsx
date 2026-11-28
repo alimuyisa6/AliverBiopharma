@@ -9,7 +9,6 @@ export default function ClassroomTeaser({ activeLevelName = "", activeGroupName 
   const scope = `${displayName} ${className}`;
   const pharmacy = /pharmacy|pharmaceut/i.test(scope);
   const aLevel = /a[ -]?level|advanced level|form 5|form 6/i.test(scope);
-  const programmeLabel = pharmacy ? "Pharmacy" : aLevel ? "A-Level Biology" : displayName ? "O-Level Biology" : "live learning";
   return (
     <SectionTeaser
       title={displayName || className ? `Join ${aLevel ? "an A-Level Biology" : pharmacy ? "a Pharmacy" : "an O-Level Biology"} learning room` : "Find a live learning room"}
