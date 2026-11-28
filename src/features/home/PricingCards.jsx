@@ -25,13 +25,13 @@ function planFeatures(features) {
 
 export function PricingCards({ plans = [], user = null, activeLevelName = "", activeLevelId = null, activeGroupName = "", activeGroupId = null }) {
   const navigate = useNavigate();
-  const matchesScope = (plan, keys, values) => {
-    const restriction = keys.map((key) => plan?.[key]).find((value) => Array.isArray(value) && value.length);
-    const singleKey = keys.find((key) => !key.endsWith('s') && plan?.[key] != null) || keys.map((key) => key.slice(0, -1)).find((key) => plan?.[key] != null);
-    const single = singleKey ? plan[singleKey] : null;
-    return (!restriction && !single) || values.some((value) => value && (restriction ? restriction.map(String).includes(String(value)) : String(single) === String(value)));
+  const matchesScope = (plan, arrayKeys, singleKeys, values) => {
+    const restriction = arrayKeys.map((key) => plan?.[key]).find((value) => Array.isArray(value) && value.length);
+    const single = singleKeys.map((key) => plan?.[key]).find((value) => value != null && value !== '');
+    const allowed = restriction || (single != null ? [single] : null);
+    return !allowed || values.some((value) => value && allowed.map(String).some((entry) => entry.toLowerCase() === String(value).toLowerCase() || entry.toLowerCase().includes(String(value).toLowerCase()) || String(value).toLowerCase().includes(entry.toLowerCase())));
   };
-  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id && matchesScope(plan, ['level_ids', 'allowed_levels', 'applicable_levels', 'target_levels'], [activeLevelId, activeLevelName]) && matchesScope(plan, ['group_ids', 'allowed_groups', 'applicable_groups', 'target_groups'], [activeGroupId, activeGroupName])) : [];
+  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id && matchesScope(plan, ['level_ids', 'allowed_levels', 'applicable_levels', 'target_levels'], ['level_id', 'level', 'level_slug'], [activeLevelId, activeLevelName]) && matchesScope(plan, ['group_ids', 'allowed_groups', 'applicable_groups', 'target_groups'], ['group_id', 'group', 'class_name'], [activeGroupId, activeGroupName])) : [];
   const planBadges = {
     'monthly-access': 'Flexible access',
     'quarterly-access': 'Best balance',
@@ -84,7 +84,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-secondary-200 bg-white p-7 shadow-sm">
+          <div className="rounded-lg border border-secondary-200 bg-white p-4">
             <h3 className="text-xl font-bold text-primary-900">Premium plans are being prepared</h3>
             <p className="mt-2 text-sm leading-7 text-slate-600">Subscription options will appear here as soon as the plans are published.</p>
           </div>
