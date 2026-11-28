@@ -10,8 +10,8 @@ export default function TutorMarketplaceTeaser() {
 
   return (
     <SectionTeaser
-      title="Find your tutor"
-      intro="Search qualified tutors by subject, level and availability, and connect directly for one-to-one help."
+      title={pharmacy ? "Find a Pharmacy tutor" : displayName ? "Find a Biology tutor" : "Find a tutor"}
+      intro={`Connect with tutors relevant to your ${pharmacy ? "Pharmacy programme and course units" : displayName ? "Biology level and topics" : "learning needs"}${class_name ? ` · ${class_name}` : ""}, subject needs and availability.`}
       illustrationType="tutor"
       ctaLabel="Find your tutor"
       onCtaClick={() => navigate('/tutors')}
