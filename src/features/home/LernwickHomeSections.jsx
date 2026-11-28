@@ -79,9 +79,9 @@ function PublicPathways() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(pathway.id)}
-                className={`flex min-h-44 flex-col items-start rounded-2xl border p-6 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white shadow-lg' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400 hover:shadow-md'}`}
+                className={`flex min-h-32 flex-col items-start rounded-lg border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white shadow-lg' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400 hover:shadow-md'}`}
               >
-                <span className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
+                <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
                   <Icon name={pathway.icon} size="1.75rem" monochrome />
                 </span>
                 <strong className="text-lg font-extrabold">{pathway.label}</strong>
@@ -90,9 +90,9 @@ function PublicPathways() {
             );
           })}
         </div>
-        <div className="mt-5 grid gap-6 rounded-2xl border border-secondary-200 bg-white p-6 shadow-sm sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="mt-4 grid gap-4 rounded-lg border border-secondary-200 bg-white p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-secondary-800">Programme focus</span>
+            
             <h3 className="mt-2 text-2xl font-extrabold text-primary-900">{selected.title}</h3>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{selected.description}</p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-3">
@@ -121,15 +121,15 @@ function ProgrammeStudio({ studio, activeGroupId }) {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-secondary-800">Your programme</span>
-            <h2 id="programme-studio-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
+            
+            <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
             <p className="mt-8 text-base leading-7 text-slate-700">{studio.description}</p>
           </div>
           <StorysetIllustration name="studying" alt="Learner exploring a structured curriculum" className="mx-auto w-full max-w-[240px] object-contain" />
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {studio.focus.map((item, index) => (
-            <div key={item} className="flex items-start gap-3 rounded-xl border border-secondary-200 bg-white p-5 shadow-sm">
+            <div key={item} className="flex items-start gap-3 rounded-lg border border-secondary-200 bg-white p-3">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-sm font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
               <strong className="text-sm leading-6 text-primary-900">{item}</strong>
             </div>
@@ -180,22 +180,22 @@ const learningStages = [
   }
 ];
 
-export function LearningPathways() {
+export function LearningPathways({ activeLevelName = "", activeGroupName = "" }) {
   return (
     <section className="w-full bg-primary-800 py-16 sm:py-20" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 max-w-3xl">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary-200">A clear route through your studies</span>
+        <div className="mb-6 max-w-3xl">
+          
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Learn, practise, apply and review</h2>
-          <p className="mt-8 text-base leading-7 text-primary-100">Each stage has a different purpose and opens the tool designed for that part of your learning.</p>
+          <p className="mt-3 text-sm leading-6 text-primary-100">Each stage has a different purpose and opens the tool designed for that part of your learning.</p>
         </div>
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {learningStages.map((stage) => (
-            <li key={stage.number} className="flex h-full flex-col rounded-2xl border border-primary-100 bg-white p-6 shadow-sm">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-lg font-extrabold text-primary-800">{stage.number}</span>
-              <h3 className="mt-5 text-xl font-extrabold text-primary-900">{stage.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{stage.description}</p>
-              <Link to={stage.destination} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
+            <li key={stage.number} className="flex h-full flex-col rounded-lg border border-primary-100 bg-white p-4">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-100 text-lg font-extrabold text-primary-800">{stage.number}</span>
+              <h3 className="mt-3 text-lg font-extrabold text-primary-900">{stage.title}</h3>
+              <p className="mt-2 flex-1 text-xs leading-5 text-slate-700">{stage.description}</p>
+              <Link to={stage.destination} className="mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
                 {stage.action} <Icon name="arrow-right" />
               </Link>
             </li>
