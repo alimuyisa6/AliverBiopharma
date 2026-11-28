@@ -10,7 +10,7 @@ const pathways = [
     title: 'Build strong foundations',
     description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
-    icon: 'cell'
+    icon: 'science'
   },
   {
     id: 'a-level',
@@ -26,7 +26,7 @@ const pathways = [
     title: 'Connect science with medicines',
     description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
-    icon: 'pill-bottle'
+    icon: 'pharmacy'
   }
 ];
 
@@ -98,7 +98,7 @@ function PublicPathways() {
             <ul className="mt-5 grid gap-2 sm:grid-cols-3">
               {selected.focus.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
-                  <Icon name="check-circle" className="mt-1 shrink-0 text-secondary-700" />
+                  <Icon name="circle-check" className="mt-1 shrink-0 text-secondary-700" />
                   <span>{item}</span>
                 </li>
               ))}
