@@ -113,7 +113,7 @@ function PublicPathways() {
   );
 }
 
-function ProgrammeStudio({ studio, activeGroupId }) {
+function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
   const destination = activeGroupId ? `/curriculum/${encodeURIComponent(activeGroupId)}` : '/resources';
 
   return (
@@ -127,14 +127,7 @@ function ProgrammeStudio({ studio, activeGroupId }) {
           </div>
           <StorysetIllustration name="studying" alt="Learner exploring a structured curriculum" className="mx-auto w-full max-w-[240px] object-contain" />
         </div>
-        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {studio.focus.map((item, index) => (
-            <div key={item} className="flex items-start gap-2 border-b border-secondary-200 py-2 last:border-0">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-sm font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
-              <strong className="text-sm leading-6 text-primary-900">{item}</strong>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
           <Link to={destination} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Explore your curriculum <Icon name="arrow-right" />
@@ -221,7 +214,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
 export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGroupId, user }) {
   const studio = resolveStudio(activeLevelName, activeGroupName);
   if (user) {
-    if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} />;
+    if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} activeGroupName={activeGroupName} />;
     return (
       <section className="w-full bg-primary-50 px-5 py-8 sm:px-8 lg:px-12" id="pathways">
         <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
