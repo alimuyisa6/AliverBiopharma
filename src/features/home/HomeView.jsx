@@ -263,7 +263,7 @@ export default function HomeView(props) {
 
       {(!user || activeGroupId) && <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />}
 
-      {user && (
+      {user && activeGroupId && (
         <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
           {!isDesktopViewport && <ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" />}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
@@ -271,7 +271,7 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
+      {user && activeGroupId && <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
