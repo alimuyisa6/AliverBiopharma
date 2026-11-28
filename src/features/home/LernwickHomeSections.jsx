@@ -181,16 +181,28 @@ const learningStages = [
 ];
 
 export function LearningPathways({ activeLevelName = "", activeGroupName = "" }) {
+  const scope = `${activeLevelName} ${activeGroupName}`.toLowerCase();
+  const isPharmacy = /pharmacy|pharmaceut/.test(scope);
+  const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
+  const hasScope = Boolean(activeLevelName || activeGroupName);
+  const copy = isPharmacy
+    ? ["Study pharmaceutical concepts and course-unit materials.", "Practise with questions relevant to your Pharmacy programme.", "Apply pharmaceutical knowledge to medicines and patient-care scenarios.", "Review your progress across your Pharmacy course units."]
+    : isALevel
+      ? ["Study advanced Biology topics and explanations.", "Practise with questions aligned to your A-Level topics.", "Apply knowledge to structured examination questions.", "Review your performance across A-Level topics."]
+      : hasScope
+        ? ["Study Biology topics and explanations for your class.", "Practise with questions aligned to your O-Level topics.", "Apply knowledge to class-appropriate examination questions.", "Review your progress across your class topics."]
+        : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
+  const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="w-full bg-primary-800 py-16 sm:py-20" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="w-full bg-primary-800 py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Learn, practise, apply and review</h2>
-          <p className="mt-3 text-sm leading-6 text-primary-100">Each stage has a different purpose and opens the tool designed for that part of your learning.</p>
+          <p className="mt-3 text-sm leading-6 text-primary-100">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
         </div>
         <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
-          {learningStages.map((stage) => (
+          {stages.map((stage) => (
             <li key={stage.number} className="flex h-full flex-col rounded-lg border border-primary-100 bg-white p-4">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-100 text-lg font-extrabold text-primary-800">{stage.number}</span>
               <h3 className="mt-3 text-lg font-extrabold text-primary-900">{stage.title}</h3>
