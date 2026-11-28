@@ -55,8 +55,8 @@ function MetricValue({ value, label, detail, variant = 'dark' }) {
   const isDark = variant === 'dark';
   return (
     <div className={isDark
-      ? 'rounded-xl border border-primary-600 bg-primary-800 p-4 shadow-sm'
-      : 'rounded-xl border border-primary-100 bg-primary-50 p-4 shadow-sm'}>
+      ? 'rounded-lg border border-primary-600 bg-primary-800 p-3'
+      : 'rounded-lg border border-primary-100 bg-primary-50 p-3'}>
       <strong className={`block text-2xl font-extrabold tracking-tight sm:text-3xl ${isDark ? 'text-white' : 'text-primary-900'}`}><AnimatedNumber value={value} /></strong>
       <span className={`mt-1 block text-sm font-semibold ${isDark ? 'text-primary-50' : 'text-primary-800'}`}>{label}</span>
       {detail && <small className={`mt-1 block text-xs ${isDark ? 'text-primary-100' : 'text-slate-600'}`}>{detail}</small>}
@@ -66,14 +66,14 @@ function MetricValue({ value, label, detail, variant = 'dark' }) {
 
 function LibraryImpact({ stats }) {
   return (
-    <section className="grid gap-7 rounded-3xl bg-primary-900 p-6 text-white shadow-xl shadow-primary-900/10 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-10" aria-labelledby="stats-library-title">
+    <section className="grid gap-7 rounded-lg bg-primary-900 p-4 text-white sm:p-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center" aria-labelledby="stats-library-title">
       <div>
         
         <h3 id="stats-library-title" className="mt-3 text-2xl font-bold text-white sm:text-3xl">Knowledge that keeps growing.</h3>
-        <p className="mt-8 max-w-xl text-sm leading-7 text-primary-100">Explore a connected library of learning materials designed to support every stage of your programme.</p>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-primary-100">Explore a connected library of learning materials designed to support every stage of your programme.</p>
         <div className="mt-7">
           <strong className="block text-4xl font-extrabold tracking-tight text-white sm:text-5xl"><AnimatedNumber value={stats.resources_count} /></strong>
-          <span className="mt-1 block text-sm font-semibold text-primary-100">learning resources</span>
+          <span className="mt-1 block text-sm font-semibold text-primary-100">learning resources in this scope</span>
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -88,7 +88,7 @@ function LibraryImpact({ stats }) {
 
 function LearningActivity({ stats }) {
   return (
-    <section className="rounded-3xl border border-primary-100 bg-primary-50 p-6 sm:p-8" aria-labelledby="stats-activity-title">
+    <section className="rounded-lg border border-primary-100 bg-primary-50 p-4 sm:p-5" aria-labelledby="stats-activity-title">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           
@@ -97,7 +97,7 @@ function LearningActivity({ stats }) {
         <p className="mt-8 max-w-xl text-sm leading-7 text-slate-600">See how learners are engaging with practice and assessment.</p>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-primary-100 bg-white p-5">
+        <div className="rounded-lg border border-primary-100 bg-white p-3">
           <h4 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-primary-900">Active recall</h4>
           <div className="grid gap-3 sm:grid-cols-2">
             <MetricValue value={stats.recall_active_users} label="Active Recall learners" variant="light" />
@@ -122,7 +122,7 @@ function PerformanceRankings({ failed, passed }) {
     items.length ? (
       <ol className="m-0 grid list-none gap-2 p-0">
         {items.map((item, index) => (
-          <li className="flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3" key={item.key}>
+          <li className="flex min-w-0 items-center gap-3 rounded-md border border-slate-100 bg-slate-50 p-2" key={item.key}>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-xs font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-bold text-primary-900">{item.name}</span>
@@ -139,14 +139,14 @@ function PerformanceRankings({ failed, passed }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="stats-most-failed-title">
+      <section className="rounded-lg border border-slate-200 bg-white p-3" aria-labelledby="stats-most-failed-title">
         <h3 className="text-xl font-bold text-primary-900" id="stats-most-failed-title">Most failed</h3>
-        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Globally ranked quiz content with the highest number of failed attempts.</p>
+        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest failed activity in this learning scope.</p>
         {renderRanking(failed, 'failed')}
       </section>
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="stats-most-passed-title">
         <h3 className="text-xl font-bold text-primary-900" id="stats-most-passed-title">Most passed</h3>
-        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest-performing content across quizzes and flashcard practice.</p>
+        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest-performing activity in this learning scope.</p>
         {renderRanking(passed, 'passed')}
       </section>
     </div>
@@ -158,12 +158,12 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
   const passedItems = Array.isArray(stats.most_passed) ? stats.most_passed : [];
 
   return (
-    <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-12" aria-labelledby="platform-impact-title">
+    <section className="w-full bg-primary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-9">
+        <header className="mb-5">
           
           <h2 id="platform-impact-title" className="mt-3 text-3xl font-bold text-primary-900 sm:text-4xl">Our impact in numbers</h2>
-          <p className="mt-8 text-sm leading-7 text-slate-600">A snapshot of learning activity across {scopeLabel}.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Programme activity for {scopeLabel}. Platform-wide totals are identified separately.</p>
         </header>
         <div className="grid gap-5">
           <LibraryImpact stats={stats} />
