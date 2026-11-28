@@ -133,7 +133,7 @@ function PerformanceRankings({ failed, passed }) {
         ))}
       </ol>
     ) : (
-      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">There is not enough recorded activity to show a ranking yet.</p>
+      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">{items.length ? "" : "Class-specific rankings will appear when enough activity is available."}</p>
     )
   );
 
