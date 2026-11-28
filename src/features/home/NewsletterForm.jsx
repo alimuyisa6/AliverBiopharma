@@ -9,7 +9,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
         <div className="max-w-2xl">
           <h2 id="lernwick-newsletter-title" className="text-3xl font-bold leading-tight text-white sm:text-4xl">Keep growing your knowledge.</h2>
           <StorysetIllustration name="emailCampaign" alt="Email updates and newsletter" className="mx-auto mt-5 block w-64 object-contain sm:w-72 lg:w-80" />
-          <p className="mt-3 text-sm leading-6 text-blue-100">Receive updates relevant to your learning programme, class, study tools and platform opportunities.</p>
+          <p className="mt-3 text-sm leading-6 text-blue-100">Receive updates for {activeGroupName || activeLevelName || 'your learning interests'}, including relevant study tools and platform opportunities.</p>
         </div>
         <form onSubmit={onSubmit} className="min-w-0 rounded-lg border border-white/15 bg-white p-4 text-slate-800" aria-label="Subscribe to AliverBiopharm updates">
           <label htmlFor="lernwick-newsletter-email" className="mb-3 block text-sm font-bold text-primary-900">Get learning updates in your inbox</label>
