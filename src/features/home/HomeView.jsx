@@ -48,7 +48,7 @@ function DeferredHomeContent({ children, className = '' }) {
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
 }
 
-function filterClassTestimonials(quotes, groupName) {\n  if (!Array.isArray(quotes)) return [];\n  return quotes.filter((quote) => {\n    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;\n    return !taggedGroup || !groupName || String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase();\n  });\n}\n\nfunction ContinueLearningRail({ items, navigate }) {
+function filterClassTestimonials(quotes, groupName, groupId) {\n  if (!Array.isArray(quotes)) return [];\n  return quotes.filter((quote) => {\n    if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;\n    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;\n    return !taggedGroup || (Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase());\n  });\n}\n\nfunction ContinueLearningRail({ items, navigate }) {
   if (!items?.length) return null;
   return (
     <section className="w-full bg-background px-5 py-12 sm:px-8 lg:px-12">
@@ -104,7 +104,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
   if (!children.length) return null;
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level">
+    <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level">
       {children.map((node) => {
         const childNodes = nodes.filter((item) => item.parent_id === node.id);
         const label = curriculumNodeLabel(node, isPharmacy);
@@ -115,15 +115,15 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
           .replace(/^-+|-+$/g, '');
         const href = `/curriculum/${node.group_id}/${nodeSlug}`;
         return (
-          <article key={node.id} className="flex min-w-0 flex-col rounded-2xl border border-secondary-100 bg-white p-4 shadow-sm transition duration-200 hover:border-primary-200 hover:shadow-md sm:p-5">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
+          <article key={node.id} className="flex min-w-0 flex-col rounded-lg border border-secondary-100 bg-white p-3 transition-colors hover:border-primary-300">
+            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
               <Icon name={node.icon || 'book-open'} className="h-5 w-5" />
             </div>
             <h3 className="text-base font-bold leading-6 text-primary-900 sm:text-lg">{node.name}</h3>
             <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-            <div className="mt-auto pt-5">
+            <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (
-                <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+                <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-9 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
                   <span>Explore {label.toLowerCase()}</span><Icon name="arrow-right" className="h-4 w-4 shrink-0" />
                 </button>
               ) : (
