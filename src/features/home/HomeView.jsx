@@ -48,7 +48,7 @@ function DeferredHomeContent({ children, className = '' }) {
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
 }
 
-function ContinueLearningRail({ items, navigate }) {
+function filterClassTestimonials(quotes, groupName) {\n  if (!Array.isArray(quotes)) return [];\n  return quotes.filter((quote) => {\n    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;\n    return !taggedGroup || !groupName || String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase();\n  });\n}\n\nfunction ContinueLearningRail({ items, navigate }) {
   if (!items?.length) return null;
   return (
     <section className="w-full bg-background px-5 py-12 sm:px-8 lg:px-12">
@@ -244,11 +244,11 @@ export default function HomeView(props) {
 
       <DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" />
 
-      <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} />
+      <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
 
       {user && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
 
-      <LearningPathways />
+      <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
 
       {user && (
         <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
