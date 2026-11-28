@@ -2,16 +2,16 @@ import Button from '../../components/Button/Button';
 import Input from '../../components/Input/Input';
 import StorysetIllustration from '../../components/StorysetIllustration';
 
-export function NewsletterForm({ email, status, loading = false, onChange, onSubmit }) {
+export function NewsletterForm({ email, status, loading = false, onChange, onSubmit, activeLevelName = "", activeGroupName = "" }) {
   return (
     <section className="w-full bg-primary-900 px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12" aria-labelledby="lernwick-newsletter-title">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 rounded-3xl border border-white/15 bg-white/10 p-6 shadow-xl backdrop-blur sm:p-9 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:p-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 rounded-lg border border-white/15 bg-white/10 p-4 sm:p-5 lg:grid-cols-[1fr_0.9fr] lg:gap-7">
         <div className="max-w-2xl">
           <h2 id="lernwick-newsletter-title" className="text-3xl font-bold leading-tight text-white sm:text-4xl">Keep growing your knowledge.</h2>
           <StorysetIllustration name="emailCampaign" alt="Email updates and newsletter" className="mx-auto mt-5 block w-64 object-contain sm:w-72 lg:w-80" />
-          <p className="mt-8 text-base leading-8 text-blue-100">Receive updates about new Biology and Pharmacy learning resources, study tools and platform opportunities.</p>
+          <p className="mt-3 text-sm leading-6 text-blue-100">Receive updates relevant to your learning programme, class, study tools and platform opportunities.</p>
         </div>
-        <form onSubmit={onSubmit} className="min-w-0 rounded-2xl border border-white/15 bg-white p-5 text-slate-800 shadow-lg sm:p-6" aria-label="Subscribe to AliverBiopharm updates">
+        <form onSubmit={onSubmit} className="min-w-0 rounded-lg border border-white/15 bg-white p-4 text-slate-800" aria-label="Subscribe to AliverBiopharm updates">
           <label htmlFor="lernwick-newsletter-email" className="mb-3 block text-sm font-bold text-primary-900">Get learning updates in your inbox</label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input id="lernwick-newsletter-email" className="min-w-0 flex-1" type="email" placeholder="Enter your email address" value={email} onChange={onChange} required aria-label="Email address" />
