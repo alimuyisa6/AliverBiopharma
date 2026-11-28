@@ -48,7 +48,16 @@ function DeferredHomeContent({ children, className = '' }) {
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
 }
 
-function filterClassTestimonials(quotes, groupName, groupId) {\n  if (!Array.isArray(quotes)) return [];\n  return quotes.filter((quote) => {\n    if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;\n    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;\n    return !taggedGroup || (Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase());\n  });\n}\n\nfunction ContinueLearningRail({ items, navigate }) {
+function filterClassTestimonials(quotes, groupName, groupId) {
+  if (!Array.isArray(quotes)) return [];
+  return quotes.filter((quote) => {
+    if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;
+    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;
+    return !taggedGroup || (Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase());
+  });
+}
+
+function ContinueLearningRail({ items, navigate }) {
   if (!items?.length) return null;
   return (
     <section className="w-full bg-background px-5 py-12 sm:px-8 lg:px-12">
