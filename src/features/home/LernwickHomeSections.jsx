@@ -63,7 +63,7 @@ function PublicPathways() {
   return (
     <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-9 grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="mb-5 grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
           <div>
             <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Choose your programme</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-700">Explore the distinct subject focus of each programme before choosing where to begin.</p>
@@ -79,7 +79,7 @@ function PublicPathways() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(pathway.id)}
-                className={`flex min-h-32 flex-col items-start rounded-lg border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white shadow-lg' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400 hover:shadow-md'}`}
+                className={`flex min-h-32 flex-col items-start rounded-lg border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400'}`}
               >
                 <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
                   <Icon name={pathway.icon} size="1.75rem" monochrome />
@@ -117,7 +117,7 @@ function ProgrammeStudio({ studio, activeGroupId }) {
   const destination = activeGroupId ? `/curriculum/${encodeURIComponent(activeGroupId)}` : '/resources';
 
   return (
-    <section className="w-full bg-primary-50 py-16 sm:py-20" id="pathways" aria-labelledby="programme-studio-title">
+    <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="programme-studio-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="max-w-3xl">
@@ -135,7 +135,7 @@ function ProgrammeStudio({ studio, activeGroupId }) {
             </div>
           ))}
         </div>
-        <div className="mt-7">
+        <div className="mt-4">
           <Link to={destination} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Explore your curriculum <Icon name="arrow-right" />
           </Link>
