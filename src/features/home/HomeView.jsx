@@ -12,7 +12,7 @@ const TutorMarketplaceTeaser = lazy(() => import('../tutor-marketplace/TutorMark
 const AdsHomeSection = lazy(() => import('../../components/Advertising/AdsHomeSection'));
 import AdSlot from '../../components/Advertising/AdSlot';
 import LernwickHomeHero from './LernwickHomeHero';
-import { ProgrammeDiscovery, LearningProcess, ConnectedLearning } from './LernwickHomeSections';
+import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
 const HomeDashboardCard = lazy(() => import('../../components/dashboard/HomeDashboardCard'));
 import DynamicActions from '../../components/DynamicActions';
 import ThreeDButton from '../../components/buttons/ThreeDButton';
@@ -248,9 +248,7 @@ export default function HomeView(props) {
 
       {user && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
 
-      <LearningProcess activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
-
-      <ConnectedLearning />
+      <LearningPathways />
 
       {user && (
         <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
