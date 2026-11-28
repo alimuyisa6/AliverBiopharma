@@ -164,7 +164,6 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
       : 'Choose a Biology topic and explore one level at a time, from subtopics to themes and lessons.';
   const selectedNode = currentParent ? nodes.find((node) => node.id === currentParent) : null;
   const visibleParentId = selectedNode?.id || null;
-  const levelLabel = selectedNode ? curriculumNodeLabel(selectedNode, isPharmacy) : (isPharmacy ? 'Course Units' : 'Topics');
   const breadcrumbs = [];
   let cursor = selectedNode;
   while (cursor) {
