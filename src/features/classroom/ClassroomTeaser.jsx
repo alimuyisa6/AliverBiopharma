@@ -6,10 +6,13 @@ export default function ClassroomTeaser({ activeLevelName = "", activeGroupName 
   const navigate = useNavigate();
   const displayName = activeLevelName;
   const className = activeGroupName;
-  const pharmacy = /pharmacy|pharmaceut/i.test(`${displayName} ${className}`);
+  const scope = `${displayName} ${className}`;
+  const pharmacy = /pharmacy|pharmaceut/i.test(scope);
+  const aLevel = /a[ -]?level|advanced level|form 5|form 6/i.test(scope);
+  const programmeLabel = pharmacy ? "Pharmacy" : aLevel ? "A-Level Biology" : displayName ? "O-Level Biology" : "live learning";
   return (
     <SectionTeaser
-      title={pharmacy ? "Join a Pharmacy learning room" : displayName ? "Join a Biology learning room" : "Find a live learning room"}
+      title={displayName || className ? `Join a ${programmeLabel} learning room` : "Find a live learning room"}
       intro={`Meet tutors and learners for live ${pharmacy ? "course-unit discussions, medicine-related questions and applied learning" : displayName ? "topic discussions, questions and class-focused revision" : "study discussions and collaborative sessions"}${className ? ` for ${className}` : ""}.`}
       illustrationType="collaboration"
       ctaLabel="Find a live room"
