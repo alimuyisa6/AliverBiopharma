@@ -37,7 +37,7 @@ function BellIcon({ className = '' }) {
 export default function NotificationCenter() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { notifications, unreadCount, loading, error, refreshNotifications, markRead, markAllRead, dismiss } = useNotifications();
+  const { notifications, unreadCount, loading, error, hasMore, loadingMore, loadMore, refreshNotifications, markRead, markAllRead, dismiss } = useNotifications();
   const [open, setOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(false);
   const rootRef = useRef(null);
@@ -131,7 +131,7 @@ export default function NotificationCenter() {
                 <button type="button" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900" onClick={refreshNotifications} aria-label="Refresh notifications" disabled={loading}>
                   <Icon name="refresh-cw" className={'h-4 w-4 ' + (loading ? 'animate-spin' : '')} />
                 </button>
-                {unreadCount > 0 && <button type="button" className="inline-flex min-h-8 items-center rounded-lg px-2 py-1 text-xs font-semibold text-primary-700 hover:bg-primary-50 disabled:opacity-50" onClick={markAllRead} disabled={loading}>Mark all as read</button>}
+                {unreadCount > 0 && <button type="button" className="inline-flex min-h-8 items-center rounded-lg px-2 py-1 text-xs font-semibold text-primary-700 hover:bg-primary-50 disabled:opacity-50" onClick={() => markAllRead().catch(() => {})} disabled={loading}>Mark all as read</button>}
               </div>
             </div>
             <div className="max-h-[min(72vh,38rem)] overflow-y-auto">
@@ -176,6 +176,13 @@ export default function NotificationCenter() {
                     </div>
                   </div>
                 ))
+              )}
+              {hasMore && !error && (
+                <div className="border-t border-slate-100 p-3 text-center">
+                  <button type="button" onClick={loadMore} disabled={loadingMore} className="rounded-lg border border-primary-200 bg-white px-4 py-2 text-xs font-bold text-primary-700 transition hover:bg-primary-50 disabled:opacity-50">
+                    {loadingMore ? 'Loading older notifications…' : 'Load older notifications'}
+                  </button>
+                </div>
               )}
             </div>
           </MotionDiv>
