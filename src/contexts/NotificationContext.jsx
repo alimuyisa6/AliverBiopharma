@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from 'react';
 
@@ -17,69 +18,81 @@ import {
 import { useAuth } from './AuthContext';
 
 const NotificationContext = createContext(null);
-const POLL_INTERVAL = 60 * 1000;
+const POLL_INTERVAL = 60000;
+const PAGE_SIZE = 50;
 
 export function NotificationProvider({ children }) {
-  const { isAuthenticated } = useAuth();
+  const { user } = useAuth();
+  const userId = user && user.id ? user.id : null;
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const requestVersion = useRef(0);
 
   const refreshNotifications = useCallback(async () => {
-    if (!isAuthenticated) {
+    if (!userId) {
+      requestVersion.current += 1;
       setNotifications([]);
       setUnreadCount(0);
+      setError(null);
+      setHasMore(false);
+      setLoading(false);
       return;
     }
 
+    const version = ++requestVersion.current;
     setLoading(true);
+    setError(null);
 
     try {
-      const result = await getNotifications({ limit: 50 });
-      setNotifications(result?.notifications || []);
-      setUnreadCount(Number(result?.unread_count) || 0);
-    } catch (error) {
-      console.error('[Notifications] refresh failed:', error);
+      const result = await getNotifications({ limit: PAGE_SIZE });
+      if (version !== requestVersion.current) return;
+      if (!result || !Array.isArray(result.notifications)) {
+        throw new Error('The notification service returned an invalid response.');
+      }
+      setNotifications(result.notifications);
+      setUnreadCount(Math.max(0, Number(result.unread_count) || 0));
+      setHasMore(result.notifications.length < (Number(result.total) || 0));
+    } catch (requestError) {
+      if (version !== requestVersion.current) return;
+      setError(requestError && requestError.message ? requestError.message : 'Notifications could not be loaded.');
+      console.error('[Notifications] refresh failed:', requestError);
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
-  }, [isAuthenticated]);
+  }, [userId]);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      setNotifications([]);
-      setUnreadCount(0);
+    requestVersion.current += 1;
+    setNotifications([]);
+    setUnreadCount(0);
+    setError(null);
+    setHasMore(false);
+    setLoadingMore(false);
+
+    if (!userId) {
       setLoading(false);
       return undefined;
     }
 
-    let idleId;
-    let timeoutId;
-
-    const loadInitialNotifications = () => {
-      refreshNotifications();
-    };
-
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(loadInitialNotifications, { timeout: 2000 });
-    } else {
-      timeoutId = setTimeout(loadInitialNotifications, 0);
-    }
-
-    let pollInterval = null;
-
-    const startPolling = () => {
-      if (pollInterval !== null) return;
-      pollInterval = setInterval(refreshNotifications, POLL_INTERVAL);
-    };
-
+    let pollTimer = null;
+    let disposed = false;
     const stopPolling = () => {
-      if (pollInterval === null) return;
-      clearInterval(pollInterval);
-      pollInterval = null;
+      if (pollTimer !== null) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
     };
-
-    const handleVisibility = () => {
+    const startPolling = () => {
+      if (pollTimer !== null || document.visibilityState !== 'visible') return;
+      pollTimer = setInterval(() => {
+        if (!disposed) refreshNotifications();
+      }, POLL_INTERVAL);
+    };
+    const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
         refreshNotifications();
         startPolling();
@@ -88,97 +101,101 @@ export function NotificationProvider({ children }) {
       }
     };
 
-    if (document.visibilityState === 'visible') {
-      startPolling();
-    }
-
-    document.addEventListener('visibilitychange', handleVisibility);
+    refreshNotifications();
+    startPolling();
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      if (idleId !== undefined && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      clearTimeout(timeoutId);
+      disposed = true;
+      requestVersion.current += 1;
       stopPolling();
-      document.removeEventListener('visibilitychange', handleVisibility);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [isAuthenticated, refreshNotifications]);
+  }, [userId, refreshNotifications]);
+
+  const loadMore = useCallback(async () => {
+    if (!userId || !hasMore || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const result = await getNotifications({ limit: PAGE_SIZE, offset: notifications.length });
+      if (!result || !Array.isArray(result.notifications)) throw new Error('The notification service returned an invalid response.');
+      setNotifications((current) => {
+        const known = new Set(current.map((item) => item.id));
+        return current.concat(result.notifications.filter((item) => !known.has(item.id)));
+      });
+      setHasMore(notifications.length + result.notifications.length < (Number(result.total) || 0));
+    } catch (requestError) {
+      setError(requestError && requestError.message ? requestError.message : 'Older notifications could not be loaded.');
+      console.error('[Notifications] pagination failed:', requestError);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [hasMore, loadingMore, notifications.length, userId]);
 
   const markRead = useCallback(async (id) => {
-    if (!id) return;
-
-    setNotifications((current) =>
-      current.map((notification) =>
-        notification.id === id
-          ? { ...notification, is_read: true, read_at: notification.read_at || new Date().toISOString() }
-          : notification
-      )
-    );
+    if (!id || !userId) return;
+    const previous = notifications.find((item) => item.id === id);
+    if (!previous || previous.is_read) return;
+    setNotifications((current) => current.map((item) =>
+      item.id === id ? { ...item, is_read: true, read_at: new Date().toISOString() } : item
+    ));
     setUnreadCount((count) => Math.max(0, count - 1));
-
     try {
       await markNotificationRead(id);
-    } catch (error) {
-      console.error('[Notifications] mark read failed:', error);
+    } catch (requestError) {
+      console.error('[Notifications] mark read failed:', requestError);
       await refreshNotifications();
+      throw requestError;
     }
-  }, [refreshNotifications]);
+  }, [notifications, refreshNotifications, userId]);
 
   const markAllRead = useCallback(async () => {
+    if (!userId || unreadCount === 0) return;
     const previous = notifications;
-    setNotifications((current) =>
-      current.map((notification) => ({
-        ...notification,
-        is_read: true,
-        read_at: notification.read_at || new Date().toISOString()
-      }))
-    );
+    setNotifications((current) => current.map((item) => ({
+      ...item,
+      is_read: true,
+      read_at: item.read_at || new Date().toISOString()
+    })));
     setUnreadCount(0);
-
     try {
       await markAllNotificationsRead();
-    } catch (error) {
-      console.error('[Notifications] mark all read failed:', error);
+    } catch (requestError) {
       setNotifications(previous);
       await refreshNotifications();
+      throw requestError;
     }
-  }, [notifications, refreshNotifications]);
+  }, [notifications, refreshNotifications, unreadCount, userId]);
 
   const dismiss = useCallback(async (id) => {
-    if (!id) return;
-
-    const dismissed = notifications.find((notification) => notification.id === id);
-    setNotifications((current) => current.filter((notification) => notification.id !== id));
-
-    if (dismissed && !dismissed.is_read) {
-      setUnreadCount((count) => Math.max(0, count - 1));
-    }
-
+    if (!id || !userId) return;
+    const previous = notifications;
+    const dismissed = previous.find((item) => item.id === id);
+    if (!dismissed) return;
+    setNotifications((current) => current.filter((item) => item.id !== id));
+    if (!dismissed.is_read) setUnreadCount((count) => Math.max(0, count - 1));
     try {
       await dismissNotification(id);
-    } catch (error) {
-      console.error('[Notifications] dismiss failed:', error);
+    } catch (requestError) {
+      setNotifications(previous);
       await refreshNotifications();
+      throw requestError;
     }
-  }, [notifications, refreshNotifications]);
+  }, [notifications, refreshNotifications, userId]);
 
   const value = useMemo(() => ({
     notifications,
     unreadCount,
     loading,
+    error,
+    hasMore,
+    loadingMore,
+    loadMore,
     refreshNotifications,
     markRead,
     markAllRead,
     dismiss
-  }), [
-    notifications,
-    unreadCount,
-    loading,
-    refreshNotifications,
-    markRead,
-    markAllRead,
-    dismiss
-  ]);
+  }), [notifications, unreadCount, loading, error, hasMore, loadingMore, loadMore, refreshNotifications, markRead, markAllRead, dismiss]);
 
   return (
     <NotificationContext.Provider value={value}>
@@ -189,10 +206,6 @@ export function NotificationProvider({ children }) {
 
 export function useNotifications() {
   const context = useContext(NotificationContext);
-
-  if (!context) {
-    throw new Error('useNotifications must be used within NotificationProvider');
-  }
-
+  if (!context) throw new Error('useNotifications must be used within NotificationProvider');
   return context;
 }
