@@ -31,8 +31,8 @@ export function TestimonialSlider({ quotes = [] }) {
                   )}
                 </div>
                 <svg className="pointer-events-none absolute inset-0 z-[1] h-full w-full" viewBox="0 0 600 390" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M438 0 C492 2 558 12 600 42" fill="none" stroke="#C5A04A" strokeWidth="5" />
-                  <path d="M438 9 C492 11 558 21 600 51" fill="none" stroke="#123B67" strokeWidth="5" />
+                  <path d="M438 0 C470 58 526 88 600 42" fill="none" stroke="#C5A04A" strokeWidth="5" />
+                  <path d="M438 9 C470 67 526 97 600 51" fill="none" stroke="#123B67" strokeWidth="5" />
                 </svg>
                 <div className="absolute inset-x-0 bottom-0 z-[2] flex min-h-[57%] flex-col justify-end bg-primary-50 px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
                   <span className="mb-1 text-5xl font-bold leading-none text-secondary-500" aria-hidden="true">“</span>
