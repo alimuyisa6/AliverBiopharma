@@ -28,6 +28,8 @@ export function NotificationProvider({ children }) {
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const requestVersion = useRef(0);
 
   const refreshNotifications = useCallback(async () => {
@@ -36,6 +38,7 @@ export function NotificationProvider({ children }) {
       setNotifications([]);
       setUnreadCount(0);
       setError(null);
+      setHasMore(false);
       setLoading(false);
       return;
     }
@@ -52,6 +55,7 @@ export function NotificationProvider({ children }) {
       }
       setNotifications(result.notifications);
       setUnreadCount(Math.max(0, Number(result.unread_count) || 0));
+      setHasMore(result.notifications.length < (Number(result.total) || 0));
     } catch (requestError) {
       if (version !== requestVersion.current) return;
       setError(requestError && requestError.message ? requestError.message : 'Notifications could not be loaded.');
@@ -66,6 +70,8 @@ export function NotificationProvider({ children }) {
     setNotifications([]);
     setUnreadCount(0);
     setError(null);
+    setHasMore(false);
+    setLoadingMore(false);
 
     if (!userId) {
       setLoading(false);
@@ -106,6 +112,25 @@ export function NotificationProvider({ children }) {
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [userId, refreshNotifications]);
+
+  const loadMore = useCallback(async () => {
+    if (!userId || !hasMore || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const result = await getNotifications({ limit: PAGE_SIZE, offset: notifications.length });
+      if (!result || !Array.isArray(result.notifications)) throw new Error('The notification service returned an invalid response.');
+      setNotifications((current) => {
+        const known = new Set(current.map((item) => item.id));
+        return current.concat(result.notifications.filter((item) => !known.has(item.id)));
+      });
+      setHasMore(notifications.length + result.notifications.length < (Number(result.total) || 0));
+    } catch (requestError) {
+      setError(requestError && requestError.message ? requestError.message : 'Older notifications could not be loaded.');
+      console.error('[Notifications] pagination failed:', requestError);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [hasMore, loadingMore, notifications.length, userId]);
 
   const markRead = useCallback(async (id) => {
     if (!id || !userId) return;
@@ -163,11 +188,14 @@ export function NotificationProvider({ children }) {
     unreadCount,
     loading,
     error,
+    hasMore,
+    loadingMore,
+    loadMore,
     refreshNotifications,
     markRead,
     markAllRead,
     dismiss
-  }), [notifications, unreadCount, loading, error, refreshNotifications, markRead, markAllRead, dismiss]);
+  }), [notifications, unreadCount, loading, error, hasMore, loadingMore, loadMore, refreshNotifications, markRead, markAllRead, dismiss]);
 
   return (
     <NotificationContext.Provider value={value}>
