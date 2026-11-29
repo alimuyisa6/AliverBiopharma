@@ -17,7 +17,8 @@ import {
   getPastPapers,
   getCurriculumTree,
   getPersonalizedDailyChallenge,
-  checkAdminOnline
+  checkAdminOnline,
+  submitMood
 } from '../api/cachedClient';
 import { getSections } from '../api/sections';
 import HomeView from '../features/home/HomeView';
@@ -148,6 +149,10 @@ export default function Home() {
   const [dailyRecall, setDailyRecall] = useState(null);
   const [pastPapers, setPastPapers] = useState([]);
   const [dailyChallenge, setDailyChallenge] = useState(null);
+  const [moodSelected, setMoodSelected] = useState(null);
+  const [moodMessage, setMoodMessage] = useState('');
+  const [moodSubmitted, setMoodSubmitted] = useState(false);
+  const [moodSubmitting, setMoodSubmitting] = useState(false);
   const [newsletterLoading, setNewsletterLoading] = useState(false);
   const [chatRequestLoading, setChatRequestLoading] = useState(false);
   const [chatSending, setChatSending] = useState(false);
@@ -345,6 +350,19 @@ export default function Home() {
     }
   }, [chatRoomId]);
 
+  const handleMoodSubmit = useCallback(async () => {
+    if (!moodSelected || moodSubmitting) return;
+    setMoodSubmitting(true);
+    try {
+      await submitMood(moodSelected, moodMessage);
+      setMoodSubmitted(true);
+    } catch {
+      setMoodSubmitted(false);
+    } finally {
+      setMoodSubmitting(false);
+    }
+  }, [moodSelected, moodMessage, moodSubmitting]);
+
   const handleSwitchScope = useCallback(() => navigate('/settings/scope'), [navigate]);
   const handleRevealRecall = useCallback(() => navigate('/recall?reveal=1'), [navigate]);
   const handleStartRecall = useCallback(() => navigate('/recall'), [navigate]);
@@ -388,6 +406,13 @@ export default function Home() {
       onStartRecall={handleStartRecall}
       pastPapers={pastPapers}
       dailyChallenge={dailyChallenge}
+      moodSelected={moodSelected}
+      moodMessage={moodMessage}
+      moodSubmitted={moodSubmitted}
+      moodSubmitting={moodSubmitting}
+      onMoodSelect={(mood) => { setMoodSelected(mood); setMoodSubmitted(false); }}
+      onMoodMessageChange={setMoodMessage}
+      onMoodSubmit={handleMoodSubmit}
       onOpenChallenge={() => navigate('/challenges')}
     />
   );
