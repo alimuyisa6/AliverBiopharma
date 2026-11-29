@@ -173,7 +173,7 @@ export default function Home() {
       setPublicStats(null);
       return () => { cancelled = true; };
     }
-    const cachedStats = getCachedStale(`public_stats_v3_${activeGroupId || 'all'}`);
+    const cachedStats = getCachedStale(`public_stats_v4_${activeGroupId || 'all'}`);
     if (cachedStats) setPublicStats(cachedStats);
     getPublicStats(activeGroupId).then((stats) => {
       if (!cancelled) setPublicStats(stats);
