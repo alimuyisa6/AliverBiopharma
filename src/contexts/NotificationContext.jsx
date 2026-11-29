@@ -53,9 +53,32 @@ export function NotificationProvider({ children }) {
       if (!result || !Array.isArray(result.notifications)) {
         throw new Error('The notification service returned an invalid response.');
       }
-      setNotifications(result.notifications);
-      setUnreadCount(Math.max(0, Number(result.unread_count) || 0));
-      setHasMore(result.notifications.length < (Number(result.total) || 0));
+      let visibleNotifications = result.notifications;
+      let visibleTotal = Number(result.total) || 0;
+      let nextUnreadCount = Math.max(0, Number(result.unread_count) || 0);
+
+      if (visibleNotifications.length === 0 && nextUnreadCount > 0) {
+        const unreadResult = await getNotifications({ limit: PAGE_SIZE, unreadOnly: true });
+        if (version !== requestVersion.current) return;
+        if (!unreadResult || !Array.isArray(unreadResult.notifications)) {
+          throw new Error('Unread notifications were counted but could not be loaded.');
+        }
+        visibleNotifications = unreadResult.notifications;
+        visibleTotal = Number(unreadResult.total) || visibleNotifications.length;
+        nextUnreadCount = Math.max(
+          nextUnreadCount,
+          Number(unreadResult.unread_count) || 0,
+          visibleNotifications.filter((item) => !item.is_read).length
+        );
+
+        if (visibleNotifications.length === 0) {
+          throw new Error('Aliver found unread updates, but could not retrieve their details. Please refresh to try again.');
+        }
+      }
+
+      setNotifications(visibleNotifications);
+      setUnreadCount(nextUnreadCount);
+      setHasMore(visibleNotifications.length < visibleTotal);
     } catch (requestError) {
       if (version !== requestVersion.current) return;
       setError(requestError && requestError.message ? requestError.message : 'Notifications could not be loaded.');
