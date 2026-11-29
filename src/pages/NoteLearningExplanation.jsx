@@ -11,7 +11,7 @@ import {
 } from '../api/client';
 import Spinner from '../components/Spinner/Spinner';
 import EmptyState from '../components/EmptyState/EmptyState';
-import { UI } from '../design-system';
+import { Icon, UI } from '../design-system';
 
 function levelKey(level) {
   const value = typeof level === 'string'
@@ -172,31 +172,74 @@ export default function NoteLearningExplanation() {
 
   if (!threadId) {
     return (
-      <section className={UI.narrowPage}>
-        <header className={UI.narrowPageHeader}>
-          <Link to="/notes" className="mb-5 inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary-800 no-underline transition hover:bg-primary-50">← Back to study notes</Link>
-          
-          <h1 className={UI.pageTitleHeading}>Your learning history</h1>
-          <p className={UI.pageTitleDescription}>Return here to revisit questions you asked about a study note.</p>
-        </header>
-        {error && <div className={`${UI.card} mb-6 p-5 sm:p-7`}><p role="alert">{error}</p></div>}
-        {!error && history.length === 0 && (
-          <EmptyState
-            icon="book-open"
-            title="No saved explanations yet"
-            description="Need help understanding a study note? Ask your question at the end of the note. Your saved explanation will appear here."
-            action={<Link to="/notes" className="font-bold text-primary-800 underline underline-offset-4">Browse study notes</Link>}
-          />
-        )}
-        {history.map((item) => (
-          <article className={`${UI.card} mb-6 p-5 sm:p-7`} key={item.id}>
-            
-            <h2 className="text-lg font-bold leading-snug text-primary-950">{item.learner_question}</h2>
-            {item.explanation && <p>{item.explanation.slice(0, 260)}{item.explanation.length > 260 ? '…' : ''}</p>}
-            <p><small>Last updated {item.updated_at ? new Date(item.updated_at).toLocaleString() : 'recently'}</small></p>
-            <Link className="mb-5 inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary-800 no-underline transition hover:bg-primary-50" to={`/learning/explanation?id=${encodeURIComponent(item.id)}`}>View explanation →</Link>
-          </article>
-        ))}
+      <section className="min-h-screen w-full bg-background">
+        <div className={UI.page}>
+          <header className="mb-8 border-b border-border pb-7">
+            <Link to="/notes" className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary-800 no-underline transition hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+              <Icon name="arrowLeft" size="sm" />
+              <span>Back to study notes</span>
+            </Link>
+            <div className="flex flex-wrap items-start justify-between gap-5">
+              <div className="flex min-w-0 items-start gap-4">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-800 text-white">
+                  <Icon name="history" size="xl" />
+                </span>
+                <div className="min-w-0">
+                  <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl">Your learning history</h1>
+                  <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">Return here to revisit questions you asked about a study note.</p>
+                </div>
+              </div>
+              {history.length > 0 && (
+                <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-primary-200 bg-white px-3 py-1.5 text-sm font-semibold text-primary-900">
+                  <Icon name="messageSquareText" size="sm" />
+                  {history.length} {history.length === 1 ? 'saved question' : 'saved questions'}
+                </span>
+              )}
+            </div>
+          </header>
+          {error && (
+            <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-900" role="alert">
+              {error}
+            </div>
+          )}
+          {!error && history.length === 0 && (
+            <EmptyState
+              icon="history"
+              title="No saved explanations yet"
+              description="Need help understanding a study note? Ask your question at the end of the note. Your saved explanation will appear here."
+              action={<Link to="/notes" className={UI.primaryButton}>Browse study notes <Icon name="arrowRight" size="sm" /></Link>}
+            />
+          )}
+          {history.length > 0 && (
+            <div className="grid gap-3 sm:gap-4">
+              {history.map((item) => {
+                const updatedAt = item.updated_at ? new Date(item.updated_at) : null;
+                const updatedLabel = updatedAt && !Number.isNaN(updatedAt.getTime()) ? updatedAt.toLocaleString() : 'Recently updated';
+                return (
+                  <article className="grid min-w-0 gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-primary-200 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-5" key={item.id}>
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary-50 text-secondary-800">
+                        <Icon name="messageSquareText" size="lg" />
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="break-words text-base font-bold leading-6 text-primary-950 sm:text-lg">{item.learner_question || 'Saved study question'}</h2>
+                        {item.explanation && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{item.explanation.slice(0, 260)}{item.explanation.length > 260 ? '…' : ''}</p>}
+                        <p className="mt-3 inline-flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+                          <Icon name="calendarClock" size="xs" />
+                          <span>Last updated <time dateTime={updatedAt && !Number.isNaN(updatedAt.getTime()) ? updatedAt.toISOString() : undefined}>{updatedLabel}</time></span>
+                        </p>
+                      </div>
+                    </div>
+                    <Link className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-primary-200 bg-primary-50 px-3 py-2 text-sm font-bold text-primary-900 no-underline transition hover:border-primary-400 hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:w-auto sm:whitespace-nowrap" to={`/learning/explanation?id=${encodeURIComponent(item.id)}`}>
+                      <span>View explanation</span>
+                      <Icon name="arrowUpRight" size="sm" />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
     );
   }
