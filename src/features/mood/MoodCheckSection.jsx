@@ -17,7 +17,8 @@ export function MoodCheckSection({
   moodSubmitted,
   onMoodSelect,
   onMessageChange,
-  onSubmit
+  onSubmit,
+  submitting = false
 }) {
   return (
     <section className="w-full bg-secondary-50 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="mood-check-heading">
@@ -31,7 +32,7 @@ export function MoodCheckSection({
             <div className="grid gap-3">
               <label htmlFor="mood-feedback" className="text-sm font-semibold text-slate-700">Tell us more (optional)</label>
               <textarea id="mood-feedback" className={`${UI.inputBase} min-h-32 resize-y border-border`} placeholder="Share anything that would help us improve your learning experience…" value={moodMessage} onChange={(event) => onMessageChange(event.target.value)} rows={3} />
-              <Button onClick={onSubmit} icon="paper-plane">Submit</Button>
+              <Button onClick={onSubmit} icon="paper-plane" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit'}</Button>
             </div>
           )}
           {moodSubmitted && <p className={UI.status.success} role="status"><Icon name="circle-check" /> Thanks for sharing!</p>}
