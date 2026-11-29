@@ -27,7 +27,7 @@ export function loadTurnstile(timeoutMs = 30000) {
       settled = true;
       cleanup();
       if (error) {
-        if (createdScript && script?.dataset.loadFailed === 'true') script.remove();
+        if (script?.dataset.aliverTurnstile === 'true' && !window.turnstile?.render) script.remove();
         loadingPromise = null;
         reject(error);
       } else {
