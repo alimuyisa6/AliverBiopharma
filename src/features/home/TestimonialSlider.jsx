@@ -22,19 +22,19 @@ export function TestimonialSlider({ quotes = [] }) {
             const rating = Math.max(0, Math.min(5, Number(quote.rating) || 0));
             if (!content) return null;
             return (
-              <figure className="relative isolate min-h-[430px] overflow-hidden rounded-[2.75rem_0.75rem_2.75rem_0.75rem] border-2 border-primary-200 bg-primary-50 shadow-[0_14px_35px_-20px_rgba(18,59,103,0.45)]" key={quote.id || `${name}-${index}`}>
-                <div className="absolute right-0 top-0 h-[57%] w-[57%] overflow-hidden rounded-bl-[7rem] rounded-tr-2xl bg-primary-100">
+              <figure className="relative isolate h-[450px] sm:h-[470px] overflow-hidden rounded-[2.75rem_0.75rem_2.75rem_0.75rem] border-2 border-primary-200 bg-primary-50 shadow-[0_14px_35px_-20px_rgba(18,59,103,0.45)]" key={quote.id || `${name}-${index}`}>
+                <div className="absolute right-0 top-0 h-[48%] w-[72%] overflow-hidden rounded-bl-[9rem] rounded-tr-[2.75rem] bg-primary-100">
                   {avatar ? (
                     <img src={avatar} alt={`Portrait of ${name}`} className="h-full w-full object-cover object-center" loading="lazy" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-primary-100 text-5xl font-extrabold text-primary-700" aria-hidden="true">{getInitials(name)}</div>
                   )}
                 </div>
-                <svg className="pointer-events-none absolute inset-0 z-[1] h-full w-full" viewBox="0 0 600 390" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M438 0 C470 58 526 88 600 42" fill="none" stroke="#C5A04A" strokeWidth="5" />
-                  <path d="M438 9 C470 67 526 97 600 51" fill="none" stroke="#123B67" strokeWidth="5" />
+                <svg className="pointer-events-none absolute inset-0 z-[1] h-full w-full" viewBox="0 0 600 470" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M300 0 C365 72 445 155 600 205" fill="none" stroke="#C5A04A" strokeWidth="5" />
+                  <path d="M300 9 C365 81 445 164 600 214" fill="none" stroke="#123B67" strokeWidth="5" />
                 </svg>
-                <div className="absolute inset-x-0 bottom-0 z-[2] flex min-h-[57%] flex-col justify-end bg-primary-50 px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
+                <div className="absolute inset-x-0 bottom-0 z-[2] flex h-[66%] flex-col justify-end bg-primary-50 px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
                   <span className="mb-1 text-5xl font-bold leading-none text-secondary-500" aria-hidden="true">“</span>
                   <blockquote className="max-w-[95%] text-base font-medium leading-7 text-slate-800 sm:text-lg sm:leading-8">{content}</blockquote>
                   {rating > 0 && <div className="mt-4 flex gap-1 text-secondary-500" aria-label={`Rated ${rating} out of 5`}>{Array.from({ length: rating }, (_, star) => <Icon key={star} name="star" size={17} className="fill-current" aria-hidden="true" />)}</div>}
