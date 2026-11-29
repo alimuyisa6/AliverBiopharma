@@ -132,7 +132,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
             </div>
             <h3 className="text-sm font-bold leading-5 text-primary-900 sm:text-base">{node.name}</h3>
             {details.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{details.map((detail) => <span key={detail} className="rounded-md bg-primary-50 px-2 py-1 text-[11px] font-semibold text-primary-800">{detail}</span>)}</div>}
-            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(node.progress_percent)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>
+            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(node.progress_percent)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>}
   
             <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (
