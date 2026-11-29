@@ -2,11 +2,21 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../../design-system.jsx';
 
 const defaultBenefits = [
-  { title: 'Learn', detail: 'Step-by-step' },
-  { title: 'Test', detail: 'Your knowledge' },
-  { title: 'Track', detail: 'Your progress' },
-  { title: 'Reach', detail: 'Your goals' }
+  { title: 'Learn with clarity', detail: 'Follow structured lessons, topic explanations and guided study steps.', icon: 'learn' },
+  { title: 'Test your understanding', detail: 'Practise with quizzes and questions, then learn from your results.', icon: 'test' },
+  { title: 'Track your progress', detail: 'See completed work, learning activity and areas that need more practice.', icon: 'track' },
+  { title: 'Reach your goals', detail: 'Build steady study habits and move towards your academic targets.', icon: 'reach' }
 ];
+
+function BenefitIcon({ name }) {
+  const paths = {
+    learn: <><path d="M7 9.5A3.5 3.5 0 0 1 10.5 6H22v29H10.5A3.5 3.5 0 0 0 7 38.5z" /><path d="M41 9.5A3.5 3.5 0 0 0 37.5 6H26v29h11.5a3.5 3.5 0 0 1 3.5 3.5z" /><path d="M13 13h5m-5 6h5m12-6h5m-5 6h5" /></>,
+    test: <><rect x="10" y="6" width="28" height="36" rx="4" /><path d="M18 6V4h12v2M16 17h7m-7 8 4 4 9-9m-13 15h16" /></>,
+    track: <><path d="M7 39V25m11 14V15m11 24V8m11 31H4" /><path d="m7 19 10-8 10 3 12-9" /></>,
+    reach: <><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="10" /><circle cx="24" cy="24" r="3" /><path d="m25 23 13-13" /><path d="M31 10h7v7" /></>
+  };
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">{paths[name] || paths.learn}</svg>;
+}
 
 const heroBackgroundImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=85';
 
@@ -15,6 +25,7 @@ export default function LernwickHomeHero({
   activeLevelName,
   activeGroupName,
   activeGroupId,
+  continueItem = null,
   heroContent = {}
 }) {
   const name = user?.user_metadata?.full_name || user?.profile?.full_name || user?.email?.split('@')[0];
@@ -34,11 +45,21 @@ export default function LernwickHomeHero({
     || (isPharmacy ? 'Explore your Pharmacy programme through course units, pharmaceutical concepts, applied practice and progress tools.' : isALevel ? 'Study advanced Biology topics with structured explanations, challenging questions and focused revision.' : isOLevel ? 'Study Biology topics for your class with clear explanations, practice questions and focused revision.' : user ? 'Your assigned programme and class will determine the learning content and tools shown across your homepage.' : 'Discover a learning environment with structured programmes, useful study tools and opportunities to grow.');
   const benefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length
     ? heroContent.benefits
-    : isPharmacy ? [{ title: 'Study', detail: 'Course units' }, { title: 'Practise', detail: 'Applied questions' }, { title: 'Understand', detail: 'Medicines science' }, { title: 'Progress', detail: 'Track learning' }] : isALevel ? [{ title: 'Study', detail: 'Advanced topics' }, { title: 'Practise', detail: 'Challenging questions' }, { title: 'Apply', detail: 'Biological concepts' }, { title: 'Progress', detail: 'Track learning' }] : defaultBenefits;
-  const primaryLabel = heroContent.primaryLabel || 'Explore curriculum';
-  const secondaryLabel = heroContent.secondaryLabel || 'Browse resources';
-  const primaryHref = heroContent.primaryHref || curriculumHref;
-  const secondaryHref = heroContent.secondaryHref || '/resources';
+    : isPharmacy ? [
+      { title: 'Study medicines science', detail: 'Work through your course units and core pharmaceutical concepts.', icon: 'learn' },
+      { title: 'Practise application', detail: 'Use questions and case-based activities to apply what you learn.', icon: 'test' },
+      { title: 'Monitor your learning', detail: 'Review completed activities and identify topics to revisit.', icon: 'track' },
+      { title: 'Build professional confidence', detail: 'Strengthen your knowledge step by step across your programme.', icon: 'reach' }
+    ] : isALevel ? [
+      { title: 'Study advanced Biology', detail: 'Explore demanding topics through clear, structured explanations.', icon: 'learn' },
+      { title: 'Practise exam thinking', detail: 'Answer challenging questions and improve how you apply concepts.', icon: 'test' },
+      { title: 'Monitor your progress', detail: 'Identify strengths and topics that need further revision.', icon: 'track' },
+      { title: 'Work towards your goals', detail: 'Build confidence through consistent study and focused practice.', icon: 'reach' }
+    ] : defaultBenefits;
+  const primaryLabel = heroContent.primaryLabel || (user && activeGroupId ? 'Continue learning' : 'Explore curriculum');
+  const secondaryLabel = heroContent.secondaryLabel || (user && activeGroupId ? 'Explore curriculum' : 'Browse resources');
+  const primaryHref = heroContent.primaryHref || (user && activeGroupId ? continueItem?.route || '/notes' : curriculumHref);
+  const secondaryHref = heroContent.secondaryHref || (user && activeGroupId ? curriculumHref : '/resources');
 
   return (
     <section
@@ -88,23 +109,30 @@ export default function LernwickHomeHero({
           </Link>
         </div>
 
+        {user && activeGroupId && continueItem?.title && <p className="mt-3 text-sm font-semibold text-white/90">Pick up where you left off: <span className="text-white">{continueItem.title}</span></p>}
+
         <div
           className="mt-10 grid max-w-5xl grid-cols-2 gap-x-5 gap-y-5 border-t border-white/35 pt-6 sm:grid-cols-4"
           aria-label="Learning benefits"
         >
           {benefits.map((benefit, index) => (
-            <div className="min-w-0" key={benefit.id || benefit.title || index}>
-              <strong className="block text-sm font-bold text-white">{benefit.title}</strong>
-              <span className="mt-1 block text-xs leading-5 text-white/80">{benefit.detail}</span>
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-white/20 bg-slate-950/35 p-3 sm:p-4" key={benefit.id || benefit.title || index}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary-400 text-primary-950">
+                <BenefitIcon name={benefit.icon || ['learn', 'test', 'track', 'reach'][index % 4]} />
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-sm font-extrabold leading-5 text-white">{benefit.title}</strong>
+                <span className="mt-1 block text-xs leading-5 text-white/85">{benefit.detail}</span>
+              </span>
             </div>
           ))}
         </div>
 
         {learningPath && (
-          <p className="mt-6 text-sm text-white/85">
-            Your current programme:{' '}
-            <strong className="font-semibold text-white">{learningPath}</strong>
-          </p>
+          <div className="mt-6 flex flex-col gap-1 text-sm text-white/85 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
+            <span className="font-medium">Your current programme</span>
+            <strong className="max-w-full break-words text-base font-extrabold leading-6 text-white">{learningPath}</strong>
+          </div>
         )}
       </div>
     </section>
