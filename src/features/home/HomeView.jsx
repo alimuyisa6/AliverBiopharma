@@ -266,7 +266,7 @@ export default function HomeView(props) {
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
             <MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} />
-            <StorysetIllustration name="personalGoals" alt="Learner reflecting on their learning goals" className="mx-auto hidden w-full max-w-[170px] object-contain sm:block" />
+            <StorysetIllustration name="personalGoals" alt="Learner reflecting on their learning goals" className="mx-auto w-24 shrink-0 object-contain sm:w-40" />
           </div>
         </section>
       )}
