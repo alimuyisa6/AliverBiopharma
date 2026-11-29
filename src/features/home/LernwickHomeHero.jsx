@@ -15,6 +15,7 @@ export default function LernwickHomeHero({
   activeLevelName,
   activeGroupName,
   activeGroupId,
+  continueItem = null,
   heroContent = {}
 }) {
   const name = user?.user_metadata?.full_name || user?.profile?.full_name || user?.email?.split('@')[0];
@@ -35,10 +36,10 @@ export default function LernwickHomeHero({
   const benefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length
     ? heroContent.benefits
     : isPharmacy ? [{ title: 'Study', detail: 'Course units' }, { title: 'Practise', detail: 'Applied questions' }, { title: 'Understand', detail: 'Medicines science' }, { title: 'Progress', detail: 'Track learning' }] : isALevel ? [{ title: 'Study', detail: 'Advanced topics' }, { title: 'Practise', detail: 'Challenging questions' }, { title: 'Apply', detail: 'Biological concepts' }, { title: 'Progress', detail: 'Track learning' }] : defaultBenefits;
-  const primaryLabel = heroContent.primaryLabel || 'Explore curriculum';
-  const secondaryLabel = heroContent.secondaryLabel || 'Browse resources';
-  const primaryHref = heroContent.primaryHref || curriculumHref;
-  const secondaryHref = heroContent.secondaryHref || '/resources';
+  const primaryLabel = heroContent.primaryLabel || (user && activeGroupId ? 'Continue learning' : 'Explore curriculum');
+  const secondaryLabel = heroContent.secondaryLabel || (user && activeGroupId ? 'Explore curriculum' : 'Browse resources');
+  const primaryHref = heroContent.primaryHref || (user && activeGroupId ? continueItem?.route || '/notes' : curriculumHref);
+  const secondaryHref = heroContent.secondaryHref || (user && activeGroupId ? curriculumHref : '/resources');
 
   return (
     <section
@@ -87,6 +88,8 @@ export default function LernwickHomeHero({
             {secondaryLabel}
           </Link>
         </div>
+
+        {user && activeGroupId && continueItem?.title && <p className="mt-3 text-sm font-semibold text-white/90">Pick up where you left off: <span className="text-white">{continueItem.title}</span></p>}
 
         <div
           className="mt-10 grid max-w-5xl grid-cols-2 gap-x-5 gap-y-5 border-t border-white/35 pt-6 sm:grid-cols-4"
