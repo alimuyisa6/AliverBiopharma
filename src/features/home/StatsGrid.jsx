@@ -72,8 +72,6 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
     { icon: '▤', label: 'Learning resources', value: stats.resources_count },
     { icon: '◉', label: 'Available to download', value: stats.downloadable_count }
   ];
-  const passed = Array.isArray(stats.most_passed) ? stats.most_passed : [];
-  const failed = Array.isArray(stats.most_failed) ? stats.most_failed : [];
 
   return (
     <section className="w-full overflow-hidden bg-primary-900 px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
@@ -86,7 +84,22 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
           <MetricTicker items={counters.slice(0, 3)} direction={1} label="Activity moving forward" />
           <MetricTicker items={counters.slice(3)} direction={-1} label="Activity moving in the opposite direction" />
         </div>
-        <div className="mt-7 grid gap-4 lg:grid-cols-2">
+      </div>
+    </section>
+  );
+}
+
+export function InteractiveMaterialRankings({ stats = {} }) {
+  const passed = Array.isArray(stats.most_passed) ? stats.most_passed : [];
+  const failed = Array.isArray(stats.most_failed) ? stats.most_failed : [];
+  return (
+    <section className="w-full bg-secondary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-label="Interactive material rankings">
+      <div className="mx-auto max-w-7xl">
+        <header className="mb-5">
+          <h2 className="text-2xl font-extrabold text-primary-900 sm:text-3xl">Explore how learners are progressing</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Rankings across interactive materials in this learning scope.</p>
+        </header>
+        <div className="grid gap-4 lg:grid-cols-2">
           <RankingColumn title="Most passed across interactive materials" items={passed} metric="passes" />
           <RankingColumn title="Most challenging materials" items={failed} metric="developing attempts" />
         </div>
