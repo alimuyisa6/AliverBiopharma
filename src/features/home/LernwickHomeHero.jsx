@@ -18,7 +18,7 @@ function BenefitIcon({ name }) {
   return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">{paths[name] || paths.learn}</svg>;
 }
 
-const heroBackgroundImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=85';
+const heroBackgroundImage = 'https://images.pexels.com/photos/3747512/pexels-photo-3747512.jpeg?auto=compress&cs=tinysrgb&w=1600';
 
 export default function LernwickHomeHero({
   user,
@@ -68,9 +68,9 @@ export default function LernwickHomeHero({
     >
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: `url("${heroBackgroundImage}")`, backgroundPosition: 'center 42%' }}
+        style={{ backgroundImage: `url("${heroBackgroundImage}")`, backgroundPosition: 'center 50%' }}
         role="img"
-        aria-label="Students collaborating while studying together"
+        aria-label="A spacious library with shelves of books and natural window light"
       />
       <div className="absolute inset-0 -z-10 bg-slate-950/65" aria-hidden="true" />
 
