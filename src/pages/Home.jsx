@@ -164,7 +164,11 @@ export default function Home() {
 
   useEffect(() => {
     let cancelled = false;
-    const cachedStats = getCachedStale(`public_stats_${activeGroupId || 'all'}`);
+    if (user && !activeGroupId) {
+      setPublicStats(null);
+      return () => { cancelled = true; };
+    }
+    const cachedStats = getCachedStale(`public_stats_v3_${activeGroupId || 'all'}`);
     if (cachedStats) setPublicStats(cachedStats);
     getPublicStats(activeGroupId).then((stats) => {
       if (!cancelled) setPublicStats(stats);
@@ -172,7 +176,7 @@ export default function Home() {
       if (!cancelled) setPublicStats(null);
     });
     return () => { cancelled = true; };
-  }, [activeGroupId]);
+  }, [activeGroupId, user]);
 
   useEffect(() => {
     let cancelled = false;
@@ -351,6 +355,7 @@ export default function Home() {
       user={user}
       navigate={navigate}
       activeLevelName={level?.display_name || user?.profile?.track || ''}
+      activeLevelId={level?.id || null}
       activeGroupName={activeGroupName}
       activeGroupId={activeGroupId}
       publicStats={publicStats}

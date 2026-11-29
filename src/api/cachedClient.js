@@ -354,7 +354,7 @@ api.getAdaptiveFlashcardDecks();
 
 export const getPublicStats = (groupId) =>
 withCache(
-`public_stats_${groupId || 'all'}`,
+`public_stats_v3_${groupId || 'all'}`,
 () => api.getPublicStats(groupId)
 )();
 

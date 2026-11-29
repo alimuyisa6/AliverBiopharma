@@ -23,13 +23,18 @@ export default function LernwickHomeHero({
     ? `/curriculum/${encodeURIComponent(activeGroupId)}`
     : '/resources';
 
-  const headingLead = heroContent.headingLead || 'Study smarter.';
-  const headingAccent = heroContent.headingAccent || 'Achieve more.';
+  const scope = `${activeLevelName || ''} ${activeGroupName || ''}`.toLowerCase();
+  const isPharmacy = /pharmacy|pharmaceut/.test(scope);
+  const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
+  const isOLevel = /o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(scope);
+  const hasAssignedScope = Boolean(activeGroupId);
+  const headingLead = heroContent.headingLead || (isPharmacy ? 'Understand medicines.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build Biology foundations.' : user && !hasAssignedScope ? 'Complete your learning assignment.' : 'Find your learning path.');
+  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your programme comes first.' : 'Choose where to begin.');
   const description = heroContent.description
-    || 'Expert learning resources, a structured curriculum and powerful study tools to help you master biopharma with confidence.';
+    || (isPharmacy ? 'Explore your Pharmacy programme through course units, pharmaceutical concepts, applied practice and progress tools.' : isALevel ? 'Study advanced Biology topics with structured explanations, challenging questions and focused revision.' : isOLevel ? 'Study Biology topics for your class with clear explanations, practice questions and focused revision.' : user ? 'Your assigned programme and class will determine the learning content and tools shown across your homepage.' : 'Discover a learning environment with structured programmes, useful study tools and opportunities to grow.');
   const benefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length
     ? heroContent.benefits
-    : defaultBenefits;
+    : isPharmacy ? [{ title: 'Study', detail: 'Course units' }, { title: 'Practise', detail: 'Applied questions' }, { title: 'Understand', detail: 'Medicines science' }, { title: 'Progress', detail: 'Track learning' }] : isALevel ? [{ title: 'Study', detail: 'Advanced topics' }, { title: 'Practise', detail: 'Challenging questions' }, { title: 'Apply', detail: 'Biological concepts' }, { title: 'Progress', detail: 'Track learning' }] : defaultBenefits;
   const primaryLabel = heroContent.primaryLabel || 'Explore curriculum';
   const secondaryLabel = heroContent.secondaryLabel || 'Browse resources';
   const primaryHref = heroContent.primaryHref || curriculumHref;

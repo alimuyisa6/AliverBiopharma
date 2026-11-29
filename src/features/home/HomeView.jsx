@@ -12,7 +12,7 @@ const TutorMarketplaceTeaser = lazy(() => import('../tutor-marketplace/TutorMark
 const AdsHomeSection = lazy(() => import('../../components/Advertising/AdsHomeSection'));
 import AdSlot from '../../components/Advertising/AdSlot';
 import LernwickHomeHero from './LernwickHomeHero';
-import { ProgrammeDiscovery, LearningProcess, ConnectedLearning } from './LernwickHomeSections';
+import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
 const HomeDashboardCard = lazy(() => import('../../components/dashboard/HomeDashboardCard'));
 import DynamicActions from '../../components/DynamicActions';
 import ThreeDButton from '../../components/buttons/ThreeDButton';
@@ -46,6 +46,16 @@ function DeferredHomeContent({ children, className = '' }) {
   }, []);
 
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
+}
+
+function filterClassTestimonials(quotes, groupName, groupId, requireGroupMatch = false) {
+  if (!Array.isArray(quotes)) return [];
+  return quotes.filter((quote) => {
+    if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;
+    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;
+    if (taggedGroup) return Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase();
+    return !requireGroupMatch;
+  });
 }
 
 function ContinueLearningRail({ items, navigate }) {
@@ -104,7 +114,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
   if (!children.length) return null;
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level">
+    <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level">
       {children.map((node) => {
         const childNodes = nodes.filter((item) => item.parent_id === node.id);
         const label = curriculumNodeLabel(node, isPharmacy);
@@ -114,16 +124,19 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '');
         const href = `/curriculum/${node.group_id}/${nodeSlug}`;
+        const details = [childNodes.length ? `${childNodes.length} next steps` : null, node.quiz_question_count ? `${node.quiz_question_count} quiz questions` : null, node.recall_question_count ? `${node.recall_question_count} recall questions` : null, node.pdf_count ? `${node.pdf_count} resources` : null].filter(Boolean);
         return (
-          <article key={node.id} className="flex min-w-0 flex-col rounded-2xl border border-secondary-100 bg-white p-4 shadow-sm transition duration-200 hover:border-primary-200 hover:shadow-md sm:p-5">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
+          <article key={node.id} className="flex min-w-0 flex-col rounded-lg border border-secondary-100 bg-white p-3 transition-colors hover:border-primary-300">
+            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
               <Icon name={node.icon || 'book-open'} className="h-5 w-5" />
             </div>
-            <h3 className="text-base font-bold leading-6 text-primary-900 sm:text-lg">{node.name}</h3>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-            <div className="mt-auto pt-5">
+            <h3 className="text-sm font-bold leading-5 text-primary-900 sm:text-base">{node.name}</h3>
+            {details.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{details.map((detail) => <span key={detail} className="rounded-md bg-primary-50 px-2 py-1 text-[11px] font-semibold text-primary-800">{detail}</span>)}</div>}
+            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(node.progress_percent)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>}
+  
+            <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (
-                <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+                <button type="button" onClick={() => onSelect(node)} className="inline-flex min-h-9 w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
                   <span>Explore {label.toLowerCase()}</span><Icon name="arrow-right" className="h-4 w-4 shrink-0" />
                 </button>
               ) : (
@@ -152,7 +165,6 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
       : 'Choose a Biology topic and explore one level at a time, from subtopics to themes and lessons.';
   const selectedNode = currentParent ? nodes.find((node) => node.id === currentParent) : null;
   const visibleParentId = selectedNode?.id || null;
-  const levelLabel = selectedNode ? curriculumNodeLabel(selectedNode, isPharmacy) : (isPharmacy ? 'Course Units' : 'Topics');
   const breadcrumbs = [];
   let cursor = selectedNode;
   while (cursor) {
@@ -166,10 +178,10 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
         <div className="min-w-0">
           
           <h2 id="home-curriculum-heading" className={`${UI.sectionHeadingTitle} mt-2`}>{selectedNode ? selectedNode.name : `Choose a ${firstStepLabel}`}</h2>
-          <p className={`${UI.sectionHeadingDescription} mt-8`}>{description}</p>
+          <p className={`${UI.sectionHeadingDescription} mt-3`}>{description}</p>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl rounded-2xl border border-secondary-100 bg-white p-4 shadow-sm sm:p-6">
+      <div className="mx-auto max-w-7xl rounded-lg border border-secondary-100 bg-white p-3 sm:p-4">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <Breadcrumb
             className="flex-1"
@@ -180,7 +192,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           />
           {selectedNode && <button type="button" onClick={() => setCurrentParent(selectedNode.parent_id || null)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"><Icon name="arrow-left" className="h-4 w-4" />Back</button>}
         </div>
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">{levelLabel}</p>
+        
         <CurriculumNodeList nodes={nodes} parentId={visibleParentId} isPharmacy={isPharmacy} onSelect={setCurrentParent} />
       </div>
     </section>
@@ -196,7 +208,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
     <section className="w-full bg-secondary-50 py-10 sm:py-14" aria-labelledby="home-challenge-heading">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_180px] lg:px-8">
         <div className="min-w-0">
-          <span className="text-xs font-bold uppercase tracking-wider text-secondary-800">{labels[challengeType] || 'Daily Challenge'}</span>
+          
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><span className="inline-flex items-center gap-2"><Icon name={icons[challengeType] || 'star'} />{labels[challengeType] || 'Challenge'}</span><span>+{challenge.reward_xp} XP</span></div>
@@ -216,7 +228,7 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
     <section className="w-full bg-primary-50 py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:px-8">
         <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
-        <div className="grid gap-5 rounded-2xl border border-border bg-white p-5 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
+        <div className="grid gap-3 rounded-lg border border-border bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
           {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
           <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
         </div>
@@ -234,7 +246,8 @@ export default function HomeView(props) {
     media.addEventListener('change', updateViewport);
     return () => media.removeEventListener('change', updateViewport);
   }, []);
-  const { sections, user, navigate, activeLevelName, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, onOpenChallenge } = props;
+  const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, onOpenChallenge } = props;
+  const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -244,15 +257,13 @@ export default function HomeView(props) {
 
       <DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" />
 
-      <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} />
+      <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
 
-      {user && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
+      {user && activeGroupId && <CurriculumSnapshot nodes={curriculumUnits} activeLevelName={activeLevelName} activeGroupName={activeGroupName} sections={sections} />}
 
-      <LearningProcess activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
+      {(!user || activeGroupId) && <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />}
 
-      <ConnectedLearning />
-
-      {user && (
+      {user && activeGroupId && (
         <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
           {!isDesktopViewport && <ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" />}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
@@ -260,24 +271,24 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
+      {user && activeGroupId && <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
 
       {sections?.testimonials?.quotes?.length > 0 && <section className="w-full" id="testimonials">
-        <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={sections.testimonials.quotes} /></Suspense></DeferredHomeContent>
+        <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
-      <section className="w-full" aria-label="Platform statistics">
-        <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
-      </section>
+      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics">
+        <DeferredHomeContent className="min-h-[22rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
+      </section>}
 
-      <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} /></Suspense></DeferredHomeContent>
-      <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser /></Suspense></DeferredHomeContent></section>
-      <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser /></Suspense></DeferredHomeContent></section>
+      <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeLevelId={activeLevelId} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
+      {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
+      {(!user || activeGroupId) && <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
       <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><AdSlot placement="homepage" pageContext="home" /></DeferredHomeContent></section>
-      <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
+      <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm activeLevelName={activeLevelName} activeGroupName={activeGroupName} email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
       <Suspense fallback={null}><ChatWidget chatOpen={chatOpen} chatMessages={chatMessages} chatInput={chatInput} adminOnline={adminOnline} onToggle={() => setChatOpen(!chatOpen)} onSend={sendChat} onInputChange={setChatInput} onDeleteMsg={deleteChatMsg} sending={chatSending} deletingId={chatDeletingId} requestLoading={chatRequestLoading} chatBodyRef={chatBodyRef} /></Suspense>
     </div>
   );

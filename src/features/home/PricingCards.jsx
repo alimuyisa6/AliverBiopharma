@@ -23,9 +23,15 @@ function planFeatures(features) {
   return [];
 }
 
-export function PricingCards({ plans = [], user = null }) {
+export function PricingCards({ plans = [], user = null, activeLevelName = "", activeLevelId = null, activeGroupName = "", activeGroupId = null }) {
   const navigate = useNavigate();
-  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id) : [];
+  const matchesScope = (plan, arrayKeys, singleKeys, values) => {
+    const restriction = arrayKeys.map((key) => plan?.[key]).find((value) => Array.isArray(value) && value.length);
+    const single = singleKeys.map((key) => plan?.[key]).find((value) => value != null && value !== '');
+    const allowed = restriction || (single != null ? [single] : null);
+    return !allowed || values.some((value) => value && allowed.map(String).some((entry) => entry.toLowerCase() === String(value).toLowerCase() || entry.toLowerCase().includes(String(value).toLowerCase()) || String(value).toLowerCase().includes(entry.toLowerCase())));
+  };
+  const availablePlans = Array.isArray(plans) ? plans.filter((plan) => plan?.id && matchesScope(plan, ['level_ids', 'allowed_levels', 'applicable_levels', 'target_levels'], ['level_id', 'level', 'level_slug'], [activeLevelId, activeLevelName]) && matchesScope(plan, ['group_ids', 'allowed_groups', 'applicable_groups', 'target_groups'], ['group_id', 'group', 'class_name'], [activeGroupId, activeGroupName])) : [];
   const planBadges = {
     'monthly-access': 'Flexible access',
     'quarterly-access': 'Best balance',
@@ -42,31 +48,31 @@ export function PricingCards({ plans = [], user = null }) {
   };
 
   return (
-    <section className="w-full bg-secondary-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-12" id="membership" aria-labelledby="pricing-title">
+    <section className="w-full bg-secondary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" id="membership" aria-labelledby="pricing-title">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-9 max-w-3xl">
+        <header className="mb-5 max-w-3xl">
           
           <h2 id="pricing-title" className="text-3xl font-bold text-primary-900 sm:text-4xl">Choose your premium access</h2>
-          <p className="mt-4 text-base leading-7 text-slate-600">Unlock premium learning materials across your programme. Pay securely in USDT on the TRON network.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Unlock premium learning materials across your programme. Pay securely in USDT on the TRON network.</p>
         </header>
         {availablePlans.length ? (
-          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-2 md:grid-cols-2 xl:grid-cols-3">
             {availablePlans.map((plan) => (
-              <article key={plan.id} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-900/10 sm:p-7">
+              <article key={plan.id} className="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-primary-300">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h3 className="m-0 text-xl font-bold text-primary-900">{plan.name}</h3>
                   {planBadges[plan.slug] && <span className="rounded-full bg-secondary-100 px-3 py-1 text-xs font-bold text-secondary-800">{planBadges[plan.slug]}</span>}
                 </div>
-                {plan.description && <p className="mt-3 text-sm leading-6 text-slate-600">{plan.description}</p>}
-                <div className="mt-6 border-b border-slate-100 pb-6">
+                {plan.description && <p className="mt-2 text-xs leading-5 text-slate-600">{plan.description}</p>}
+                <div className="mt-3 border-b border-slate-100 pb-3">
                   <strong className="text-3xl font-extrabold tracking-tight text-primary-900">{formatPrice(plan)}</strong>
                   <span className="ml-2 text-sm text-slate-500">/ {Number(plan.duration_days) || 0} days</span>
-                  {plan.slug === 'annual-access' && <p className="mt-2 text-xs font-semibold text-secondary-700">Just ${(Number(plan.price_amount) / 12).toFixed(2)} per month, billed annually.</p>}
+                  {plan.slug === 'annual-access' && <p className="mt-1 text-xs font-semibold text-secondary-700">Just ${(Number(plan.price_amount) / 12).toFixed(2)} per month, billed annually.</p>}
                 </div>
-                <ul className="my-6 flex-1 space-y-3 p-0">
+                <ul className="my-3 grid flex-1 grid-cols-1 gap-x-3 gap-y-2 p-0 sm:grid-cols-2">
                   {planFeatures(plan.features).map((feature, index) => (
                     <li key={`${plan.id}-feature-${index}`} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                      <span aria-hidden="true" className="mt-0.5 inline-flex h-5 w-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-700 text-white"><svg viewBox="0 0 20 20" fill="none" className="block h-3 w-3"><path d="M4 10.2 8 14l8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                      <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary-700 text-white"><svg viewBox="0 0 20 20" fill="none" className="block h-3 w-3"><path d="M4 10.2 8 14l8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                       <span>{String(feature)}</span>
                     </li>
                   ))}
@@ -78,7 +84,7 @@ export function PricingCards({ plans = [], user = null }) {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-secondary-200 bg-white p-7 shadow-sm">
+          <div className="rounded-lg border border-secondary-200 bg-white p-4">
             <h3 className="text-xl font-bold text-primary-900">Premium plans are being prepared</h3>
             <p className="mt-2 text-sm leading-7 text-slate-600">Subscription options will appear here as soon as the plans are published.</p>
           </div>
