@@ -197,15 +197,11 @@ export default function Auth() {
   function resetTurnstile() {
     if (!window.turnstile || !widgetIdRef.current) return;
 
+    widgetReadyRef.current = false;
     try {
       window.turnstile.reset(widgetIdRef.current);
     } catch {
-      widgetIdRef.current = null;
-      widgetReadyRef.current = false;
-
-      if (captchaSlot) {
-        renderWidget(captchaSlot);
-      }
+      retryTurnstile();
     }
   }
 
