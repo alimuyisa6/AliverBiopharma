@@ -28,8 +28,8 @@ function TestimonialCard({ quote, index }) {
         ) : (
           <text x="485" y="108" textAnchor="middle" dominantBaseline="middle" fontSize="54" fontWeight="800" fill="#123B67" clipPath={`url(#${imageClipId})`}>{getInitials(name)}</text>
         )}
-        <path d="M300 0 C355 35 385 82 420 125 C465 175 520 195 600 205" fill="none" stroke="#C5A04A" strokeWidth="7" />
-        <path d="M309 0 C364 35 394 82 429 125 C474 175 529 195 600 214" fill="none" stroke="#123B67" strokeWidth="7" />
+        <path d="M282 -14 C350 25 390 82 430 128 C475 180 535 198 616 205" fill="none" stroke="#C5A04A" strokeWidth="7" />
+        <path d="M300 -14 C368 25 408 82 448 128 C493 180 553 216 616 225" fill="none" stroke="#123B67" strokeWidth="7" />
       </svg>
       <div className="absolute inset-x-0 bottom-0 z-[1] flex h-[66%] flex-col justify-end px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
         <span className="mb-1 text-5xl font-bold leading-none text-secondary-500" aria-hidden="true">“</span>
