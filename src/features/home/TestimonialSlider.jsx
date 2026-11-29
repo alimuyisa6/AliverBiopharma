@@ -22,7 +22,7 @@ export function TestimonialSlider({ quotes = [] }) {
             const rating = Math.max(0, Math.min(5, Number(quote.rating) || 0));
             if (!content) return null;
             return (
-              <figure className="relative isolate min-h-[390px] overflow-hidden rounded-2xl border border-slate-200 bg-primary-50 shadow-sm" key={quote.id || `${name}-${index}`}>
+              <figure className="relative isolate min-h-[430px] overflow-hidden rounded-[2.75rem_0.75rem_2.75rem_0.75rem] border-2 border-primary-200 bg-primary-50 shadow-[0_14px_35px_-20px_rgba(18,59,103,0.45)]" key={quote.id || `${name}-${index}`}>
                 <div className="absolute right-0 top-0 h-[57%] w-[57%] overflow-hidden rounded-bl-[7rem] rounded-tr-2xl bg-primary-100">
                   {avatar ? (
                     <img src={avatar} alt={`Portrait of ${name}`} className="h-full w-full object-cover object-center" loading="lazy" />
