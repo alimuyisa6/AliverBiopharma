@@ -281,8 +281,10 @@ export default function HomeView(props) {
       </section>}
 
       {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics">
-        <DeferredHomeContent className="min-h-[22rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
+        <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
       </section>}
+
+      {(!user || activeGroupId) && <DeferredHomeContent className="min-h-[24rem]"><Suspense fallback={null}><InteractiveMaterialRankings stats={publicStats || {}} /></Suspense></DeferredHomeContent>}
 
       <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeLevelId={activeLevelId} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
       {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
