@@ -10,6 +10,7 @@ import Icon from '../components/Icon/Icon';
 import Spinner from '../components/Spinner/Spinner';
 import { useI18n } from '../contexts/I18nContext';
 import { LoginPage } from '../components/ui/sign-in-page';
+import { loadTurnstile } from '../utils/turnstile';
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAADknPpI_XcH1KfPe';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -76,6 +77,8 @@ export default function Auth() {
   const widgetIdRef = useRef(null);
   const widgetReadyRef = useRef(false);
   const [captchaSlot, setCaptchaSlot] = useState(null);
+  const [captchaLoading, setCaptchaLoading] = useState(false);
+  const [captchaError, setCaptchaError] = useState('');
 
   const redirectTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}`
@@ -103,77 +106,77 @@ export default function Auth() {
       .finally(() => setLevelsLoading(false));
   }, [onboardingStep, levels.length, levelsLoading]);
 
-  const renderWidget = useCallback((container) => {
-    if (!window.turnstile || !container || widgetIdRef.current) return;
-
+  const renderWidget = useCallback((container, turnstileApi) => {
+    if (!turnstileApi?.render || !container || widgetIdRef.current) return;
     try {
-      widgetIdRef.current = window.turnstile.render(container, {
+      widgetIdRef.current = turnstileApi.render(container, {
         sitekey: TURNSTILE_SITE_KEY,
+        retry: 'auto',
+        'retry-interval': 8000,
+        'refresh-expired': 'auto',
         callback: () => {
           widgetReadyRef.current = true;
+          setCaptchaError('');
         },
         'expired-callback': () => {
           widgetReadyRef.current = false;
-
-          if (window.turnstile && widgetIdRef.current) {
-            try {
-              window.turnstile.reset(widgetIdRef.current);
-            } catch {}
-          }
+        },
+        'timeout-callback': () => {
+          widgetReadyRef.current = false;
         },
         'error-callback': () => {
           widgetReadyRef.current = false;
-          return false;
+          setCaptchaError('The security check encountered a temporary problem. Please retry it.');
+          return true;
         }
       });
-
-      widgetReadyRef.current = true;
+      widgetReadyRef.current = false;
+      setCaptchaError('');
     } catch {
       widgetIdRef.current = null;
       widgetReadyRef.current = false;
+      setCaptchaError('The security check could not be started. Please retry.');
     }
   }, []);
 
-  useEffect(() => {
-    if (!document.querySelector('script[src*="turnstile"]')) {
-      const script = document.createElement('script');
-
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      script.async = true;
-      script.defer = true;
-      script.crossOrigin = 'anonymous';
-
-      document.head.appendChild(script);
+  const retryTurnstile = useCallback(async () => {
+    setCaptchaError('');
+    setCaptchaLoading(true);
+    if (window.turnstile && widgetIdRef.current) {
+      try { window.turnstile.remove(widgetIdRef.current); } catch {}
     }
+    widgetIdRef.current = null;
+    widgetReadyRef.current = false;
+    try {
+      const api = await loadTurnstile();
+      if (captchaSlot) renderWidget(captchaSlot, api);
+    } catch (loadError) {
+      setCaptchaError(loadError.message || 'Security verification could not load. Please refresh the page.');
+    } finally {
+      setCaptchaLoading(false);
+    }
+  }, [captchaSlot, renderWidget]);
 
-    if (!captchaSlot) return;
-
+  useEffect(() => {
+    if (!captchaSlot) return undefined;
     let cancelled = false;
-    let attempts = 0;
-
-    const interval = setInterval(() => {
-      attempts += 1;
-
-      if (cancelled) return;
-
-      if (window.turnstile && captchaSlot && !widgetIdRef.current) {
-        renderWidget(captchaSlot);
-        clearInterval(interval);
-      }
-
-      if (attempts > 50) clearInterval(interval);
-    }, 100);
-
+    setCaptchaLoading(true);
+    setCaptchaError('');
+    loadTurnstile()
+      .then((api) => {
+        if (!cancelled) renderWidget(captchaSlot, api);
+      })
+      .catch((loadError) => {
+        if (!cancelled) setCaptchaError(loadError.message || 'Security verification could not load. Please retry.');
+      })
+      .finally(() => {
+        if (!cancelled) setCaptchaLoading(false);
+      });
     return () => {
       cancelled = true;
-      clearInterval(interval);
-
       if (window.turnstile && widgetIdRef.current) {
-        try {
-          window.turnstile.remove(widgetIdRef.current);
-        } catch {}
+        try { window.turnstile.remove(widgetIdRef.current); } catch {}
       }
-
       widgetIdRef.current = null;
       widgetReadyRef.current = false;
     };
@@ -194,15 +197,11 @@ export default function Auth() {
   function resetTurnstile() {
     if (!window.turnstile || !widgetIdRef.current) return;
 
+    widgetReadyRef.current = false;
     try {
       window.turnstile.reset(widgetIdRef.current);
     } catch {
-      widgetIdRef.current = null;
-      widgetReadyRef.current = false;
-
-      if (captchaSlot) {
-        renderWidget(captchaSlot);
-      }
+      retryTurnstile();
     }
   }
 
@@ -604,7 +603,10 @@ export default function Auth() {
                 )}
 
                 {!passkeyMfaToken && (
-                  <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+                  <>
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                  </>
                 )}
 
                 <Button
@@ -712,6 +714,7 @@ export default function Auth() {
                   {!levelsLoading && !levelsError && (
                     <>
                       <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                       <div className="auth-options">
                       {levels.map((lvl) => {
                         const value = lvl.display_name;
@@ -760,6 +763,9 @@ export default function Auth() {
                 passkeySubmitting={passkeySubmitting}
                 onSignUp={() => switchMode('register')}
                 t={t}
+                captchaLoading={captchaLoading}
+                captchaError={captchaError}
+                onRetryCaptcha={retryTurnstile}
               />
             ) : (
               <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
@@ -872,7 +878,10 @@ export default function Auth() {
                   )}
   
                   {onboardingStep === 0 && (
-                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+                    <>
+                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+                      {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    </>
                   )}
   
                   {mode === 'register' && (

@@ -19,7 +19,10 @@ export function LoginPage({
   submitting,
   passkeySubmitting,
   onSignUp,
-  t
+  t,
+  captchaLoading = false,
+  captchaError = '',
+  onRetryCaptcha
 }) {
   const emailId = useId();
 
@@ -67,6 +70,7 @@ export function LoginPage({
         />
 
         <div ref={setCaptchaSlot} className="flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
+        {(captchaLoading || captchaError) && <div className="text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={onRetryCaptcha} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
 
         <Button
           type="submit"
