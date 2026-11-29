@@ -4,171 +4,91 @@ function formatNumber(value) {
   return Math.round(Number(value) || 0).toLocaleString();
 }
 
-function AnimatedNumber({ value }) {
-  const target = Number(value) || 0;
-  const [displayValue, setDisplayValue] = useState(0);
-  const numberRef = useRef(null);
+function MetricTicker({ items, direction = 1, label }) {
+  const trackRef = useRef(null);
+  const positionRef = useRef(0);
 
   useEffect(() => {
-    const element = numberRef.current;
-    if (!element) return undefined;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      setDisplayValue(target);
-      return undefined;
-    }
-
-    let frameId;
-    let observer;
-    let started = false;
-    const animate = () => {
-      if (started) return;
-      started = true;
-      const startTime = performance.now();
-      const duration = 1100;
-      const tick = (now) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        setDisplayValue(target * eased);
-        if (progress < 1) frameId = requestAnimationFrame(tick);
-      };
-      frameId = requestAnimationFrame(tick);
-    };
-
-    observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        animate();
-        observer.disconnect();
+    const track = trackRef.current;
+    if (!track || items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frame;
+    let previous = 0;
+    const step = (time) => {
+      if (previous) {
+        const delta = Math.min(32, time - previous);
+        positionRef.current += direction * delta * 0.022;
+        const half = track.scrollWidth / 2;
+        if (half > 0) {
+          if (positionRef.current >= half) positionRef.current -= half;
+          if (positionRef.current <= 0) positionRef.current += half;
+          track.style.transform = `translate3d(${-positionRef.current}px,0,0)`;
+        }
       }
-    }, { threshold: 0.35 });
-    observer.observe(element);
-    return () => {
-      observer?.disconnect();
-      if (frameId) cancelAnimationFrame(frameId);
+      previous = time;
+      frame = requestAnimationFrame(step);
     };
-  }, [target]);
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [direction, items.length]);
 
-  return <span ref={numberRef}>{formatNumber(displayValue)}</span>;
-}
-
-function MetricValue({ value, label, detail, variant = 'dark' }) {
-  const isDark = variant === 'dark';
+  const loop = items.length > 1 ? [...items, ...items] : items;
   return (
-    <div className={isDark
-      ? 'rounded-lg border border-primary-600 bg-primary-800 p-3'
-      : 'rounded-lg border border-primary-100 bg-primary-50 p-3'}>
-      <strong className={`block text-2xl font-extrabold tracking-tight sm:text-3xl ${isDark ? 'text-white' : 'text-primary-900'}`}><AnimatedNumber value={value} /></strong>
-      <span className={`mt-1 block text-sm font-semibold ${isDark ? 'text-primary-50' : 'text-primary-800'}`}>{label}</span>
-      {detail && <small className={`mt-1 block text-xs ${isDark ? 'text-primary-100' : 'text-slate-600'}`}>{detail}</small>}
-    </div>
-  );
-}
-
-function LibraryImpact({ stats }) {
-  return (
-    <section className="grid gap-7 rounded-lg bg-primary-900 p-4 text-white sm:p-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center" aria-labelledby="stats-library-title">
-      <div>
-        
-        <h3 id="stats-library-title" className="mt-3 text-2xl font-bold text-white sm:text-3xl">Knowledge that keeps growing.</h3>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-primary-100">Explore a connected library of learning materials designed to support every stage of your programme.</p>
-        <div className="mt-4">
-          <strong className="block text-4xl font-extrabold tracking-tight text-white sm:text-5xl"><AnimatedNumber value={stats.resources_count} /></strong>
-          <span className="mt-1 block text-sm font-semibold text-primary-100">learning resources in this scope</span>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <MetricValue value={stats.downloadable_count} label="Available to download" />
-        <MetricValue value={stats.downloads_count} label="Resource downloads" />
-        <MetricValue value={stats.recall_questions} label="Recall questions" />
-        <MetricValue value={stats.recall_users} label="Learners using Recall" />
-      </div>
-    </section>
-  );
-}
-
-function LearningActivity({ stats }) {
-  return (
-    <section className="rounded-lg border border-primary-100 bg-primary-50 p-4 sm:p-5" aria-labelledby="stats-activity-title">
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          
-          <h3 id="stats-activity-title" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Practice. Test. Improve.</h3>
-        </div>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">See how learners are engaging with practice and assessment.</p>
-      </div>
-      <div className="grid gap-2 lg:grid-cols-2">
-        <div className="rounded-lg border border-primary-100 bg-white p-3">
-          <h4 className="mb-4 text-sm font-bold text-primary-900">Active recall</h4>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <MetricValue value={stats.recall_active_users} label="Active Recall learners" variant="light" />
+    <div className="overflow-hidden" aria-label={label}>
+      <div ref={trackRef} className="flex w-max gap-3 py-1 will-change-transform">
+        {loop.map((item, index) => (
+          <div key={`${item.label}-${index}`} className="flex min-w-48 items-center gap-3 rounded-lg border border-primary-700 bg-primary-800 px-4 py-3 text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold">{item.icon}</span>
+            <span className="min-w-0"><strong className="block text-xl font-extrabold leading-none">{formatNumber(item.value)}</strong><span className="mt-1 block text-xs font-semibold text-primary-100">{item.label}</span></span>
           </div>
-        </div>
-        <div className="rounded-lg border border-primary-100 bg-white p-3">
-          <h4 className="mb-4 text-sm font-bold text-primary-900">Quizzes</h4>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <MetricValue value={stats.quiz_users} label="Quiz learners" variant="light" />
-            <MetricValue value={stats.quiz_active_users} label="Active quiz learners" variant="light" />
-            <MetricValue value={stats.quiz_passes} label="Passed attempts" variant="light" />
-            <MetricValue value={stats.quiz_failures} label="Failed attempts" variant="light" />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PerformanceRankings({ failed, passed, scope }) {
-  const renderRanking = (items, metric) => (
-    items.length ? (
-      <ol className="m-0 grid list-none gap-2 p-0">
-        {items.map((item, index) => (
-          <li className="flex min-w-0 items-center gap-3 rounded-md border border-slate-100 bg-slate-50 p-2" key={item.key}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-xs font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-bold text-primary-900">{item.name}</span>
-              <span className="mt-0.5 text-xs font-semibold text-slate-500">{item.type}</span>
-            </span>
-            <strong className="shrink-0 text-xs font-bold text-slate-700">{formatNumber(item.count)} {metric}</strong>
-          </li>
         ))}
-      </ol>
-    ) : (
-      <p className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-500">{scope === "group" ? "Class-specific rankings will appear when enough activity is available." : "There is not enough recorded activity to show a ranking yet."}</p>
-    )
-  );
-
-  return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <section className="rounded-lg border border-slate-200 bg-white p-3" aria-labelledby="stats-most-failed-title">
-        <h3 className="text-xl font-bold text-primary-900" id="stats-most-failed-title">Most failed</h3>
-        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest failed activity in this learning scope.</p>
-        {renderRanking(failed, 'failed')}
-      </section>
-      <section className="rounded-lg border border-slate-200 bg-white p-3" aria-labelledby="stats-most-passed-title">
-        <h3 className="text-xl font-bold text-primary-900" id="stats-most-passed-title">Most passed</h3>
-        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">Highest-performing activity in this learning scope.</p>
-        {renderRanking(passed, 'passed')}
-      </section>
+      </div>
     </div>
+  );
+}
+
+function RankingColumn({ title, items, metric }) {
+  return (
+    <section className="min-w-0 rounded-lg border border-primary-100 bg-white p-4" aria-label={title}>
+      <h3 className="text-lg font-extrabold text-primary-900">{title}</h3>
+      <ol className="mt-3 grid gap-2">
+        {items.length ? items.map((item, index) => (
+          <li key={item.key} className="flex min-w-0 items-center gap-3 border-b border-slate-100 py-2 last:border-0">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-xs font-extrabold text-primary-800">{String(index + 1).padStart(2, '0')}</span>
+            <span className="min-w-0 flex-1"><strong className="block truncate text-sm text-primary-900">{item.name}</strong><span className="text-xs font-semibold text-slate-500">{item.type}</span></span>
+            <strong className="shrink-0 text-xs text-primary-800">{formatNumber(item.count)} {metric}</strong>
+          </li>
+        )) : <li className="rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-600">Recorded activity will appear here as learners complete interactive materials in this learning group.</li>}
+      </ol>
+    </section>
   );
 }
 
 export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
-  const failedItems = Array.isArray(stats.most_failed) ? stats.most_failed : [];
-  const passedItems = Array.isArray(stats.most_passed) ? stats.most_passed : [];
+  const counters = [
+    { icon: '↓', label: 'Resource downloads', value: stats.downloads_count },
+    { icon: '✓', label: 'Quiz passes', value: stats.quiz_passes },
+    { icon: '◎', label: 'Active quiz learners', value: stats.quiz_active_users },
+    { icon: '↻', label: 'Active Recall learners', value: stats.recall_active_users },
+    { icon: '▤', label: 'Learning resources', value: stats.resources_count },
+    { icon: '◉', label: 'Available to download', value: stats.downloadable_count }
+  ];
+  const passed = Array.isArray(stats.most_passed) ? stats.most_passed : [];
+  const failed = Array.isArray(stats.most_failed) ? stats.most_failed : [];
 
   return (
-    <section className="w-full bg-primary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
+    <section className="w-full overflow-hidden bg-primary-900 px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-5">
-          
-          <h2 id="platform-impact-title" className="mt-3 text-3xl font-bold text-primary-900 sm:text-4xl">Our impact in numbers</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Programme activity for {scopeLabel}. Platform-wide totals are identified separately.</p>
+        <header className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div><h2 id="platform-impact-title" className="text-2xl font-extrabold sm:text-3xl">Learning is happening here</h2><p className="mt-2 text-sm leading-6 text-primary-100">Live platform activity for {scopeLabel}, based on recorded learning events.</p></div>
+          <span className="text-xs font-semibold text-primary-100">Activity totals · updated from platform records</span>
         </header>
-        <div className="grid gap-5">
-          <LibraryImpact stats={stats} />
-          <LearningActivity stats={stats} />
-          <PerformanceRankings failed={failedItems} passed={passedItems} scope={stats.scope} />
+        <div className="grid gap-2" aria-label="Learning activity counters">
+          <MetricTicker items={counters.slice(0, 3)} direction={1} label="Activity moving forward" />
+          <MetricTicker items={counters.slice(3)} direction={-1} label="Activity moving in the opposite direction" />
+        </div>
+        <div className="mt-7 grid gap-4 lg:grid-cols-2">
+          <RankingColumn title="Most passed across interactive materials" items={passed} metric="passes" />
+          <RankingColumn title="Most challenging materials" items={failed} metric="developing attempts" />
         </div>
       </div>
     </section>
