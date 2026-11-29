@@ -79,15 +79,49 @@ function ChallengeCard({ challenge, onOpen }) {
   );
 }
 
-function EmptyState({ onScope }) {
+function EmptyState({ onScope, signedIn = true }) {
   return (
-    <div className={UI.challengeEmptyCard}>
-      <StorysetIllustration name="onlineTest" alt="Learner preparing for a challenge" className="mb-5 w-full max-w-[220px] object-contain" />
-      <span className={UI.quizKicker}>Daily challenge</span>
-      <h2 className={`${UI.sectionHeadingTitle} mt-2`}>Your next challenge isn’t ready yet</h2>
-      <p className="mt-3 text-base leading-7 text-muted">We couldn’t prepare a challenge for your selected programme just yet. Check your learning level and topic, then try again.</p>
-      <button type="button" onClick={onScope} className={`${UI.secondaryButton} mt-6`}>Check learning level</button>
-    </div>
+    <main className="min-h-screen w-full bg-background">
+      <PageHeader
+        title="Your daily challenge"
+        subtitle="Build your skills with a short learning challenge matched to your selected programme and progress."
+        className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
+      />
+      <section className="w-full bg-primary-50 py-7 sm:py-10">
+        <div className={UI.container}>
+          <div className="grid min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-sm lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)]">
+            <div className="flex min-w-0 flex-col items-start justify-center p-6 sm:p-9 lg:p-10">
+              <span className="inline-flex items-center gap-2 rounded-full border border-secondary-200 bg-secondary-50 px-3 py-1.5 text-sm font-bold text-secondary-900">
+                <Icon name="target" className="h-4 w-4" />
+                Daily challenge
+              </span>
+              <h2 className="mt-5 max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl lg:text-4xl">
+                {signedIn ? 'Your next challenge isn’t ready yet' : 'Sign in to view your daily challenge'}
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+                {signedIn
+                  ? 'We couldn’t prepare a challenge for your selected programme just yet. Check your learning level and topic, then try again.'
+                  : 'Your personalized daily challenge will appear here after you sign in.'}
+              </p>
+              {signedIn && (
+                <button type="button" onClick={onScope} className={`${UI.primaryButton} mt-7`}>
+                  Check learning level
+                  <Icon name="arrow-right" className="h-5 w-5" />
+                </button>
+              )}
+            </div>
+            <div className="flex min-h-[260px] items-center justify-center bg-primary-100 px-5 py-7 sm:min-h-[340px] sm:px-8 lg:min-h-[420px]">
+              <StorysetIllustration
+                name="onlineTest"
+                alt="Learner getting ready to complete a daily knowledge challenge"
+                className="w-full max-w-[320px] object-contain"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
 
@@ -116,11 +150,11 @@ export default function Challenges() {
   }
 
   if (!user) {
-    return <main className="min-h-screen bg-background px-4 py-10 sm:px-6"><div className={UI.challengeEmptyCard}><h2 className={`${UI.sectionHeadingTitle} mt-2`}>Sign in to view your daily challenge</h2><p className="mt-3 text-base leading-7 text-muted">Your personalized challenge is available after you sign in.</p></div></main>;
+    return <EmptyState signedIn={false} />;
   }
 
   if (!data?.challenge) {
-    return <main className="min-h-screen bg-background px-4 py-10 sm:px-6"><EmptyState onScope={() => navigate('/settings/scope')} /></main>;
+    return <EmptyState onScope={() => navigate('/settings/scope')} />;
   }
 
   return (
