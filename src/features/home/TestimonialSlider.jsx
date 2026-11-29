@@ -10,11 +10,10 @@ export function TestimonialSlider({ quotes = [] }) {
   return (
     <section className="w-full bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl">
-        <header className="mx-auto mb-5 max-w-3xl text-center">
-          
+        <header className="mx-auto mb-7 max-w-3xl text-center">
           <h2 id="testimonials-heading" className="text-3xl font-bold text-primary-900 sm:text-4xl">Experiences shared by our learners</h2>
         </header>
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {quotes.slice(0, 6).map((quote, index) => {
             const name = quote.name || quote.author || 'AliverBiopharm learner';
             const content = quote.content || quote.text || '';
@@ -23,14 +22,27 @@ export function TestimonialSlider({ quotes = [] }) {
             const rating = Math.max(0, Math.min(5, Number(quote.rating) || 0));
             if (!content) return null;
             return (
-              <figure className="flex h-full flex-col rounded-lg border border-slate-200 bg-primary-50 p-3" key={quote.id || `${name}-${index}`}>
-                <span className="text-5xl font-bold leading-none text-secondary-400" aria-hidden="true">“</span>
-                <blockquote className="mt-2 flex-1 text-sm leading-6 text-slate-700">{content}</blockquote>
-                {rating > 0 && <div className="mt-5 flex gap-1 text-secondary-500" aria-label={`Rated ${rating} out of 5`}>{Array.from({ length: rating }, (_, star) => <Icon key={star} name="star" size={16} className="fill-current" aria-hidden="true" />)}</div>}
-                <figcaption className="mt-3 flex items-center gap-2 border-t border-primary-100 pt-3">
-                  {avatar ? <img src={avatar} alt="" className="h-8 w-8 rounded-full object-cover" loading="lazy" /> : <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-sm font-extrabold text-primary-800" aria-hidden="true">{getInitials(name)}</span>}
-                  <span className="flex min-w-0 flex-col"><strong className="truncate text-sm font-bold text-primary-900">{name}</strong>{role && <small className="mt-0.5 text-xs text-slate-500">{role}</small>}</span>
-                </figcaption>
+              <figure className="relative isolate min-h-[390px] overflow-hidden rounded-2xl border border-slate-200 bg-primary-50 shadow-sm" key={quote.id || `${name}-${index}`}>
+                <div className="absolute right-0 top-0 h-[57%] w-[57%] overflow-hidden rounded-bl-[7rem] rounded-tr-2xl bg-primary-100">
+                  {avatar ? (
+                    <img src={avatar} alt={`Portrait of ${name}`} className="h-full w-full object-cover object-center" loading="lazy" />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-primary-100 text-5xl font-extrabold text-primary-700" aria-hidden="true">{getInitials(name)}</div>
+                  )}
+                </div>
+                <svg className="pointer-events-none absolute inset-0 z-[1] h-full w-full" viewBox="0 0 600 390" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 320 C145 305 245 278 345 210 S505 65 600 0" fill="none" stroke="#C5A04A" strokeWidth="5" />
+                  <path d="M0 329 C150 314 251 287 351 219 S511 74 600 9" fill="none" stroke="#123B67" strokeWidth="5" />
+                </svg>
+                <div className="absolute inset-x-0 bottom-0 z-[2] flex min-h-[57%] flex-col justify-end bg-primary-50 px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
+                  <span className="mb-1 text-5xl font-bold leading-none text-secondary-500" aria-hidden="true">“</span>
+                  <blockquote className="max-w-[95%] text-base font-medium leading-7 text-slate-800 sm:text-lg sm:leading-8">{content}</blockquote>
+                  {rating > 0 && <div className="mt-4 flex gap-1 text-secondary-500" aria-label={`Rated ${rating} out of 5`}>{Array.from({ length: rating }, (_, star) => <Icon key={star} name="star" size={17} className="fill-current" aria-hidden="true" />)}</div>}
+                  <figcaption className="mt-4 flex min-w-0 items-center gap-3 border-t border-primary-200 pt-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold text-white" aria-hidden="true">{getInitials(name)}</span>
+                    <span className="flex min-w-0 flex-col"><strong className="break-words text-sm font-bold text-primary-950 sm:text-base">{name}</strong>{role && <small className="mt-0.5 text-xs leading-5 text-slate-600 sm:text-sm">{role}</small>}</span>
+                  </figcaption>
+                </div>
               </figure>
             );
           })}
