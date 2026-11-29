@@ -56,6 +56,7 @@ export function NotificationProvider({ children }) {
       let visibleNotifications = result.notifications;
       let visibleTotal = Number(result.total) || 0;
       let nextUnreadCount = Math.max(0, Number(result.unread_count) || 0);
+      setUnreadCount(nextUnreadCount);
 
       if (visibleNotifications.length === 0 && nextUnreadCount > 0) {
         const unreadResult = await getNotifications({ limit: PAGE_SIZE, unreadOnly: true });
