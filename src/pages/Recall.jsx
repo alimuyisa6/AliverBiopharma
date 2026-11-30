@@ -36,6 +36,7 @@ import RecallAnalyticsHub from '../components/recall/RecallAnalyticsHub';
 import RecallProgressTab from '../components/recall/RecallProgressTab';
 import RecallInsightsTab from '../components/recall/RecallInsightsTab';
 import RecallLeaderboardTab from '../components/recall/RecallLeaderboardTab';
+import RelatedResources from '../components/RelatedResources';
 
 function computeXpProgress(totalXp) {
   const xp = totalXp || 0;
@@ -1423,6 +1424,7 @@ export default function BioRecall() {
             )}
           </div>
         </Modal>
+        {curriculumUnitId && <RelatedResources unitId={curriculumUnitId} currentType="recall" />}
       </div>
     </main>
   );

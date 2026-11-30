@@ -14,6 +14,7 @@ import EmptyState from '../components/EmptyState/EmptyState';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../components/StorysetIllustration';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
+import RelatedResources from '../components/RelatedResources';
 import { getCachedStale, setCache } from '../utils/cache';
 import { normalizeCurriculumResponse, buildCurriculumPath, formatResourceCount } from '../utils/notesPage';
 
@@ -315,6 +316,7 @@ export default function NotesPage() {
         {unitId && (
           <LearningJourney unitId={unitId} excludeStages={['notes']} returnTo={'/notes?unit_id=' + encodeURIComponent(unitId)} />
         )}
+        <RelatedResources unitId={unitId} currentType="note" />
       </div>
     </main>
   );

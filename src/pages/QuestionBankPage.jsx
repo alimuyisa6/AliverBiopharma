@@ -5,6 +5,7 @@ import Container from '../components/Container/Container';
 import Icon from '../components/Icon/Icon';
 import StorysetIllustration from '../components/StorysetIllustration';
 import PageHeader from '../components/PageHeader/PageHeader';
+import RelatedResources from '../components/RelatedResources';
 import { UI } from '../design-system';
 import { useToast } from '../components/Toast/Toast';
 import {
@@ -186,7 +187,7 @@ export default function QuestionBankPage() {
       <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <section className="grid min-w-0 gap-5" aria-labelledby="qbank-results-title">
           <header className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
-            <div><h2 id="qbank-results-title" className="text-xl font-extrabold text-primary-900 sm:text-2xl">Curriculum questions</h2><p className="mt-2 text-sm text-muted">{total} published questions available {filters.unit_id ? 'in this lesson' : 'in your active programme'}</p></div>
+            <div><h2 id="qbank-results-title" className="text-xl font-extrabold text-primary-900 sm:text-2xl">Curriculum questions</h2><p className="mt-2 text-sm text-muted">{total} published questions available {filters.unit_id ? 'in this curriculum area' : 'in your active programme'}</p></div>
             <span className="rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-900">{selected.length}/40 selected</span>
           </header>
           {loading ? <div className="flex min-h-40 items-center justify-center rounded-2xl border border-border bg-white text-sm font-semibold text-muted" role="status">Searching your curriculum…</div> : questions.length === 0 ? (
@@ -229,6 +230,7 @@ export default function QuestionBankPage() {
           <Link className="inline-flex items-center gap-2 text-sm font-bold text-primary-800 hover:text-primary-950" to="/quiz">Return to curriculum practice <Icon name="arrow-right" /></Link>
         </aside>
       </div>
+      <RelatedResources unitId={filters.unit_id} currentType="question_bank" />
       </Container>
     </main>
   );

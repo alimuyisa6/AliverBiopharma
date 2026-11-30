@@ -23,6 +23,7 @@ import { apiCall, listQuizTopics, getQuizTopics, getQuizAttempt } from '../api/c
 import { PendingApprovalScreen } from '../components/access/PendingApprovalScreen';
 import { AccessDenied } from '../components/access/AccessDenied';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
+import RelatedResources from '../components/RelatedResources';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import QuizHero from '../components/quiz/QuizHero';
 import QuizLearningPath from '../components/quiz/QuizLearningPath';
@@ -1186,6 +1187,7 @@ export default function Quiz() {
             <Button variant="3d" onClick={confirmStartBlock} loading={startingBlock} loadingContext="brand" loadingLabel={t('common.start')} className="min-w-32">{t('common.start')}</Button>
           </div>
         </Modal>
+        {curriculumUnitId && <RelatedResources unitId={curriculumUnitId} currentType="quizzes" />}
       </div>
     </main>
   );
