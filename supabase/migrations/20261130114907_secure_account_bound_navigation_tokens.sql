@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS public.secure_navigation_tokens (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   token_hash text NOT NULL UNIQUE,
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  session_id uuid NOT NULL REFERENCES public.user_sessions(id) ON DELETE CASCADE,
+  session_id bigint NOT NULL REFERENCES public.user_sessions(id) ON DELETE CASCADE,
   resource_type text NOT NULL,
   resource_id text NOT NULL,
   destination_path text NOT NULL,
