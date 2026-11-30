@@ -6,6 +6,7 @@ import { getArticleBySlug, listArticles } from '../api/cachedClient';
 import Icon from '../components/Icon/Icon';
 import Card from '../components/Card/Card';
 import StorysetIllustration from '../components/StorysetIllustration';
+import RelatedResources from '../components/RelatedResources';
 
 const blogPageCache = new Map();
 
@@ -277,6 +278,7 @@ export default function BlogPage() {
           )}
         </>
       )}
+      {slug && article?.unit_id && <RelatedResources unitId={article.unit_id} currentType="article" />}
     </main>
   );
 }

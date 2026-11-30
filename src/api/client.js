@@ -3430,6 +3430,10 @@ export async function getCurriculumTree(groupId = null) {
   return getRequest('curriculum-navigation', 'tree', groupId ? { group_id: groupId } : {});
 }
 
+export async function getCurriculumRelatedResources(unitId) {
+  return getRequest('curriculum-navigation', 'related_resources', { unit_id: unitId });
+}
+
 export async function updateNotificationPreferences(preferences) {
   return apiCall('notifications', 'update_preferences', { preferences }, 'POST');
 }

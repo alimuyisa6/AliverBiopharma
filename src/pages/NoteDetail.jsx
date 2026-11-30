@@ -24,6 +24,7 @@ import PageSkeleton from '../components/Loading/PageSkeleton';
 import Button from '../components/Button/Button';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
+import RelatedResources from '../components/RelatedResources';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import { UI } from '../design-system';
 import { normalizeNoteReactions, calculateReadingPercentage, isReadingProgressComplete } from '../utils/noteReading';
@@ -817,6 +818,8 @@ export default function NoteDetail() {
           </div>
 
         </section>
+
+        <RelatedResources unitId={note?.unit_id} currentType="note" />
 
         <nav className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6" aria-label="Note navigation">
           {returnToLesson ? (

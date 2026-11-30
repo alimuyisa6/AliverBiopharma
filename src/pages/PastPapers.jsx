@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-do
 import { useAuth } from '../contexts/AuthContext';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../components/StorysetIllustration';
+import RelatedResources from '../components/RelatedResources';
 import { useLevelFilter } from '../hooks/useLevelFilter';
 import {
   getPastPapers,
@@ -1124,6 +1125,7 @@ export default function PastPapers() {
           </div>
         </div>
       )}
+      <RelatedResources unitId={curriculumUnitId} currentType="past_papers" />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
@@ -6,6 +6,7 @@ import Button from '../../components/Button/Button';
 import { useLayout } from '../../contexts/LayoutContext';
 import DynamicActions from '../../components/DynamicActions';
 import StorysetIllustration from '../../components/StorysetIllustration';
+import { getCurriculumTree } from '../../api/curriculumNavigation';
 
 const CONTENT_TYPES = [
   { key: 'notes', label: 'Notes', description: 'Learn with clear explanations, diagrams, and concise summaries.', icon: 'book-open', route: '/notes', category: 'learn' },
@@ -27,11 +28,31 @@ const FILTERS = [
 
 const CATEGORY_LABELS = { learn: 'Learn', practise: 'Practise', apply: 'Apply', review: 'Review' };
 
+const RESOURCE_COUNT_KEYS = {
+  notes: 'notes',
+  flashcards: 'flashcards',
+  pdfs: 'pdf_resources',
+  question_bank: 'quiz_questions',
+  quizzes: 'quiz_questions',
+  past_papers: 'past_papers',
+  recall: 'recall_questions_bank'
+};
+
+const RESOURCE_COUNT_LABELS = {
+  notes: ['note', 'notes'],
+  flashcards: ['deck', 'decks'],
+  pdfs: ['PDF', 'PDFs'],
+  question_bank: ['question', 'questions'],
+  quizzes: ['question', 'questions'],
+  past_papers: ['paper', 'papers'],
+  recall: ['recall question', 'recall questions']
+};
+
 const categoryStyles = {
-  learn: 'border-primary-200 bg-primary-50 text-primary-800',
-  practise: 'border-secondary-200 bg-secondary-50 text-secondary-800',
-  apply: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  review: 'border-primary-200 bg-primary-50 text-primary-800'
+  learn: 'bg-primary-50 text-primary-800',
+  practise: 'bg-secondary-50 text-secondary-800',
+  apply: 'bg-emerald-50 text-emerald-800',
+  review: 'bg-primary-50 text-primary-800'
 };
 
 export default function ResourcesView({ navigate, user }) {
@@ -40,6 +61,40 @@ export default function ResourcesView({ navigate, user }) {
   const activeGroup = (groups || []).find((group) => group.id === activeGroupId) || null;
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
+  const [resourceCounts, setResourceCounts] = useState({});
+  const [countsLoading, setCountsLoading] = useState(Boolean(activeGroupId));
+
+  useEffect(() => {
+    if (!activeGroupId) {
+      setResourceCounts({});
+      setCountsLoading(false);
+      return undefined;
+    }
+
+    let mounted = true;
+    setResourceCounts({});
+    setCountsLoading(true);
+    getCurriculumTree(activeGroupId)
+      .then((tree) => {
+        if (!mounted) return;
+        const rootNodes = (Array.isArray(tree) ? tree : []).filter((node) => !node.parent_id && Number(node.depth || 0) === 0);
+        const totals = {};
+        for (const node of rootNodes) {
+          for (const [key, count] of Object.entries(node.resource_counts || {})) {
+            totals[key] = (totals[key] || 0) + Number(count || 0);
+          }
+        }
+        setResourceCounts(totals);
+      })
+      .catch(() => {
+        if (mounted) setResourceCounts({});
+      })
+      .finally(() => {
+        if (mounted) setCountsLoading(false);
+      });
+
+    return () => { mounted = false; };
+  }, [activeGroupId]);
 
   const filteredTypes = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -51,16 +106,14 @@ export default function ResourcesView({ navigate, user }) {
   }, [filter, query]);
 
   const levelName = level?.display_name || level?.name || level?.title || 'Your level';
+  const availableTypeCount = CONTENT_TYPES.filter((type) => Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) > 0).length;
   const isPharmacy = /pharmacy/i.test(String(levelName));
   const subtitle = isPharmacy
     ? 'Learn pharmaceutical science, practise key concepts, apply your knowledge and review what needs strengthening.'
     : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
 
   function getBrowseHref(type) {
-    if (!user) return '/login';
-    if (type.key === 'question_bank') return '/question-bank';
-    if (activeGroupId) return `/curriculum/${encodeURIComponent(activeGroupId)}?resource=${encodeURIComponent(type.key)}`;
-    return type.route;
+    return user ? type.route : '/login';
   }
 
   return (
@@ -69,22 +122,22 @@ export default function ResourcesView({ navigate, user }) {
         <DynamicActions pageId="resources" className="mb-6" />
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} />
 
-        <header className="mt-8 grid grid-cols-1 items-center gap-6 border-b border-border bg-primary-50 px-5 py-7 pb-8 sm:grid-cols-[minmax(0,1fr)_auto_180px] sm:px-8">
+        <header className="mt-8 grid grid-cols-1 items-center gap-6 bg-primary-50 px-5 py-7 pb-8 sm:grid-cols-[minmax(0,1fr)_auto_180px] sm:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary-800">
+            <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary-800">
               Resources <span className="mx-2 text-primary-400">·</span> {levelName}{activeGroup?.name ? ` · ${activeGroup.name}` : ''}
             </span>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">Explore your study tools</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
           </div>
-          <div className="inline-flex w-fit items-center rounded-xl border border-border bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
-            <span className="mr-2 text-xl font-bold">{filteredTypes.length}</span> resources shown
+          <div className="inline-flex w-fit items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
+            <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> resource types available
           </div>
           <StorysetIllustration name="library" alt="Library of learning resources" className="hidden w-full max-w-[180px] sm:block" />
         </header>
 
         {user && activeGroupId && (
-          <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-primary-200 bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="resources-curriculum-heading">
+          <section className="mt-8 flex flex-col gap-5 rounded-2xl bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="resources-curriculum-heading">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-primary-700">Start with your syllabus</span>
               <h2 id="resources-curriculum-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Browse the curriculum</h2>
@@ -107,7 +160,7 @@ export default function ResourcesView({ navigate, user }) {
                   <button
                     key={item.key}
                     type="button"
-                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-700 text-white shadow-sm' : 'border-border bg-white text-slate-700 hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800'}`}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-700 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-primary-50 hover:text-primary-800'}`}
                     onClick={() => setFilter(item.key)}
                     aria-pressed={active}
                   >
@@ -117,7 +170,7 @@ export default function ResourcesView({ navigate, user }) {
               })}
             </div>
 
-            <label className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-border bg-white px-4 shadow-sm transition focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-100 lg:max-w-sm">
+            <label className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-white px-4 shadow-sm transition focus-within:ring-2 focus-within:ring-primary-200 lg:max-w-sm">
               <Icon name="search" className="shrink-0 text-muted" />
               <span className="sr-only">Search resources</span>
               <input
@@ -144,23 +197,24 @@ export default function ResourcesView({ navigate, user }) {
           {filteredTypes.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filteredTypes.map((type) => (
-                <article key={type.key} className="flex min-h-[290px] flex-col rounded-2xl border border-border bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg">
+                <article key={type.key} className="flex min-h-[290px] flex-col rounded-2xl bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <div className="flex items-center justify-between gap-3">
-                    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${categoryStyles[type.category]}`}>
+                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${categoryStyles[type.category]}`}>
                       {CATEGORY_LABELS[type.category]}
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Study tool</span>
                   </div>
 
                   <div className="mt-6 flex flex-1 flex-col">
-                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl border ${type.category === 'learn' ? 'border-primary-200 bg-primary-50 text-primary-700' : type.category === 'practise' ? 'border-secondary-200 bg-secondary-50 text-secondary-700' : type.category === 'apply' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-primary-200 bg-primary-50 text-primary-700'}`}>
+                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${type.category === 'learn' ? 'bg-primary-50 text-primary-700' : type.category === 'practise' ? 'bg-secondary-50 text-secondary-700' : type.category === 'apply' ? 'bg-emerald-50 text-emerald-700' : 'bg-primary-50 text-primary-700'}`}>
                       <Icon name={type.icon} className="h-8 w-8" />
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
+                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{countsLoading ? 'Checking availability…' : Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) > 0 ? `${Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0)} ${RESOURCE_COUNT_LABELS[type.key][Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) === 1 ? 0 : 1]} available` : 'No published items yet'}</p>
                   </div>
 
-                  <div className="mt-6 border-t border-border pt-5">
+                  <div className="mt-6 pt-2">
                     <Link
                       to={getBrowseHref(type)}
                       className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
@@ -176,7 +230,7 @@ export default function ResourcesView({ navigate, user }) {
               ))}
             </div>
           ) : (
-            <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center shadow-sm">
+            <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
                 <Icon name="search" className="h-8 w-8" />
               </div>

@@ -13,6 +13,7 @@ import { AccessDenied } from '../components/access/AccessDenied';
 import FlashcardDeckView from '../components/FlashcardDeckView';
 import FlashcardProgress from '../components/Flashcardprogress';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
+import RelatedResources from '../components/RelatedResources';
 import {
   completeFlashcardSession,
   getKnownFlashcards,
@@ -308,6 +309,7 @@ export default function FlashcardsPage() {
                 returnTo={'/flashcards?unit_id=' + encodeURIComponent(curriculumUnitId)}
               />
             )}
+            <RelatedResources unitId={curriculumUnitId} currentType="flashcards" />
           </div>
         </section>
       </main>
@@ -316,17 +318,20 @@ export default function FlashcardsPage() {
 
   if (stage === STAGE.STUDY && selectedDeck) {
     return (
-      <FlashcardDeckView
-        deck={selectedDeck}
-        onPremiumRequired={() => redirectToSubscription(navigate, location, { preserveCurrent: true, reason: 'premium' })}
-        challengeId={challengeId}
-        knownIds={knownIds}
-        mode="flip"
-        onComplete={handleStudyComplete}
-        sourceNoteId={sourceNoteId}
-        activityScope={activityScope}
-        unitId={curriculumUnitId}
-      />
+      <>
+        <FlashcardDeckView
+          deck={selectedDeck}
+          onPremiumRequired={() => redirectToSubscription(navigate, location, { preserveCurrent: true, reason: 'premium' })}
+          challengeId={challengeId}
+          knownIds={knownIds}
+          mode="flip"
+          onComplete={handleStudyComplete}
+          sourceNoteId={sourceNoteId}
+          activityScope={activityScope}
+          unitId={curriculumUnitId}
+        />
+        <RelatedResources unitId={curriculumUnitId} currentType="flashcards" />
+      </>
     );
   }
 
@@ -345,6 +350,7 @@ export default function FlashcardsPage() {
             returnTo={'/flashcards?unit_id=' + encodeURIComponent(curriculumUnitId)}
           />
         )}
+        <RelatedResources unitId={curriculumUnitId} currentType="flashcards" />
       </main>
     );
   }

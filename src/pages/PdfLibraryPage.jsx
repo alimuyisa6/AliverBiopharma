@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useLevelFilter } from '../hooks/useLevelFilter';
 import { useLayout } from '../contexts/LayoutContext';
 import { getPdfsByLevel, getPdfDownloadUrl } from '../api/client';
+import { getCurriculumTree } from '../api/curriculumNavigation';
 import Icon from '../components/Icon/Icon';
 import Skeleton from '../components/Skeleton/Skeleton';
 import EmptyState from '../components/EmptyState/EmptyState';
@@ -15,6 +16,7 @@ import DynamicActions from '../components/DynamicActions';
 import Container from '../components/Container/Container';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
+import RelatedResources from '../components/RelatedResources';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import { getCachedStale, setCache } from '../utils/cache';
 import { useToast } from '../components/Toast/Toast';
@@ -35,8 +37,10 @@ export default function PdfLibraryPage() {
   const pdfScopeKey = activeGroupId || `${level || ''}:${class_name || ''}`;
   const pdfCacheKey = `pdfs_page_${user?.id || 'guest'}:${pdfScopeKey}:${curriculumUnitId || 'all'}`;
   const initialPdfs = getCachedStale(pdfCacheKey);
-  const [pdfs, setPdfs] = useState(() => initialPdfs || []);
-  const [loading, setLoading] = useState(() => !initialPdfs);
+  const [pdfs, setPdfs] = useState(() => curriculumUnitId ? initialPdfs || [] : []);
+  const [loading, setLoading] = useState(() => Boolean(curriculumUnitId && !initialPdfs));
+  const [curriculumNodes, setCurriculumNodes] = useState([]);
+  const [curriculumLoading, setCurriculumLoading] = useState(true);
   const [error, setError] = useState(null);
   const [sortBy, setSortBy] = useState('title');
   
@@ -44,7 +48,13 @@ export default function PdfLibraryPage() {
     if (access.loading || !access.canAccess) return undefined;
     let mounted = true;
 
-    const cacheKey = pdfCacheKey;
+    if (!curriculumUnitId) {
+      setPdfs([]);
+      setLoading(false);
+      setError(null);
+      return () => { mounted = false; };
+    }
+
     const cached = initialPdfs;
     if (cached) {
       setPdfs(cached);
@@ -58,6 +68,29 @@ export default function PdfLibraryPage() {
 
     return () => { mounted = false; };
   }, [access.loading, access.canAccess, user?.id, level, class_name, activeGroupId, curriculumUnitId]);
+
+  useEffect(() => {
+    if (access.loading || !access.canAccess || !activeGroupId) {
+      setCurriculumNodes([]);
+      setCurriculumLoading(false);
+      return undefined;
+    }
+
+    let mounted = true;
+    setCurriculumLoading(true);
+    getCurriculumTree(activeGroupId)
+      .then((tree) => {
+        if (mounted) setCurriculumNodes(Array.isArray(tree) ? tree : []);
+      })
+      .catch(() => {
+        if (mounted) setCurriculumNodes([]);
+      })
+      .finally(() => {
+        if (mounted) setCurriculumLoading(false);
+      });
+
+    return () => { mounted = false; };
+  }, [access.loading, access.canAccess, activeGroupId]);
 
   async function loadPdfs(isMounted = () => true, showLoading = true) {
     if (showLoading) setLoading(true);
@@ -135,29 +168,79 @@ export default function PdfLibraryPage() {
   const levelName = displayName || level || '';
   const classLabel = class_name || '';
   const sortedPdfs = sortPdfs(pdfs);
+  const isPharmacy = /pharmacy/i.test(String(levelName));
+  const programNodeIds = new Set(curriculumNodes.filter((node) => node.node_type === 'program').map((node) => String(node.id)));
+  const pharmacyCourseUnits = curriculumNodes.filter((node) =>
+    ['unit', 'sub_course_unit'].includes(node.node_type)
+    && (!node.parent_id || programNodeIds.has(String(node.parent_id)))
+    && Number(node.resource_counts?.pdf_resources || 0) > 0
+  );
+  const rootCurriculumNodes = (isPharmacy && pharmacyCourseUnits.length
+    ? pharmacyCourseUnits
+    : curriculumNodes.filter((node) => !node.parent_id && Number(node.depth || 0) === 0 && Number(node.resource_counts?.pdf_resources || 0) > 0))
+    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || String(a.name || '').localeCompare(String(b.name || '')));
+  const selectedCurriculumNode = curriculumNodes.find((node) => String(node.id) === String(curriculumUnitId)) || null;
+  const totalAvailablePdfs = rootCurriculumNodes.reduce((total, node) => total + Number(node.resource_counts?.pdf_resources || 0), 0);
 
   return (
     <main className="min-h-screen w-full bg-background text-foreground">
       <Container className="py-8 sm:py-10">
       <div className="w-full min-w-0 text-foreground">
-        <Breadcrumb className="mb-6" items={[{ label: 'Home', href: '/' }, { label: 'PDF library' }]} />
+        <Breadcrumb className="mb-6" items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'PDF library', href: '/pdfs' }, ...(selectedCurriculumNode ? [{ label: selectedCurriculumNode.name }] : [])]} />
         <PageHeader
           title="PDF library"
-          subtitle="Course notes and reference documents for your programme."
-          className="mt-8 border-b border-border bg-background px-0 py-7"
+          subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
+          className="mt-8 bg-background px-0 py-7"
         />
         {(levelName || classLabel) && <p className="mt-4 text-sm font-semibold text-muted">{levelName}{levelName && classLabel ? ' · ' : ''}{classLabel}</p>}
 
-        <section className="mt-8 grid gap-5 rounded-2xl border border-primary-900 bg-primary-900 p-5 text-white shadow-sm sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end" aria-labelledby="pdf-library-controls-title">
+        {!curriculumUnitId ? (
+          <section className="mt-8 bg-primary-50 px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="pdf-curriculum-heading">
+            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-editorial text-2xl italic leading-none text-secondary-800">Find the right reference</p>
+                <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Browse by topic or course unit</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Each area shows the number of published PDFs available across its curriculum pathway.</p>
+              </div>
+              <span className="w-fit rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-900 shadow-sm">{totalAvailablePdfs} available PDFs</span>
+            </div>
+            {curriculumLoading ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><Skeleton height={150} /><Skeleton height={150} /><Skeleton height={150} /></div>
+            ) : rootCurriculumNodes.length ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {rootCurriculumNodes.map((node) => (
+                  <button key={node.id} type="button" onClick={() => navigate(`/pdfs?unit_id=${encodeURIComponent(node.id)}`)} className="group flex min-h-36 flex-col justify-between gap-5 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:p-6">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-800"><Icon name="file-pdf" className="h-6 w-6" /></span>
+                      <span className="rounded-full bg-secondary-50 px-3 py-1.5 text-xs font-bold text-secondary-900">{node.resource_counts.pdf_resources} PDFs</span>
+                    </span>
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wide text-muted">{isPharmacy ? 'Course unit' : 'Topic'}</span><span className="mt-1 block text-lg font-bold leading-6 text-primary-900">{node.name}</span></span>
+                      <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-primary-700 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <EmptyState image={getEmptyStateImage('pdfs')} title="No PDF resources are available yet" description="PDF collections will appear here when documents are published for your curriculum." />
+            )}
+          </section>
+        ) : (
+        <>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 bg-primary-900 px-5 py-5 text-white sm:px-6">
+          <div><h2 className="text-xl font-bold text-white">{selectedCurriculumNode?.name || 'Selected curriculum area'}</h2><p className="mt-1 text-sm leading-6 text-primary-100">Browse the PDFs available for this part of your curriculum.</p></div>
+          <Button variant="secondary" onClick={() => navigate('/pdfs')}><Icon name="arrow-left" /> All PDF topics</Button>
+        </div>
+        <section className="mt-5 flex flex-wrap items-center justify-between gap-4 bg-secondary-50 px-5 py-4 sm:px-6" aria-labelledby="pdf-library-controls-title">
           <div className="max-w-xl">
-            <h2 id="pdf-library-controls-title" className="text-xl font-bold text-white">Find a document</h2>
-            <p className="mt-2 text-sm leading-6 text-primary-100">Sort by title, author, or file size.</p>
+            <h2 id="pdf-library-controls-title" className="text-xl font-bold text-primary-900">Find a document</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">Sort by title, author, or file size.</p>
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white" aria-live="polite">
+            <div className="inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-primary-900 shadow-sm" aria-live="polite">
               <span className="font-semibold">PDFs available</span><strong className="text-lg">{pdfs.length}</strong><span>{pdfs.length === 1 ? 'PDF' : 'PDFs'}</span>
             </div>
-            <label className="flex w-full flex-col gap-2 text-sm font-semibold text-white sm:w-auto sm:flex-row sm:items-center" htmlFor="sortSelect">
+            <label className="flex w-full flex-col gap-2 text-sm font-semibold text-primary-900 sm:w-auto sm:flex-row sm:items-center" htmlFor="sortSelect">
               <span>Sort by:</span>
               <select className={`${UI.selectBase} border-white bg-white text-primary-900 sm:min-w-44`} id="sortSelect" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
                 <option value="title">Title</option><option value="author">Author</option><option value="size">File size</option>
@@ -182,7 +265,7 @@ export default function PdfLibraryPage() {
         ) : (
           <div className="grid grid-cols-1 gap-5 py-6 sm:grid-cols-2 xl:grid-cols-3">
             {sortedPdfs.map((pdf) => (
-              <article key={pdf.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg">
+              <article key={pdf.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <span className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-bold ${pdf.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-emerald-100 text-emerald-900'}`} aria-label={pdf.is_premium ? 'Premium PDF' : 'Free PDF'}>{pdf.is_premium ? 'Premium' : 'Free'}</span>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
                   <img className="h-full w-full object-cover" src={pdf.cover_image_url || pdf.thumbnail_url || pdf.image_url || 'https://images.pexels.com/photos/7972795/pexels-photo-7972795.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'} alt={pdf.title} loading="lazy" width="900" height="600" />
@@ -193,7 +276,7 @@ export default function PdfLibraryPage() {
                   {pdf.author && !/^(aliverbiopharm|aliver biopharm|aliver-biopharma|aliverbiopharm\.com|aliver-biopharma\.vercel\.app)$/i.test(String(pdf.author).trim()) && <p className="text-sm text-muted">{pdf.author}</p>}
                   {pdf.file_size && <span className="text-xs font-semibold text-muted">{pdf.file_size}</span>}
                 </div>
-                <div className="mt-auto border-t border-border p-5">
+                <div className="mt-auto p-5 pt-2">
                   {pdf.is_premium ? <Button type="button" variant="primary" onClick={() => handlePremiumPdfDownload(pdf)}><Icon name="lock" /> Access premium PDF</Button> : <DynamicActions pageId="pdf-library" contentType="pdf" contentId={pdf.id} />}
                 </div>
               </article>
@@ -202,6 +285,9 @@ export default function PdfLibraryPage() {
         )}
         </section>
         {curriculumUnitId && <LearningJourney unitId={curriculumUnitId} excludeStages={['pdfs']} returnTo={'/pdfs?unit_id=' + encodeURIComponent(curriculumUnitId)} />}
+        <RelatedResources unitId={curriculumUnitId} currentType="pdfs" />
+        </>
+        )}
       </div>
       </Container>
     </main>
