@@ -62,6 +62,7 @@ const AdvertiseCreate = lazyLoad(() => import('./pages/AdvertiseCreate'));
 const AdvertisePayment = lazyLoad(() => import('./pages/AdvertisePayment'));
 const CurriculumNodePage = lazyLoad(() => import('./pages/CurriculumNodePage'));
 const Donate = lazyLoad(() => import('./pages/Donate'));
+const SecureNavigationResolver = lazyLoad(() => import('./pages/SecureNavigationResolver'));
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import MaintenanceGate, { MaintenanceBoundary } from './components/Maintenance/MaintenanceGate';
 
@@ -107,6 +108,7 @@ function AppRoutes() {
         <Suspense fallback={<PageSkeleton />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/c/:token" element={<ProtectedRoute><SecureNavigationResolver /></ProtectedRoute>} />
             <Route path="/login" element={<Auth />} />
             <Route path="/register" element={<Auth />} />
 
@@ -152,7 +154,7 @@ function AppRoutes() {
             <Route path="/flashcards" element={<ProtectedRoute><FeatureRoute feature="flashcards"><FlashcardsPage /></FeatureRoute></ProtectedRoute>} />
             <Route path="/classroom" element={<ProtectedRoute><FeatureRoute feature="classrooms"><Classroom /></FeatureRoute></ProtectedRoute>} />
             <Route path="/classroom/:roomId" element={<ProtectedRoute><FeatureRoute feature="classrooms"><ClassroomRoom /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/past-papers" element={<FeatureRoute feature="past_papers"><PastPapers /></FeatureRoute>} />
+            <Route path="/past-papers" element={<ProtectedRoute><FeatureRoute feature="past_papers"><PastPapers /></FeatureRoute></ProtectedRoute>} />
             <Route path="/notes" element={<ProtectedRoute><NotesPage /></ProtectedRoute>} />
             <Route path="/notes/read" element={<ProtectedRoute><NoteDetail key={location.search} /></ProtectedRoute>} />
             <Route path="/learning/explanation" element={<ProtectedRoute><NoteLearningExplanation key={location.search} /></ProtectedRoute>} />

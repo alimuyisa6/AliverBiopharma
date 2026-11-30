@@ -13,6 +13,7 @@ const MODULE_MAP = {
   community: () => import('../lib/community.js'),
   contact: () => import('../lib/contact.js'),
   content: () => import('../lib/content.js'),
+  'secure-navigation': () => import('../lib/secure-navigation.js'),
   'content-guide-images': () => import('../lib/content-guide.js'),
   curriculum: () => import('../lib/curriculum.js'),
   'curriculum-navigation': () => import('../lib/curriculum-navigation.js'),

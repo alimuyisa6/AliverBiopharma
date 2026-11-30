@@ -622,11 +622,11 @@ export default function NoteDetail() {
         </>
       )}
 
-      <main className="min-h-screen w-full bg-primary-100 px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl">
+      <main className="min-h-screen w-full bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl">
         <Breadcrumb items={breadcrumb} className="mb-6" />
 
         <article ref={contentRef} className={`${UI.readingSurface} overflow-hidden border-primary-200 shadow-md`}>
-          <header className={`${UI.readingHeader} border-b-2 border-primary-200 bg-primary-50`}>
+          <header className={`${UI.readingHeader} border-b border-border bg-primary-50`}>
             <div
               ref={progressBarRef}
               className="h-1 w-full overflow-hidden bg-primary-100"
@@ -645,12 +645,17 @@ export default function NoteDetail() {
           />
         </article>
 
+        <RelatedResources unitId={note?.unit_id} currentType="note" />
+
         {user && readingComplete && (
-          <section className="mt-8 rounded-2xl border border-primary-200 bg-primary-50 p-5 sm:p-7" aria-labelledby="note-understanding-title">
-            <h2 id="note-understanding-title" className="font-sans">How well did you understand this note?</h2>
-            <p>Choose what would help you next. This practice is separate from formal quizzes. It doesn’t award quiz XP or BioRecall XP.</p>
-            <p><Link to="/learning/explanation" className="inline-flex text-sm font-semibold text-primary-800 underline underline-offset-4 hover:text-primary-950">View saved explanations</Link></p>
-            <div className="mt-5 flex flex-wrap gap-3">
+          <section className="mt-8 overflow-hidden rounded-2xl border border-secondary-200 bg-secondary-50 p-5 sm:p-7 lg:p-8" aria-labelledby="note-understanding-title">
+            <div className="max-w-3xl">
+              <p className="font-editorial text-xl italic leading-none text-secondary-800">Pause and reflect</p>
+              <h2 id="note-understanding-title" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">How well did you understand this note?</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Choose what would help you next. This practice is separate from formal quizzes and does not award quiz XP or BioRecall XP.</p>
+              <Link to="/learning/explanation" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:text-primary-950">View saved explanations <span aria-hidden="true">→</span></Link>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" className={`inline-flex min-h-11 items-center justify-center rounded-xl border px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${understanding === 'yes' ? 'border-primary-500 bg-primary-100 text-primary-950 ring-2 ring-primary-200' : 'border-primary-200 bg-white text-primary-900 hover:border-primary-400 hover:bg-primary-50'}`} onClick={handleUnderstandingYes}>
                 Yes, I understand
               </button>
@@ -660,8 +665,8 @@ export default function NoteDetail() {
             </div>
 
             {understanding === 'no' && (
-              <form className="mt-5 grid gap-3 rounded-xl border border-border bg-white p-4" onSubmit={handleLearningQuestionSubmit}>
-                <label htmlFor="note-learning-question">What would you like explained?</label>
+              <form className="mt-6 grid max-w-3xl gap-4 rounded-2xl bg-white p-5 sm:p-6" onSubmit={handleLearningQuestionSubmit}>
+                <label htmlFor="note-learning-question" className="text-base font-bold text-primary-950">What would you like explained?</label>
                 {learningError && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="alert">{learningError}</p>}
                 <textarea
                   id="note-learning-question"
@@ -673,15 +678,15 @@ export default function NoteDetail() {
                   required
                   placeholder="Tell your AI tutor what you would like explained."
                  className="block min-h-32 w-full min-w-0 resize-y rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500" />
-                <button type="submit" disabled={learningSubmitting || learningQuestion.trim().length < 3}>
+                <button type="submit" disabled={learningSubmitting || learningQuestion.trim().length < 3} className="inline-flex min-h-11 w-fit items-center justify-center rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-not-allowed disabled:opacity-50">
                   {learningSubmitting ? 'Saving your question…' : 'Open my explanation'}
                 </button>
               </form>
             )}
 
             {understanding === 'yes' && (
-              <div className="mt-5 rounded-xl border border-secondary-200 bg-white p-5">
-                <h3 className="font-sans">Quick practice</h3>
+              <div className="mt-6 rounded-2xl bg-white p-5 sm:p-6">
+                <h3 className="text-xl font-extrabold text-primary-950">Quick practice</h3>
                 {trialLoading ? <p>Finding practice questions for this learning area…</p> : trialQuestions.length === 0 ? (
                   <p>No practice questions are available for this learning area yet. Your progress is saved. Try another note later.</p>
                 ) : trialQuestions.map((question, index) => {
@@ -818,8 +823,6 @@ export default function NoteDetail() {
           </div>
 
         </section>
-
-        <RelatedResources unitId={note?.unit_id} currentType="note" />
 
         <nav className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6" aria-label="Note navigation">
           {returnToLesson ? (

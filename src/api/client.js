@@ -3738,3 +3738,15 @@ export async function startCustomTest(blueprint_id) {
 export async function trackPageView(page) {
   return apiCall('analytics', 'track_page_view', { page }, 'POST');
 }
+
+export async function resolveSecureNavigationToken(token) {
+  return getRequest('secure-navigation', 'resolve', { token }, { priority: 'foreground' });
+}
+
+export async function createSecureNavigationToken(resource) {
+  return apiCall('secure-navigation', 'issue', resource, 'POST');
+}
+
+export async function getPdfPreviewUrl(pdfId) {
+  return getRequest('pdf-resources', 'preview_url', { id: pdfId });
+}
