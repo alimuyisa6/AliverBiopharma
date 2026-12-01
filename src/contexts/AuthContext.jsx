@@ -10,6 +10,7 @@ import {
 } from 'react';
 
 import {
+  Link,
   useLocation,
   useNavigate
 } from 'react-router-dom';
@@ -354,23 +355,54 @@ export function useAuth() {
  */
 export function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return <PageSkeleton variant="compact" />;
   }
 
   if (!user) {
+    const returnTo = {
+      pathname: location.pathname,
+      search: location.search,
+      hash: location.hash
+    };
+
     return (
-      <div className="min-h-screen w-full bg-background text-foreground">
-        <aside className="mx-auto my-4 flex max-w-7xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-900" role="note">
-          <p className="m-0">Sign in to access this page, or create an account.</p>
-          <div className="flex shrink-0 gap-2">
-            <a href="/login" className="rounded-xl border border-primary-300 bg-white px-4 py-2 font-semibold text-primary-800 no-underline hover:bg-primary-100">Sign in</a>
-            <a href="/register" className="rounded-xl bg-primary-700 px-4 py-2 font-semibold text-white no-underline hover:bg-primary-800">Create account</a>
+      <main className="mx-auto flex min-h-[55vh] w-full max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+        <section className="w-full max-w-2xl rounded-3xl border border-primary-100 bg-white p-7 text-center shadow-sm sm:p-10" aria-labelledby="guest-access-heading">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-800">
+            <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 10V7a5 5 0 0 1 9.8-1.5" />
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M12 14v3" />
+            </svg>
           </div>
-        </aside>
-        {children}
-      </div>
+          <h1 id="guest-access-heading" className="mt-6 text-2xl font-bold leading-tight text-primary-900 sm:text-3xl">Continue to your learning resources</h1>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
+            The resource you selected is part of AliverBiopharm’s learning area. Sign in or create an account to open it and continue with your study pathway. Some materials may also require an eligible subscription.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              to="/login"
+              state={{ from: returnTo }}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-primary-300 bg-white px-6 py-3 text-sm font-bold text-primary-800 no-underline transition hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+            >
+              Sign in
+            </Link>
+            <Link
+              to="/register"
+              state={{ from: returnTo }}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+            >
+              Create an account
+            </Link>
+          </div>
+          <p className="mt-7 text-sm leading-6 text-muted">
+            Want to explore first? <Link to="/resources" className="font-semibold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:text-primary-900">Browse the public resource catalogue</Link>.
+          </p>
+        </section>
+      </main>
     );
   }
 
