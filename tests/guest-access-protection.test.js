@@ -8,7 +8,12 @@ const authPage = readFileSync(new URL('../src/pages/Auth.jsx', import.meta.url),
 const curriculumNavigation = readFileSync(new URL('../lib/curriculum-navigation.js', import.meta.url), 'utf8');
 
 test('guest access screen does not render protected route children', () => {
-  const guestBranch = authContext.match(/if\s*\(!user\)\s*\{([\s\S]*?)\n  \}\n\n  return children;/)?.[1];
+  const protectedRoute = authContext.slice(authContext.indexOf('export function ProtectedRoute'));
+  const guestStart = protectedRoute.indexOf('if (!user) {');
+  const guestEnd = protectedRoute.indexOf('\n  }\n\n  return children;', guestStart);
+  const guestBranch = guestStart >= 0 && guestEnd > guestStart
+    ? protectedRoute.slice(guestStart, guestEnd)
+    : '';
 
   assert.ok(guestBranch);
   assert.doesNotMatch(guestBranch, /\{children\}/);
