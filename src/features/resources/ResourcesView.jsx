@@ -77,7 +77,11 @@ export default function ResourcesView({ navigate, user }) {
       : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
 
   function getBrowseHref(type) {
-    return type.route;
+    if (user) return type.route;
+    const previewType = type.key === 'quizzes' ? 'question_bank' : type.key;
+    return ['notes', 'question_bank', 'past_papers'].includes(previewType)
+      ? `/resources/preview/${previewType}`
+      : type.route;
   }
 
   return (
