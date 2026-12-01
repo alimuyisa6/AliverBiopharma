@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const authContext = readFileSync(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 const resourcesView = readFileSync(new URL('../src/features/resources/ResourcesView.jsx', import.meta.url), 'utf8');
+const authPage = readFileSync(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
 const curriculumNavigation = readFileSync(new URL('../lib/curriculum-navigation.js', import.meta.url), 'utf8');
 
 test('guest access screen does not render protected route children', () => {
@@ -12,6 +13,11 @@ test('guest access screen does not render protected route children', () => {
   assert.ok(guestBranch);
   assert.doesNotMatch(guestBranch, /\{children\}/);
   assert.match(guestBranch, /state=\{\{ from: returnTo \}\}/);
+});
+
+test('authentication returns visitors to the selected resource after sign-in or registration', () => {
+  assert.match(authPage, /location\.state\.from\.hash \|\| ''/);
+  assert.match(authPage, /state: location\.state/);
 });
 
 test('guest resource catalogue links to the selected resource route', () => {
