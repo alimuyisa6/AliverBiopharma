@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const authContext = readFileSync(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
+const resourcesView = readFileSync(new URL('../src/features/resources/ResourcesView.jsx', import.meta.url), 'utf8');
+const curriculumNavigation = readFileSync(new URL('../lib/curriculum-navigation.js', import.meta.url), 'utf8');
+
+test('guest access screen does not render protected route children', () => {
+  const guestBranch = authContext.match(/if\s*\(!user\)\s*\{([\s\S]*?)\n  \}\n\n  return children;/)?.[1];
+
+  assert.ok(guestBranch);
+  assert.doesNotMatch(guestBranch, /\{children\}/);
+  assert.match(guestBranch, /state=\{\{ from: returnTo \}\}/);
+});
+
+test('guest resource catalogue links to the selected resource route', () => {
+  assert.match(resourcesView, /function getBrowseHref\(type\)\s*\{\s*return type\.route;\s*\}/);
+  assert.match(resourcesView, /Explore resource/);
+  assert.match(resourcesView, /learning tools to explore/);
+});
+
+test('curriculum node endpoints require authentication and active curriculum scope', () => {
+  const nodeHandler = curriculumNavigation.match(/async function getNode\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  const pathHandler = curriculumNavigation.match(/async function getNodeByPath\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+
+  assert.ok(nodeHandler);
+  assert.ok(pathHandler);
+  assert.match(nodeHandler, /requireAuth\(ctx\)/);
+  assert.match(nodeHandler, /assertCurriculumGroupAccess\(unit\.group_id, ctx\)/);
+  assert.match(pathHandler, /requireAuth\(ctx\)/);
+  assert.match(pathHandler, /assertCurriculumGroupAccess\(group_id, ctx\)/);
+});
+
+test('public curriculum tree remains available as metadata for guest discovery', () => {
+  assert.match(curriculumNavigation, /case 'tree':\s*return getTree\(req, res\)/);
+  assert.match(curriculumNavigation, /async function getTree\(req, res\)/);
+});
