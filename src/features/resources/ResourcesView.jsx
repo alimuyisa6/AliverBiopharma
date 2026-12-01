@@ -71,7 +71,7 @@ export default function ResourcesView({ navigate, user }) {
     : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
 
   function getBrowseHref(type) {
-    return user ? type.route : '/login';
+    return type.route;
   }
 
   return (
@@ -176,9 +176,9 @@ export default function ResourcesView({ navigate, user }) {
                     <Link
                       to={getBrowseHref(type)}
                       className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                      aria-label={user ? `Explore ${type.label} in your learning pathway` : `Sign in to explore ${type.label}`}
+                      aria-label={user ? `Explore ${type.label} in your learning pathway` : `View access options for ${type.label}`}
                     >
-                      {user ? 'Open resource' : 'Sign in'}
+                      {user ? 'Open resource' : 'Explore resource'}
                       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" focusable="false">
                         <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
