@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { runResourceQueryTask } from './resourceQueryTask';
 
 export default function useResourceQuery(request, requestKey, { delay = 0, onError } = {}) {
   const requestRef = useRef(request);
@@ -16,30 +17,19 @@ export default function useResourceQuery(request, requestKey, { delay = 0, onErr
   }, []);
 
   useEffect(() => {
-    let active = true;
-    const controller = new AbortController();
     setLoading(true);
     setError(null);
 
-    const timer = window.setTimeout(async () => {
-      try {
-        const result = await requestRef.current(controller.signal);
-        if (active && !controller.signal.aborted) setData(result);
-      } catch (requestError) {
-        if (active && !controller.signal.aborted) {
-          setError(requestError?.message || 'The requested information could not be loaded.');
-          onErrorRef.current?.(requestError);
-        }
-      } finally {
-        if (active && !controller.signal.aborted) setLoading(false);
-      }
-    }, delay);
-
-    return () => {
-      active = false;
-      controller.abort();
-      window.clearTimeout(timer);
-    };
+    return runResourceQueryTask({
+      request: () => requestRef.current(),
+      delay,
+      onSuccess: setData,
+      onError: (requestError) => {
+        setError(requestError?.message || 'The requested information could not be loaded.');
+        onErrorRef.current?.(requestError);
+      },
+      onSettled: () => setLoading(false)
+    });
   }, [requestKey, refreshKey, delay]);
 
   return { data, loading, error, retry };
