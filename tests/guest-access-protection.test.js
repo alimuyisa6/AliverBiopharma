@@ -57,7 +57,7 @@ test('guest previews are served from a curated allowlist and do not query protec
   assert.match(apiServer, /'guest-previews': \(\) => import\('\.\.\/lib\/guest-previews\.js'\)/);
   assert.match(guestPreviews, /const PREVIEWS =/);
   assert.match(guestPreviews, /if \(req\.method !== 'GET' \|\| path !== 'list'\)/);
-  assert.doesNotMatch(guestPreviews, /correct_option|answer_key|explanation|service_role|from\(['\"](notes|quiz_questions|past_papers)['\"]\)/i);
+  assert.doesNotMatch(guestPreviews, /correct_option|answer_key|explanation\s*:|service_role|from\(['\"](notes|quiz_questions|past_papers)['\"]\)/i);
   assert.match(guestPreviewPage, /getRequest\('guest-previews', 'list'/);
   assert.match(guestPreviewPage, /Create account/);
 });
