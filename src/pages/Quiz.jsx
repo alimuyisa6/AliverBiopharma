@@ -33,6 +33,7 @@ import StorysetIllustration from '../components/StorysetIllustration';
 import PageSkeleton from '../components/Loading/PageSkeleton';
 import PageHeader from '../components/PageHeader/PageHeader';
 import { getCachedStale, setCache } from '../utils/cache';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 import QuizAnswerLoader from '../components/quiz/QuizAnswerLoader';
 import QuizQuestionRenderer from '../components/quiz/QuizQuestionRenderer';
 import { prepareQuizAnswerAudio, playQuizAnswerSound, formatQuizRetryTime, createIdempotencyKey } from '../utils/quizRuntime';
@@ -788,7 +789,7 @@ export default function Quiz() {
   const timerClass = timerPercent > 50 ? 'is-good' : timerPercent > 20 ? 'is-warn' : 'is-danger';
 
   return (
-    <main className="min-h-screen w-full bg-background">
+    <ResourcePageShell mainClassName="min-h-screen w-full bg-background" contentClassName="w-full p-0">
       <div className="w-full">
         <Breadcrumb className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8" items={[
           { label: 'Home', href: '/' },
@@ -1189,6 +1190,6 @@ export default function Quiz() {
         </Modal>
         {curriculumUnitId && <RelatedResources unitId={curriculumUnitId} currentType="quizzes" />}
       </div>
-    </main>
+    </ResourcePageShell>
   );
 }

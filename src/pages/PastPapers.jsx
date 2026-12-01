@@ -37,6 +37,8 @@ import LearningJourney from '../components/LearningJourney/LearningJourney';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import { getCachedStale, setCache } from '../utils/cache';
 import { UI } from '../design-system';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
+import useResourceQuery from '../features/resources/hooks/useResourceQuery';
 
 const TABS = [
   { key: 'all', label: 'All papers' },
@@ -58,14 +60,17 @@ export default function PastPapers() {
   const initialPapersKey = `papers_page_papers:${user?.id || 'guest'}:${curriculumUnitId || ''}:${effectiveLevel || ''}:${effectiveClass || ''}:all:1::year_desc:{"subject":"","year":"","exam_board":"","paper_type":""}`;
   const initialPapers = getCachedStale(initialPapersKey);
 
-  const [initializing, setInitializing] = useState(true);
   const [papers, setPapers] = useState(() => initialPapers?.papers || []);
-  const [filterOptions, setFilterOptions] = useState({
-    subjects: [],
-    years: [],
-    exam_boards: [],
-    paper_types: []
-  });
+  const { data: loadedFilterOptions } = useResourceQuery(
+    getPastPaperFilterOptions,
+    'past-paper-filter-options'
+  );
+  const filterOptions = {
+    subjects: loadedFilterOptions?.subjects || [],
+    years: loadedFilterOptions?.years || [],
+    exam_boards: loadedFilterOptions?.exam_boards || [],
+    paper_types: loadedFilterOptions?.paper_types || []
+  };
   const [filters, setFilters] = useState({
     subject: '',
     year: '',
@@ -108,32 +113,6 @@ export default function PastPapers() {
     );
     return component?.properties?.image_url || null;
   }
-
-  useEffect(() => {
-    let mounted = true;
-
-    getPastPaperFilterOptions()
-      .then((result) => {
-        if (mounted) {
-          setFilterOptions({
-            subjects: result?.subjects || [],
-            years: result?.years || [],
-            exam_boards: result?.exam_boards || [],
-            paper_types: result?.paper_types || []
-          });
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (mounted) {
-          setInitializing(false);
-        }
-      });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   useEffect(() => {
     setPage(1);
@@ -583,7 +562,7 @@ export default function PastPapers() {
   const classLabel = class_name || '';
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <ResourcePageShell mainClassName="min-h-screen bg-background text-foreground" contentClassName="w-full p-0">
       <div className="w-full bg-primary-50 px-4 py-10 sm:px-6 lg:py-14">
         <div className="mx-auto max-w-7xl">
           <div className="grid max-w-4xl gap-4">
@@ -1126,7 +1105,7 @@ export default function PastPapers() {
         </div>
       )}
       <RelatedResources unitId={curriculumUnitId} currentType="past_papers" />
-    </div>
+    </ResourcePageShell>
   );
 }
 

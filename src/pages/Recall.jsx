@@ -37,6 +37,7 @@ import RecallProgressTab from '../components/recall/RecallProgressTab';
 import RecallInsightsTab from '../components/recall/RecallInsightsTab';
 import RecallLeaderboardTab from '../components/recall/RecallLeaderboardTab';
 import RelatedResources from '../components/RelatedResources';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 
 function computeXpProgress(totalXp) {
   const xp = totalXp || 0;
@@ -743,8 +744,8 @@ export default function BioRecall() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-background text-foreground">
-      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <ResourcePageShell>
+      <div className="w-full">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Recall practice' }]} />
 
         <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
@@ -1426,7 +1427,7 @@ export default function BioRecall() {
         </Modal>
         {curriculumUnitId && <RelatedResources unitId={curriculumUnitId} currentType="recall" />}
       </div>
-    </main>
+    </ResourcePageShell>
   );
 }
 

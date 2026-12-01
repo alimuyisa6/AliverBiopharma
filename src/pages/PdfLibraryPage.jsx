@@ -22,6 +22,7 @@ import { getCachedStale, setCache } from '../utils/cache';
 import { useToast } from '../components/Toast/Toast';
 import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 
 export default function PdfLibraryPage() {
   const access = useContentAccess();
@@ -183,7 +184,7 @@ export default function PdfLibraryPage() {
   const totalAvailablePdfs = rootCurriculumNodes.reduce((total, node) => total + Number(node.resource_counts?.pdf_resources || 0), 0);
 
   return (
-    <main className="min-h-screen w-full bg-background text-foreground">
+    <ResourcePageShell mainClassName="min-h-screen w-full bg-background text-foreground" contentClassName="w-full">
       <Container className="py-8 sm:py-10">
       <div className="w-full min-w-0 text-foreground">
         <Breadcrumb className="mb-6" items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'PDF library', href: '/pdfs' }, ...(selectedCurriculumNode ? [{ label: selectedCurriculumNode.name }] : [])]} />
@@ -290,6 +291,6 @@ export default function PdfLibraryPage() {
         )}
       </div>
       </Container>
-    </main>
+    </ResourcePageShell>
   );
 }

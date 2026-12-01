@@ -7,6 +7,8 @@ import StorysetIllustration from '../components/StorysetIllustration';
 import PageHeader from '../components/PageHeader/PageHeader';
 import RelatedResources from '../components/RelatedResources';
 import { UI } from '../design-system';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
+import useResourceQuery from '../features/resources/hooks/useResourceQuery';
 import { useToast } from '../components/Toast/Toast';
 import {
   archiveTestBlueprint,
@@ -48,9 +50,16 @@ export default function QuestionBankPage() {
   const initialUnitId = searchParams.get('unit_id') || '';
   const toast = useToast();
   const [filters, setFilters] = useState({ search: '', difficulty: '', question_type: '', unit_id: initialUnitId, page: 0 });
-  const [questions, setQuestions] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { data: questionResult, loading, error, retry } = useResourceQuery(
+    () => searchQuestionBank({ ...filters, limit: PAGE_SIZE }),
+    JSON.stringify(filters),
+    {
+      delay: 220,
+      onError: (requestError) => toast(requestError?.message || 'Question bank could not be loaded.', 'error')
+    }
+  );
+  const questions = questionResult?.questions || [];
+  const total = Number(questionResult?.total) || 0;
   const [selected, setSelected] = useState([]);
   const [selectedUnit, setSelectedUnit] = useState(null);
   const [blueprints, setBlueprints] = useState([]);
@@ -68,24 +77,6 @@ export default function QuestionBankPage() {
       toast(error?.message || 'Saved tests could not be loaded.', 'error');
     }
   }, [toast]);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    const timer = window.setTimeout(() => {
-      searchQuestionBank({ ...filters, limit: PAGE_SIZE })
-        .then((result) => {
-          if (!active) return;
-          setQuestions(result?.questions || []);
-          setTotal(Number(result?.total) || 0);
-        })
-        .catch((error) => {
-          if (active) toast(error?.message || 'Question bank could not be loaded.', 'error');
-        })
-        .finally(() => { if (active) setLoading(false); });
-    }, 220);
-    return () => { active = false; window.clearTimeout(timer); };
-  }, [filters, toast]);
 
   useEffect(() => { loadBlueprints(); }, [loadBlueprints]);
 
@@ -167,7 +158,7 @@ export default function QuestionBankPage() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-background text-foreground">
+    <ResourcePageShell mainClassName="min-h-screen w-full bg-background text-foreground" contentClassName="w-full">
       <Container className="py-6 sm:py-10">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'Question bank', href: null }]} />
       <div className="mt-7 grid items-center gap-5 border-b border-border bg-background py-6 sm:grid-cols-[minmax(0,1fr)_160px]">
@@ -190,7 +181,14 @@ export default function QuestionBankPage() {
             <div><h2 id="qbank-results-title" className="text-xl font-extrabold text-primary-900 sm:text-2xl">Curriculum questions</h2><p className="mt-2 text-sm text-muted">{total} published questions available {filters.unit_id ? 'in this curriculum area' : 'in your active programme'}</p></div>
             <span className="rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-900">{selected.length}/40 selected</span>
           </header>
-          {loading ? <div className="flex min-h-40 items-center justify-center rounded-2xl border border-border bg-white text-sm font-semibold text-muted" role="status">Searching your curriculum…</div> : questions.length === 0 ? (
+          {loading ? <div className="flex min-h-40 items-center justify-center rounded-2xl border border-border bg-white text-sm font-semibold text-muted" role="status">Searching your curriculum…</div> : error ? (
+            <div className="grid justify-items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center text-red-900" role="alert">
+              <Icon name="triangle-exclamation" className="text-2xl" />
+              <h3 className="text-lg font-bold">We couldn’t load the question bank</h3>
+              <p className="max-w-lg text-sm leading-6">{error}</p>
+              <button type="button" className={UI.primaryButton} onClick={retry}>Try again</button>
+            </div>
+          ) : questions.length === 0 ? (
             <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center"><Icon name="search" className="text-2xl text-primary-700" /><h3 className="text-lg font-bold text-primary-900">No matching questions</h3><p className="text-sm leading-6 text-muted">Try a different search phrase or remove one of the filters.</p></div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
@@ -232,6 +230,6 @@ export default function QuestionBankPage() {
       </div>
       <RelatedResources unitId={filters.unit_id} currentType="question_bank" />
       </Container>
-    </main>
+    </ResourcePageShell>
   );
 }
