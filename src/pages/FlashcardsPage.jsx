@@ -31,6 +31,7 @@ import { useLayout } from '../contexts/LayoutContext';
 import { useToast } from '../components/Toast/Toast';
 import { getCachedStale, setCache } from '../utils/cache';
 import { UI } from '../design-system';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 
 const flashcardPageCache = new Map();
 const flashcardPageRequests = new Map();
@@ -240,14 +241,12 @@ export default function FlashcardsPage() {
 
   if (stage === STAGE.SUBJECT) {
     return (
-      <main className="min-h-screen bg-background text-foreground">
-        <div className={`${UI.container} py-6 lg:px-8`}>
-          <Breadcrumb items={[
-            { label: 'Home', href: '/' },
-            { label: 'Flashcards' },
-            ...(curriculumUnitId ? [{ label: 'Selected learning area' }] : [])
-          ]} />
-        </div>
+      <ResourcePageShell contentClassName={`${UI.container} py-6 lg:px-8`}>
+        <Breadcrumb items={[
+          { label: 'Home', href: '/' },
+          { label: 'Flashcards' },
+          ...(curriculumUnitId ? [{ label: 'Selected learning area' }] : [])
+        ]} />
 
         <section className={UI.flashcardHeroSection}>
           <div className={UI.container}>
@@ -312,7 +311,7 @@ export default function FlashcardsPage() {
             <RelatedResources unitId={curriculumUnitId} currentType="flashcards" />
           </div>
         </section>
-      </main>
+      </ResourcePageShell>
     );
   }
 
@@ -337,7 +336,7 @@ export default function FlashcardsPage() {
 
   if (stage === STAGE.COMPLETE) {
     return (
-      <main className="min-h-screen bg-background text-foreground">
+      <ResourcePageShell>
         <FlashcardProgress
           result={sessionResult}
           onRestart={handleRestart}
@@ -351,7 +350,7 @@ export default function FlashcardsPage() {
           />
         )}
         <RelatedResources unitId={curriculumUnitId} currentType="flashcards" />
-      </main>
+      </ResourcePageShell>
     );
   }
   return null;

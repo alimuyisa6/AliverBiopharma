@@ -9,6 +9,7 @@ import { getNotesList as getNotesStructure } from '../api/client';
 import { getCurriculumNode } from '../api/curriculumNavigation';
 import Icon from '../components/Icon/Icon';
 import { UI } from '../design-system';
+import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 import Skeleton from '../components/Skeleton/Skeleton';
 import EmptyState from '../components/EmptyState/EmptyState';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
@@ -171,8 +172,7 @@ export default function NotesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className={`${UI.container} py-8 sm:py-12 lg:px-8`}>
+    <ResourcePageShell contentClassName={`${UI.container} py-8 sm:py-12 lg:px-8`}>
         <header className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <h1 className={UI.pageTitleHeading}>Study notes</h1>
@@ -317,7 +317,6 @@ export default function NotesPage() {
           <LearningJourney unitId={unitId} excludeStages={['notes']} returnTo={'/notes?unit_id=' + encodeURIComponent(unitId)} />
         )}
         <RelatedResources unitId={unitId} currentType="note" />
-      </div>
-    </main>
+    </ResourcePageShell>
   );
 }

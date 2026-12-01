@@ -8,52 +8,14 @@ import DynamicActions from '../../components/DynamicActions';
 import StorysetIllustration from '../../components/StorysetIllustration';
 import { getCurriculumTree } from '../../api/curriculumNavigation';
 
-const CONTENT_TYPES = [
-  { key: 'notes', label: 'Notes', description: 'Learn with clear explanations, diagrams, and concise summaries.', icon: 'book-open', route: '/notes', category: 'learn' },
-  { key: 'flashcards', label: 'Flashcards', description: 'Recall key facts with quick question-and-answer cards.', icon: 'layer-group', route: '/flashcards', category: 'practise' },
-  { key: 'pdfs', label: 'PDF Library', description: 'Find study guides, reference sheets, and course documents.', icon: 'file-pdf', route: '/pdfs', category: 'learn' },
-  { key: 'question_bank', label: 'Question Bank', description: 'Search questions by lesson, concept and difficulty, then build a custom test.', icon: 'search', route: '/question-bank', category: 'practise' },
-  { key: 'quizzes', label: 'Question practice', description: 'Check your understanding with questions matched to your selected programme.', icon: 'clipboard-check', route: '/quiz', category: 'practise' },
-  { key: 'past_papers', label: 'Past Papers', description: 'Build exam confidence with questions from previous exam papers.', icon: 'file-lines', route: '/past-papers', category: 'apply' },
-  { key: 'recall', label: 'Recall', description: 'Revisit key ideas at spaced intervals to strengthen long-term recall.', icon: 'brain', route: '/recall', category: 'review' }
-];
-
-const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'learn', label: 'Learn' },
-  { key: 'practise', label: 'Practise' },
-  { key: 'apply', label: 'Apply' },
-  { key: 'review', label: 'Review' }
-];
-
-const CATEGORY_LABELS = { learn: 'Learn', practise: 'Practise', apply: 'Apply', review: 'Review' };
-
-const RESOURCE_COUNT_KEYS = {
-  notes: 'notes',
-  flashcards: 'flashcards',
-  pdfs: 'pdf_resources',
-  question_bank: 'quiz_questions',
-  quizzes: 'quiz_questions',
-  past_papers: 'past_papers',
-  recall: 'recall_questions_bank'
-};
-
-const RESOURCE_COUNT_LABELS = {
-  notes: ['note', 'notes'],
-  flashcards: ['deck', 'decks'],
-  pdfs: ['PDF', 'PDFs'],
-  question_bank: ['question', 'questions'],
-  quizzes: ['question', 'questions'],
-  past_papers: ['paper', 'papers'],
-  recall: ['recall question', 'recall questions']
-};
-
-const categoryStyles = {
-  learn: 'bg-primary-50 text-primary-800',
-  practise: 'bg-secondary-50 text-secondary-800',
-  apply: 'bg-emerald-50 text-emerald-800',
-  review: 'bg-primary-50 text-primary-800'
-};
+import {
+  RESOURCE_CATEGORIES,
+  RESOURCE_CATEGORY_PRESENTATION,
+  filterResourceRegistry,
+  getAvailableResourceTypes,
+  getResourceCount,
+  getResourceCountLabel
+} from './resourceRegistry';
 
 export default function ResourcesView({ navigate, user }) {
   const { level, groups } = useLayout();
@@ -96,17 +58,13 @@ export default function ResourcesView({ navigate, user }) {
     return () => { mounted = false; };
   }, [activeGroupId]);
 
-  const filteredTypes = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return CONTENT_TYPES.filter((type) => {
-      const matchesFilter = filter === 'all' || type.category === filter;
-      const matchesQuery = !normalizedQuery || type.label.toLowerCase().includes(normalizedQuery) || type.description.toLowerCase().includes(normalizedQuery);
-      return matchesFilter && matchesQuery;
-    });
-  }, [filter, query]);
+  const filteredTypes = useMemo(
+    () => filterResourceRegistry({ category: filter, query }),
+    [filter, query]
+  );
 
   const levelName = level?.display_name || level?.name || level?.title || 'Your level';
-  const availableTypeCount = CONTENT_TYPES.filter((type) => Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) > 0).length;
+  const availableTypeCount = getAvailableResourceTypes(resourceCounts).length;
   const isPharmacy = /pharmacy/i.test(String(levelName));
   const subtitle = isPharmacy
     ? 'Learn pharmaceutical science, practise key concepts, apply your knowledge and review what needs strengthening.'
@@ -154,7 +112,7 @@ export default function ResourcesView({ navigate, user }) {
         <section className="mt-10 w-full bg-secondary-50 px-4 py-6 sm:px-6" aria-label="Resource filters">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter resources">
-              {FILTERS.map((item) => {
+              {RESOURCE_CATEGORIES.map((item) => {
                 const active = filter === item.key;
                 return (
                   <button
@@ -199,19 +157,19 @@ export default function ResourcesView({ navigate, user }) {
               {filteredTypes.map((type) => (
                 <article key={type.key} className="flex min-h-[290px] flex-col rounded-2xl bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <div className="flex items-center justify-between gap-3">
-                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${categoryStyles[type.category]}`}>
-                      {CATEGORY_LABELS[type.category]}
+                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${RESOURCE_CATEGORY_PRESENTATION[type.category].badge}`}>
+                      {RESOURCE_CATEGORIES.find((category) => category.key === type.category)?.label}
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Study tool</span>
                   </div>
 
                   <div className="mt-6 flex flex-1 flex-col">
-                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${type.category === 'learn' ? 'bg-primary-50 text-primary-700' : type.category === 'practise' ? 'bg-secondary-50 text-secondary-700' : type.category === 'apply' ? 'bg-emerald-50 text-emerald-700' : 'bg-primary-50 text-primary-700'}`}>
+                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${RESOURCE_CATEGORY_PRESENTATION[type.category].icon}`}>
                       <Icon name={type.icon} className="h-8 w-8" />
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{countsLoading ? 'Checking availability…' : Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) > 0 ? `${Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0)} ${RESOURCE_COUNT_LABELS[type.key][Number(resourceCounts[RESOURCE_COUNT_KEYS[type.key]] || 0) === 1 ? 0 : 1]} available` : 'No published items yet'}</p>
+                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
                   </div>
 
                   <div className="mt-6 pt-2">

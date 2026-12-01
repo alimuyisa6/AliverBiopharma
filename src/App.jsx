@@ -1,4 +1,4 @@
- import { Routes, Route, useLocation } from 'react-router-dom';
+ import { Routes, Route, useLocation, useParams } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
@@ -9,6 +9,7 @@ import Layout from './components/Layout/Layout';
 import PageSkeleton from './components/Loading/PageSkeleton';
 import Seo from './components/Seo/Seo';
 import { trackPageView } from './api/client';
+import { RESOURCE_REGISTRY } from './features/resources/resourceRegistry';
 
 function lazyLoad(factory) {
   return lazy(() => {
@@ -63,6 +64,41 @@ const AdvertisePayment = lazyLoad(() => import('./pages/AdvertisePayment'));
 const CurriculumNodePage = lazyLoad(() => import('./pages/CurriculumNodePage'));
 const Donate = lazyLoad(() => import('./pages/Donate'));
 const SecureNavigationResolver = lazyLoad(() => import('./pages/SecureNavigationResolver'));
+
+const RESOURCE_PAGE_COMPONENTS = {
+  notes: NotesPage,
+  flashcards: FlashcardsPage,
+  pdfs: PdfLibraryPage,
+  questionBank: QuestionBankPage,
+  quiz: Quiz,
+  pastPapers: PastPapers,
+  recall: Recall
+};
+
+const DYNAMIC_RESOURCE_ROUTES = Object.fromEntries(
+  RESOURCE_REGISTRY.map((resource) => [
+    resource.key,
+    {
+      component: RESOURCE_PAGE_COMPONENTS[resource.componentKey],
+      feature: resource.feature
+    }
+  ])
+);
+
+function ResourcePageRoute({ resourceType: routeResourceType }) {
+  const { resourceType: parameterResourceType } = useParams();
+  const resourceType = routeResourceType || parameterResourceType;
+  const resource = DYNAMIC_RESOURCE_ROUTES[resourceType];
+
+  if (!resource?.component) return <NotFoundPage />;
+
+  const ResourcePage = resource.component;
+  const page = <ResourcePage />;
+
+  return resource.feature
+    ? <FeatureRoute feature={resource.feature}>{page}</FeatureRoute>
+    : page;
+}
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import MaintenanceGate, { MaintenanceBoundary } from './components/Maintenance/MaintenanceGate';
 
@@ -138,11 +174,12 @@ function AppRoutes() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/resources" element={<Resources />} />
+            <Route path="/resources/:resourceType" element={<ProtectedRoute><ResourcePageRoute /></ProtectedRoute>} />
             <Route path="/curriculum/:groupId/*" element={<ProtectedRoute><CurriculumNodePage /></ProtectedRoute>} />
-            <Route path="/question-bank" element={<ProtectedRoute><FeatureRoute feature="quizzes"><QuestionBankPage /></FeatureRoute></ProtectedRoute>} />
+            <Route path="/question-bank" element={<ProtectedRoute><ResourcePageRoute resourceType="question_bank" /></ProtectedRoute>} />
             <Route path="/clinical-simulations" element={<ProtectedRoute><ClinicalSimulationsPage /></ProtectedRoute>} />
             <Route path="/clinical-simulations/:caseId" element={<ProtectedRoute><ClinicalSimulationsPage /></ProtectedRoute>} />
-            <Route path="/quiz" element={<ProtectedRoute><FeatureRoute feature="quizzes"><Quiz /></FeatureRoute></ProtectedRoute>} />
+            <Route path="/quiz" element={<ProtectedRoute><ResourcePageRoute resourceType="quizzes" /></ProtectedRoute>} />
             <Route path="/quiz/blocks" element={<ProtectedRoute><FeatureRoute feature="quizzes"><Quiz /></FeatureRoute></ProtectedRoute>} />
             <Route path="/quiz/review" element={<ProtectedRoute><QuizReview /></ProtectedRoute>} />
             <Route path="/quiz/attempt/:attemptId" element={<ProtectedRoute><QuizAttemptResult /></ProtectedRoute>} />
@@ -150,15 +187,15 @@ function AppRoutes() {
             <Route path="/challenges/recall" element={<ProtectedRoute><FeatureRoute feature="recall"><ChallengeRunner forcedType="recall" /></FeatureRoute></ProtectedRoute>} />
             <Route path="/challenges/flashcards" element={<ProtectedRoute><FeatureRoute feature="flashcards"><ChallengeRunner forcedType="flashcards" /></FeatureRoute></ProtectedRoute>} />
             <Route path="/challenges/quiz" element={<ProtectedRoute><FeatureRoute feature="quizzes"><QuizChallengePage /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/recall" element={<ProtectedRoute><FeatureRoute feature="recall"><Recall /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/flashcards" element={<ProtectedRoute><FeatureRoute feature="flashcards"><FlashcardsPage /></FeatureRoute></ProtectedRoute>} />
+            <Route path="/recall" element={<ProtectedRoute><ResourcePageRoute resourceType="recall" /></ProtectedRoute>} />
+            <Route path="/flashcards" element={<ProtectedRoute><ResourcePageRoute resourceType="flashcards" /></ProtectedRoute>} />
             <Route path="/classroom" element={<ProtectedRoute><FeatureRoute feature="classrooms"><Classroom /></FeatureRoute></ProtectedRoute>} />
             <Route path="/classroom/:roomId" element={<ProtectedRoute><FeatureRoute feature="classrooms"><ClassroomRoom /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/past-papers" element={<ProtectedRoute><FeatureRoute feature="past_papers"><PastPapers /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/notes" element={<ProtectedRoute><NotesPage /></ProtectedRoute>} />
+            <Route path="/past-papers" element={<ProtectedRoute><ResourcePageRoute resourceType="past_papers" /></ProtectedRoute>} />
+            <Route path="/notes" element={<ProtectedRoute><ResourcePageRoute resourceType="notes" /></ProtectedRoute>} />
             <Route path="/notes/read" element={<ProtectedRoute><NoteDetail key={location.search} /></ProtectedRoute>} />
             <Route path="/learning/explanation" element={<ProtectedRoute><NoteLearningExplanation key={location.search} /></ProtectedRoute>} />
-            <Route path="/pdfs" element={<ProtectedRoute><PdfLibraryPage /></ProtectedRoute>} />
+            <Route path="/pdfs" element={<ProtectedRoute><ResourcePageRoute resourceType="pdfs" /></ProtectedRoute>} />
             <Route path="/glossary/:slug" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
             <Route path="/glossary" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
             <Route path="/about" element={<AboutPage />} />
