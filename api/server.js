@@ -17,6 +17,7 @@ const MODULE_MAP = {
   'content-guide-images': () => import('../lib/content-guide.js'),
   curriculum: () => import('../lib/curriculum.js'),
   'curriculum-navigation': () => import('../lib/curriculum-navigation.js'),
+  'guest-previews': () => import('../lib/guest-previews.js'),
   flashcards: () => import('../lib/flashcards.js'),
   glossary: () => import('../lib/glossary.js'),
   institutions: () => import('../lib/institutions.js'),

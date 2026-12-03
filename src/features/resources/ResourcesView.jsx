@@ -63,15 +63,25 @@ export default function ResourcesView({ navigate, user }) {
     [filter, query]
   );
 
-  const levelName = level?.display_name || level?.name || level?.title || 'Your level';
-  const availableTypeCount = getAvailableResourceTypes(resourceCounts).length;
+  const levelName = user
+    ? level?.display_name || level?.name || level?.title || 'Your level'
+    : 'Explore before joining';
+  const availableTypeCount = user
+    ? getAvailableResourceTypes(resourceCounts).length
+    : filteredTypes.length;
   const isPharmacy = /pharmacy/i.test(String(levelName));
-  const subtitle = isPharmacy
-    ? 'Learn pharmaceutical science, practise key concepts, apply your knowledge and review what needs strengthening.'
-    : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
+  const subtitle = !user
+    ? 'Explore the study tools available on AliverBiopharm. Create an account to open your learning pathway and continue with your selected level.'
+    : isPharmacy
+      ? 'Learn pharmaceutical science, practise key concepts, apply your knowledge and review what needs strengthening.'
+      : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
 
   function getBrowseHref(type) {
-    return user ? type.route : '/login';
+    if (user) return type.route;
+    const previewType = type.key === 'quizzes' ? 'question_bank' : type.key;
+    return ['notes', 'question_bank', 'past_papers'].includes(previewType)
+      ? `/resources/preview/${previewType}`
+      : type.route;
   }
 
   return (
@@ -89,7 +99,7 @@ export default function ResourcesView({ navigate, user }) {
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
           </div>
           <div className="inline-flex w-fit items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
-            <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> resource types available
+            <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
           </div>
           <StorysetIllustration name="library" alt="Library of learning resources" className="hidden w-full max-w-[180px] sm:block" />
         </header>
@@ -169,16 +179,16 @@ export default function ResourcesView({ navigate, user }) {
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
+                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{!user ? 'Explore this learning tool' : countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
                   </div>
 
                   <div className="mt-6 pt-2">
                     <Link
                       to={getBrowseHref(type)}
                       className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                      aria-label={user ? `Explore ${type.label} in your learning pathway` : `Sign in to explore ${type.label}`}
+                      aria-label={user ? `Explore ${type.label} in your learning pathway` : `View access options for ${type.label}`}
                     >
-                      {user ? 'Open resource' : 'Sign in'}
+                      {user ? 'Open resource' : 'Explore resource'}
                       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" focusable="false">
                         <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>

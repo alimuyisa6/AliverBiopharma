@@ -58,6 +58,7 @@ const BlogPage = lazyLoad(() => import('./pages/BlogPage'));
 const ContactPage = lazyLoad(() => import('./pages/ContactPage'));
 const CommunityPage = lazyLoad(() => import('./pages/CommunityPage'));
 const Resources = lazyLoad(() => import('./pages/Resources'));
+const GuestResourcePreview = lazyLoad(() => import('./pages/GuestResourcePreview'));
 const Advertise = lazyLoad(() => import('./pages/Advertise'));
 const AdvertiseCreate = lazyLoad(() => import('./pages/AdvertiseCreate'));
 const AdvertisePayment = lazyLoad(() => import('./pages/AdvertisePayment'));
@@ -174,6 +175,7 @@ function AppRoutes() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/resources" element={<Resources />} />
+            <Route path="/resources/preview/:resourceType" element={<GuestResourcePreview />} />
             <Route path="/resources/:resourceType" element={<ProtectedRoute><ResourcePageRoute /></ProtectedRoute>} />
             <Route path="/curriculum/:groupId/*" element={<ProtectedRoute><CurriculumNodePage /></ProtectedRoute>} />
             <Route path="/question-bank" element={<ProtectedRoute><ResourcePageRoute resourceType="question_bank" /></ProtectedRoute>} />

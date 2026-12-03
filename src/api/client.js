@@ -3750,3 +3750,7 @@ export async function createSecureNavigationToken(resource) {
 export async function getPdfPreviewUrl(pdfId) {
   return getRequest('pdf-resources', 'preview_url', { id: pdfId });
 }
+
+export async function getGuestResourcePreview(type) {
+  return getRequest('guest-previews', 'list', { type });
+}
