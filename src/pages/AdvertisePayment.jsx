@@ -158,13 +158,13 @@ try {
       result?.payment_status ||
       result?.placement?.payment_status ||
       'pending_payment',
+    payment_id: result?.payment_id || 'submitted',
   }));
 } catch (requestError) {
   setError(
     requestError?.message ||
       'We couldn’t submit the payment reference. Check the details and try again.'
   );
-  throw requestError;
 } finally {
   setVerifying(false);
 }
@@ -386,8 +386,8 @@ Advertising
                 </label>
 
                 <SlideToConfirmButton
-                  label="Slide to verify payment"
-                  confirmLabel="Payment verification submitted"
+                  label="Slide to submit payment reference"
+                  confirmLabel="Payment reference submitted"
                   disabled={!paymentReference.trim()}
                   loading={verifying}
                   onConfirm={() => handleSubmitPayment()}
