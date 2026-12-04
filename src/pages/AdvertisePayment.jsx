@@ -8,7 +8,7 @@ import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
 import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button';
 import {
-verifyAdPayment,
+submitAdPayment,
 getAdCampaigns,
 } from '../api/client';
 
@@ -51,7 +51,8 @@ const campaignPlacementId =
 searchParams.get('campaign_placement_id') || '';
 
 const [campaign, setCampaign] = useState(null);
-const [paymentId, setPaymentId] = useState('');
+const [paymentReference, setPaymentReference] = useState('');
+const [paymentMethod, setPaymentMethod] = useState('mtn_momo');
 const [loading, setLoading] = useState(true);
 const [verifying, setVerifying] = useState(false);
 const [error, setError] = useState('');
@@ -123,11 +124,11 @@ return () => {
 
 }, [campaignPlacementId]);
 
-async function handleVerify(event) {
+async function handleSubmitPayment(event) {
 event?.preventDefault?.();
 
-if (!paymentId.trim()) {
-  setError('Enter your payment reference to continue.');
+if (!paymentReference.trim()) {
+  setError('Enter your transaction reference to continue.');
   return;
 }
 
@@ -136,14 +137,15 @@ setError('');
 setMessage('');
 
 try {
-  const result = await verifyAdPayment(
+  const result = await submitAdPayment(
     campaignPlacementId,
-    paymentId.trim()
+    paymentReference.trim(),
+    paymentMethod
   );
 
   setMessage(
     result?.message ||
-      'Your payment reference has been submitted for verification.'
+      'Your payment reference has been submitted. An administrator will verify the transaction.'
   );
 
   setCampaign((current) => ({
@@ -151,7 +153,7 @@ try {
     payment_status:
       result?.payment_status ||
       result?.placement?.payment_status ||
-      'paid',
+      'pending_payment',
   }));
 } catch (requestError) {
   setError(
@@ -330,7 +332,7 @@ Advertising
             paymentState !== 'rejected' && (
               <form
                 className="mt-6 grid gap-5 rounded-2xl border border-border bg-slate-50 p-5"
-                onSubmit={handleVerify}
+                onSubmit={handleSubmitPayment}
               >
                 <div className="space-y-3">
                   <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
@@ -353,23 +355,34 @@ Advertising
                   Payment reference
                   <input
                     type="text"
-                    value={paymentId}
+                    value={paymentReference}
                     onChange={(event) => {
-                      setPaymentId(event.target.value);
+                      setPaymentReference(event.target.value);
                       setError('');
                     }}
-                    placeholder="Enter payment ID"
-                    inputMode="numeric"
+                    placeholder="Enter transaction reference"
+                    maxLength={180}
                     required
                    className={`${UI.inputBase} border-border`} />
+                </label>
+
+                <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+                  Payment method
+                  <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className={`${UI.inputBase} border-border`}>
+                    <option value="mtn_momo">MTN Mobile Money</option>
+                    <option value="airtel_money">Airtel Money</option>
+                    <option value="bank_transfer">Bank transfer</option>
+                    <option value="cash">Cash</option>
+                    <option value="other">Other</option>
+                  </select>
                 </label>
 
                 <SlideToConfirmButton
                   label="Slide to verify payment"
                   confirmLabel="Payment verification submitted"
-                  disabled={!paymentId.trim()}
+                  disabled={!paymentReference.trim()}
                   loading={verifying}
-                  onConfirm={() => handleVerify()}
+                  onConfirm={() => handleSubmitPayment()}
                 />
               </form>
             )}
