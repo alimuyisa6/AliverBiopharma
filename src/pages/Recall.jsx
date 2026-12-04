@@ -1,3 +1,4 @@
+import AdSlot from '../components/Advertising/AdSlot';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -747,6 +748,8 @@ export default function BioRecall() {
     <ResourcePageShell>
       <div className="w-full">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Recall practice' }]} />
+
+        <AdSlot placement="recall" pageContext="recall" className="mb-6" />
 
         <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
           
