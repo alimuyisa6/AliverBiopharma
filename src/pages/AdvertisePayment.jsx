@@ -31,6 +31,10 @@ if (placement.payment_status === 'paid') {
 return 'paid';
 }
 
+if (placement.payment_id) {
+return 'submitted';
+}
+
 if (placement.review_status === 'approved') {
 return 'approved';
 }
