@@ -1,3 +1,4 @@
+import AdSlot from '../components/Advertising/AdSlot';
 /* pages/PdfLibraryPage.jsx */
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
@@ -193,6 +194,7 @@ export default function PdfLibraryPage() {
           subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
           className="mt-8 bg-background px-0 py-7"
         />
+        <AdSlot placement="pdf_library" pageContext="pdf_library" className="my-5" />
         {(levelName || classLabel) && <p className="mt-4 text-sm font-semibold text-muted">{levelName}{levelName && classLabel ? ' · ' : ''}{classLabel}</p>}
 
         {!curriculumUnitId ? (

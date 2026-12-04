@@ -1,3 +1,4 @@
+import AdSlot from '../components/Advertising/AdSlot';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
@@ -165,6 +166,7 @@ export default function QuestionBankPage() {
         <PageHeader label="Assessment practice" title="Question bank" subtitle="Find published questions from your active curriculum, review their learning objectives and assemble focused tests for exam practice." />
         <StorysetIllustration name="knowledge" alt="Knowledge and question-based learning" className="mx-auto hidden w-36 shrink-0 object-contain sm:block" />
       </div>
+      <AdSlot placement="question_bank" pageContext="question_bank" className="my-5" />
 
       <section className="mb-8 mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-border bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3" aria-label="Question bank filters">
         <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
