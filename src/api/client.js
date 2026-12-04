@@ -3533,6 +3533,23 @@ export async function submitAdPlacement(data) {
   );
 }
 
+export async function submitAdPayment(
+  campaignPlacementId,
+  transactionReference,
+  paymentMethod
+) {
+  return apiCall(
+    'ads',
+    'submit_payment',
+    {
+      campaign_placement_id: campaignPlacementId,
+      transaction_reference: transactionReference,
+      payment_method: paymentMethod,
+    },
+    'POST'
+  );
+}
+
 export async function verifyAdPayment(
   campaignPlacementId,
   paymentId
