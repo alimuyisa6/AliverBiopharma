@@ -1,3 +1,4 @@
+import AdSlot from '../components/Advertising/AdSlot';
 /* pages/PastPapers.jsx */
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
@@ -587,6 +588,8 @@ export default function PastPapers() {
               { label: 'Home', href: '/' },
               { label: curriculumUnitId ? 'Curriculum Past Papers' : 'Past Papers' },
             ]} />
+
+            <AdSlot placement="past_papers" pageContext="past_papers" className="my-5" />
 
             <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-border pt-5 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1">
