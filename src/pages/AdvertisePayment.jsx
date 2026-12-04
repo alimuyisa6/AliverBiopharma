@@ -9,7 +9,7 @@ import { UI } from '../design-system';
 import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button';
 import {
 submitAdPayment,
-getAdCampaigns,
+getMyAdCampaigns,
 } from '../api/client';
 
 function formatMoney(amount, currency = '') {
@@ -74,7 +74,7 @@ async function loadCampaign() {
   setError('');
 
   try {
-    const result = await getAdCampaigns({
+    const result = await getMyAdCampaigns({
       campaign_placement_id: campaignPlacementId,
     });
 
@@ -158,7 +158,7 @@ try {
 } catch (requestError) {
   setError(
     requestError?.message ||
-      'We couldn’t verify the payment. Check the reference and try again.'
+      'We couldn’t submit the payment reference. Check the details and try again.'
   );
   throw requestError;
 } finally {
@@ -271,7 +271,9 @@ Advertising
                   ? 'Payment verified'
                   : paymentState === 'rejected'
                     ? 'Campaign requires attention'
-                    : 'Payment awaiting verification'}
+                    : paymentState === 'submitted'
+                      ? 'Payment reference received'
+                      : 'Payment awaiting submission'}
               </h2>
 
               <p>
@@ -279,7 +281,9 @@ Advertising
                   ? 'Your payment is verified. The campaign now moves into the standard review process.'
                   : paymentState === 'rejected'
                     ? "This campaign wasn't approved. Contact the advertising team or review its status."
-                    : 'Enter your payment reference below to continue.'}
+                    : paymentState === 'submitted'
+                      ? 'Your transaction reference is recorded and awaiting administrator verification.'
+                      : 'Submit the transaction reference shown on your payment confirmation.'}
               </p>
             </div>
           </div>
@@ -329,7 +333,8 @@ Advertising
           </div>
 
           {paymentState !== 'paid' &&
-            paymentState !== 'rejected' && (
+            paymentState !== 'rejected' &&
+            paymentState !== 'submitted' && (
               <form
                 className="mt-6 grid gap-5 rounded-2xl border border-border bg-slate-50 p-5"
                 onSubmit={handleSubmitPayment}
@@ -346,8 +351,7 @@ Advertising
                   </h2>
 
                   <p>
-                    Enter the ID or reference from your payment
-                    confirmation.
+                    Enter the transaction reference from your payment confirmation. An administrator will verify it before your campaign is marked as paid.
                   </p>
                 </div>
 
