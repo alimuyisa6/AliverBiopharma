@@ -8,8 +8,8 @@ import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
 import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button';
 import {
-verifyAdPayment,
-getAdCampaigns,
+submitAdPayment,
+getMyAdCampaigns,
 } from '../api/client';
 
 function formatMoney(amount, currency = '') {
@@ -29,6 +29,10 @@ return 'unknown';
 
 if (placement.payment_status === 'paid') {
 return 'paid';
+}
+
+if (placement.payment_id) {
+return 'submitted';
 }
 
 if (placement.review_status === 'approved') {
@@ -51,7 +55,8 @@ const campaignPlacementId =
 searchParams.get('campaign_placement_id') || '';
 
 const [campaign, setCampaign] = useState(null);
-const [paymentId, setPaymentId] = useState('');
+const [paymentReference, setPaymentReference] = useState('');
+const [paymentMethod, setPaymentMethod] = useState('mtn_momo');
 const [loading, setLoading] = useState(true);
 const [verifying, setVerifying] = useState(false);
 const [error, setError] = useState('');
@@ -73,7 +78,7 @@ async function loadCampaign() {
   setError('');
 
   try {
-    const result = await getAdCampaigns({
+    const result = await getMyAdCampaigns({
       campaign_placement_id: campaignPlacementId,
     });
 
@@ -123,11 +128,11 @@ return () => {
 
 }, [campaignPlacementId]);
 
-async function handleVerify(event) {
+async function handleSubmitPayment(event) {
 event?.preventDefault?.();
 
-if (!paymentId.trim()) {
-  setError('Enter your payment reference to continue.');
+if (!paymentReference.trim()) {
+  setError('Enter your transaction reference to continue.');
   return;
 }
 
@@ -136,14 +141,15 @@ setError('');
 setMessage('');
 
 try {
-  const result = await verifyAdPayment(
+  const result = await submitAdPayment(
     campaignPlacementId,
-    paymentId.trim()
+    paymentReference.trim(),
+    paymentMethod
   );
 
   setMessage(
     result?.message ||
-      'Your payment reference has been submitted for verification.'
+      'Your payment reference has been submitted. An administrator will verify the transaction.'
   );
 
   setCampaign((current) => ({
@@ -151,12 +157,12 @@ try {
     payment_status:
       result?.payment_status ||
       result?.placement?.payment_status ||
-      'paid',
+      'pending_payment',
   }));
 } catch (requestError) {
   setError(
     requestError?.message ||
-      'We couldn’t verify the payment. Check the reference and try again.'
+      'We couldn’t submit the payment reference. Check the details and try again.'
   );
   throw requestError;
 } finally {
@@ -269,7 +275,9 @@ Advertising
                   ? 'Payment verified'
                   : paymentState === 'rejected'
                     ? 'Campaign requires attention'
-                    : 'Payment awaiting verification'}
+                    : paymentState === 'submitted'
+                      ? 'Payment reference received'
+                      : 'Payment awaiting submission'}
               </h2>
 
               <p>
@@ -277,7 +285,9 @@ Advertising
                   ? 'Your payment is verified. The campaign now moves into the standard review process.'
                   : paymentState === 'rejected'
                     ? "This campaign wasn't approved. Contact the advertising team or review its status."
-                    : 'Enter your payment reference below to continue.'}
+                    : paymentState === 'submitted'
+                      ? 'Your transaction reference is recorded and awaiting administrator verification.'
+                      : 'Submit the transaction reference shown on your payment confirmation.'}
               </p>
             </div>
           </div>
@@ -327,10 +337,11 @@ Advertising
           </div>
 
           {paymentState !== 'paid' &&
-            paymentState !== 'rejected' && (
+            paymentState !== 'rejected' &&
+            paymentState !== 'submitted' && (
               <form
                 className="mt-6 grid gap-5 rounded-2xl border border-border bg-slate-50 p-5"
-                onSubmit={handleVerify}
+                onSubmit={handleSubmitPayment}
               >
                 <div className="space-y-3">
                   <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
@@ -344,8 +355,7 @@ Advertising
                   </h2>
 
                   <p>
-                    Enter the ID or reference from your payment
-                    confirmation.
+                    Enter the transaction reference from your payment confirmation. An administrator will verify it before your campaign is marked as paid.
                   </p>
                 </div>
 
@@ -353,23 +363,34 @@ Advertising
                   Payment reference
                   <input
                     type="text"
-                    value={paymentId}
+                    value={paymentReference}
                     onChange={(event) => {
-                      setPaymentId(event.target.value);
+                      setPaymentReference(event.target.value);
                       setError('');
                     }}
-                    placeholder="Enter payment ID"
-                    inputMode="numeric"
+                    placeholder="Enter transaction reference"
+                    maxLength={180}
                     required
                    className={`${UI.inputBase} border-border`} />
+                </label>
+
+                <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+                  Payment method
+                  <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className={`${UI.inputBase} border-border`}>
+                    <option value="mtn_momo">MTN Mobile Money</option>
+                    <option value="airtel_money">Airtel Money</option>
+                    <option value="bank_transfer">Bank transfer</option>
+                    <option value="cash">Cash</option>
+                    <option value="other">Other</option>
+                  </select>
                 </label>
 
                 <SlideToConfirmButton
                   label="Slide to verify payment"
                   confirmLabel="Payment verification submitted"
-                  disabled={!paymentId.trim()}
+                  disabled={!paymentReference.trim()}
                   loading={verifying}
-                  onConfirm={() => handleVerify()}
+                  onConfirm={() => handleSubmitPayment()}
                 />
               </form>
             )}

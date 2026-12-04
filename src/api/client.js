@@ -3497,6 +3497,10 @@ export async function getAdCampaigns(filters = {}) {
   return getRequest('ads', 'campaigns', filters);
 }
 
+export async function getMyAdCampaigns(filters = {}) {
+  return getRequest('ads', 'my_campaigns', filters);
+}
+
 export async function createAdAdvertiser(data) {
   return apiCall(
     'ads',
@@ -3529,6 +3533,23 @@ export async function submitAdPlacement(data) {
     'ads',
     'submit_placement',
     data,
+    'POST'
+  );
+}
+
+export async function submitAdPayment(
+  campaignPlacementId,
+  transactionReference,
+  paymentMethod
+) {
+  return apiCall(
+    'ads',
+    'submit_payment',
+    {
+      campaign_placement_id: campaignPlacementId,
+      transaction_reference: transactionReference,
+      payment_method: paymentMethod,
+    },
     'POST'
   );
 }
