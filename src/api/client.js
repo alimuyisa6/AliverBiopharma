@@ -3497,6 +3497,10 @@ export async function getAdCampaigns(filters = {}) {
   return getRequest('ads', 'campaigns', filters);
 }
 
+export async function getMyAdCampaigns(filters = {}) {
+  return getRequest('ads', 'my_campaigns', filters);
+}
+
 export async function createAdAdvertiser(data) {
   return apiCall(
     'ads',
