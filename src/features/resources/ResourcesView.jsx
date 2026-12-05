@@ -5,7 +5,6 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import Button from '../../components/Button/Button';
 import { useLayout } from '../../contexts/LayoutContext';
 import DynamicActions from '../../components/DynamicActions';
-import StorysetIllustration from '../../components/StorysetIllustration';
 import { getCurriculumTree } from '../../api/curriculumNavigation';
 
 import {
@@ -16,6 +15,9 @@ import {
   getResourceCount,
   getResourceCountLabel
 } from './resourceRegistry';
+
+const resourcesHeroImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85';
+const resourcesHeroFallback = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85';
 
 export default function ResourcesView({ navigate, user }) {
   const { level, groups } = useLayout();
@@ -90,18 +92,30 @@ export default function ResourcesView({ navigate, user }) {
         <DynamicActions pageId="resources" className="mb-6" />
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} />
 
-        <header className="mt-8 grid grid-cols-1 items-center gap-6 bg-primary-50 px-5 py-7 pb-8 sm:grid-cols-[minmax(0,1fr)_auto_180px] sm:px-8">
+        <header className="mt-8 grid grid-cols-1 items-center gap-7 rounded-3xl bg-primary-50 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:gap-10 lg:p-10">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary-800">
-              Resources <span className="mx-2 text-primary-400">·</span> {levelName}{activeGroup?.name ? ` · ${activeGroup.name}` : ''}
-            </span>
-            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">Explore your study tools</h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">Explore your study tools</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
+            <div className="mt-6 inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
+              <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
+            </div>
           </div>
-          <div className="inline-flex w-fit items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
-            <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
+          <div className="relative min-h-[220px] overflow-hidden rounded-2xl bg-secondary-100 sm:min-h-[300px] lg:min-h-[340px]">
+            <img
+              src={resourcesHeroImage}
+              alt="Students studying together with books and digital learning tools"
+              width="1400"
+              height="900"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = resourcesHeroFallback;
+              }}
+            />
           </div>
-          <StorysetIllustration name="library" alt="Library of learning resources" className="hidden w-full max-w-[180px] sm:block" />
         </header>
 
         {user && activeGroupId && (
