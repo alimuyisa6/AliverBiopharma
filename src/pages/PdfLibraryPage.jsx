@@ -22,6 +22,7 @@ import { isPremiumAccessError, redirectToSubscription } from '../utils/subscript
 import { getCachedStale, setCache } from '../utils/cache';
 import { useToast } from '../components/Toast/Toast';
 import PageHeader from '../components/PageHeader/PageHeader';
+import StorysetIllustration from '../components/StorysetIllustration';
 import { UI } from '../design-system';
 import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 
@@ -189,11 +190,20 @@ export default function PdfLibraryPage() {
       <Container className="py-8 sm:py-10">
       <div className="w-full min-w-0 text-foreground">
         <Breadcrumb className="mb-6" items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'PDF library', href: '/pdfs' }, ...(selectedCurriculumNode ? [{ label: selectedCurriculumNode.name }] : [])]} />
-        <PageHeader
-          title="PDF library"
-          subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
-          className="mt-8 bg-background px-0 py-7"
-        />
+        <div className="mt-8 grid items-center gap-4 border-b border-border pb-6 sm:grid-cols-[minmax(0,1fr)_160px]">
+          <PageHeader
+            title="PDF library"
+            subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
+            className="bg-background px-0 py-3"
+          />
+          {!selectedCurriculumNode && (
+            <StorysetIllustration
+              name="library"
+              alt="Learner browsing a digital library of study materials"
+              className="mx-auto hidden w-36 shrink-0 object-contain sm:block"
+            />
+          )}
+        </div>
         <AdSlot placement="pdf_library" pageContext="pdf_library" className="my-5" />
         {(levelName || classLabel) && <p className="mt-4 text-sm font-semibold text-muted">{levelName}{levelName && classLabel ? ' · ' : ''}{classLabel}</p>}
 
