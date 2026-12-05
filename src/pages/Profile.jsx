@@ -21,6 +21,7 @@ import {
   getBillingSummary,
   createSubscriptionCryptoInvoice,
   getReferralStats,
+  requestReferralPayout,
   getCertificates,
   getApiKeys,
   createApiKey,
@@ -309,6 +310,13 @@ export default function Profile() {
     return '';
   });
   const [referral, setReferral] = useState(null);
+  const [payoutAmount, setPayoutAmount] = useState('');
+  const [payoutCurrency, setPayoutCurrency] = useState('USD');
+  const [payoutMethod, setPayoutMethod] = useState('mobile_money');
+  const [payoutAccountName, setPayoutAccountName] = useState('');
+  const [payoutAccount, setPayoutAccount] = useState('');
+  const [payoutNetwork, setPayoutNetwork] = useState('');
+  const [submittingPayout, setSubmittingPayout] = useState(false);
   const [certificates, setCertificates] = useState([]);
   const [apiKeys, setApiKeys] = useState([]);
   const [webhooks, setWebhooks] = useState([]);
@@ -433,6 +441,27 @@ export default function Profile() {
     }
     loadCurriculumLevels();
   }, [profileMeta, availableLevels.length, availableLevelsLoading, loadCurriculumLevels]);
+
+
+  const handleReferralPayout = async (event) => {
+    event.preventDefault();
+    if (submittingPayout) return;
+    setSubmittingPayout(true);
+    try {
+      const payout_details = payoutMethod === 'crypto'
+        ? { wallet_address: payoutAccount, network: payoutNetwork, account_name: payoutAccountName }
+        : { account_name: payoutAccountName, ...(payoutMethod === 'mobile_money' ? { phone_number: payoutAccount, provider: payoutNetwork } : { account_number: payoutAccount, provider: payoutNetwork }) };
+      await requestReferralPayout({ amount: Number(payoutAmount), currency: payoutCurrency, payout_method: payoutMethod, payout_details });
+      const refreshed = await getReferralStats();
+      setReferral(refreshed);
+      setPayoutAmount('');
+      addToast('Payout request submitted for review.', 'success');
+    } catch (error) {
+      addToast(error.message || 'Unable to submit payout request.', 'error');
+    } finally {
+      setSubmittingPayout(false);
+    }
+  };
 
   const loadSection = useCallback(
     async (id) => {
