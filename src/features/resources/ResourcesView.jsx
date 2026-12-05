@@ -19,6 +19,37 @@ import {
 const resourcesHeroImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85';
 const resourcesHeroFallback = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85';
 
+const resourceCardImages = {
+  notes: {
+    src: 'https://images.unsplash.com/photo-1455390582262-044cbaa277a9?auto=format&fit=crop&w=900&q=80',
+    alt: 'Student writing and organising study notes'
+  },
+  flashcards: {
+    src: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80',
+    alt: 'Study cards and stationery arranged for revision'
+  },
+  pdfs: {
+    src: 'https://images.unsplash.com/photo-150 di?auto=format&fit=crop&w=900&q=80',
+    alt: 'Printed study documents and reference materials'
+  },
+  question_bank: {
+    src: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+    alt: 'Learner working through written study questions'
+  },
+  quizzes: {
+    src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+    alt: 'Students using a laptop for interactive learning'
+  },
+  past_papers: {
+    src: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+    alt: 'Exam preparation papers and written practice'
+  },
+  recall: {
+    src: 'https://images.unsplash.com/photo-1432958576632-8a39f6b97dc7?auto=format&fit=crop&w=900&q=80',
+    alt: 'Student reviewing learning materials'
+  }
+};
+
 export default function ResourcesView({ navigate, user }) {
   const { level, groups } = useLayout();
   const activeGroupId = user?.profile?.active_group_id || null;
@@ -179,7 +210,7 @@ export default function ResourcesView({ navigate, user }) {
           {filteredTypes.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filteredTypes.map((type) => (
-                <article key={type.key} className="flex min-h-[290px] flex-col rounded-2xl bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <article key={type.key} className="group flex min-h-[390px] flex-col rounded-2xl bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${RESOURCE_CATEGORY_PRESENTATION[type.category].badge}`}>
                       {RESOURCE_CATEGORIES.find((category) => category.key === type.category)?.label}
@@ -188,8 +219,20 @@ export default function ResourcesView({ navigate, user }) {
                   </div>
 
                   <div className="mt-6 flex flex-1 flex-col">
-                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${RESOURCE_CATEGORY_PRESENTATION[type.category].icon}`}>
-                      <Icon name={type.icon} className="h-8 w-8" />
+                    <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl bg-secondary-100">
+                      <img
+                        src={resourceCardImages[type.key]?.src || resourcesHeroImage}
+                        alt={resourceCardImages[type.key]?.alt || `${type.label} study resource`}
+                        width="900"
+                        height="506"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = resourcesHeroFallback;
+                        }}
+                      />
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
