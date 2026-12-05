@@ -198,7 +198,7 @@ export const UI = Object.freeze({
   quizOptionIncorrect: 'border-red-300 bg-red-50 text-red-950',
   quizHeroHeading: 'text-4xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-5xl lg:text-6xl',
   quizHeroDescription: 'mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8',
-  quizHeroStat: 'flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center transition hover:border-primary-200 hover:bg-white sm:p-5',
+  quizHeroStat: 'flex min-w-0 flex-col items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white p-4 text-center shadow-md sm:p-5',
   quizChallengePanel: 'flex flex-col gap-4 rounded-2xl border border-secondary-200 bg-secondary-50 p-5 shadow-sm sm:flex-row sm:items-center sm:p-6',
   quizWeakAreaPanel: 'flex flex-col gap-4 rounded-2xl border border-secondary-200 bg-secondary-50 p-5 sm:flex-row sm:items-start sm:p-6',
   quizWeakAreaTag: 'rounded-full border border-secondary-300 bg-white px-3 py-2 text-sm font-semibold leading-5 text-secondary-900 shadow-sm',
