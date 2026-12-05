@@ -72,33 +72,33 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
           />
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10" aria-label="Quiz learning statistics">
           <div className={UI.quizHeroStat}>
             <Icon name="book-open" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-2xl font-extrabold leading-none text-primary-950 sm:text-3xl">{scopeStats.questions}</div>
+            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${scopeStats.questions} questions`}>{scopeStats.questions}</div>
             <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Questions</div>
           </div>
 
           <div className={UI.quizHeroStat}>
             <Icon name="microscope" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-2xl font-extrabold leading-none text-primary-950 sm:text-3xl">{scopeStats.topics}</div>
+            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${scopeStats.topics} ${isPharmacy ? "course units" : "topics"}`}>{scopeStats.topics}</div>
             <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">{isPharmacy ? 'Course Units' : 'Topics'}</div>
           </div>
 
           <div className={UI.quizHeroStat}>
             <Icon name="user-graduate" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-2xl font-extrabold leading-none text-primary-950 sm:text-3xl">{stats?.total_learners ?? 0}</div>
+            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${stats?.total_learners ?? 0} learners`}>{stats?.total_learners ?? 0}</div>
             <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Learners</div>
           </div>
 
           <div className={UI.quizHeroStat}>
             <Icon name="chart-line" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-2xl font-extrabold leading-none text-primary-950 sm:text-3xl">{stats?.average_pass_rate ?? 0}%</div>
+            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${stats?.average_pass_rate ?? 0}% pass rate`}>{stats?.average_pass_rate ?? 0}%</div>
             <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Pass Rate</div>
           </div>
         </div>
 
-        <div className="mt-8 flex justify-end gap-3 border-t border-border pt-5" aria-label="Quiz navigation">
+        <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5" aria-label="Quiz navigation">
           <button type="button" className={`${UI.buttonBase} h-12 w-12 px-0 border border-primary-200 bg-white text-primary-800 shadow-sm hover:border-primary-700 hover:bg-primary-700 hover:text-white`} aria-label="Back to resources" onClick={onBack}>
             <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
