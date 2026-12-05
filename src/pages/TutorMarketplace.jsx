@@ -110,6 +110,8 @@ export default function TutorMarketplace() {
     return component?.properties?.image_url || null;
   }
 
+  const tutorHeroImage = getUiImage('tutor_marketplace_hero') || 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85';
+
   if (loading) {
     return (
       <main className="mx-auto w-full max-w-7xl bg-primary-50 px-4 py-8 sm:px-6 lg:px-8">
@@ -129,7 +131,7 @@ export default function TutorMarketplace() {
             <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-primary-900 sm:text-5xl lg:text-6xl">Find a tutor who fits your needs</h1>
             <p className="max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">For learners, schools, and institutions. Filter tutors by subject, level, and teaching format.</p>
           </div>
-          {getUiImage('tutor_marketplace_hero') && <img src={getUiImage('tutor_marketplace_hero')} alt="Tutor supporting a learner" className="aspect-[5/4] max-h-[360px] w-full rounded-2xl object-cover object-center" loading="lazy" />}
+          <img src={tutorHeroImage} alt="Tutor supporting a learner" className="aspect-[5/4] max-h-[360px] w-full rounded-2xl object-cover object-center" loading="lazy" />
         </header>
 
         <section className="mb-8 grid gap-3 bg-primary-50 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.4fr)_minmax(12rem,0.4fr)]" aria-label="Tutor filters">
