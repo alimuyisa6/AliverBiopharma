@@ -28,35 +28,112 @@ function BenefitIcon({ name }) {
 
 function LottieBenefit({ path, title, fallbackIcon }) {
   const containerRef = useRef(null);
+  const animationRef = useRef(null);
+  const visibleRef = useRef(false);
+  const scrollingRef = useRef(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    let animation;
-    let active = true;
-    let reducedMotion = false;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    reducedMotion = media.matches;
+    const container = containerRef.current;
+    if (!container) return undefined;
 
-    import('lottie-web').then((module) => {
-      if (!active || !containerRef.current) return;
-      const lottie = module.default || module;
-      animation = lottie.loadAnimation({
-        container: containerRef.current,
-        renderer: 'svg',
-        loop: !reducedMotion,
-        autoplay: !reducedMotion,
-        path
-      });
-      animation.addEventListener('DOMLoaded', () => {
-        if (active) setLoaded(true);
-      });
-    }).catch(() => {
-      if (active) setLoaded(false);
-    });
+    let disposed = false;
+    let loading = false;
+    let scrollTimer;
+    let observer;
+    let mediaQuery;
+    let mediaListener;
+
+    const canPlay = () => (
+      !disposed
+      && visibleRef.current
+      && !scrollingRef.current
+      && !document.hidden
+      && !mediaQuery?.matches
+    );
+
+    const syncPlayback = () => {
+      const animation = animationRef.current;
+      if (!animation) return;
+      if (canPlay()) animation.play();
+      else animation.pause();
+    };
+
+    const loadAnimation = async () => {
+      if (loading || animationRef.current || disposed) return;
+      loading = true;
+
+      try {
+        const module = await import('lottie-web');
+        if (disposed || !containerRef.current) return;
+
+        const lottie = module.default || module;
+        const animation = lottie.loadAnimation({
+          container,
+          renderer: 'svg',
+          loop: true,
+          autoplay: false,
+          path,
+          rendererSettings: {
+            progressiveLoad: true,
+            preserveAspectRatio: 'xMidYMid meet',
+            hideOnTransparent: true
+          }
+        });
+
+        animationRef.current = animation;
+        animation.setSubframe(false);
+        animation.addEventListener('DOMLoaded', () => {
+          if (disposed) return;
+          setLoaded(true);
+          syncPlayback();
+        });
+        animation.addEventListener('data_failed', () => {
+          if (!disposed) setLoaded(false);
+        });
+      } catch {
+        if (!disposed) setLoaded(false);
+      } finally {
+        loading = false;
+      }
+    };
+
+    const onScroll = () => {
+      scrollingRef.current = true;
+      syncPlayback();
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrollingRef.current = false;
+        syncPlayback();
+      }, 180);
+    };
+
+    const onVisibilityChange = () => syncPlayback();
+
+    mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    mediaListener = () => syncPlayback();
+    mediaQuery.addEventListener?.('change', mediaListener);
+
+    observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      visibleRef.current = Boolean(entry?.isIntersecting);
+      if (visibleRef.current) loadAnimation();
+      syncPlayback();
+    }, { rootMargin: '80px 0px', threshold: 0.01 });
+
+    observer.observe(container);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      active = false;
-      animation?.destroy();
+      disposed = true;
+      window.clearTimeout(scrollTimer);
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      mediaQuery?.removeEventListener?.('change', mediaListener);
+      animationRef.current?.destroy();
+      animationRef.current = null;
     };
   }, [path]);
 
