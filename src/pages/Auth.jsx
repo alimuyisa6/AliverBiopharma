@@ -895,9 +895,11 @@ export default function Auth() {
                         onChange={(event) => setTermsAccepted(event.target.checked)}
                         disabled={submitting}
                        className="h-4 w-4 shrink-0 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" />
-                      <span>
-                        I agree to the <a href="/terms">Terms of Service</a> and{' '}
-                        <a href="/privacy">Privacy Policy</a>.
+                      <span className="!text-slate-900 text-sm font-semibold leading-6">
+                        I agree to the{' '}
+                        <a href="/terms" className="!text-primary-800 font-bold underline decoration-2 underline-offset-2">Terms of Service</a>{' '}
+                        and{' '}
+                        <a href="/privacy" className="!text-primary-800 font-bold underline decoration-2 underline-offset-2">Privacy Policy</a>.
                       </span>
                     </label>
                   )}
