@@ -527,7 +527,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-slate-600">
-                Your account is ready. Your selected study level and class will become available after an administrator approves your curriculum request.
+                Your account is ready. You have been assigned to the first class or programme in your selected pathway. You can change your class or programme whenever you need.
               </p>
               <Spinner context="brand" />
             </div>
