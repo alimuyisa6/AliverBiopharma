@@ -1580,10 +1580,11 @@ return getRequest(
 }
 
 export async function getReferralStats() {
-return getRequest(
-'profile',
-'referral_stats'
-);
+return getRequest('profile', 'referral_stats');
+}
+
+export async function requestReferralPayout(payload) {
+return apiCall('profile', 'request_referral_payout', payload, 'POST');
 }
 
 export async function getCertificates() {
