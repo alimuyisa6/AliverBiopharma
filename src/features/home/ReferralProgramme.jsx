@@ -22,11 +22,10 @@ export default function ReferralProgramme({ user }) {
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary-200/50 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold leading-tight text-primary-900 sm:text-4xl lg:text-5xl">Learn together.<br /><span className="text-primary-600">Grow together.</span></h2>
+            <h2 className="text-3xl font-extrabold leading-tight text-primary-900 sm:text-4xl lg:text-5xl">Did you know you could earn money and XP by referring friends?</h2>
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">Good learning is worth sharing. Invite friends to explore Biology and Pharmacy learning resources with you, and keep track of eligible referrals from your account.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to={user ? '/profile?section=referral' : '/register'} className="ab-btn-primary">Start referring <span aria-hidden="true">→</span></Link>
-              <Link to="/referrals/how-it-works" className="ab-btn-primary">See how it works <span aria-hidden="true">→</span></Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
