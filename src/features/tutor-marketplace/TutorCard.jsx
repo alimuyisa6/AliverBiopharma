@@ -2,6 +2,15 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
 import Button from '../../components/Button/Button';
 
+const SAMPLE_TUTOR_PHOTOS = [
+  'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=480&q=85',
+  'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=480&q=85',
+  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=480&q=85',
+  'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=480&q=85',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=480&q=85',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=480&q=85',
+];
+
 export default function TutorCard({ tutor, onContact, user }) {
   const initials = (tutor.display_name || 'Tutor')
     .split(/\s+/)
@@ -30,7 +39,12 @@ export default function TutorCard({ tutor, onContact, user }) {
                 loading="lazy"
               />
             ) : (
-              <span aria-label={tutor.display_name || 'Tutor'}>{initials || <Icon name="user-graduate" monochrome />}</span>
+              <img
+                src={SAMPLE_TUTOR_PHOTOS[Math.abs(String(tutor.id || tutor.user_id || tutor.display_name || 'tutor').split('').reduce((total, char) => total + char.charCodeAt(0), 0)) % SAMPLE_TUTOR_PHOTOS.length]}
+                alt="Sample tutor portrait"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             )}
           </div>
           <div className="min-w-0 flex-1">
