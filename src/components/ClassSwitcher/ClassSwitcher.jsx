@@ -98,7 +98,7 @@ export default function ClassSwitcher({ className = '' }) {
                 role="menuitem"
                 aria-current={group.id === activeGroupId ? 'true' : undefined}
               >
-                <span}>{group.level_id && group.level_id !== level?.id ? `${group.level_id} · ${group.name}` : group.name}</span>
+                <span>{group.level_id && group.level_id !== level?.id ? `${group.level_id} · ${group.name}` : group.name}</span>
                 {group.id === activeGroupId && <Icon name="check" className="h-4 w-4 shrink-0 text-primary-700" />}
               </button>
             ))}
