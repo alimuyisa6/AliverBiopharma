@@ -10,7 +10,9 @@ const pathways = [
     title: 'Build strong foundations',
     description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
-    icon: 'science'
+    icon: 'science',
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Biology laboratory equipment for practical science learning'
   },
   {
     id: 'a-level',
@@ -18,7 +20,9 @@ const pathways = [
     title: 'Think across biological systems',
     description: 'Connect complex processes, interpret evidence and apply biological principles to unfamiliar problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
-    icon: 'atom'
+    icon: 'atom',
+    image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Microscope used to study cells and biological structures'
   },
   {
     id: 'pharmacy',
@@ -26,7 +30,9 @@ const pathways = [
     title: 'Connect science with medicines',
     description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
-    icon: 'pharmacy'
+    icon: 'pharmacy',
+    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Pharmaceutical medicines arranged for study'
   }
 ];
 
@@ -81,6 +87,15 @@ function PublicPathways() {
                 onClick={() => setSelectedId(pathway.id)}
                 className={`flex min-h-32 flex-col items-start rounded-lg border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400'}`}
               >
+                <span className="mb-4 block h-28 w-full overflow-hidden rounded-lg sm:h-32">
+                  <img
+                    src={pathway.image}
+                    alt={pathway.imageAlt}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
                 <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
                   <Icon name={pathway.icon} size="1.75rem" monochrome />
                 </span>
