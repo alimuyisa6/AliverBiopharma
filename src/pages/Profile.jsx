@@ -1732,47 +1732,33 @@ export default function Profile() {
             )}
 
             {activeSection === 'referral' && (
-              <Card variant="inset" className={UI.profile.card}>
-                <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="gift" className="text-secondary-700" />
-                  {t('profile.referralProgram')}
-                </h3>
-                <p className={UI.profile.detailDescription}>
-                  Share your referral code. When someone signs up with it, you can earn experience points.
-                </p>
-
-                {sectionLoading ? (
-                  <Spinner context="data" size="sm" />
-                ) : referral ? (
+              <div className="space-y-6">
+                <section className="rounded-2xl bg-primary-800 p-6 text-white sm:p-8">
+                  <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Your referral dashboard</h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-primary-50">Share your personal code, follow invited learners and review the experience points recorded for your referrals.</p>
+                  {sectionLoading ? <div className="mt-6"><Spinner context="data" size="sm" /></div> : referral ? (
+                    <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div><p className="text-xs font-semibold uppercase tracking-wide text-primary-100">Your referral code</p><p className="mt-1 break-all text-2xl font-extrabold tracking-wider text-white">{referral.referral_code || 'Not available'}</p></div>
+                      <button type="button" disabled={!referral.referral_code} className="ab-btn-primary self-start" onClick={async () => { try { await navigator.clipboard.writeText(referral.referral_code); addToast(t('profile.referralCopied'), 'success'); } catch { addToast('Unable to copy your referral code.', 'error'); } }}><Icon name="copy" />Copy code</button>
+                    </div>
+                  ) : <p className="mt-5 text-sm text-primary-100">Referral information is not available right now.</p>}
+                </section>
+                {!sectionLoading && referral && (
                   <>
-                    <p className="text-sm leading-6 text-muted">
-                      Referral code: <strong className="font-bold text-secondary-700">{referral.referral_code}</strong>
-                    </p>
-
-                    <Button
-                      variant="outline"
-                      icon="copy"
-                      className="mt-3"
-                      onClick={() => {
-                        navigator.clipboard.writeText(referral.referral_code);
-                        addToast(t('profile.referralCopied'), 'success');
-                      }}
-                    >
-                      Copy code
-                    </Button>
-
-                    <p className="mt-2 text-xs text-muted">
-                      {referral.referral_count} friends joined · {referral.total_xp_earned} XP earned
-                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-xl border border-border bg-white p-5"><p className="text-sm font-semibold text-muted">Learners referred</p><p className="mt-2 text-3xl font-extrabold text-primary-800">{Number(referral.referral_count) || 0}</p></div>
+                      <div className="rounded-xl border border-border bg-white p-5"><p className="text-sm font-semibold text-muted">XP recorded</p><p className="mt-2 text-3xl font-extrabold text-primary-800">{Number(referral.total_xp_earned) || 0}</p></div>
+                    </div>
+                    <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-xl font-extrabold text-primary-900">Referral activity</h3><span className="text-sm text-muted">{Array.isArray(referral.referrals) ? referral.referrals.length : 0} records</span></div>
+                      {Array.isArray(referral.referrals) && referral.referrals.length ? (
+                        <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[540px] text-left text-sm"><thead><tr className="border-b border-border text-xs uppercase tracking-wide text-muted"><th className="px-3 py-3">Date</th><th className="px-3 py-3">Referral</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">XP</th></tr></thead><tbody>{referral.referrals.map((item) => <tr key={item.id} className="border-b border-slate-100 last:border-0"><td className="px-3 py-4 text-slate-700">{item.created_at ? new Date(item.created_at).toLocaleDateString() : '—'}</td><td className="px-3 py-4 font-semibold text-primary-900">Invited learner</td><td className="px-3 py-4"><span className="inline-flex rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-800">{String(item.status || 'pending').replace(/[_-]/g, ' ')}</span></td><td className="px-3 py-4 text-right font-bold text-primary-800">{Number(item.xp_awarded) || 0}</td></tr>)}</tbody></table></div>
+                      ) : <p className="mt-5 text-sm leading-6 text-muted">No referral activity has been recorded yet. Share your code to invite your first learner.</p>}
+                    </section>
                   </>
-                ) : (
-                  !sectionError && (
-                    <p className="text-sm text-muted">
-                      Referral information isn't available right now.
-                    </p>
-                  )
                 )}
-              </Card>
+                <div className="flex flex-wrap gap-3"><Link to="/referrals/how-it-works" className="ab-btn-primary">How referrals work</Link><Link to="/referrals/activity" className="ab-btn-primary">Referral programme details</Link></div>
+              </div>
             )}
 
             {activeSection === 'parent' && (
