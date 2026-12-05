@@ -155,7 +155,13 @@ export default function AboutPage() {
             <div className="grid gap-4 border-b border-border pb-8 last:border-0">
               {page.founders.heading && <h2 className="mb-5 text-2xl font-bold text-primary-900 sm:text-3xl">{page.founders.heading}</h2>}
               {page.founders.content.split('\n\n').map((para, i) => (
-                <p key={i}><RichText text={para} /></p>
+                <p key={i}>
+                  {para.split(/(Oliver Naigaga|Ali Muyisa)/g).map((part, index) =>
+                    part === 'Oliver Naigaga' || part === 'Ali Muyisa'
+                      ? <strong key={index} className="font-bold text-primary-950">{part}</strong>
+                      : <RichText key={index} text={part} />
+                  )}
+                </p>
               ))}
             </div>
           )}
