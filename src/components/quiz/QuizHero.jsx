@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { getPlatformStats } from '../../api/client';
 import { listQuizTopics } from '../../api/cachedClient';
 import Icon from '../../components/Icon/Icon';
+import StorysetIllustration from '../../components/StorysetIllustration';
 import Skeleton from '../../components/Skeleton/Skeleton';
 import { UI } from '../../design-system';
 
@@ -46,21 +47,30 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
   return (
     <section className="w-full bg-primary-50 py-8 sm:py-10 lg:py-14">
       <div className={`${UI.container} py-2 lg:px-8`}>
-        <h1 className={UI.quizHeroHeading}>
-          {levelName ? (
-            <>Master<br />{levelName}</>
-          ) : (
-            <>Master Your<br />Studies</>
-          )}
+        <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div>
+            <h1 className={UI.quizHeroHeading}>
+              {levelName ? (
+                <>Master<br />{levelName}</>
+              ) : (
+                <>Master Your<br />Studies</>
+              )}
 
-          {classLabel && <span className="mt-3 block text-lg font-semibold text-secondary-800 sm:text-xl">{classLabel}</span>}
-        </h1>
+              {classLabel && <span className="mt-3 block text-lg font-semibold text-secondary-800 sm:text-xl">{classLabel}</span>}
+            </h1>
 
-        <p className={UI.quizHeroDescription}>
-          {levelName
-            ? `Practise curriculum-matched questions for ${levelName}${classLabel ? ` (${classLabel})` : ''} and track your progress.`
-            : 'Practise key concepts, check your understanding, and track your progress.'}
-        </p>
+            <p className={UI.quizHeroDescription}>
+              {levelName
+                ? `Practise curriculum-matched questions for ${levelName}${classLabel ? ` (${classLabel})` : ''} and track your progress.`
+                : 'Practise key concepts, check your understanding, and track your progress.'}
+            </p>
+          </div>
+          <StorysetIllustration
+            name="onlineTest"
+            alt="Learner completing an online assessment"
+            className="mx-auto hidden w-full max-w-[260px] object-contain sm:block"
+          />
+        </div>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10">
           <div className={UI.quizHeroStat}>
