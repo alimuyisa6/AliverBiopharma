@@ -909,10 +909,11 @@ export default function Quiz() {
                 </div>
               ) : (
                 <>
-                  <div className={`inline-flex w-fit rounded-2xl px-6 py-4 text-4xl font-extrabold tracking-tight ${resultData.passed ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>
-                    {resultData.percentage}%
+                  <div className={`quiz-result-score ${resultData.passed ? "is-passed" : "is-needs-work"}`}>
+                    <strong>{resultData.percentage}%</strong>
+                    <span>{resultData.has_essays ? `${resultData.score}/${resultData.max_marks || resultData.total} marks awarded` : `${resultData.score}/${resultData.total} correct`}</span>
                   </div>
-                  <p>{resultData.has_essays ? `${resultData.score}/${resultData.max_marks || resultData.total} marks awarded` : `${resultData.score}/${resultData.total} correct`}</p>
+                  <p className="quiz-result-guidance">{resultData.passed ? "Excellent work. Keep building on this understanding." : "You are making progress. Review the explanations and try again when you are ready."}</p>
                 </>
               )}
               {resultData.recommendation && (
@@ -933,7 +934,8 @@ export default function Quiz() {
               {(resultData.answers || []).map((answer, idx) => (
                 <article key={idx} className="quiz-result-question">
                   <div className="quiz-result-question-header">
-                    <span className={`${UI.quizReviewStatus} ${answer.review_status === 'pending_review' ? 'bg-amber-100 text-amber-900' : answer.question_type === 'essay' ? 'bg-emerald-100 text-emerald-900' : answer.isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}`}>
+                    <span className={`quiz-result-status ${answer.review_status === "pending_review" ? "is-pending" : answer.question_type === "essay" || answer.isCorrect ? "is-correct" : "is-incorrect"}`}>
+                      <QuizResultArtwork type={answer.review_status === "pending_review" ? "review" : answer.question_type === "essay" || answer.isCorrect ? "correct" : "incorrect"} />
                       {answer.review_status === 'pending_review' ? 'Awaiting review' : answer.question_type === 'essay' ? 'Marked' : answer.isCorrect ? 'Passed' : 'Failed'}
                     </span>
                     <span className="text-xs font-bold text-muted">Q{idx + 1}</span>
