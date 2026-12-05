@@ -70,7 +70,7 @@ export function ClassroomSection({ user }) {
     );
   }
 
-  const backgroundUrl = getUiImage('classroom_section_background') || '/images/marketplace.jpg';
+  const backgroundUrl = getUiImage('classroom_section_background') || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85';
 
   return (
     <section
@@ -99,7 +99,7 @@ export function ClassroomSection({ user }) {
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {feed.slice(0, 6).map((room) => (
-              <SplitCard key={room.id} image={room.image_url} fallbackImage={getUiImage('default_classroom_thumbnail') || '/images/classroom-default.jpg'} title={`${room.unit_label || 'Topic'}: ${room.unit_name || room.topic_name || room.title}`} subtitle={room.group_name ? `${room.group_label || 'Class'}: ${room.group_name}` : STATUS_LABEL[room.status] || room.status} badge={STATUS_LABEL[room.status] || room.status} badgeVariant={STATUS_VARIANT[room.status] || 'primary'} link={`/classroom/${room.id}`} buttonText={user ? 'Enter' : 'Join'} />
+              <SplitCard key={room.id} image={room.image_url} fallbackImage={getUiImage('default_classroom_thumbnail') || 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85'} title={`${room.unit_label || 'Topic'}: ${room.unit_name || room.topic_name || room.title}`} subtitle={room.group_name ? `${room.group_label || 'Class'}: ${room.group_name}` : STATUS_LABEL[room.status] || room.status} badge={STATUS_LABEL[room.status] || room.status} badgeVariant={STATUS_VARIANT[room.status] || 'primary'} link={`/classroom/${room.id}`} buttonText={user ? 'Enter' : 'Join'} />
             ))}
           </div>
         )}
