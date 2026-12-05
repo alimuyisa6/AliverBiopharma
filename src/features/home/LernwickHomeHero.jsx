@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../design-system.jsx';
 
@@ -8,6 +9,13 @@ const defaultBenefits = [
   { title: 'Reach your goals', detail: 'Build steady study habits and move towards your academic targets.', icon: 'reach' }
 ];
 
+const pharmacyAnimations = [
+  '/animations/study-medicines.json',
+  '/animations/practise-application.json',
+  '/animations/monitor-learning.json',
+  '/animations/professional-confidence.json'
+];
+
 function BenefitIcon({ name }) {
   const paths = {
     learn: <><path d="M7 9.5A3.5 3.5 0 0 1 10.5 6H22v29H10.5A3.5 3.5 0 0 0 7 38.5z" /><path d="M41 9.5A3.5 3.5 0 0 0 37.5 6H26v29h11.5a3.5 3.5 0 0 1 3.5 3.5z" /><path d="M13 13h5m-5 6h5m12-6h5m-5 6h5" /></>,
@@ -16,6 +24,52 @@ function BenefitIcon({ name }) {
     reach: <><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="10" /><circle cx="24" cy="24" r="3" /><path d="m25 23 13-13" /><path d="M31 10h7v7" /></>
   };
   return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">{paths[name] || paths.learn}</svg>;
+}
+
+function LottieBenefit({ path, title, fallbackIcon }) {
+  const containerRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let animation;
+    let active = true;
+    let reducedMotion = false;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion = media.matches;
+
+    import('lottie-web').then((module) => {
+      if (!active || !containerRef.current) return;
+      const lottie = module.default || module;
+      animation = lottie.loadAnimation({
+        container: containerRef.current,
+        renderer: 'svg',
+        loop: !reducedMotion,
+        autoplay: !reducedMotion,
+        path
+      });
+      animation.addEventListener('DOMLoaded', () => {
+        if (active) setLoaded(true);
+      });
+    }).catch(() => {
+      if (active) setLoaded(false);
+    });
+
+    return () => {
+      active = false;
+      animation?.destroy();
+    };
+  }, [path]);
+
+  return (
+    <div className="relative mx-auto flex h-32 w-full max-w-[150px] items-center justify-center sm:h-36" role="img" aria-label={title}>
+      {!loaded && (
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-400 text-primary-950">
+          <BenefitIcon name={fallbackIcon} />
+        </span>
+      )}
+      <div ref={containerRef} className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`} />
+    </div>
+  );
 }
 
 const heroBackgroundImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=85';
@@ -43,7 +97,8 @@ export default function LernwickHomeHero({
   const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your programme comes first.' : 'Choose where to begin.');
   const description = heroContent.description
     || (isPharmacy ? 'Explore your Pharmacy programme through course units, pharmaceutical concepts, applied practice and progress tools.' : isALevel ? 'Study advanced Biology topics with structured explanations, challenging questions and focused revision.' : isOLevel ? 'Study Biology topics for your class with clear explanations, practice questions and focused revision.' : user ? 'Your assigned programme and class will determine the learning content and tools shown across your homepage.' : 'Discover a learning environment with structured programmes, useful study tools and opportunities to grow.');
-  const benefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length
+  const hasCustomBenefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length > 0;
+  const benefits = hasCustomBenefits
     ? heroContent.benefits
     : isPharmacy ? [
       { title: 'Study medicines science', detail: 'Work through your course units and core pharmaceutical concepts.', icon: 'learn' },
@@ -112,20 +167,26 @@ export default function LernwickHomeHero({
         {user && activeGroupId && continueItem?.title && <p className="mt-3 text-sm font-semibold text-white/90">Pick up where you left off: <span className="text-white">{continueItem.title}</span></p>}
 
         <div
-          className="mt-10 grid max-w-5xl grid-cols-2 gap-x-5 gap-y-5 border-t border-white/35 pt-6 sm:grid-cols-4"
+          className="mt-10 grid max-w-5xl grid-cols-2 gap-4 border-t border-white/35 pt-6 sm:grid-cols-4 sm:gap-5"
           aria-label="Learning benefits"
         >
-          {benefits.map((benefit, index) => (
-            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-white/20 bg-slate-950/35 p-3 sm:p-4" key={benefit.id || benefit.title || index}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary-400 text-primary-950">
-                <BenefitIcon name={benefit.icon || ['learn', 'test', 'track', 'reach'][index % 4]} />
-              </span>
-              <span className="min-w-0">
+          {benefits.map((benefit, index) => {
+            const iconName = benefit.icon || ['learn', 'test', 'track', 'reach'][index % 4];
+            const animationPath = isPharmacy && !hasCustomBenefits ? pharmacyAnimations[index] : null;
+            return (
+              <div className="flex min-w-0 flex-col items-center rounded-2xl border border-white/20 bg-slate-950/45 p-3 text-center sm:p-4" key={benefit.id || benefit.title || index}>
+                {animationPath ? (
+                  <LottieBenefit path={animationPath} title={benefit.title} fallbackIcon={iconName} />
+                ) : (
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-400 text-primary-950">
+                    <BenefitIcon name={iconName} />
+                  </span>
+                )}
                 <strong className="block text-sm font-extrabold leading-5 text-white">{benefit.title}</strong>
-                <span className="mt-1 block text-xs leading-5 text-white/85">{benefit.detail}</span>
-              </span>
-            </div>
-          ))}
+                <span className="mt-2 block text-xs leading-5 text-white/85">{benefit.detail}</span>
+              </div>
+            );
+          })}
         </div>
 
         {learningPath && (
