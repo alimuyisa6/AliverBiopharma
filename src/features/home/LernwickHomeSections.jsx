@@ -79,7 +79,7 @@ function PublicPathways() {
             <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Choose your programme</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-700">Explore the distinct subject focus of each programme before choosing where to begin.</p>
           </div>
-          <StorysetIllustration name="onlineLearning" alt="Student taking part in online learning" className="mx-auto w-full max-w-[240px] origin-center scale-110 object-contain md:max-w-[260px] md:scale-125" />
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Students learning together" className="h-40 w-full rounded-2xl object-cover sm:h-48 md:max-w-[260px]" width="900" height="600" loading="eager" decoding="async" />
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {pathways.map((pathway) => {
@@ -139,7 +139,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
   return (
     <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="programme-studio-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px]">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
           <div className="max-w-3xl">
             <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
