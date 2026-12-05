@@ -41,7 +41,7 @@ export default function ClassSwitcher({ className = '' }) {
 
   const current = switchGroups.find((group) => group.id === activeGroupId) || switchGroups[0];
   const isPharmacy = /pharmacy/i.test(`${level?.display_name || ''} ${level?.name || ''}`);
-  const label = isPharmacy ? 'Switch Program' : 'Switch Class';
+  const label = 'Switch Class or Program';
 
   const handleSelect = async (groupId) => {
     if (groupId === activeGroupId) {
@@ -86,7 +86,7 @@ export default function ClassSwitcher({ className = '' }) {
             <div className="rounded-xl bg-primary-50 p-3">
               <span className="block text-[10px] font-extrabold tracking-[0.14em] text-primary-600">CURRENT LEVEL</span>
               <strong className="mt-1 block break-words text-sm text-primary-950">{level?.display_name || level?.name || 'Your learning level'}</strong>
-              <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Switch to a programme of your choice.' : 'Switch to a class of your choice.'}</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose any available class or programme.' : 'Choose any available class or programme.'}</span>
             </div>
 
             {switchGroups.map((group) => (
@@ -98,7 +98,7 @@ export default function ClassSwitcher({ className = '' }) {
                 role="menuitem"
                 aria-current={group.id === activeGroupId ? 'true' : undefined}
               >
-                <span>{group.name}</span>
+                <span}>{group.level_id && group.level_id !== level?.id ? `${group.level_id} · ${group.name}` : group.name}</span>
                 {group.id === activeGroupId && <Icon name="check" className="h-4 w-4 shrink-0 text-primary-700" />}
               </button>
             ))}
@@ -107,7 +107,7 @@ export default function ClassSwitcher({ className = '' }) {
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 text-amber-700" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 19 6v5.3c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6l7-2.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
               </span>
-              <span className="min-w-0"><strong className="block">Changing learning level?</strong><small className="mt-1 block text-amber-900">Level changes require admin approval.</small><a className="mt-1 inline-block font-bold text-primary-700 underline" href="/profile" onClick={() => setOpen(false)}>Request a level change</a></span>
+              <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">You can switch between any available class or programme at any time.</small></span>
             </div>
           </div>
         </>
