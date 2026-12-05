@@ -29,7 +29,7 @@ const resourceCardImages = {
     alt: 'Study cards and stationery arranged for revision'
   },
   pdfs: {
-    src: 'https://images.unsplash.com/photo-150 di?auto=format&fit=crop&w=900&q=80',
+    src: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=900&q=80',
     alt: 'Printed study documents and reference materials'
   },
   question_bank: {
