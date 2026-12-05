@@ -50,6 +50,45 @@ import { UI } from '../design-system';
 
 
 
+function QuizSubmitLottie() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    let animation;
+    let disposed = false;
+
+    import('lottie-web').then((module) => {
+      if (disposed || !containerRef.current) return;
+      const lottie = module.default || module;
+      animation = lottie.loadAnimation({
+        container: containerRef.current,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: '/animations/quiz-submit-processing.json',
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
+      });
+    }).catch(() => {});
+
+    return () => {
+      disposed = true;
+      animation?.destroy();
+    };
+  }, []);
+
+  return <span ref={containerRef} className="quiz-submit-lottie" role="img" aria-label="Submitting your answers" />;
+}
+
+function QuizResultArtwork({ type = 'review' }) {
+  const artwork = {
+    score: <><circle cx="24" cy="24" r="19" fill="#fff1c2" /><path d="m24 8 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4L24 8Z" fill="#e6a629" stroke="#a9551d" strokeWidth="1.5"/><path d="m17 38-2 8 9-4 9 4-2-8" fill="#2c78a8" stroke="#194775" strokeWidth="1.5" strokeLinejoin="round"/></>,
+    review: <><rect x="9" y="6" width="30" height="36" rx="6" fill="#dff6fb" stroke="#1685a6" strokeWidth="2"/><path d="M16 16h16M16 23h11M16 30h8" stroke="#194775" strokeWidth="2.5" strokeLinecap="round"/><circle cx="33" cy="33" r="8" fill="#f8c65a" stroke="#a9551d" strokeWidth="1.5"/><path d="m29.5 33 2.3 2.3 4-4.7" fill="none" stroke="#194775" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
+    correct: <><circle cx="24" cy="24" r="19" fill="#d9f7e8" stroke="#15945b" strokeWidth="2"/><path d="m14 24 7 7 14-16" fill="none" stroke="#087443" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></>,
+    incorrect: <><circle cx="24" cy="24" r="19" fill="#ffe4e6" stroke="#dc5662" strokeWidth="2"/><path d="m17 17 14 14m0-14L17 31" fill="none" stroke="#a91f32" strokeWidth="3.5" strokeLinecap="round"/></>
+  };
+  return <svg viewBox="0 0 48 48" className="quiz-result-artwork" aria-hidden="true">{artwork[type] || artwork.review}</svg>;
+}
+
 export default function Quiz() {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
@@ -853,8 +892,10 @@ export default function Quiz() {
           </div>
         )}
         {resultData ? (
-          <div className={`${UI.container} grid gap-8 py-8`}>
-            <section className={`${UI.card} grid gap-5 border-primary-100 bg-white p-6 sm:p-8`} aria-live="polite">
+          <div className={`${UI.container} quiz-result-page grid gap-8 py-8 sm:py-10`}>
+            <section className="quiz-result-hero" aria-live="polite">
+              <div className="quiz-result-hero-art"><QuizResultArtwork type={resultData.pending_review ? "review" : "score"} /></div>
+              <span className="quiz-result-eyebrow">{resultData.pending_review ? "Submission received" : "Assessment summary"}</span>
               {resultData.passed && !resultData.pending_review && <StorysetIllustration name="achievement" alt="Achievement for completing the assessment" className="mx-auto mb-4 w-full max-w-[220px] object-contain" />}
               <h2 className={UI.pageTitleHeading}>{resultData.pending_review ? 'Your assessment has been submitted' : resultData.passed ? `${t('common.congratulations')}, ${user?.full_name || 'Learner'}!` : t('common.blockComplete')}</h2>
               {resultData.pending_review ? (
@@ -875,28 +916,29 @@ export default function Quiz() {
                 </>
               )}
               {resultData.recommendation && (
-                <div className={UI.quizResultRecommendation} aria-live="polite">
-                  <h3>{resultData.recommendation.title || 'Recommended next step'}</h3>
+                <div className="quiz-result-recommendation" aria-live="polite">
+                  <QuizResultArtwork type="review" />
+                  <div><h3>{resultData.recommendation.title || 'Recommended next step'}</h3>
                   <p>{resultData.recommendation.message}</p>
                   <Link className={UI.primaryButton} to={resultData.recommendation.route || '/resources'}>
                     {resultData.recommendation.label || 'Continue learning'}
-                  </Link>
+                  </Link></div>
                 </div>
               )}
             </section>
 
-            <section className={UI.quizReviewSection}>
-              <h3 className={UI.sectionHeadingTitle}>Review question set {currentBlock + 1} · {currentTopic}</h3>
+            <section className="quiz-result-review">
+              <div className="quiz-result-review-heading"><QuizResultArtwork type="review" /><div><span>LEARN FROM EVERY ATTEMPT</span><h3>Review question set {currentBlock + 1} · {currentTopic}</h3><p>Check your answers, understand corrections and strengthen your knowledge.</p></div></div>
 
               {(resultData.answers || []).map((answer, idx) => (
-                <article key={idx} className={UI.card}>
-                  <div className={UI.quizReviewHeader}>
+                <article key={idx} className="quiz-result-question">
+                  <div className="quiz-result-question-header">
                     <span className={`${UI.quizReviewStatus} ${answer.review_status === 'pending_review' ? 'bg-amber-100 text-amber-900' : answer.question_type === 'essay' ? 'bg-emerald-100 text-emerald-900' : answer.isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}`}>
                       {answer.review_status === 'pending_review' ? 'Awaiting review' : answer.question_type === 'essay' ? 'Marked' : answer.isCorrect ? 'Passed' : 'Failed'}
                     </span>
                     <span className="text-xs font-bold text-muted">Q{idx + 1}</span>
                   </div>
-                  <p className="text-base font-semibold leading-7 text-primary-950">{answer.question}</p>
+                  <p className="quiz-result-question-text">{answer.question}</p>
                   <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-emerald-200 bg-emerald-50 text-emerald-900' : 'border border-red-200 bg-red-50 text-red-900'}`}>
                     Your answer: {answer.userAnswerText}
                   </p>
@@ -909,7 +951,7 @@ export default function Quiz() {
               ))}
             </section>
 
-            <div className="relative flex flex-wrap items-center gap-3 border-t border-border pt-6">
+            <div className="quiz-result-actions relative flex flex-wrap items-center gap-3">
               <div className="relative">
                 <Button
                   variant="secondary"
@@ -1099,13 +1141,7 @@ export default function Quiz() {
                   disabled={locked || loading || blockSubmitting}
                   className={blockSubmitting ? 'min-w-32 opacity-80' : 'min-w-32'}
                 >
-                  {blockSubmitting ? (
-                    <span>Submitting…</span>
-                  ) : (
-                    <>
-                      <Icon name="clipboard-check" /> {t('common.submitBlock')}
-                    </>
-                  )}
+                  {blockSubmitting ? <><QuizSubmitLottie /><span>Submitting…</span></> : t('common.submitBlock')}
                 </Button>
               )}
             </div>
