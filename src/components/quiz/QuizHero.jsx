@@ -74,27 +74,27 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10" aria-label="Quiz learning statistics">
           <div className={UI.quizHeroStat}>
-            <Icon name="book-open" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${scopeStats.questions} questions`}>{scopeStats.questions}</div>
-            <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Questions</div>
+            <Icon name="book-open" className="mx-auto h-8 w-8 text-slate-900" />
+            <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${scopeStats.questions} questions`}>{scopeStats.questions}</div>
+            <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Questions</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="microscope" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${scopeStats.topics} ${isPharmacy ? "course units" : "topics"}`}>{scopeStats.topics}</div>
-            <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">{isPharmacy ? 'Course Units' : 'Topics'}</div>
+            <Icon name="microscope" className="mx-auto h-8 w-8 text-slate-900" />
+            <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${scopeStats.topics} ${isPharmacy ? "course units" : "topics"}`}>{scopeStats.topics}</div>
+            <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">{isPharmacy ? 'Course Units' : 'Topics'}</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="user-graduate" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${stats?.total_learners ?? 0} learners`}>{stats?.total_learners ?? 0}</div>
-            <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Learners</div>
+            <Icon name="user-graduate" className="mx-auto h-8 w-8 text-slate-900" />
+            <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${stats?.total_learners ?? 0} learners`}>{stats?.total_learners ?? 0}</div>
+            <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Learners</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="chart-line" className="mx-auto h-7 w-7 text-primary-700" />
-            <div className="mt-3 text-3xl font-extrabold leading-none tabular-nums text-primary-950 sm:text-4xl" aria-label={`${stats?.average_pass_rate ?? 0}% pass rate`}>{stats?.average_pass_rate ?? 0}%</div>
-            <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-600">Pass Rate</div>
+            <Icon name="chart-line" className="mx-auto h-8 w-8 text-slate-900" />
+            <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${stats?.average_pass_rate ?? 0}% pass rate`}>{stats?.average_pass_rate ?? 0}%</div>
+            <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Pass Rate</div>
           </div>
         </div>
 
