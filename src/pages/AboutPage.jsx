@@ -256,9 +256,9 @@ export default function AboutPage() {
                   </a>
                 )}
                 {page.contact.phone && (
-                  <div className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm font-semibold text-primary-900 no-underline">
+                  <a href={`tel:${page.contact.phone.replace(/[^+\d]/g, '')}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm font-semibold text-primary-900 no-underline">
                     <Icon name="phone" size={16} /> {page.contact.phone}
-                  </div>
+                  </a>
                 )}
                 {page.contact.address && (
                   <div className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm font-semibold text-primary-900 no-underline">
