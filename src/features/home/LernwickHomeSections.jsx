@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
-import StorysetIllustration from '../../components/StorysetIllustration';
 
 const pathways = [
   {
@@ -40,17 +39,23 @@ const studios = {
   olevel: {
     title: 'Build strong foundations in Biology.',
     description: 'Explore the O-Level curriculum from topic to subtopic, theme and lesson. Each stage connects to the materials available for that part of the syllabus.',
-    focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance']
+    focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85',
+    imageAlt: 'Biology laboratory glassware and equipment'
   },
   alevel: {
     title: 'Connect biological concepts. Think critically.',
     description: 'Explore advanced Biology through connected topics, detailed explanations and curriculum-linked activities.',
-    focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology']
+    focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
+    image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=85',
+    imageAlt: 'Microscope used for advanced biological study'
   },
   pharmacy: {
     title: 'Understand medicines. Apply pharmaceutical science.',
     description: 'Explore Pharmacy through its programme and course-unit structure, with learning content connected to each area of study.',
-    focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use']
+    focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
+    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1000&q=85',
+    imageAlt: 'Medicines and pharmaceutical supplies'
   }
 };
 
@@ -134,13 +139,12 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
   return (
     <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="programme-studio-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px]">
           <div className="max-w-3xl">
-            
             <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
           </div>
-          <StorysetIllustration name="studying" alt="Learner exploring a structured curriculum" className="mx-auto w-full max-w-[240px] object-contain" />
+          <img src={studio.image} alt={studio.imageAlt} className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-64 lg:h-72" width="1000" height="700" loading="eager" decoding="async" />
         </div>
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
@@ -160,7 +164,9 @@ const learningStages = [
     description: 'Build understanding with structured notes and supporting documents.',
     destination: '/notes',
     action: 'Open study notes',
-    icon: 'book-open-reader'
+    icon: 'book-open-reader',
+    image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=720&q=85',
+    imageAlt: 'Open study books and learning materials'
   },
   {
     number: '02',
@@ -168,7 +174,9 @@ const learningStages = [
     description: 'Test your understanding with curriculum questions and custom assessments.',
     destination: '/question-bank',
     action: 'Explore question bank',
-    icon: 'clipboard-check'
+    icon: 'clipboard-check',
+    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=720&q=85',
+    imageAlt: 'Learner writing and practising study questions'
   },
   {
     number: '03',
@@ -176,7 +184,9 @@ const learningStages = [
     description: 'Work with examination questions and apply knowledge under exam conditions.',
     destination: '/past-papers',
     action: 'View past papers',
-    icon: 'file-lines'
+    icon: 'file-lines',
+    image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=720&q=85',
+    imageAlt: 'Notebook used for applying and organising knowledge'
   },
   {
     number: '04',
@@ -184,7 +194,9 @@ const learningStages = [
     description: 'Use your learning history and feedback to decide what to strengthen next.',
     destination: '/dashboard',
     action: 'View learning progress',
-    icon: 'chart-line'
+    icon: 'chart-line',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=720&q=85',
+    imageAlt: 'Learners reviewing progress together'
   }
 ];
 
@@ -211,13 +223,16 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         </div>
         <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {stages.map((stage) => (
-            <li key={stage.number} className="flex h-full flex-col rounded-lg border border-primary-100 bg-white p-4">
+            <li key={stage.number} className="flex h-full flex-col overflow-hidden rounded-lg border border-primary-100 bg-white">
+              <img src={stage.image} alt={stage.imageAlt} className="h-36 w-full object-cover sm:h-40" width="720" height="480" loading="lazy" decoding="async" />
+              <div className="flex flex-1 flex-col p-4">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-100 text-lg font-extrabold text-primary-800">{stage.number}</span>
               <h3 className="mt-3 text-lg font-extrabold text-primary-900">{stage.title}</h3>
               <p className="mt-2 flex-1 text-xs leading-5 text-slate-700">{stage.description}</p>
               <Link to={stage.destination} className="mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
                 {stage.action} <Icon name="arrow-right" />
               </Link>
+              </div>
             </li>
           ))}
         </ol>
