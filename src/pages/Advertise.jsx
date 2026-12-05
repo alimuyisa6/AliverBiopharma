@@ -42,7 +42,8 @@ export default function Advertise() {
   const uiComponents = bootstrap?.ui_components || [];
   const component = uiComponents.find((item) => item.component_key === 'advertise_hero');
   const imageUrl = component?.properties?.image_url || 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85';
-  const imageAlt = component?.properties?.image_alt || 'Reach relevant learners through AliverBiopharm advertising';
+  const imageAlt = component?.properties?.image_alt || 'Students learning together in a classroom';
+  const fallbackImage = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85';
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -60,7 +61,7 @@ export default function Advertise() {
           </div>
           <div className="relative mx-auto w-full max-w-xl">
             <div className="absolute -inset-3 rounded-[2rem] bg-secondary-500/20" aria-hidden="true" />
-            <img className="relative aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover shadow-2xl" src={imageUrl} alt={imageAlt} />
+            <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover shadow-2xl" src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }} />
             <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900 shadow-xl sm:left-8 sm:right-8">
               <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name="audience" size={24} /></span><div><strong className="block text-sm font-bold">A focused learning audience</strong><span className="text-xs text-slate-600">Biology and Pharmacy learners</span></div></div>
             </div>
