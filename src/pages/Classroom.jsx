@@ -214,7 +214,7 @@ export default function Classroom() {
                 <article key={room.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-950/5">
                   <div className="relative h-44 overflow-hidden bg-primary-50">
                     <img
-                      src={room.cover_image_url || room.topic_image_url || 'https://images.pexels.com/photos/8197525/pexels-photo-8197525.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
+                      src={room.cover_image_url || room.topic_image_url || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85'}
                       alt=""
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       loading="lazy"
