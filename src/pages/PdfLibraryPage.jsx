@@ -221,18 +221,16 @@ export default function PdfLibraryPage() {
               subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
               className="bg-background px-0 py-3"
             />
-            {!selectedCurriculumNode && (
-              <img
-                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85"
-                alt="A welcoming library with shelves of books and study resources"
-                className="h-40 w-full rounded-2xl object-cover sm:h-44"
-                width="1000"
-                height="600"
-                loading="eager"
-                fetchPriority="high"
-                onError={(event) => { event.currentTarget.src = curriculumImageFallback; }}
-              />
-            )}
+            <img
+              src={selectedCurriculumNode ? getCurriculumImage(selectedCurriculumNode).src : "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85"}
+              alt={selectedCurriculumNode ? getCurriculumImage(selectedCurriculumNode).alt : "A welcoming library with shelves of books and study resources"}
+              className="h-40 w-full rounded-2xl object-cover sm:h-44"
+              width="1000"
+              height="600"
+              loading="eager"
+              fetchPriority="high"
+              onError={(event) => { event.currentTarget.src = curriculumImageFallback; }}
+            />
           </div>
           <AdSlot placement="pdf_library" pageContext="pdf_library" className="my-5" />
           {(levelName || classLabel) && <p className="mt-4 text-sm font-semibold text-muted">{levelName}{levelName && classLabel ? ' · ' : ''}{classLabel}</p>}
