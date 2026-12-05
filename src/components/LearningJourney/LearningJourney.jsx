@@ -9,6 +9,28 @@ import { UI } from '../../design-system';
 
 const journeyCache = new Map();
 
+const STAGE_IMAGES = {
+  notes: 'https://images.unsplash.com/photo-1455390582262-044cajno?auto=format&fit=crop&w=1000&q=85',
+  reading: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85',
+  quiz: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85',
+  quizzes: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85',
+  papers: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1000&q=85',
+  past_papers: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1000&q=85',
+  flashcards: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85',
+  recall: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1000&q=85'
+};
+
+function getStageImage(stage) {
+  const key = String(stage?.key || '').toLowerCase();
+  if (STAGE_IMAGES[key]) return STAGE_IMAGES[key];
+  const title = String(stage?.meta?.title || '').toLowerCase();
+  if (/read|note|learn/.test(title)) return STAGE_IMAGES.notes;
+  if (/quiz|question|understand|practice/.test(title)) return STAGE_IMAGES.quiz;
+  if (/paper|exam/.test(title)) return STAGE_IMAGES.papers;
+  if (/flash|recall|revision/.test(title)) return STAGE_IMAGES.flashcards;
+  return 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85';
+}
+
 export default function LearningJourney({
   unitId,
   noteId = null,
@@ -148,7 +170,9 @@ export default function LearningJourney({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {stages.map((stage, index) => (
-          <section className={`${UI.card} p-5 text-slate-800 sm:p-6 ${stage.key === (({ quizzes: "quiz", past_papers: "papers", "past-papers": "papers" })[resourceFocus] || resourceFocus) ? "border-primary-400 bg-white ring-2 ring-primary-100" : "bg-white"}`} key={stage.key} aria-labelledby={'learning-journey-' + stage.key}>
+          <section className={`${UI.card} overflow-hidden p-0 text-slate-800 ${stage.key === (({ quizzes: "quiz", past_papers: "papers", "past-papers": "papers" })[resourceFocus] || resourceFocus) ? "border-primary-400 bg-white ring-2 ring-primary-100" : "bg-white"}`} key={stage.key} aria-labelledby={'learning-journey-' + stage.key}>
+            <img src={getStageImage(stage)} alt="" className="h-36 w-full object-cover sm:h-40" width="1000" height="400" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85'; }} />
+            <div className="p-5 sm:p-6">
             <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary-800 text-xs font-bold text-white" aria-hidden="true">
               <span>{String(index + 1).padStart(2, '0')}</span>
             </div>
@@ -202,6 +226,7 @@ export default function LearningJourney({
                   );
                 })}
               </div>
+            </div>
             </div>
           </section>
         ))}
