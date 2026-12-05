@@ -72,16 +72,31 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="w-full overflow-hidden bg-primary-50 py-12 sm:py-16" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-5 grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
-          <div>
-            <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Choose your programme</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-700">Explore the distinct subject focus of each programme before choosing where to begin.</p>
-          </div>
-          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Students learning together" className="h-40 w-full rounded-2xl object-cover sm:h-48 md:max-w-[260px]" width="900" height="600" loading="eager" decoding="async" />
+        <header className="mx-auto max-w-4xl text-center">
+          <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
+            Find a programme that moves you forward.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
+            Whether you are studying Biology or Pharmacy, start with learning that makes sense for your course and your next step.
+          </p>
+        </header>
+
+        <div className="mt-8 overflow-hidden rounded-2xl bg-primary-100 shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85"
+            alt="Students working together in a learning environment"
+            className="block h-56 w-full object-cover sm:h-72 lg:h-80"
+            width="1800"
+            height="900"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {pathways.map((pathway) => {
             const active = selectedId === pathway.id;
             return (
@@ -90,32 +105,34 @@ function PublicPathways() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(pathway.id)}
-                className={`flex min-h-32 flex-col items-start rounded-lg border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400'}`}
+                className={`flex min-h-64 flex-col items-start overflow-hidden rounded-2xl border text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white shadow-lg' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400 hover:shadow-md'}`}
               >
-                <span className="mb-4 block h-28 w-full overflow-hidden rounded-lg sm:h-32">
-                  <img
-                    src={pathway.image}
-                    alt={pathway.imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                <img
+                  src={pathway.image}
+                  alt={pathway.imageAlt}
+                  className="h-40 w-full object-cover sm:h-44"
+                  width="900"
+                  height="600"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span className="flex w-full flex-1 flex-col p-5">
+                  <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
+                    <Icon name={pathway.icon} size="1.75rem" monochrome />
+                  </span>
+                  <strong className="text-lg font-extrabold">{pathway.label}</strong>
+                  <span className={`mt-2 text-sm leading-6 ${active ? 'text-primary-100' : 'text-slate-600'}`}>{pathway.title}</span>
                 </span>
-                <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
-                  <Icon name={pathway.icon} size="1.75rem" monochrome />
-                </span>
-                <strong className="text-lg font-extrabold">{pathway.label}</strong>
-                <span className={`mt-2 text-sm leading-6 ${active ? 'text-primary-100' : 'text-slate-600'}`}>{pathway.title}</span>
               </button>
             );
           })}
         </div>
-        <div className="mt-4 grid gap-4 rounded-lg border border-secondary-200 bg-white p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+
+        <div className="mt-5 grid gap-5 rounded-2xl border border-secondary-200 bg-white p-5 shadow-sm sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div>
-            
-            <h3 className="mt-2 text-2xl font-extrabold text-primary-900">{selected.title}</h3>
+            <h3 className="text-2xl font-extrabold text-primary-900">{selected.title}</h3>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{selected.description}</p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
               {selected.focus.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
                   <Icon name="circle-check" className="mt-1 shrink-0 text-secondary-700" />
@@ -125,14 +142,13 @@ function PublicPathways() {
             </ul>
           </div>
           <Link to="/register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Continue to registration <Icon name="arrow-right" />
+            Get started <Icon name="arrow-right" />
           </Link>
         </div>
       </div>
     </section>
   );
 }
-
 function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
   const destination = activeGroupId ? `/curriculum/${encodeURIComponent(activeGroupId)}` : '/resources';
 
