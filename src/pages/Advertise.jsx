@@ -41,7 +41,7 @@ export default function Advertise() {
   const { bootstrap } = useLayout();
   const uiComponents = bootstrap?.ui_components || [];
   const component = uiComponents.find((item) => item.component_key === 'advertise_hero');
-  const imageUrl = component?.properties?.image_url || '/images/advertise-hero.jpg';
+  const imageUrl = component?.properties?.image_url || 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85';
   const imageAlt = component?.properties?.image_alt || 'Reach relevant learners through AliverBiopharm advertising';
 
   return (
