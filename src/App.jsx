@@ -25,6 +25,8 @@ function lazyLoad(factory) {
 }
 
 const Home = lazyLoad(() => import('./pages/Home'));
+const ReferralHowItWorks = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralHowItWorks })));
+const ReferralActivity = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralActivity })));
 const AIAssistant = lazyLoad(() => import('./features/chat/AIAssistant'));
 const Dashboard = lazyLoad(() => import('./pages/Dashboard'));
 const Profile = lazyLoad(() => import('./pages/Profile'));
@@ -145,6 +147,8 @@ function AppRoutes() {
         <Suspense fallback={<PageSkeleton />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
+            <Route path="/referrals/activity" element={<ReferralActivity />} />
             <Route path="/c/:token" element={<ProtectedRoute><SecureNavigationResolver /></ProtectedRoute>} />
             <Route path="/login" element={<Auth />} />
             <Route path="/register" element={<Auth />} />
