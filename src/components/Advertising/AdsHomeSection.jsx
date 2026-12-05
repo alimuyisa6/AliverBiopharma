@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import Icon from '../Icon/Icon';
-import StorysetIllustration from '../StorysetIllustration';
 
 export default function AdsHomeSection() {
   return (
