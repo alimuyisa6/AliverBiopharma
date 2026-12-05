@@ -12,13 +12,6 @@ const SAMPLE_TUTOR_PHOTOS = [
 ];
 
 export default function TutorCard({ tutor, onContact, user }) {
-  const initials = (tutor.display_name || 'Tutor')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-
   const teachingMode = tutor.teaching_mode === 'both'
     ? 'Online & in-person'
     : tutor.teaching_mode === 'in-person'
