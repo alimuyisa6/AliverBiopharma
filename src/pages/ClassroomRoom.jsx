@@ -401,6 +401,13 @@ export default function ClassroomRoom() {
           </h2>
         </div>
 
+        <img
+          src={room.cover_image_url || room.topic_image_url || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=480&q=85'}
+          alt="Live learning session"
+          className="hidden h-20 w-28 shrink-0 rounded-xl border border-white/20 object-cover shadow-lg sm:block"
+          loading="lazy"
+        />
+
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${room.status === 'live' || room.status === 'open_floor' ? 'border-emerald-200/30 bg-emerald-400/15 text-emerald-100' : 'border-amber-200/30 bg-amber-400/15 text-amber-100'}`}>
             <span className={`h-2 w-2 rounded-full ${room.status === 'live' || room.status === 'open_floor' ? 'bg-emerald-400' : 'bg-amber-300'}`} />
