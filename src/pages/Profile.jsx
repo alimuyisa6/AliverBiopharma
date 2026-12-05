@@ -1740,6 +1740,7 @@ export default function Profile() {
                     <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div><p className="text-xs font-semibold uppercase tracking-wide text-primary-100">Your referral code</p><p className="mt-1 break-all text-2xl font-extrabold tracking-wider text-white">{referral.referral_code || 'Not available'}</p></div>
                       <button type="button" disabled={!referral.referral_code} className="ab-btn-primary self-start" onClick={async () => { try { await navigator.clipboard.writeText(referral.referral_code); addToast(t('profile.referralCopied'), 'success'); } catch { addToast('Unable to copy your referral code.', 'error'); } }}><Icon name="copy" />Copy code</button>
+                      <button type="button" disabled={!referral.referral_code} className="ab-btn-primary self-start" onClick={async () => { const link = `${window.location.origin}/register?ref=${encodeURIComponent(referral.referral_code)}`; try { await navigator.clipboard.writeText(link); addToast('Referral link copied. Share it with a friend.', 'success'); } catch { addToast('Unable to copy your referral link.', 'error'); } }}><Icon name="link" />Copy invite link</button>
                     </div>
                   ) : <p className="mt-5 text-sm text-primary-100">Referral information is not available right now.</p>}
                 </section>
