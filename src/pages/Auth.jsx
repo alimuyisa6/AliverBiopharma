@@ -84,6 +84,8 @@ export default function Auth() {
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : '/dashboard';
 
+  const referralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     if (params.get('admin_device_reapproval') === '1') {
@@ -417,7 +419,8 @@ export default function Auth() {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
         role: selectedRole,
-        level: selectedLevel
+        level: selectedLevel,
+        referral_code: referralCode
       });
 
       if (result?.user) {
