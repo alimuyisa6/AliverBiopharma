@@ -3,6 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { createSecureNavigationToken, getCurriculumRelatedResources } from '../api/client';
 import Icon from './Icon/Icon';
 
+const RELATED_IMAGES = {
+  note: 'https://images.unsplash.com/photo-1455390582262-044cajno?auto=format&fit=crop&w=900&q=85',
+  article: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85',
+  pdfs: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85',
+  flashcards: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85',
+  question_bank: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85',
+  quizzes: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85',
+  recall: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=900&q=85',
+  past_papers: 'https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=85'
+};
+
 const RESOURCE_PRESENTATION = {
   note: { label: 'Study notes', icon: 'book-open' },
   article: { label: 'Articles', icon: 'file-lines' },
@@ -85,16 +96,18 @@ export default function RelatedResources({ unitId, currentType, title = 'You may
             {visibleResources.map((resource) => {
               const presentation = RESOURCE_PRESENTATION[resource.type] || { label: 'Learning resource', icon: 'book-open' };
               return (
-                <button key={`${resource.type}-${resource.id}`} type="button" onClick={() => openResource(resource)} disabled={Boolean(openingResource)} aria-busy={openingResource === `${resource.type}-${resource.id}`} className="group flex min-h-24 w-full items-center gap-4 rounded-xl bg-white px-4 py-5 text-left text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-wait disabled:opacity-70 sm:px-5">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-800 text-white">
-                    <Icon name={presentation.icon} className="h-5 w-5" />
+                <button key={`${resource.type}-${resource.id}`} type="button" onClick={() => openResource(resource)} disabled={Boolean(openingResource)} aria-busy={openingResource === `${resource.type}-${resource.id}`} className="group flex min-w-0 w-full flex-col overflow-hidden rounded-xl bg-white text-left text-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-wait disabled:opacity-70">
+                  <span className="block aspect-[16/9] w-full overflow-hidden bg-primary-100">
+                    <img src={RELATED_IMAGES[resource.type] || RELATED_IMAGES.note} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" width="900" height="506" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = RELATED_IMAGES.note; }} />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-bold uppercase tracking-wide text-slate-500">{presentation.label}</span>
-                    <span className="mt-1 block text-base font-extrabold leading-6 text-primary-950">{resource.title}</span>
-                    {openingResource === `${resource.type}-${resource.id}` && <span className="mt-1 block text-xs font-semibold text-primary-700">Securing link…</span>}
+                  <span className="flex w-full items-center gap-3 p-4 sm:p-5">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold uppercase tracking-wide text-slate-500">{presentation.label}</span>
+                      <span className="mt-1 block text-base font-extrabold leading-6 text-primary-950">{resource.title}</span>
+                      {openingResource === `${resource.type}-${resource.id}` && <span className="mt-1 block text-xs font-semibold text-primary-700">Securing link…</span>}
+                    </span>
+                    <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-primary-800 transition-transform group-hover:translate-x-1" />
                   </span>
-                  <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-primary-800 transition-transform group-hover:translate-x-1" />
                 </button>
               );
             })}
