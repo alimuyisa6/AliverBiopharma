@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import Container from '../components/Container/Container';
 import Icon from '../components/Icon/Icon';
+import SearchEmptyIllustration from '../components/EmptyState/SearchEmptyIllustration';
 import StorysetIllustration from '../components/StorysetIllustration';
 import PageHeader from '../components/PageHeader/PageHeader';
 import RelatedResources from '../components/RelatedResources';
@@ -191,7 +192,7 @@ export default function QuestionBankPage() {
               <button type="button" className={UI.primaryButton} onClick={retry}>Try again</button>
             </div>
           ) : questions.length === 0 ? (
-            <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center"><Icon name="search" className="text-2xl text-primary-700" /><h3 className="text-lg font-bold text-primary-900">No matching questions</h3><p className="text-sm leading-6 text-muted">Try a different search phrase or remove one of the filters.</p></div>
+            <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center"><SearchEmptyIllustration /><h3 className="text-lg font-bold text-primary-900">No matching questions</h3><p className="text-sm leading-6 text-muted">Try a different search phrase or remove one of the filters.</p></div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
               {questions.map((question) => {
