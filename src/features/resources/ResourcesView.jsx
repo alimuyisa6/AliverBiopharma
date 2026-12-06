@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
-import SearchEmptyIllustration from '../../components/EmptyState/SearchEmptyIllustration';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import Button from '../../components/Button/Button';
 import { useLayout } from '../../contexts/LayoutContext';
@@ -257,7 +256,9 @@ export default function ResourcesView({ navigate, user }) {
             </div>
           ) : (
             <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-              <SearchEmptyIllustration />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
+                <Icon name="search" className="h-8 w-8" />
+              </div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">No matching resources</h3>
               <p className="mt-2 max-w-md text-sm leading-6 text-muted">Change your search term and select a category to narrow the results.</p>
               <Button variant="secondary" size="sm" className="mt-5" onClick={() => { setQuery(''); setFilter('all'); }}>
