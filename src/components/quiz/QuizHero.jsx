@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { getPlatformStats } from '../../api/client';
 import { listQuizTopics } from '../../api/cachedClient';
-import Icon from '../../components/Icon/Icon';
 import StorysetIllustration from '../../components/StorysetIllustration';
 import Skeleton from '../../components/Skeleton/Skeleton';
 import { UI } from '../../design-system';
@@ -74,25 +73,25 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10" aria-label="Quiz learning statistics">
           <div className={UI.quizHeroStat}>
-            <Icon name="book-open" className="mx-auto h-8 w-8 text-slate-900" />
+            <img src="/assets/quiz/completed-microscope.svg" alt="" aria-hidden="true" className="mx-auto h-12 w-12 object-contain" />
             <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${scopeStats.questions} questions`}>{scopeStats.questions}</div>
             <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Questions</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="microscope" className="mx-auto h-8 w-8 text-slate-900" />
+            <img src="/assets/quiz/achievement-medal.svg" alt="" aria-hidden="true" className="mx-auto h-12 w-12 object-contain" />
             <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${scopeStats.topics} ${isPharmacy ? "course units" : "topics"}`}>{scopeStats.topics}</div>
             <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">{isPharmacy ? 'Course Units' : 'Topics'}</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="user-graduate" className="mx-auto h-8 w-8 text-slate-900" />
+            <img src="/assets/quiz/rank-trophy.svg" alt="" aria-hidden="true" className="mx-auto h-12 w-12 object-contain" />
             <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${stats?.total_learners ?? 0} learners`}>{stats?.total_learners ?? 0}</div>
             <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Learners</div>
           </div>
 
           <div className={UI.quizHeroStat}>
-            <Icon name="chart-line" className="mx-auto h-8 w-8 text-slate-900" />
+            <img src="/assets/quiz/pass-rate-target.svg" alt="" aria-hidden="true" className="mx-auto h-12 w-12 object-contain" />
             <div className="mt-3 text-4xl font-black leading-none tabular-nums text-slate-950 sm:text-5xl" aria-label={`${stats?.average_pass_rate ?? 0}% pass rate`}>{stats?.average_pass_rate ?? 0}%</div>
             <div className="mt-2 text-sm font-extrabold uppercase tracking-wide text-slate-900">Pass Rate</div>
           </div>
