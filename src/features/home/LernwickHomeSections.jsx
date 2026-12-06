@@ -10,7 +10,7 @@ const pathways = [
     description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
     icon: 'science',
-    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85',
+    image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory equipment for practical science learning'
   },
   {
@@ -20,7 +20,7 @@ const pathways = [
     description: 'Connect complex processes, interpret evidence and apply biological principles to unfamiliar problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
     icon: 'atom',
-    image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85',
+    image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used to study cells and biological structures'
   },
   {
@@ -30,7 +30,7 @@ const pathways = [
     description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
     icon: 'pharmacy',
-    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=900&q=85',
+    image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Pharmaceutical medicines arranged for study'
   }
 ];
@@ -40,21 +40,21 @@ const studios = {
     title: 'Build strong foundations in Biology.',
     description: 'Explore the O-Level curriculum from topic to subtopic, theme and lesson. Each stage connects to the materials available for that part of the syllabus.',
     focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
-    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85',
+    image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory glassware and equipment'
   },
   alevel: {
     title: 'Connect biological concepts. Think critically.',
     description: 'Explore advanced Biology through connected topics, detailed explanations and curriculum-linked activities.',
     focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
-    image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=85',
+    image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used for advanced biological study'
   },
   pharmacy: {
     title: 'Understand medicines. Apply pharmaceutical science.',
     description: 'Explore Pharmacy through its programme and course-unit structure, with learning content connected to each area of study.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
-    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1000&q=85',
+    image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Medicines and pharmaceutical supplies'
   }
 };
@@ -181,7 +181,7 @@ const learningStages = [
     destination: '/notes',
     action: 'Open study notes',
     icon: 'book-open-reader',
-    image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=720&q=85',
+    image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Open study books and learning materials'
   },
   {
@@ -191,7 +191,7 @@ const learningStages = [
     destination: '/question-bank',
     action: 'Explore question bank',
     icon: 'clipboard-check',
-    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=720&q=85',
+    image: '/images/illustrations/practice-process.svg',
     imageAlt: 'Learner writing and practising study questions'
   },
   {
@@ -201,7 +201,7 @@ const learningStages = [
     destination: '/past-papers',
     action: 'View past papers',
     icon: 'file-lines',
-    image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=720&q=85',
+    image: '/images/illustrations/achievement-journey.svg',
     imageAlt: 'Notebook used for applying and organising knowledge'
   },
   {
@@ -211,7 +211,7 @@ const learningStages = [
     destination: '/dashboard',
     action: 'View learning progress',
     icon: 'chart-line',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=720&q=85',
+    image: '/images/illustrations/performance-insight.svg',
     imageAlt: 'Learners reviewing progress together'
   }
 ];
