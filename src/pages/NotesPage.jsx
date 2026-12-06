@@ -12,7 +12,6 @@ import { UI } from '../design-system';
 import ResourcePageShell from '../features/resources/components/ResourcePageShell';
 import Skeleton from '../components/Skeleton/Skeleton';
 import EmptyState from '../components/EmptyState/EmptyState';
-import SearchEmptyIllustration from '../components/EmptyState/SearchEmptyIllustration';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../components/StorysetIllustration';
 import LearningJourney from '../components/LearningJourney/LearningJourney';
@@ -279,7 +278,7 @@ export default function NotesPage() {
           </div>
         ) : filteredNotes.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center">
-            <SearchEmptyIllustration />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700"><Icon name="search" className="h-7 w-7" /></div>
             <h3 className="mt-4 text-xl font-bold text-primary-900">No matching study notes</h3>
             <p className="mt-2 text-sm text-muted">No notes match “{searchTerm}”. Try a different search term.</p>
             <button type="button" className="mt-4 rounded-xl border border-primary-200 bg-primary-50 px-4 py-2.5 text-sm font-bold text-primary-800 hover:bg-primary-100" onClick={() => setSearchTerm('')}>Clear search</button>
