@@ -15,14 +15,14 @@ const SCROLL_STORAGE_KEY = 'scroll-positions';
 function loadScrollMap() { try { return new Map(JSON.parse(sessionStorage.getItem(SCROLL_STORAGE_KEY) || '[]')); } catch { return new Map(); } }
 function persistScrollMap(map) { try { sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify([...map.entries()])); } catch {} }
 
+const NAV_ICON_BASE = '/images/icons/navigation/';
+
+function NavigationImage({ name, size = '2rem', className = '' }) {
+  return <img src={`${NAV_ICON_BASE}nav-${name}.svg`} alt="" aria-hidden="true" draggable="false" className={className} style={{ width: size, height: size, objectFit: 'contain' }} />;
+}
+
 function MenuGlyph({ isOpen }) {
-  return (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path className="transition-colors" d={isOpen ? "M6 7l6 10" : "M6 7h14"} />
-      <path className="transition-colors" d={isOpen ? "M12 17V7" : "M10 12h10"} />
-      <path className="transition-colors" d={isOpen ? "M12 17l6-10" : "M6 17h14"} />
-    </svg>
-  );
+  return <NavigationImage name={isOpen ? 'close' : 'menu'} size="1.5rem" />;
 }
 
 function SearchGlyph() {
@@ -48,17 +48,7 @@ function ThemeGlyph({ isDark }) {
 }
 
 function AccountMenuIcon({ name, size = '2rem' }) {
-  const shared = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false };
-  const glyphs = {
-    home: <><path d="M3 10.5 12 3l9 7.5" /><path d="M5.5 9.5V20h13V9.5M9 20v-6h6v6" /></>,
-    dashboard: <><path d="M4 18a9 9 0 1 1 16 0" /><path d="M12 13 17 8M5 18h14" /><circle cx="12" cy="13" r="1.7" fill="currentColor" stroke="none" /></>,
-    profile: <><circle cx="12" cy="8" r="3.2" /><path d="M5.2 20a6.8 6.8 0 0 1 13.6 0" /><path d="M3.5 8.5a9 9 0 0 1 17 0M2.8 14.5a10 10 0 0 0 18.4 0" strokeWidth="1.3" opacity=".65" /></>,
-    signin: <><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" /><path d="m10 8 4 4-4 4m4-4H3" /></>,
-    register: <><circle cx="9" cy="8" r="3.2" /><path d="M3 20a6 6 0 0 1 12 0m3-10v7m-3.5-3.5h7" /></>,
-    signout: <><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" /><path d="m14 8 4 4-4 4m4-4H9" /></>,
-    arrow: <><path d="M7 17 17 7M8 7h9v9" /></>,
-  };
-  return <svg {...shared}>{glyphs[name] || glyphs.dashboard}</svg>;
+  return <NavigationImage name={name} size={size} />;
 }
 
 const SOCIAL_BRAND_COLORS = { facebook: '#1877F2', instagram: '#E1306C', linkedin: '#0A66C2', youtube: '#FF0033', 'x-twitter': '#FFFFFF', twitter: '#FFFFFF', x: '#FFFFFF', tiktok: '#FFFFFF', whatsapp: '#25D366', telegram: '#229ED9', github: '#FFFFFF' };
@@ -128,7 +118,7 @@ export default function Layout({ children }) {
             <h2 className="mb-0 mt-1 text-xl font-extrabold tracking-tight text-primary-950 sm:text-2xl">{t('common.menu')}</h2>
           </div>
           <button type="button" onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary-800 transition hover:border-primary-300 hover:bg-primary-50" tabIndex={mobileOpen ? 0 : -1}>
-            <Icon name="xmark" size="1.2rem" plain />
+            <NavigationImage name="close" size="1.2rem" />
           </button>
         </div>
         <nav className="grid grid-cols-2 gap-3 sm:gap-4" aria-label={t('common.menu')}>
