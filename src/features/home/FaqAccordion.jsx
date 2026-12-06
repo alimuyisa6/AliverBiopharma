@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { slugify, normalizeFaqData, getIllustration } from '../../utils/faqData';
 import StorysetIllustration from '../../components/StorysetIllustration';
+import SearchEmptyIllustration from '../../components/EmptyState/SearchEmptyIllustration';
 
 const FAQ_SVG_PATHS = {
   'circle-question': '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7"/><path d="M12 16.5h.01"/>',
@@ -178,7 +179,7 @@ export function FaqAccordion({ items, data, standalone = false }) {
             );
           }) : (
             <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700"><FaqSvgIcon name="magnifying-glass" size={24} /></span>
+              <SearchEmptyIllustration />
               <h3 className="text-lg font-extrabold text-primary-950">No matching questions</h3>
               <p className="max-w-md text-sm leading-6 text-slate-600">Try a broader search term or browse another topic.</p>
               <button type="button" className="inline-flex min-h-10 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-bold text-primary-800 hover:bg-primary-100" onClick={() => { setSearch(''); setActiveCategory('all'); }}>Clear filters</button>
