@@ -26,6 +26,7 @@ import LearningJourney from '../components/LearningJourney/LearningJourney';
 import RelatedResources from '../components/RelatedResources';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import QuizHero from '../components/quiz/QuizHero';
+import QuizDashboard from '../components/quiz/QuizDashboard';
 import QuizLearningPath from '../components/quiz/QuizLearningPath';
 import QuizWeakAreas from '../components/quiz/QuizWeakAreas';
 import Icon from '../components/Icon/Icon';
@@ -853,6 +854,7 @@ export default function Quiz() {
               onBack={() => navigate('/resources')}
               onNext={() => navigate('/quiz/blocks')}
             />
+            <QuizDashboard user={user} level={level} class_name={class_name} />
             <div className={UI.container}>
               <AdSlot placement="quiz" pageContext="quiz" />
             </div>
