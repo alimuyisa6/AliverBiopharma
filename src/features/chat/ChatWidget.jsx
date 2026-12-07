@@ -31,7 +31,7 @@ export function ChatWidget({ chatOpen, chatMessages = [], chatInput, adminOnline
           <div ref={chatBodyRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4 sm:p-5" aria-live="polite">
             {!chatMessages.length && (
               <div className="mx-auto flex max-w-xs flex-col items-center py-5 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 text-primary-700"><svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8H5l-2 2v-10a8 8 0 0 1 8-8h1a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 14h5"/></svg></span>
+                <img src="/images/illustrations/live-chat-hero.svg" alt="Live chat support team ready to help" className="mb-1 block w-full max-w-[280px] object-contain" loading="lazy" />
                 <h3 className="mt-4 text-lg font-bold text-primary-900">How can we help?</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">Send us a message and our support team will get back to you.</p>
               </div>
