@@ -184,6 +184,14 @@ export default function NotesPage() {
 
         </header>
 
+        <img
+          src="/images/illustrations/study-notes-students.svg"
+          alt="Students studying together and reviewing their biology and pharmacy notes"
+          className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+          loading="eager"
+          decoding="async"
+        />
+
         <div className="mt-6">
           <AdSlot placement="notes" pageContext="notes" />
         </div>
