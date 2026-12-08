@@ -173,20 +173,20 @@ export default function NotesPage() {
 
   return (
     <ResourcePageShell contentClassName={`${UI.container} py-8 sm:py-12 lg:px-8`}>
-        <header className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-center lg:justify-between">
+        <header className="flex flex-col gap-5 border-b border-border pb-8">
           <div className="max-w-3xl">
             <h1 className={UI.pageTitleHeading}>Study notes</h1>
             <p className={`${UI.pageTitleDescription} max-w-2xl`}>Build your understanding step by step. Search your notes, follow your learning path, and revisit ideas that need more practice.</p>
           </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-            <img
-              src="/images/illustrations/study-notes-landscape.svg"
-              alt="Students reading and studying among rolling hills, mountains and clouds"
-              className="h-auto w-56 max-w-full shrink-0 object-contain sm:w-64 lg:w-72"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-            />
+          <img
+            src="/images/illustrations/study-notes-landscape.svg"
+            alt="Students reading and studying among rolling hills, mountains and clouds"
+            className="block h-auto w-full max-w-none object-contain"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <div className="flex justify-end">
             <Breadcrumb items={breadcrumbItems} />
           </div>
         </header>
