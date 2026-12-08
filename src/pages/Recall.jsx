@@ -6,7 +6,6 @@ import { useRequireOnboarding } from '../hooks/useRequireOnboarding';
 import { useLevelFilter } from '../hooks/useLevelFilter';
 import { useContentAccess } from '../hooks/useContentAccess';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
-import StorysetIllustration from '../components/StorysetIllustration';
 import { useSecurityUiLock } from '../hooks/useSecurityUiLock';
 import { useToast } from '../components/Toast/Toast';
 import {
@@ -756,7 +755,7 @@ export default function BioRecall() {
 
           <div className="flex items-center justify-between gap-5">
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl font-fraunces">{levelName || 'Strengthen your learning with active recall'}</h1>
-            <StorysetIllustration name="personalGoals" alt="Learner building a consistent study habit" className="hidden w-32 shrink-0 object-contain sm:block" />
+
           </div>
 
           <p className="text-sm leading-7 text-muted">
@@ -777,6 +776,14 @@ export default function BioRecall() {
             </div>
           )}
         </header>
+
+        <img
+          src="/images/illustrations/recall-students.svg"
+          alt="Students practising active recall and testing what they remember"
+          className="relative left-1/2 mb-8 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+          loading="eager"
+          decoding="async"
+        />
 
         {dueTotal > 0 &&
           !sessionActive &&
