@@ -28,7 +28,7 @@ export function SectionTeaser({
                 <img src={image} alt={imageAlt || ''} className="aspect-[5/4] h-full w-full object-cover" loading="lazy" />
               </div>
             ) : (
-              <StorysetIllustration name={storysetName} alt={imageAlt || title} className="w-full max-w-[300px] object-contain" />
+              <StorysetIllustration name={storysetName} alt={imageAlt || title} className="w-full max-w-[300px] bg-white object-contain" />
             )}
           </div>
         )}
