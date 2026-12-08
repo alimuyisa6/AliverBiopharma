@@ -181,7 +181,7 @@ export default function NotesPage() {
           <img
             src="/images/illustrations/study-notes-landscape.svg"
             alt="Students reading and studying among rolling hills, mountains and clouds"
-            className="block h-auto w-full max-w-none object-contain"
+            className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
             loading="eager"
             decoding="async"
             fetchPriority="high"
