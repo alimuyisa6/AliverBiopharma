@@ -10,7 +10,7 @@ export function EmptyHeader({ className = '', ...props }) {
 }
 
 export function EmptyMedia({ className = '', variant = 'default', children, ...props }) {
-  const mediaStyle = variant === 'icon' ? 'inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700' : 'max-w-full';
+  const mediaStyle = variant === 'icon' ? 'inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-primary-700' : 'max-w-full';
   return <div data-slot="empty-media" data-variant={variant} className={cn(mediaStyle, className)} {...props}>{children}</div>;
 }
 
