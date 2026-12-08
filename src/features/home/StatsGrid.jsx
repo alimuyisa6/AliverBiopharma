@@ -50,7 +50,7 @@ function MetricTicker({ items, direction = 1, label }) {
       <div ref={trackRef} className="flex w-max gap-3 py-1">
         {loop.map((item, index) => (
           <article key={`${item.label}-${index}`} className="flex min-w-[17rem] items-center gap-4 rounded-xl border border-primary-700 bg-primary-800 px-4 py-4 text-white sm:min-w-[19rem] sm:px-5">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-secondary-500 text-white shadow-inner">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-secondary-500 text-primary-900 shadow-inner">
               <MetricIcon name={item.icon} />
             </span>
             <span className="min-w-0">

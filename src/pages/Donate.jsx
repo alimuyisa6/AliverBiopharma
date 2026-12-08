@@ -192,7 +192,7 @@ export default function Donate() {
               )}
               {momo.airtel?.number && (
                 <article className="flex min-w-0 flex-col items-center gap-3 rounded-2xl border border-border bg-slate-50 p-5 text-center">
-                  <div className="inline-flex h-12 min-w-24 items-center justify-center rounded-xl bg-secondary-500 px-4 text-lg font-extrabold text-white">airtel</div>
+                  <div className="inline-flex h-12 min-w-24 items-center justify-center rounded-xl bg-secondary-500 px-4 text-lg font-extrabold text-primary-900">airtel</div>
                   <strong className="break-all text-lg font-extrabold text-primary-900">{momo.airtel.number}</strong>
                   <span className="text-sm text-muted">{momo.airtel.name || 'Airtel Money'}</span>
                   <button type="button" className={UI.primaryButton} onClick={() => copyNumber('airtel', momo.airtel.number)}><Icon name={copied === 'airtel' ? 'check' : 'copy'} />{copied === 'airtel' ? 'Copied' : 'Copy'}</button>

@@ -961,7 +961,7 @@ export default function Dashboard() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       {notes.reading_analytics.recent_progress.slice(0, 6).map((item, index) => {
                         const value = Math.max(0, Math.min(100, Math.round(Number(item.progress_percentage) || 0)));
-                        const colors = ['bg-sky-600', 'bg-emerald-600', 'bg-violet-600', 'bg-amber-500', 'bg-rose-500', 'bg-cyan-600'];
+                        const colors = ['bg-primary-700', 'bg-primary-500', 'bg-secondary-700', 'bg-primary-800', 'bg-secondary-900', 'bg-secondary-600'];
                         return (
                           <div key={item.note_id || item.id || item.title || index} className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
                             <div className="mb-3 flex items-start gap-3">

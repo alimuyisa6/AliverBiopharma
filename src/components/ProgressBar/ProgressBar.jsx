@@ -36,7 +36,7 @@ export function ProgressRing({
       aria-label={ariaLabel || `${progress}% complete`}
     >
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" strokeWidth={variant === 'thin' ? 7 : 10} />
+        <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-border)" strokeWidth={variant === 'thin' ? 7 : 10} />
         <circle cx="50" cy="50" r="42" fill="none" stroke={ringColor} strokeWidth={variant === 'thin' ? 7 : 10} strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={ringOffset} />
       </svg>
       <span className="relative z-10 font-bold text-slate-800">{label ?? `${progress}%`}</span>

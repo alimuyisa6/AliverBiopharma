@@ -72,7 +72,7 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="w-full overflow-hidden bg-primary-50 py-12 sm:py-16" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="ab-section-band--blue w-full overflow-hidden py-12 sm:py-16" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">

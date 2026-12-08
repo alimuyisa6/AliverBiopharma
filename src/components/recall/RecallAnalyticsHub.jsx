@@ -16,7 +16,7 @@ const GRAPH_TYPES = [
     key: 'weekly_xp',
     title: 'Weekly XP Progress',
     icon: 'chart-line',
-    color: 'var(--primary)',
+    color: 'var(--color-primary-500)',
     description: 'Track your XP earnings over the last 7 days. This shows your learning momentum and consistency.',
     insight: 'Consistent daily practice leads to steady XP growth. Aim for at least 20 XP per day to maintain your streak.'
   },
@@ -24,7 +24,7 @@ const GRAPH_TYPES = [
     key: 'confidence',
     title: 'Confidence Distribution',
     icon: 'chart-pie',
-    color: 'var(--success-color)',
+    color: 'var(--color-success)',
     description: 'See how well you recall concepts. Excellent means perfect recall, Strong means close, Developing means needs review.',
     insight: 'A healthy mix shows you are challenging yourself. Too many "Easy" ratings may mean the questions are too simple.'
   },
@@ -32,7 +32,7 @@ const GRAPH_TYPES = [
     key: 'topic_mastery',
     title: 'Topic Mastery Radar',
     icon: 'bullseye',
-    color: 'var(--brand-navy)',
+    color: 'var(--color-primary-900)',
     description: 'Compare your mastery across all biology topics. Each axis represents a topic, and the shape shows your strengths.',
     insight: 'A balanced shape means well-rounded knowledge. If one side is flat, focus more on that topic.'
   },
@@ -40,7 +40,7 @@ const GRAPH_TYPES = [
     key: 'questions_per_topic',
     title: 'Questions per Topic',
     icon: 'chart-bar',
-    color: 'var(--secondary)',
+    color: 'var(--color-secondary-600)',
     description: 'See how many questions you have answered in each topic. This shows where you spend your study time.',
     insight: 'Make sure your study time is distributed. Over-focusing on one topic may leave gaps elsewhere.'
   }
@@ -114,7 +114,7 @@ export default function RecallAnalyticsHub() {
             data={weeklyXp}
             labels={dayLabels}
             label="XP"
-            color="var(--primary)"
+            color="var(--color-primary-500)"
             height={380}
           />
         );
@@ -123,7 +123,7 @@ export default function RecallAnalyticsHub() {
           <DonutChart
             data={confidenceData}
             labels={['Excellent', 'Strong', 'Developing']}
-            colors={['var(--success-color)', 'var(--primary)', 'var(--warning-color)']}
+            colors={['var(--color-success)', 'var(--color-primary-500)', 'var(--color-warning)']}
             centerValue={`${stats.accuracy || 0}%`}
             centerLabel="Accuracy"
             height={380}
@@ -135,7 +135,7 @@ export default function RecallAnalyticsHub() {
             data={topicMastery.length ? topicMastery : [0, 0, 0, 0, 0, 0]}
             labels={topicNames.length ? topicNames : ['Biology', 'Cells', 'Plants', 'Insects', 'Kingdoms', 'Classification']}
             label="Mastery"
-            color="var(--accent-dark)"
+            color="var(--color-primary-800)"
             height={400}
           />
         );
@@ -145,7 +145,7 @@ export default function RecallAnalyticsHub() {
             data={topicMastery.length ? topicMastery : [0, 0, 0, 0, 0, 0]}
             labels={topicNames.length ? topicNames : ['Biology', 'Cells', 'Plants', 'Insects', 'Kingdoms', 'Classification']}
             label="Questions"
-            color="var(--secondary)"
+            color="var(--color-secondary-600)"
             height={400}
             horizontal={true}
           />

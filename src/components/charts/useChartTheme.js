@@ -7,15 +7,15 @@ function readVariable(name) {
 
 function readTheme() {
   return {
-    series: ['--ch-1', '--ch-2', '--ch-3', '--ch-4', '--ch-5'].map(readVariable),
-    text: readVariable('--text-secondary'),
-    muted: readVariable('--text-muted'),
-    main: readVariable('--text-main'),
-    border: readVariable('--border-default'),
-    subtleBorder: readVariable('--border-light'),
-    surface: readVariable('--bg-card'),
-    success: readVariable('--success'),
-    danger: readVariable('--danger')
+    series: ['--color-primary-700', '--color-primary-500', '--color-secondary-700', '--color-primary-800', '--color-secondary-900'].map(readVariable),
+    text: readVariable('--color-foreground'),
+    muted: readVariable('--color-muted'),
+    main: readVariable('--color-foreground'),
+    border: readVariable('--color-border'),
+    subtleBorder: readVariable('--color-border'),
+    surface: readVariable('--color-surface'),
+    success: readVariable('--color-success'),
+    danger: readVariable('--color-danger')
   };
 }
 
