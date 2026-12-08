@@ -181,15 +181,16 @@ export default function NotesPage() {
             <h1 className={UI.pageTitleHeading}>Study notes</h1>
             <p className={`${UI.pageTitleDescription} max-w-2xl`}>Build your understanding step by step. Search your notes, follow your learning path, and revisit ideas that need more practice.</p>
           </div>
-          <img
-            src="/images/illustrations/study-notes-landscape.svg"
-            alt="Students reading and studying among rolling hills, mountains and clouds"
-            className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+
         </header>
+
+        <img
+          src="/images/illustrations/study-notes-students.svg"
+          alt="Students studying together and reviewing their biology and pharmacy notes"
+          className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+          loading="eager"
+          decoding="async"
+        />
 
         <div className="mt-6">
           <AdSlot placement="notes" pageContext="notes" />

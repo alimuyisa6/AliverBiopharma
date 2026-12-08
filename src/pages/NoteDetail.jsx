@@ -625,6 +625,16 @@ export default function NoteDetail() {
       <main className="min-h-screen w-full bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl">
         <Breadcrumb items={breadcrumb} className="mb-6" />
 
+        <div className="mb-6 w-full overflow-hidden">
+          <img
+            src="/images/illustrations/study-notes-landscape.svg"
+            alt="Students reading and studying among rolling hills, mountains and clouds"
+            className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
         <article ref={contentRef} className={`${UI.readingSurface} overflow-hidden border-primary-200 shadow-md`}>
           <header className={`${UI.readingHeader} border-b border-border bg-primary-50`}>
             <div
