@@ -123,19 +123,18 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-primary-50 text-foreground">
       {!slug && !loading && !error && featured && (
-        <section className="relative isolate overflow-hidden bg-primary-900 px-4 py-12 text-white sm:px-6 sm:py-16 lg:py-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[36px] border-white/10" />
-            <div className="absolute -bottom-36 left-[8%] h-72 w-72 rounded-full border-[28px] border-secondary-300/20" />
-            <div className="absolute inset-0 bg-primary-800/30" />
-          </div>
-          <div className="mx-auto grid w-full max-w-7xl gap-10 md:grid-cols-[minmax(0,1fr)_minmax(15rem,22rem)] md:items-center">
+        <section className="relative isolate flex min-h-[30rem] w-full items-center overflow-hidden bg-primary-900 px-4 py-16 text-white sm:min-h-[34rem] sm:px-6 lg:min-h-[38rem] lg:py-20">
+          <img
+            src="/images/illustrations/blog-hero-illustration.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+            fetchPriority="high"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-primary-900/65" />
+          <div className="relative z-10 mx-auto w-full max-w-7xl">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-blue-100">
-                <Icon name="book-open-reader" size="1.15rem" plain />
-                Aliver knowledge journal
-              </span>
-              <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Ideas that make <span className="text-secondary-200">medicine clearer.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg sm:leading-8">
@@ -145,15 +144,6 @@ export default function BlogPage() {
                 Explore articles <Icon name="arrow-right" size="1.15rem" plain />
               </a>
             </div>
-            {featured && (
-              <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
-                <img src={getArticleImage(featured)} alt={featured.image_alt || featured.title} className="aspect-[4/3] w-full rounded-2xl object-cover" loading="lazy" />
-                <div className="p-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-secondary-200">Featured reading</span>
-                  <p className="mt-2 line-clamp-2 text-lg font-bold leading-snug text-white">{featured.title}</p>
-                </div>
-              </div>
-            )}
           </div>
         </section>
       )}
