@@ -208,7 +208,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
   const labels = { recall: 'Recall Challenge', flashcards: 'Flashcard Challenge', quiz: 'Quiz Challenge' };
   const icons = { recall: 'brain', flashcards: 'layers', quiz: 'clipboard-check' };
   return (
-    <section className="w-full bg-secondary-50 py-10 sm:py-14" aria-labelledby="home-challenge-heading">
+    <section className="ab-section-band--cyan w-full py-10 sm:py-14" aria-labelledby="home-challenge-heading">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_180px] lg:px-8">
         <div className="min-w-0">
           
@@ -228,7 +228,7 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
   const { question_text, meta, score } = recall;
   const progress = score?.total ? (score.completed / score.total) * 100 : 0;
   return (
-    <section className="w-full bg-primary-50 py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
+    <section className="ab-section-band--blue w-full py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:px-8">
         <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
         <div className="grid gap-3 rounded-lg border border-border bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
@@ -265,7 +265,7 @@ export default function HomeView(props) {
       <ReferralProgramme user={user} />
 
       {user && activeGroupId && (
-        <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
+        <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
           {!isDesktopViewport && <ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" />}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
