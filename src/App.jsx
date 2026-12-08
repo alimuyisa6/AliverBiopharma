@@ -129,6 +129,7 @@ function FeatureRoute({ feature, children }) {
 
 function AppRoutes() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const { user } = useAuth();
   const [assistantReady, setAssistantReady] = useState(false);
   const [renderedLocation, setRenderedLocation] = useState(location);
