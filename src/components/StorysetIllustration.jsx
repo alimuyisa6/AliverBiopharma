@@ -32,6 +32,7 @@ export default function StorysetIllustration({ name, alt = '', className = '', l
       src={`/Svg%20illustrations/${encodeURIComponent(filename)}`}
       alt={alt}
       className={className}
+      style={{ backgroundColor: "#FFFFFF" }}
       loading={loading}
       decoding="async"
       {...(alt ? {} : { 'aria-hidden': true })}
