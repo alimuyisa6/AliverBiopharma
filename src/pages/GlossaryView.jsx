@@ -3,12 +3,12 @@ import Spinner from '../components/Spinner/Spinner';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import { UI } from '../design-system';
 
-function RelatedResourceGroup({ title, icon, items, to, getTitle, getMeta, iconTone = 'bg-primary-50 text-primary-700' }) {
+function RelatedResourceGroup({ title, icon, items, to, getTitle, getMeta, iconTone = 'bg-white text-primary-700' }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   return (
     <section className="grid gap-4" aria-label={title}>
       <header className="flex items-center gap-3 border-b border-border pb-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><i className={`fa-solid ${icon}`} aria-hidden="true" /></span>
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-primary-700"><i className={`fa-solid ${icon}`} aria-hidden="true" /></span>
         <h3 className="text-lg font-extrabold text-primary-900">{title}</h3>
         <span className="ml-auto rounded-full bg-primary-100 px-3 py-1 text-xs font-bold text-primary-800">{items.length}</span>
       </header>
@@ -88,7 +88,7 @@ export default function GlossaryView({
           <section className="grid min-w-0 content-start gap-6" aria-live="polite">
             {!activeTerm ? (
               <div className="grid justify-items-center gap-4 rounded-3xl border border-border bg-white px-6 py-12 text-center sm:py-16">
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-700"><i className="fa-solid fa-book-open text-3xl" aria-hidden="true" /></span>
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-primary-700"><i className="fa-solid fa-book-open text-3xl" aria-hidden="true" /></span>
                 <h2 className="text-2xl font-extrabold text-primary-900">Choose a term to see its definition</h2>
                 <p className="max-w-xl text-sm leading-7 text-muted">Open a term to read its definition and find related study material and practice.</p>
                 <div className="grid w-full max-w-lg grid-cols-3 gap-3 pt-3">
@@ -110,8 +110,8 @@ export default function GlossaryView({
                 </article>
 
                 <div className="grid gap-7">
-                  <RelatedResourceGroup title="Quizzes" icon="fa-circle-question" items={related.quizzes} to={(item) => `/quiz?topic=${encodeURIComponent(item.subject || item.category || '')}`} getTitle={(item) => item.title} getMeta={(item) => [item.difficulty, item.subject || item.category].filter(Boolean).join(' · ')} iconTone="bg-primary-50 text-primary-700" />
-                  <RelatedResourceGroup title="Study notes" icon="fa-file-lines" items={related.notes} to={(item) => `/notes/read?id=${item.subtopic_id || item.id}`} getTitle={(item) => item.subtopic_name || item.title} getMeta={(item) => [item.topic, item.read_time].filter(Boolean).join(' · ')} iconTone="bg-secondary-50 text-secondary-700" />
+                  <RelatedResourceGroup title="Quizzes" icon="fa-circle-question" items={related.quizzes} to={(item) => `/quiz?topic=${encodeURIComponent(item.subject || item.category || '')}`} getTitle={(item) => item.title} getMeta={(item) => [item.difficulty, item.subject || item.category].filter(Boolean).join(' · ')} iconTone="bg-white text-primary-700" />
+                  <RelatedResourceGroup title="Study notes" icon="fa-file-lines" items={related.notes} to={(item) => `/notes/read?id=${item.subtopic_id || item.id}`} getTitle={(item) => item.subtopic_name || item.title} getMeta={(item) => [item.topic, item.read_time].filter(Boolean).join(' · ')} iconTone="bg-white text-secondary-700" />
                   <RelatedResourceGroup title="Flashcard decks" icon="fa-layer-group" items={related.flashcards} to={() => '/flashcards'} getTitle={(item) => item.title} getMeta={(item) => item.category || 'Flashcard deck'} iconTone="bg-primary-50 text-primary-700" />
                   <RelatedResourceGroup title="Recall practice" icon="fa-brain" items={related.recall_questions} to={(item) => `/recall?topic=${encodeURIComponent(item.topic || '')}`} getTitle={(item) => item.question_text?.length > 80 ? `${item.question_text.substring(0, 77)}...` : item.question_text} getMeta={(item) => [item.topic, item.difficulty].filter(Boolean).join(' · ')} iconTone="bg-secondary-50 text-secondary-700" />
                   {term.related_terms_data?.length > 0 && <section className="grid gap-4"><h3 className="border-b border-border pb-3 text-lg font-extrabold text-primary-900">Related terms</h3><div className="flex flex-wrap gap-2">{term.related_terms_data.map((item) => <button key={item.slug} type="button" onClick={() => onTermClick({ id: item.slug, term: item.term, slug: item.slug, plain_definition: item.plain_definition })} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-800 transition hover:border-primary-400 hover:bg-primary-100">{item.term}<i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" /></button>)}</div></section>}
