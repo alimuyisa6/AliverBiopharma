@@ -275,7 +275,7 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && activeGroupId && <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
+      {user && activeGroupId && <section className="w-full px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
