@@ -126,7 +126,7 @@ export default function Layout({ children }) {
             const active = location.pathname === link.href || location.pathname.startsWith(`${link.href}/`);
             return <Link key={link.href} to={link.href} onClick={() => setMobileOpen(false)} tabIndex={mobileOpen ? 0 : -1}
               className={`group flex min-h-28 flex-col items-start justify-between gap-4 rounded-2xl border p-4 text-left no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:min-h-32 sm:p-5 ${active ? 'border-primary-300 bg-primary-50 text-primary-950 shadow-sm' : 'border-slate-200 bg-white text-primary-900 hover:border-primary-200 hover:bg-blue-50/70'}`}>
-              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm transition-colors sm:h-14 sm:w-14 ${active ? 'bg-primary-700 text-white' : 'bg-primary-50 text-primary-700 group-hover:bg-primary-100'}`}>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-white shadow-sm transition-colors sm:h-14 sm:w-14">
                 <AccountMenuIcon name={link.icon} size="2rem" />
               </span>
               <span className="flex w-full items-center justify-between gap-2 text-sm font-bold sm:text-base">
