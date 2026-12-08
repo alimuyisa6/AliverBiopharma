@@ -1302,13 +1302,7 @@ export default function PastPapers() {
                                 (star) => (
                                   <span
                                     key={star}
-                                    style={{
-                                      color:
-                                        star <=
-                                        review.rating
-                                          ? 'var(--accent)'
-                                          : 'var(--border-default)'
-                                    }}
+                                    className={star <= review.rating ? 'text-primary-600' : 'text-slate-300'}
                                   >
                                     <Icon name="star" />
                                   </span>
