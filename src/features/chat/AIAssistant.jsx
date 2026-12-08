@@ -285,8 +285,8 @@ export default function AIAssistant({ initialOpen = false }) {
             </button>
             {messages.length === 0 ? (
               <div className="rounded-2xl border border-primary-100 bg-white p-4 text-center shadow-sm">
-                <img src="/images/illustrations/ai-tutor-hero.svg" alt="AI Tutor helping learners study" className="mx-auto mb-3 block w-full max-w-[320px] object-contain" loading="lazy" />
-                <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-100 text-secondary-700" aria-hidden="true">
+                <img src="/images/illustrations/ai-tutor-hero.svg" alt="AI Tutor helping learners study" className="mx-auto mb-3 block w-full max-w-[320px] bg-white object-contain" loading="lazy" />
+                <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-secondary-700" aria-hidden="true">
                   <TutorIcon name="lightbulb" className="h-6 w-6" />
                 </span>
                 <h3 className="mb-2 text-lg font-extrabold text-primary-900">Study with your AI tutor</h3>
