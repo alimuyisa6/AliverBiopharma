@@ -149,18 +149,15 @@ function AppRoutes() {
     const timers = [];
 
     timers.push(window.setTimeout(() => {
-      setTransitionPhase('loading');
-      timers.push(window.setTimeout(() => {
-        setRenderedLocation(location);
-        setTransitionPhase('enter-start');
+      setRenderedLocation(location);
+      setTransitionPhase('enter-start');
 
-        enterFrame = window.requestAnimationFrame(() => {
-          setTransitionPhase('enter');
-          timers.push(window.setTimeout(() => {
-            setTransitionPhase('idle');
-          }, 280));
-        });
-      }, 140));
+      enterFrame = window.requestAnimationFrame(() => {
+        setTransitionPhase('enter');
+        timers.push(window.setTimeout(() => {
+          setTransitionPhase('idle');
+        }, 280));
+      });
     }, 280));
 
     return () => {
@@ -181,10 +178,8 @@ function AppRoutes() {
     <>
       <Seo />
       <Layout>
-        <Suspense fallback={<PageSkeleton />}>
-          {transitionPhase === 'loading' ? (
-            <PageSkeleton />
-          ) : (
+        <Suspense fallback={<PageSkeleton pathname={location.pathname} />}>
+          {(
             <div
               className={`w-full min-w-0 transform-gpu ${
                 transitionPhase === 'exit-left'
