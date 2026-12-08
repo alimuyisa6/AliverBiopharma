@@ -108,7 +108,7 @@ export default function Layout({ children }) {
     {!hideHeader && <>
       <button className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} tabIndex={mobileOpen ? 0 : -1} type="button" />
       <section
-        className={`fixed left-1/2 top-[76px] z-50 w-[min(50vw,640px)] max-w-[calc(100vw-2rem)] max-[640px]:w-[calc(100vw-2rem)] -translate-x-1/2 origin-top rounded-3xl border border-blue-100 bg-white/95 p-5 shadow-[0_24px_70px_-24px_rgba(21,48,75,0.42)] backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out sm:top-[88px] sm:p-7 ${mobileOpen ? "visible translate-y-0 scale-y-100 opacity-100" : "invisible -translate-y-2 scale-y-75 opacity-0"}`}
+        className={`fixed left-1/2 top-[76px] z-50 w-[min(92vw,380px)] max-w-[calc(100vw-2rem)] -translate-x-1/2 origin-top rounded-3xl border border-blue-100 bg-white/95 p-4 shadow-[0_24px_70px_-24px_rgba(21,48,75,0.42)] backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out sm:top-[88px] sm:p-7 ${mobileOpen ? "visible translate-y-0 scale-y-100 opacity-100" : "invisible -translate-y-2 scale-y-75 opacity-0"}`}
         aria-hidden={!mobileOpen}
         aria-label={t('common.menu')}
       >
@@ -121,21 +121,21 @@ export default function Layout({ children }) {
             <NavigationImage name="close" size="1.2rem" />
           </button>
         </div>
-        <nav className="grid grid-cols-2 gap-3 sm:gap-4" aria-label={t('common.menu')}>
+        <nav className="flex flex-col gap-1" aria-label={t('common.menu')}>
           {menuLinks.map((link) => {
             const active = location.pathname === link.href || location.pathname.startsWith(`${link.href}/`);
             return <Link key={link.href} to={link.href} onClick={() => setMobileOpen(false)} tabIndex={mobileOpen ? 0 : -1}
-              className={`group flex min-h-28 flex-col items-start justify-between gap-4 rounded-2xl border p-4 text-left no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:min-h-32 sm:p-5 ${active ? 'border-primary-300 bg-primary-50 text-primary-950 shadow-sm' : 'border-slate-200 bg-white text-primary-900 hover:border-primary-200 hover:bg-blue-50/70'}`}>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-white shadow-sm transition-colors sm:h-14 sm:w-14">
+              className={`group flex min-h-16 items-center gap-4 rounded-xl border-0 px-3 py-3 text-left no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-50 font-bold text-primary-950' : 'bg-transparent text-primary-900 hover:bg-blue-50/70'}`}>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center">
                 <AccountMenuIcon name={link.icon} size="2rem" />
               </span>
-              <span className="flex w-full items-center justify-between gap-2 text-sm font-bold sm:text-base">
+              <span className="flex min-w-0 flex-1 items-center justify-between gap-2 text-sm font-bold sm:text-base">
                 {link.label}
                 <span className="shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><AccountMenuIcon name="arrow" size="1rem" /></span>
               </span>
             </Link>;
           })}
-          {isAuthenticated && <button className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-red-100 bg-red-50/70 px-4 py-3 text-sm font-bold text-red-700 transition hover:border-red-200 hover:bg-red-100" onClick={handleSignout} disabled={signingOut} type="button" tabIndex={mobileOpen ? 0 : -1}>
+          {isAuthenticated && <button className="mt-1 flex min-h-12 items-center gap-4 rounded-xl border-0 bg-transparent px-3 py-3 text-left text-sm font-bold text-red-700 transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500" onClick={handleSignout} disabled={signingOut} type="button" tabIndex={mobileOpen ? 0 : -1}>
             <AccountMenuIcon name="signout" size="1.2rem" />
             {signingOut ? t('common.signingOut') : t('common.signOut')}
           </button>}
