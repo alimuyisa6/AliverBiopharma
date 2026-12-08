@@ -1,6 +1,5 @@
  /* pages/FlashcardsPage.jsx */
 import AdSlot from '../components/Advertising/AdSlot';
-import StorysetIllustration from '../components/StorysetIllustration';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -255,8 +254,16 @@ export default function FlashcardsPage() {
                 <h1 className={UI.pageTitleHeading}>{levelName || 'Flashcards'}</h1>
                 {classLabel && <div className="mt-2 text-sm font-semibold text-primary-800">{classLabel}</div>}
               </div>
-              <StorysetIllustration name="studying" alt="Learner reviewing flashcards" className="hidden w-28 shrink-0 object-contain sm:block md:w-36" />
+
             </header>
+
+            <img
+              src="/images/illustrations/flashcards-students.svg"
+              alt="Students practising with study flashcards"
+              className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+              loading="eager"
+              decoding="async"
+            />
 
             <div className="mt-6">
               <AdSlot placement="flashcards" pageContext="flashcards" />
