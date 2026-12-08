@@ -128,12 +128,12 @@ export function FaqAccordion({ items, data, standalone = false }) {
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <button type="button" className={`flex min-h-20 w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${activeCategory === 'all' ? 'border-primary-500 bg-primary-50 ring-1 ring-primary-200' : 'border-border bg-white hover:border-primary-300 hover:bg-primary-50'}`} onClick={() => { setActiveCategory('all'); setActiveIndex(null); }}>
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-800"><FaqSvgIcon name="layer-group" size={21} /></span>
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary-800"><FaqSvgIcon name="layer-group" size={21} /></span>
             <span><strong className="block text-sm font-extrabold text-primary-950">All questions</strong><small className="mt-1 block text-xs leading-5 text-slate-600">Browse everything</small></span>
           </button>
           {categories.map(category => (
             <button key={category.id} type="button" className={`flex min-h-20 w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${activeCategory === category.id ? 'border-primary-500 bg-primary-50 ring-1 ring-primary-200' : 'border-border bg-white hover:border-primary-300 hover:bg-primary-50'}`} onClick={() => { setActiveCategory(category.id); setActiveIndex(null); }}>
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-50 text-secondary-700"><FaqSvgIcon name={category.icon || 'circle-question'} size={21} /></span>
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-secondary-700"><FaqSvgIcon name={category.icon || 'circle-question'} size={21} /></span>
               <span className="min-w-0"><strong className="block text-sm font-extrabold text-primary-950">{category.label}</strong><small className="mt-1 block text-xs leading-5 text-slate-600">{category.description}</small></span>
             </button>
           ))}
@@ -146,7 +146,7 @@ export function FaqAccordion({ items, data, standalone = false }) {
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {featuredItems.map(item => (
               <button type="button" key={item.id || item.question} className="flex min-h-24 items-center gap-3 rounded-2xl border border-border bg-white p-4 text-left text-sm font-bold leading-6 text-primary-900 transition hover:-translate-y-0.5 hover:border-primary-300 hover:bg-primary-50" onClick={() => { const index = faq.questions.indexOf(item); setActiveCategory('all'); setActiveIndex(index); document.getElementById(`faq-question-${item.id || slugify(item.question)}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800"><FaqSvgIcon name="arrow-right" size={18} /></span>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-primary-800"><FaqSvgIcon name="arrow-right" size={18} /></span>
                 <span>{item.question}</span>
               </button>
             ))}
@@ -192,7 +192,7 @@ export function FaqAccordion({ items, data, standalone = false }) {
         <section className="grid gap-5" aria-labelledby="faq-resources-heading">
           <h2 id="faq-resources-heading" className="text-2xl font-extrabold text-primary-950 sm:text-3xl">Go straight to the right resource</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {faq.resources.map(resource => <a className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline transition hover:border-primary-300 hover:bg-primary-50" href={resource.href || '#'} key={`${resource.title}-${resource.href}`}><span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><FaqSvgIcon name={resource.icon || 'arrow-right'} size={22} /></span><span className="min-w-0"><strong className="block text-sm font-extrabold">{resource.title}</strong><small className="mt-1 block text-xs leading-5 text-slate-600">{resource.description}</small></span><FaqSvgIcon name="arrow-up-right-from-square" className="ml-auto shrink-0 text-slate-600" size={17} /></a>)}
+            {faq.resources.map(resource => <a className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline transition hover:border-primary-300 hover:bg-primary-50" href={resource.href || '#'} key={`${resource.title}-${resource.href}`}><span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary-700"><FaqSvgIcon name={resource.icon || 'arrow-right'} size={22} /></span><span className="min-w-0"><strong className="block text-sm font-extrabold">{resource.title}</strong><small className="mt-1 block text-xs leading-5 text-slate-600">{resource.description}</small></span><FaqSvgIcon name="arrow-up-right-from-square" className="ml-auto shrink-0 text-slate-600" size={17} /></a>)}
           </div>
         </section>
       )}
