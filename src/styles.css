@@ -84,11 +84,14 @@
   }
 
   a:not([class*="text-"]) { color: var(--ab-link-color); }
-  :focus-visible { outline: 3px solid var(--ab-focus-color); outline-offset: 3px; }
-  ::placeholder { color: var(--color-muted); opacity: 1; }
 
   body {
     @apply font-sans text-foreground antialiased;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
   }
 
   h1,
@@ -116,11 +119,6 @@
     @apply leading-relaxed;
   }
 
-  a,
-  button {
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400;
-  }
-
   button {
     @apply cursor-pointer;
   }
@@ -143,14 +141,6 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-foreground);
-}
-
 #root {
   min-height: 100vh;
 }
@@ -158,6 +148,16 @@ body {
 ::selection {
   color: #ffffff;
   background: #4688BD;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ab-focus-color);
+  outline-offset: 3px;
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
