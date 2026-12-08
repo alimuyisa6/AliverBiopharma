@@ -186,7 +186,7 @@ export default function QuestionBankPage() {
           </header>
           {loading ? <div className="flex min-h-40 items-center justify-center rounded-2xl border border-border bg-white text-sm font-semibold text-muted" role="status">Searching your curriculum…</div> : error ? (
             <div className="grid justify-items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center text-red-900" role="alert">
-              <Icon name="triangle-exclamation" className="text-2xl" />
+              <img src="/images/illustrations/biology-pharmacy-education.svg" alt="Biology and pharmacy education illustration" className="mx-auto h-36 w-36 object-contain sm:h-44 sm:w-44" loading="lazy" />
               <h3 className="text-lg font-bold">We couldn’t load the question bank</h3>
               <p className="max-w-lg text-sm leading-6">{error}</p>
               <button type="button" className={UI.primaryButton} onClick={retry}>Try again</button>
