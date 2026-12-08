@@ -18,7 +18,7 @@ export default function InteractiveSymbolExplorer({ config }) {
   if (!symbols.length) {
     return (
       <div className={UI.interactiveExplorerEmpty}>
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><Icon name="atom" className="h-6 w-6" /></span>
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-primary-700"><Icon name="atom" className="h-6 w-6" /></span>
         <div className="min-w-0">
           <strong className="text-sm font-bold leading-5 text-slate-900">Interactive explorer is being prepared</strong>
           <p className="mt-1 text-sm leading-6 text-slate-600">This lesson will show its labelled visual explorer here once the learning diagram and symbol descriptions have been reviewed and published.</p>
