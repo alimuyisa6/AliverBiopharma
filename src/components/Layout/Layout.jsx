@@ -112,11 +112,7 @@ export default function Layout({ children }) {
         aria-hidden={!mobileOpen}
         aria-label={t('common.menu')}
       >
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <p className="m-0 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary-500">{isAuthenticated ? 'Your account' : 'Welcome'}</p>
-            <h2 className="mb-0 mt-1 text-xl font-extrabold tracking-tight text-primary-950 sm:text-2xl">{t('common.menu')}</h2>
-          </div>
+        <div className="mb-3 flex items-center justify-end">
           <button type="button" onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary-800 transition hover:border-primary-300 hover:bg-primary-50" tabIndex={mobileOpen ? 0 : -1}>
             <NavigationImage name="close" size="1.2rem" />
           </button>
