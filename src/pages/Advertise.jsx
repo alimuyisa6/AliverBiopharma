@@ -111,7 +111,7 @@ export default function Advertise() {
             <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-secondary-600">Create campaign <Icon name="arrow-right" /></Link>
           </div>
           <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-700"><AdStepIcon name="review" size={34} /></span>
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name="review" size={34} /></span>
             <div><h3 className="text-lg font-bold text-primary-900">Reviewed before it goes live</h3><p className="mt-2 text-sm leading-7 text-slate-700">We check each campaign for accuracy and relevance before it appears on the site.</p></div>
           </div>
         </div>
