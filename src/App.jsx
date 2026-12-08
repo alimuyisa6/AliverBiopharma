@@ -1,5 +1,5 @@
- import { Routes, Route, useLocation, useParams } from 'react-router-dom';
-import { lazy, Suspense, useState, useEffect } from 'react';
+ import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
 import { ChatProvider } from './contexts/ChatContext';
@@ -129,8 +129,42 @@ function FeatureRoute({ feature, children }) {
 
 function AppRoutes() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const { user } = useAuth();
   const [assistantReady, setAssistantReady] = useState(false);
+  const [renderedLocation, setRenderedLocation] = useState(location);
+  const [transitionPhase, setTransitionPhase] = useState('idle');
+  const [transitionDirection, setTransitionDirection] = useState('forward');
+  const previousLocationKey = useRef(location.key);
+
+  useEffect(() => {
+    if (previousLocationKey.current === location.key) return undefined;
+    previousLocationKey.current = location.key;
+
+    const direction = navigationType === 'POP' ? 'back' : 'forward';
+    setTransitionDirection(direction);
+    setTransitionPhase(direction === 'back' ? 'exit-right' : 'exit-left');
+
+    let enterFrame;
+    const timers = [];
+
+    timers.push(window.setTimeout(() => {
+      setRenderedLocation(location);
+      setTransitionPhase('enter-start');
+
+      enterFrame = window.requestAnimationFrame(() => {
+        setTransitionPhase('enter');
+        timers.push(window.setTimeout(() => {
+          setTransitionPhase('idle');
+        }, 280));
+      });
+    }, 280));
+
+    return () => {
+      timers.forEach(window.clearTimeout);
+      if (enterFrame) window.cancelAnimationFrame(enterFrame);
+    };
+  }, [location, navigationType]);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -144,8 +178,25 @@ function AppRoutes() {
     <>
       <Seo />
       <Layout>
-        <Suspense fallback={<PageSkeleton />}>
-          <Routes location={location}>
+        <Suspense fallback={<PageSkeleton pathname={location.pathname} />}>
+          {(
+            <div
+              className={`w-full min-w-0 transform-gpu ${
+                transitionPhase === 'exit-left'
+                  ? 'translate-x-[-100%] transition-transform duration-[280ms] ease-in-out'
+                  : transitionPhase === 'exit-right'
+                    ? 'translate-x-full transition-transform duration-[280ms] ease-in-out'
+                    : transitionPhase === 'enter-start'
+                      ? transitionDirection === 'back'
+                        ? '-translate-x-full transition-none'
+                        : 'translate-x-full transition-none'
+                      : transitionPhase === 'enter'
+                        ? 'translate-x-0 transition-transform duration-[280ms] ease-in-out'
+                        : 'translate-x-0'
+              } motion-reduce:transition-none`}
+              aria-busy={transitionPhase !== 'idle'}
+            >
+          <Routes location={renderedLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
@@ -219,6 +270,8 @@ function AppRoutes() {
             <Route path="/tutor/:profileId" element={<TutorProfile />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+            </div>
+          )}
         </Suspense>
         <CookieConsent />
         <MaintenanceGate />

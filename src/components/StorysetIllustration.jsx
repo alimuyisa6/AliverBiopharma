@@ -31,7 +31,7 @@ export default function StorysetIllustration({ name, alt = '', className = '', l
     <img
       src={`/Svg%20illustrations/${encodeURIComponent(filename)}`}
       alt={alt}
-      className={`${className} bg-surface`.trim()}
+      className={`block h-auto object-contain ${className} !w-full !max-w-none !bg-transparent`.trim()}
       loading={loading}
       decoding="async"
       {...(alt ? {} : { 'aria-hidden': true })}
