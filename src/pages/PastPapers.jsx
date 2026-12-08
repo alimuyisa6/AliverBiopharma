@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
-import StorysetIllustration from '../components/StorysetIllustration';
 import RelatedResources from '../components/RelatedResources';
 import { useLevelFilter } from '../hooks/useLevelFilter';
 import {
@@ -571,7 +570,7 @@ export default function PastPapers() {
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-5xl">
               {levelName ? `${levelName} past papers` : 'Past papers'}
               </h1>
-              <StorysetIllustration name="onlineTest" alt="Learner preparing for an exam" className="hidden w-40 shrink-0 object-contain sm:block" />
+
             </div>
 
             {classLabel && (
@@ -583,6 +582,14 @@ export default function PastPapers() {
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
               Search past exams by subject, year, or exam board. Save papers and practise at your own pace.
             </p>
+
+            <img
+              src="/images/illustrations/past-papers-students.svg"
+              alt="Students reviewing previous examination papers"
+              className="relative left-1/2 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+              loading="eager"
+              decoding="async"
+            />
 
             <Breadcrumb items={[
               { label: 'Home', href: '/' },
