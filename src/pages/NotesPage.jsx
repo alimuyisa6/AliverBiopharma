@@ -173,6 +173,9 @@ export default function NotesPage() {
 
   return (
     <ResourcePageShell contentClassName={`${UI.container} py-8 sm:py-12 lg:px-8`}>
+        <div className="mb-5 flex justify-end">
+          <Breadcrumb items={breadcrumbItems} />
+        </div>
         <header className="flex flex-col gap-5 border-b border-border pb-8">
           <div className="max-w-3xl">
             <h1 className={UI.pageTitleHeading}>Study notes</h1>
@@ -186,9 +189,6 @@ export default function NotesPage() {
             decoding="async"
             fetchPriority="high"
           />
-          <div className="flex justify-end">
-            <Breadcrumb items={breadcrumbItems} />
-          </div>
         </header>
 
         <div className="mt-6">
