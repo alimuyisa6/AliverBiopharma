@@ -5,9 +5,9 @@ export default function EmptyState({ icon, image, title, description, action }) 
   return (
     <div className={UI.emptyState}>
       {image ? (
-        <img src={image} alt={title || 'Empty state'} className="mb-5 max-h-40 max-w-full object-contain" loading="lazy" />
+        <img src={image} alt={title || 'Empty state'} className="mb-5 max-h-40 max-w-full bg-white object-contain" loading="lazy" />
       ) : icon ? (
-        <span className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
+        <span className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-primary-700">
           <Icon name={icon} className="h-7 w-7" />
         </span>
       ) : null}
