@@ -1,4 +1,4 @@
- import { Routes, Route, useLocation, useParams } from 'react-router-dom';
+ import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
@@ -133,27 +133,40 @@ function AppRoutes() {
   const [assistantReady, setAssistantReady] = useState(false);
   const [renderedLocation, setRenderedLocation] = useState(location);
   const [transitionPhase, setTransitionPhase] = useState('idle');
-  const previousPath = useRef(location.pathname);
+  const [transitionDirection, setTransitionDirection] = useState('forward');
+  const previousLocationKey = useRef(location.key);
 
   useEffect(() => {
-    if (previousPath.current === location.pathname) return undefined;
-    previousPath.current = location.pathname;
-    setTransitionPhase('exit');
+    if (previousLocationKey.current === location.key) return undefined;
+    previousLocationKey.current = location.key;
 
-    const skeletonTimer = window.setTimeout(() => {
-      setRenderedLocation(location);
+    const direction = navigationType === 'POP' ? 'back' : 'forward';
+    setTransitionDirection(direction);
+    setTransitionPhase(direction === 'back' ? 'exit-right' : 'exit-left');
+
+    let enterFrame;
+    const timers = [];
+
+    timers.push(window.setTimeout(() => {
       setTransitionPhase('loading');
-    }, 280);
+      timers.push(window.setTimeout(() => {
+        setRenderedLocation(location);
+        setTransitionPhase('enter-start');
 
-    const finishTimer = window.setTimeout(() => {
-      setTransitionPhase('idle');
-    }, 520);
+        enterFrame = window.requestAnimationFrame(() => {
+          setTransitionPhase('enter');
+          timers.push(window.setTimeout(() => {
+            setTransitionPhase('idle');
+          }, 280));
+        });
+      }, 140));
+    }, 280));
 
     return () => {
-      window.clearTimeout(skeletonTimer);
-      window.clearTimeout(finishTimer);
+      timers.forEach(window.clearTimeout);
+      if (enterFrame) window.cancelAnimationFrame(enterFrame);
     };
-  }, [location]);
+  }, [location, navigationType]);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -172,11 +185,19 @@ function AppRoutes() {
             <PageSkeleton />
           ) : (
             <div
-              className={`w-full min-w-0 transform-gpu transition-[transform,opacity] duration-[280ms] ease-in-out motion-reduce:transition-none ${
-                transitionPhase === 'exit'
-                  ? '-translate-x-full opacity-0'
-                  : 'translate-x-0 opacity-100'
-              }`}
+              className={`w-full min-w-0 transform-gpu ${
+                transitionPhase === 'exit-left'
+                  ? 'translate-x-[-100%] transition-transform duration-[280ms] ease-in-out'
+                  : transitionPhase === 'exit-right'
+                    ? 'translate-x-full transition-transform duration-[280ms] ease-in-out'
+                    : transitionPhase === 'enter-start'
+                      ? transitionDirection === 'back'
+                        ? '-translate-x-full transition-none'
+                        : 'translate-x-full transition-none'
+                      : transitionPhase === 'enter'
+                        ? 'translate-x-0 transition-transform duration-[280ms] ease-in-out'
+                        : 'translate-x-0'
+              } motion-reduce:transition-none`}
               aria-busy={transitionPhase !== 'idle'}
             >
           <Routes location={renderedLocation}>
