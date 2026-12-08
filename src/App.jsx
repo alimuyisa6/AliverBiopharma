@@ -1,5 +1,5 @@
  import { Routes, Route, useLocation, useParams } from 'react-router-dom';
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
 import { ChatProvider } from './contexts/ChatContext';
@@ -131,6 +131,29 @@ function AppRoutes() {
   const location = useLocation();
   const { user } = useAuth();
   const [assistantReady, setAssistantReady] = useState(false);
+  const [renderedLocation, setRenderedLocation] = useState(location);
+  const [transitionPhase, setTransitionPhase] = useState('idle');
+  const previousPath = useRef(location.pathname);
+
+  useEffect(() => {
+    if (previousPath.current === location.pathname) return undefined;
+    previousPath.current = location.pathname;
+    setTransitionPhase('exit');
+
+    const skeletonTimer = window.setTimeout(() => {
+      setRenderedLocation(location);
+      setTransitionPhase('loading');
+    }, 280);
+
+    const finishTimer = window.setTimeout(() => {
+      setTransitionPhase('idle');
+    }, 520);
+
+    return () => {
+      window.clearTimeout(skeletonTimer);
+      window.clearTimeout(finishTimer);
+    };
+  }, [location]);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -145,7 +168,18 @@ function AppRoutes() {
       <Seo />
       <Layout>
         <Suspense fallback={<PageSkeleton />}>
-          <Routes location={location}>
+          {transitionPhase === 'loading' ? (
+            <PageSkeleton />
+          ) : (
+            <div
+              className={`w-full min-w-0 transform-gpu transition-[transform,opacity] duration-[280ms] ease-in-out motion-reduce:transition-none ${
+                transitionPhase === 'exit'
+                  ? '-translate-x-full opacity-0'
+                  : 'translate-x-0 opacity-100'
+              }`}
+              aria-busy={transitionPhase !== 'idle'}
+            >
+          <Routes location={renderedLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
@@ -219,6 +253,8 @@ function AppRoutes() {
             <Route path="/tutor/:profileId" element={<TutorProfile />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+            </div>
+          )}
         </Suspense>
         <CookieConsent />
         <MaintenanceGate />
