@@ -25,28 +25,6 @@ function MenuGlyph({ isOpen }) {
   return <NavigationImage name={isOpen ? 'close' : 'menu'} size="1.5rem" />;
 }
 
-function SearchGlyph() {
-  return (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="10.8" cy="10.8" r="5.8" />
-      <path d="m15.2 15.2 4.4 4.4" />
-    </svg>
-  );
-}
-
-function ThemeGlyph({ isDark }) {
-  return isDark ? (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M20 15.4A8.2 8.2 0 0 1 8.6 4a8.2 8.2 0 1 0 11.4 11.4Z" />
-    </svg>
-  ) : (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="3.5" />
-      <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.72 5.28l-1.42 1.42M6.7 17.3l-1.42 1.42M18.72 18.72l-1.42-1.42M6.7 6.7 5.28 5.28" />
-    </svg>
-  );
-}
-
 function AccountMenuIcon({ name, size = '2rem' }) {
   return <NavigationImage name={name} size={size} />;
 }
@@ -98,9 +76,9 @@ export default function Layout({ children }) {
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
       <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end gap-1.5 sm:gap-2">
         {isAuthenticated && <div className="hidden min-w-0 max-w-[12rem] shrink min-[769px]:block"><ClassSwitcher /></div>}
-        <button className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10" onClick={() => setSearchOpen(true)} aria-label={t('common.search')} type="button"><SearchGlyph /></button>
+        <button className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10" onClick={() => setSearchOpen(true)} aria-label={t('common.search')} type="button"><NavigationImage name="search" size="1.25rem" /></button>
         <span className="inline-flex shrink-0"><NotificationCenter /></span>
-        <button type="button" onClick={toggleTheme} aria-label={t('common.toggleTheme')} title={t('common.toggleTheme')} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11"><ThemeGlyph isDark={isDarkTheme} /></button>
+        <button type="button" onClick={toggleTheme} aria-label={t('common.toggleTheme')} title={t('common.toggleTheme')} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11"><NavigationImage name={isDarkTheme ? 'sun' : 'moon'} size="1.25rem" /></button>
         <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen} type="button"><MenuGlyph isOpen={mobileOpen} /></button>
       </div>
     </div></header>}
@@ -141,34 +119,7 @@ export default function Layout({ children }) {
     <main id="main-content" tabIndex="-1" className={`min-h-[60vh] flex-1 ${location.pathname.startsWith('/profile') ? 'bg-primary-50/30' : ''}`} key={routeKey}>{children}</main>
     <footer className="relative isolate mt-0 overflow-hidden bg-white text-white">
       <div className="pointer-events-none relative z-0 block h-28 overflow-hidden sm:h-32 lg:h-36" aria-label="Keep learning. Keep growing. Keep advancing.">
-        <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-          <g transform="translate(0 42)">
-            <path className="fill-secondary-400" d="M0 34C170 4 330 78 540 45S900 5 1090 34 1320 70 1440 30V140H0Z" />
-            <path className="fill-primary-500" d="M0 57C190 25 390 94 600 67S960 28 1160 58 1350 88 1440 54V140H0Z" />
-            <path className="fill-primary-900" d="M0 81C210 51 410 112 650 87S1010 50 1200 82 1370 108 1440 78V140H0Z" />
-          </g>
-        </svg>
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="footer-wave-message-gradient" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#123B67" />
-              <stop offset="48%" stopColor="#2877B8" />
-              <stop offset="100%" stopColor="#C5A04A" />
-              <animateTransform attributeName="gradientTransform" type="translate" values="-720 0;720 0;-720 0" dur="12s" repeatCount="indefinite" />
-            </linearGradient>
-            <path id="footer-wave-message-path" d="M0 51 C170 21 330 95 540 62 S900 22 1090 51 1320 87 1440 47" />
-          </defs>
-          <g>
-            <animateTransform attributeName="transform" type="translate" values="0 0;0 3;0 0;0 -3;0 0" dur="6s" repeatCount="indefinite" />
-            <text fill="url(#footer-wave-message-gradient)" fontFamily="inherit" fontSize="42" fontWeight="800" letterSpacing="1">
-              <textPath href="#footer-wave-message-path" startOffset="35%" textAnchor="middle">
-                <animate attributeName="startOffset" values="35%;65%;35%" dur="10s" repeatCount="indefinite" />
-                Keep learning. Keep growing. Keep advancing.
-              </textPath>
-            </text>
-          </g>
-          <style>{'@media (prefers-reduced-motion: reduce) { svg animate, animateTransform { display: none; } }'}</style>
-        </svg>
+        <img src="/images/illustrations/footer-wave-message.svg" alt="" aria-hidden="true" className="absolute inset-0 block h-full w-full object-fill" />
       </div>
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 bg-primary-900 px-5 pb-12 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-[1fr_1.5fr] lg:pt-14">
       <div className="max-w-sm"><Link to="/" className="inline-flex min-w-0 max-w-full shrink-0 items-center gap-3 text-xl font-extrabold tracking-tight text-white no-underline">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-10 max-h-10 w-auto max-w-[12rem] object-contain brightness-0 invert sm:h-12 sm:max-h-12" /> : siteName}</Link><p className="mt-5 max-w-xs text-sm leading-7 text-blue-100">{t('common.footerTagline')}</p>{footer.social_links && Object.keys(footer.social_links).length > 0 && <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5" aria-label="Follow Aliver Biopharma">{Object.entries(footer.social_links).map(([platform, url]) => <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="group inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white no-underline shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-white/15 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-16 sm:w-16" data-platform={platform} aria-label={platform} title={platform}><Icon name={platform} size="2.25rem" plain monochrome className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-10 sm:w-10" style={{ color: SOCIAL_BRAND_COLORS[platform.toLowerCase()] || '#E2E8F0' }} /></a>)}</div>}</div>
