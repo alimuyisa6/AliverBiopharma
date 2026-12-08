@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { getPlatformStats } from '../../api/client';
 import { listQuizTopics } from '../../api/cachedClient';
-import StorysetIllustration from '../../components/StorysetIllustration';
 import Skeleton from '../../components/Skeleton/Skeleton';
 import { UI } from '../../design-system';
 
@@ -46,7 +45,7 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
   return (
     <section className="w-full bg-primary-50 py-8 sm:py-10 lg:py-14">
       <div className={`${UI.container} py-2 lg:px-8`}>
-        <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="grid items-center gap-5">
           <div>
             <h1 className={UI.quizHeroHeading}>
               {levelName ? (
@@ -64,12 +63,15 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
                 : 'Practise key concepts, check your understanding, and track your progress.'}
             </p>
           </div>
-          <StorysetIllustration
-            name="onlineTest"
-            alt="Learner completing an online assessment"
-            className="mx-auto hidden w-full max-w-[260px] object-contain sm:block"
-          />
         </div>
+
+        <img
+          src="/images/illustrations/quiz-students.svg"
+          alt="Students taking part in a friendly knowledge challenge"
+          className="relative left-1/2 my-7 block h-auto w-screen max-w-none -translate-x-1/2 object-contain"
+          loading="eager"
+          decoding="async"
+        />
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-10" aria-label="Quiz learning statistics">
           <div className={UI.quizHeroStat}>
