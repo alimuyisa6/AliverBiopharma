@@ -143,7 +143,7 @@ export default function SlideToConfirmButton({
         <button
           ref={knobRef}
           type="button"
-          className={`relative z-10 flex h-12 w-12 shrink-0 touch-none items-center justify-center rounded-full shadow-md transition-colors ${isDisabled ? "cursor-not-allowed bg-slate-400 text-white" : confirmed ? "cursor-default bg-emerald-600 text-white" : variant === "secondary" ? "cursor-grab bg-secondary-600 text-white active:cursor-grabbing" : "cursor-grab bg-primary-700 text-white active:cursor-grabbing"}`}
+          className={`relative z-10 flex h-12 w-12 shrink-0 touch-none items-center justify-center rounded-full shadow-md transition-colors ${isDisabled ? "cursor-not-allowed bg-slate-400 text-white" : confirmed ? "cursor-default bg-emerald-600 text-white" : variant === "secondary" ? "cursor-grab bg-secondary-600 text-primary-900 active:cursor-grabbing" : "cursor-grab bg-primary-700 text-white active:cursor-grabbing"}`}
           aria-label={`${label}. Drag right to confirm.`}
           aria-valuemin={0}
           aria-valuemax={100}
