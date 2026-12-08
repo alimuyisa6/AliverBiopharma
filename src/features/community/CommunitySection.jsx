@@ -38,7 +38,7 @@ export function CommunitySection({
             <div className="mx-auto grid w-full max-w-2xl divide-y divide-border rounded-2xl border border-border bg-white px-4">
               {activity.slice(0, 8).map((item, index) => (
                 <div key={index} className="flex min-w-0 items-center gap-4 py-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><Icon name={item.type === 'download' ? 'download' : 'graduation-cap'} /></span>
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-primary-700"><Icon name={item.type === 'download' ? 'download' : 'graduation-cap'} /></span>
                   <span className="min-w-0 flex-1 text-sm font-medium leading-6 text-slate-700">{item.message}</span>
                   <span className="shrink-0 text-xs text-muted">{new Date(item.time).toLocaleDateString()}</span>
                 </div>
