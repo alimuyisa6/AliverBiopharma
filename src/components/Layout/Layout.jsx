@@ -125,11 +125,11 @@ export default function Layout({ children }) {
           {menuLinks.map((link) => {
             const active = location.pathname === link.href || location.pathname.startsWith(`${link.href}/`);
             return <Link key={link.href} to={link.href} onClick={() => setMobileOpen(false)} tabIndex={mobileOpen ? 0 : -1}
-              className={`group flex min-h-16 items-center gap-4 rounded-xl border-0 px-3 py-3 text-left no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-50 font-bold text-primary-950' : 'bg-transparent text-primary-900 hover:bg-blue-50/70'}`}>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center">
+              className={`group flex min-h-20 w-full items-center gap-5 rounded-xl border-0 px-4 py-4 text-left no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-50 font-bold text-primary-950' : 'bg-transparent text-primary-900 hover:bg-blue-50/70'}`}>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center">
                 <AccountMenuIcon name={link.icon} size="2rem" />
               </span>
-              <span className="flex min-w-0 flex-1 items-center justify-between gap-2 text-sm font-bold sm:text-base">
+              <span className="flex min-w-0 flex-1 items-center justify-between gap-3 text-base font-bold sm:text-lg">
                 {link.label}
                 <span className="shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><AccountMenuIcon name="arrow" size="1rem" /></span>
               </span>
