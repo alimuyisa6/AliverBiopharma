@@ -51,7 +51,6 @@ function AnimatedNumber({ target, label, icon, accent }) {
 export default function StatsGrid({ stats = {} }) {
   return (
     <section className={`${UI.container} py-10 sm:py-14`}>
-      <span className="mb-3 inline-flex rounded-full bg-secondary-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary-800">Our Impact</span>
       <h2 className={UI.sectionHeadingTitle}>Trusted by Learners Across Levels</h2>
       <p className={`${UI.sectionHeadingDescription} max-w-2xl`}>Every number represents a student who chose to study smarter.</p>
       <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
