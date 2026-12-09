@@ -246,8 +246,7 @@ export default function BlogPage() {
             <section id="latest-articles" className="border-y border-slate-200 bg-slate-50 px-4 py-12 sm:px-6 sm:py-16">
               <div className="mx-auto w-full max-w-6xl">
                 <div className="mb-8 flex flex-col gap-2 text-center sm:mb-10">
-                  <span className="text-xs font-extrabold uppercase tracking-[.18em] text-primary-600">Keep exploring</span>
-                  <h2 className="text-3xl font-black tracking-tight text-primary-900 sm:text-4xl">{blog?.latest_heading || 'Latest articles'}</h2>
+                                    <h2 className="text-3xl font-black tracking-tight text-primary-900 sm:text-4xl">{blog?.latest_heading || 'Latest articles'}</h2>
                   <p className="mx-auto max-w-2xl text-slate-600">Browse more ideas, practical guides and science-backed learning.</p>
                 </div>
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
