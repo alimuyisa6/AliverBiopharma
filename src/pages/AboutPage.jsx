@@ -84,13 +84,15 @@ export default function AboutPage() {
   return (
     <>
       {page?.hero && (
-        <section
-          className="relative isolate flex min-h-[420px] w-full items-center overflow-hidden bg-primary-900 bg-cover bg-[center_42%] text-white max-md:bg-[60%_center] bg-[url('https://images.unsplash.com/photo-1579154204601-01588f351e67')]"
-          style={page.hero.image_url ? {
-            backgroundImage: `url(${page.hero.image_url})`,
-          } : undefined}
-        >
-          <div className="absolute inset-0 -z-0 bg-primary-900/90" aria-hidden="true" />
+        <section className="relative isolate flex min-h-[420px] w-full items-center overflow-hidden bg-primary-900 text-white">
+          <img
+            src="/images/illustrations/blog-hero-illustration.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 -z-10 bg-primary-900/65" aria-hidden="true" />
           <div className="absolute inset-0 -z-0 bg-primary-900/30" aria-hidden="true" />
           <div className="relative z-10 mx-auto w-full max-w-5xl px-5 py-20 sm:py-28">
             
