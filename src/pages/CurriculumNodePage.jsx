@@ -24,23 +24,7 @@ function isPharmacyCurriculum(node, ancestors = [], roots = []) {
   return rootType === 'unit' || rootType === 'sub_course_unit';
 }
 
-function curriculumLevelLabel(depth, isPharmacy) {
-  if (depth <= 0) return isPharmacy ? 'Course Unit' : 'Topic';
-  if (depth === 1) return isPharmacy ? 'Sub-course Unit' : 'Subtopic';
-  if (depth === 2) return 'Theme';
-  return 'Lesson';
-}
-
 const curriculumNodeCache = new Map();
-
-const RESOURCE_LABELS = {
-  notes: 'Notes',
-  quiz: 'Quiz',
-  flashcards: 'Flashcards',
-  recall: 'Recall',
-  pdfs: 'PDFs',
-  'past-papers': 'Past Papers'
-};
 
 function renderBlockContent(block, node) {
   const content = block?.content || '';
@@ -169,9 +153,7 @@ export default function CurriculumNodePage() {
   const linkedContent = data?.linked_content || [];
   const curriculumDepth = Math.max(0, ancestors.filter((item) => item.group_id === groupId).length - 1);
   const isPharmacy = isPharmacyCurriculum(node, ancestors, rootNodes || []);
-  const nodeLabel = curriculumLevelLabel(curriculumDepth, isPharmacy);
   const normalizedResourceFocus = ({ quizzes: 'quiz', past_papers: 'past-papers' })[resourceFocus] || resourceFocus;
-  const focusedResourceLabel = RESOURCE_LABELS[normalizedResourceFocus] || '';
   const breadcrumbItems = useMemo(() => {
     const items = [{ label: 'Home', href: '/' }];
     const group = data?.curriculum_group;
@@ -349,8 +331,7 @@ export default function CurriculumNodePage() {
       {isLesson && (
         <section className="mt-8 rounded-2xl border border-border bg-white p-6 text-slate-800 shadow-sm sm:p-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-primary-800">Targeted practice</span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-primary-950">Build a test from this lesson</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight text-primary-950">Build a test from this lesson</h2>
             <p className="mt-3 max-w-3xl text-base leading-7 text-slate-700">Search the questions linked to this lesson, select the concepts you want to practise and save a custom assessment.</p>
           </div>
           <Link to={`/question-bank?unit_id=${encodeURIComponent(node.id)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
