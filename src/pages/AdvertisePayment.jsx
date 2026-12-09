@@ -266,10 +266,7 @@ Advertising
             </div>
 
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-                Payment status
-              </span>
-
+              
               <h2>
                 {paymentState === 'paid'
                   ? 'Payment verified'
@@ -344,10 +341,7 @@ Advertising
                 onSubmit={handleSubmitPayment}
               >
                 <div className="space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-                    Payment reference
-                  </span>
-
+                  
                   <h2>
                     Match your payment
                     <br />
@@ -398,10 +392,7 @@ Advertising
           {paymentState === 'paid' && (
             <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:flex-row sm:items-center">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-                  Next step
-                </span>
-
+                
                 <h2>
                   Ready for
                   <br />
@@ -431,10 +422,7 @@ Advertising
         <AdStepIcon name="review" size={38} />
       </div>
 
-      <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-100">
-        Payment & review
-      </span>
-
+      
       <h2>
         Payment isn't
         <br />
