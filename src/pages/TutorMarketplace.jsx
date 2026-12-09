@@ -127,8 +127,7 @@ export default function TutorMarketplace() {
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <header className="mb-8 grid items-center gap-7 bg-secondary-50 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.72fr)] lg:gap-12">
           <div className="grid gap-4">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-secondary-800">{t('common.tutorMarketplace')}</span>
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-primary-900 sm:text-5xl lg:text-6xl">Find a tutor who fits your needs</h1>
+                        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-primary-900 sm:text-5xl lg:text-6xl">Find a tutor who fits your needs</h1>
             <p className="max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">For learners, schools, and institutions. Filter tutors by subject, level, and teaching format.</p>
           </div>
           <img src={tutorHeroImage} alt="Tutor supporting a learner" className="aspect-[5/4] max-h-[360px] w-full rounded-2xl object-cover object-center" loading="lazy" />
