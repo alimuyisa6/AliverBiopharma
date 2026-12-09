@@ -59,7 +59,6 @@ export default function ClassSwitcher({ className = '' }) {
     }
   };
 
-  const isHomeSwitcher = className.split(/\s+/).includes('home-scope-switcher');
   const safeClassName = className.split(/\s+/).filter((name) => name !== 'home-scope-switcher').join(' ');
 
   return (
