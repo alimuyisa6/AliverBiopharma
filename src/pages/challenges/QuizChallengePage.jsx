@@ -167,7 +167,6 @@ export default function QuizChallengePage() {
       <div className={UI.quizPage}>
         <section className={UI.quizPanel}>
           <Icon name="alert-circle" />
-          <span className={UI.quizKicker}>Quiz practice</span>
           <h1 className={UI.pageTitleHeading}>We couldn’t open your quiz challenge</h1>
           <p className="text-muted">{error}</p>
           <button className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
@@ -182,7 +181,6 @@ export default function QuizChallengePage() {
     return (
       <div className={UI.quizPage}>
         <section className={UI.quizPanel}>
-          <span className={UI.quizKicker}>Quiz practice</span>
           <h1 className={UI.pageTitleHeading}>Your quiz challenge isn’t ready yet</h1>
           <p className="text-muted">This quiz challenge is still being prepared. Return to the challenge centre and try again later.</p>
           <button className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
@@ -204,7 +202,6 @@ export default function QuizChallengePage() {
             name={result?.passed ? 'trophy' : 'book-open'}
             className="h-14 w-14 text-primary-700"
           />
-          <span className={UI.quizKicker}>Challenge complete</span>
           <h1 className={UI.pageTitleHeading}>{result?.passed ? 'Well done!' : 'Challenge completed'}</h1>
           <div className={UI.quizScore}>
             {Number(result?.score ?? session?.score ?? 0)}%
@@ -234,7 +231,6 @@ export default function QuizChallengePage() {
         />
         <div className="mb-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
           <div>
-            <span className={UI.quizKicker}>Quiz practice</span>
             <h1 className={UI.pageTitleHeading}>{challenge?.title || 'Quiz practice'}</h1>
             {challenge?.description && <p className={UI.quizDescription}>{challenge.description}</p>}
           </div>
