@@ -477,10 +477,7 @@ Advertising
       {!loadingConfig && step === 0 && (
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-              Step 01
-            </span>
-
+ 
             <h2>
               About your
               <br />
