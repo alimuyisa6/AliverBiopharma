@@ -133,10 +133,6 @@ export default function Classroom() {
           <div className="pointer-events-none absolute -bottom-24 right-1/4 -z-10 h-56 w-56 rounded-full bg-secondary-400/10 blur-2xl" />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-primary-100">
-                <Icon name="users" />
-                ALIVER LEARNING SPACE
-              </div>
               <h1 className="m-0 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Your classroom
                 {levelName && <span className="mt-2 block text-xl font-semibold text-primary-100 sm:text-2xl">{levelName}</span>}
@@ -149,7 +145,13 @@ export default function Classroom() {
                 {showAll && <span className="rounded-full border border-secondary-200/30 bg-secondary-400/15 px-3 py-1.5 text-xs font-semibold text-secondary-100">{t('common.allLevelsTeacher')}</span>}
               </div>
             </div>
-            <StorysetIllustration name="teaching" alt="Teacher guiding learners in a classroom" className="hidden w-40 shrink-0 object-contain sm:block lg:w-48" />
+            <div className="flex w-full min-w-0 items-center justify-center sm:max-w-[48%] lg:max-w-[52%]">
+              <StorysetIllustration
+                name="teaching"
+                alt="Teacher guiding learners in a classroom"
+                className="h-auto w-full max-w-[560px] object-contain"
+              />
+            </div>
           </div>
         </div>
 
