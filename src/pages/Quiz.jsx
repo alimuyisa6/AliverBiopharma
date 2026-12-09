@@ -897,7 +897,7 @@ export default function Quiz() {
           <div className={`${UI.container} quiz-result-page grid gap-8 py-8 sm:py-10`}>
             <section className="quiz-result-hero" aria-live="polite">
               <div className="quiz-result-hero-art"><QuizResultArtwork type={resultData.pending_review ? "review" : "score"} /></div>
-              <span className="quiz-result-eyebrow">{resultData.pending_review ? "Submission received" : "Assessment summary"}</span>
+
               {resultData.passed && !resultData.pending_review && <StorysetIllustration name="achievement" alt="Achievement for completing the assessment" className="mx-auto mb-4 w-full max-w-[220px] object-contain" />}
               <h2 className={UI.pageTitleHeading}>{resultData.pending_review ? 'Your assessment has been submitted' : resultData.passed ? `${t('common.congratulations')}, ${user?.full_name || 'Learner'}!` : t('common.blockComplete')}</h2>
               {resultData.pending_review ? (
