@@ -199,7 +199,6 @@ export default function NotesPage() {
         {contextTitle && (
           <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-primary-200 bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-label="Learning pathway context">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-700">Your learning pathway</span>
               <p className="mt-2 text-base leading-7 text-primary-900">Topic: <strong>{contextTitle}</strong>.</p>
               {contextPath && (
                 <Link className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:text-primary-950" to={contextPath}>
@@ -218,7 +217,6 @@ export default function NotesPage() {
           <section className="mt-10" aria-labelledby="notes-pathway-title">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
-                <span className={UI.sectionKicker}>Continue studying</span>
                 <h2 id="notes-pathway-title" className={`${UI.sectionHeadingTitle} mt-2`}>Next topics</h2>
               </div>
               <span className="text-sm font-semibold text-muted">{contextChildren.length} topics</span>
@@ -243,7 +241,6 @@ export default function NotesPage() {
         <section className="mt-10" aria-label="Search study notes">
           <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className={UI.sectionKicker}>Study library</span>
               <h2 className={`${UI.sectionHeadingTitle} mt-2`}>Find a note</h2>
               {!loading && <p className="mt-1 text-sm text-muted">{filteredNotes.length} {filteredNotes.length === 1 ? 'note' : 'notes'} found</p>}
             </div>
