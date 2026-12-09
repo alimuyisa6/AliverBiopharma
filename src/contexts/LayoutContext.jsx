@@ -252,7 +252,7 @@ export function LayoutProvider({ children }) {
     return {
       loading: false,
       bootstrap,
-      logo: bootstrap.universal?.logo_url || null,
+      logo: '/images/logo.svg',
       siteName: 'AliverBiopharm',
       navigation: mergedNavigation,
       footer: bootstrap.footer || {
