@@ -45,11 +45,7 @@ export default function NotFoundPage() {
         </div>
 
         <div className="order-2 mx-auto flex max-w-xl flex-col items-center lg:order-1 lg:mx-0 lg:items-start">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-secondary-100 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-900">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            Page not found
-          </span>
-          <h1
+           <h1
             id="ab-not-found-title"
             className="text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl lg:text-5xl"
           >
