@@ -45,7 +45,6 @@ export const TRANSLATIONS = {
       focusedMessage: 'Present your offer with a clear headline and campaign artwork.',
       responsibleAdvertising: 'Responsible advertising',
       reviewedCampaign: 'Every campaign is checked before it appears to learners.',
-      advertiseEyebrow: 'Advertise with AliverBiopharm',
       advertiseHeading: 'Introduce your organisation to Biology and Pharmacy learners.',
       advertiseDescription: "Reach learners studying Biology and Pharmacy with a clear message about your organisation, programme, or service."
     },
@@ -202,7 +201,6 @@ export const TRANSLATIONS = {
       focusedMessage: 'Wasilisha ofa yako kwa kichwa wazi na picha za kampeni.',
       responsibleAdvertising: 'Matangazo yenye uwajibikaji',
       reviewedCampaign: 'Kila kampeni hukaguliwa kabla ya kuonekana kwa wanafunzi.',
-      advertiseEyebrow: 'Tangaza na AliverBiopharm',
       advertiseHeading: 'Tambulisha shirika lako kwa wanafunzi wa Biolojia na Famasia.',
       advertiseDescription: 'Fikia wanafunzi wa Biolojia na Famasia kwa ujumbe ulio wazi kuhusu shirika, programu, au huduma yako.'
     },
