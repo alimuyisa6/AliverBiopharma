@@ -179,7 +179,6 @@ export const UI = Object.freeze({
   quizCompletionPanel: 'mx-auto flex max-w-2xl flex-col items-center gap-5 rounded-3xl border border-border bg-white p-8 text-center shadow-lg',
   quizMainPanel: 'mx-auto max-w-4xl',
   quizDescription: 'mt-2 max-w-2xl text-muted',
-  quizKicker: 'text-xs font-semibold uppercase tracking-wider text-primary-700',
   quizQuestionPanel: 'rounded-2xl border border-border bg-slate-50 p-5 sm:p-7',
   quizOption: 'flex min-h-16 w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold leading-6 transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-100 disabled:cursor-not-allowed disabled:opacity-70',
   quizOptionSelected: 'border-primary-400 bg-primary-50 text-primary-950 ring-1 ring-primary-200',
