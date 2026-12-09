@@ -51,8 +51,7 @@ export default function ChallengeRunner({ forcedType }) {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
           <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border border-white/20 bg-white/10 text-secondary-200 shadow-xl sm:h-48 sm:w-48"><Icon name={meta.icon} size="5rem" /></div>
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold uppercase tracking-wide text-primary-100"><Icon name={meta.icon} />{meta.title}</span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{data.challenge.title}</h1>
+                        <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{data.challenge.title}</h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-primary-100">{data.challenge.description}</p>
             <div className="mt-6 flex flex-wrap gap-2">{[data.scope?.level_name || 'Selected level', data.scope?.group_name || 'Selected curriculum', `+${data.challenge.reward_xp} XP`].map((fact) => <span key={fact} className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white">{fact}</span>)}</div>
             <div className="mt-7 max-w-2xl rounded-2xl border border-white/15 bg-white/10 p-4"><strong className="block text-sm font-bold text-white">How it works</strong><p className="mt-2 text-sm leading-6 text-primary-100">Complete this activity in {type} practice. Your result is checked before your XP reward is added.</p></div>
