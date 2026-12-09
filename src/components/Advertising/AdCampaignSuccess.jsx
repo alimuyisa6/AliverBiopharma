@@ -141,10 +141,7 @@ export default function AdCampaignSuccess({
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-start gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-                  Campaign progress
-                </span>
-
+ 
                 <h2 className="mt-2 text-lg font-bold leading-7 text-primary-950">
                   What happens next
                 </h2>
