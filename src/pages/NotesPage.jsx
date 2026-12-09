@@ -227,8 +227,7 @@ export default function NotesPage() {
                 return childPath ? (
                   <Link className="group flex min-h-20 items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 text-foreground no-underline shadow-sm transition hover:border-primary-300 hover:bg-primary-50" to={childPath} key={child.id}>
                     <span className="min-w-0">
-                      <small className="block text-xs font-bold uppercase tracking-wider text-muted">{child.node_type || 'topic'}</small>
-                      <strong className="mt-1 block text-sm font-bold text-primary-900">{child.name}</strong>
+                       <strong className="block text-sm font-bold text-primary-900">{child.name}</strong>
                     </span>
                     <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-primary-700 transition-transform group-hover:translate-x-1" />
                   </Link>
