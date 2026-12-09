@@ -44,7 +44,7 @@ export default function EducationalShowcase() {
 
           <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,.85fr)] xl:gap-8">
             <div className="grid content-start gap-5">
-              <div><span className="text-xs font-extrabold uppercase tracking-wider text-secondary-700">Step {screen + 1} of 5</span><h3 className="mt-2 text-2xl font-extrabold leading-tight text-primary-900">{current.title}</h3><p className="mt-3 text-sm leading-7 text-muted">{current.text}</p></div>
+              <div><h3 className="mt-2 text-2xl font-extrabold leading-tight text-primary-900">{current.title}</h3><p className="mt-3 text-sm leading-7 text-muted">{current.text}</p></div>
 
               {screen === 0 && <div className="grid gap-3">{pathways.map((item) => <button key={item.id} type="button" aria-pressed={pathway === item.id} onClick={() => setPathway(item.id)} className={`flex min-h-20 items-center gap-4 rounded-xl border p-4 text-left transition ${pathway === item.id ? 'border-primary-400 bg-primary-50 ring-1 ring-primary-100' : 'border-border bg-white hover:border-primary-300'}`}><span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-xl font-bold text-primary-800">{item.icon}</span><span className="min-w-0 flex-1"><strong className="block text-sm font-extrabold text-primary-900">{item.id}</strong><small className="mt-1 block text-xs leading-5 text-muted">{item.detail}</small></span><span className={`h-5 w-5 rounded-full border-2 ${pathway === item.id ? 'border-primary-700 bg-primary-700 ring-4 ring-primary-100' : 'border-slate-300'}`} /></button>)}</div>}
 
