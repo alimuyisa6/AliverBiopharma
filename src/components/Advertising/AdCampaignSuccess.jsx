@@ -115,9 +115,6 @@ export default function AdCampaignSuccess({
           <AdStepIcon name="reach" size={42} />
         </div>
 
-        <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-          Campaign submitted
-        </span>
 
         <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl">
           Your advertising campaign
