@@ -64,7 +64,6 @@ export default function ClassSwitcher({ className = '' }) {
 
   return (
     <div className={`relative z-30 w-full min-w-0 max-w-full sm:w-auto sm:max-w-[15rem] ${safeClassName}`.trim()}>
-      {isHomeSwitcher && <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-primary-600">{label}</span>}
       <button
         type="button"
         className="flex min-h-10 w-full min-w-0 max-w-full items-center gap-2 rounded-xl border border-primary-100 bg-white px-3 py-2 text-left text-sm font-semibold text-primary-900 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait"
@@ -84,7 +83,6 @@ export default function ClassSwitcher({ className = '' }) {
           <button type="button" className="fixed inset-0 z-40 cursor-default bg-slate-950/10" onClick={() => setOpen(false)} aria-label="Close class switcher menu" />
           <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,28rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl" role="menu" aria-label={label}>
             <div className="rounded-xl bg-primary-50 p-3">
-              <span className="block text-[10px] font-extrabold tracking-[0.14em] text-primary-600">CURRENT LEVEL</span>
               <strong className="mt-1 block break-words text-sm text-primary-950">{level?.display_name || level?.name || 'Your learning level'}</strong>
               <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose any available class or programme.' : 'Choose any available class or programme.'}</span>
             </div>
