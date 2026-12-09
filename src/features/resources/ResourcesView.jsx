@@ -215,8 +215,7 @@ export default function ResourcesView({ navigate, user }) {
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${RESOURCE_CATEGORY_PRESENTATION[type.category].badge}`}>
                       {RESOURCE_CATEGORIES.find((category) => category.key === type.category)?.label}
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Study tool</span>
-                  </div>
+                   </div>
 
                   <div className="mt-6 flex flex-1 flex-col">
                     <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl bg-secondary-100">
