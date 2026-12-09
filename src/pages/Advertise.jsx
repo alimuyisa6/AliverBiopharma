@@ -72,7 +72,7 @@ export default function Advertise() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Reach the right learners</span>
-            <h2 id="advertise-programmes-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach learners where they study.</h2>
+            <h2 id="advertise-programmes-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach learners where they study.</h2>
             <p className="mt-4 text-base text-slate-600">Select the learner group you want your campaign to reach.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -104,8 +104,7 @@ export default function Advertise() {
       <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" id="start">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Ready when you are</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Set up your campaign in a few steps.</h2>
+                        <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Set up your campaign in a few steps.</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Select your audience and ad placement, enter your campaign details, then submit it for review.</p>
             <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-secondary-600">Create campaign <Icon name="arrow-right" /></Link>
           </div>
