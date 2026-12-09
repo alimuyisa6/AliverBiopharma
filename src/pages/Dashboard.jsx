@@ -516,7 +516,6 @@ export default function Dashboard() {
           <section className={cardPrimary} id="dashboard-curriculum-section" aria-labelledby="dashboard-curriculum-title">
             <div className={panelHeader}>
               <div className="flex flex-col gap-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-secondary-700">Your learning pathway</span>
                 <h2 className={panelTitle} id="dashboard-curriculum-title">
                   {curriculumIsPharmacy ? 'Continue by course unit' : 'Continue by topic'}
                 </h2>
