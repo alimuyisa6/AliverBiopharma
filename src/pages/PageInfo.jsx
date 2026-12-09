@@ -93,7 +93,7 @@ export default function InfoPage() {
     <header className="sticky top-0 z-40 w-full border-b border-border bg-white shadow-sm" id="site-header">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-primary-900 no-underline" aria-label="AliverBiopharm Home">
-          {siteSections?.site_config?.logo_url ? <img src={siteSections.site_config.logo_url} alt="AliverBiopharm" className="h-14 w-auto object-contain" /> : 'AliverBiopharm'}
+          <img src="/images/logo.svg" alt="AliverBiopharm" className="h-14 w-auto object-contain" />
         </Link>
         <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-slate-700 no-underline transition hover:text-primary-800" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-slate-700 no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
         <div className="flex items-center gap-2">
