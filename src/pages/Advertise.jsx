@@ -71,7 +71,6 @@ export default function Advertise() {
       <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="advertise-programmes-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Reach the right learners</span>
             <h2 id="advertise-programmes-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach learners where they study.</h2>
             <p className="mt-4 text-base text-slate-600">Select the learner group you want your campaign to reach.</p>
           </div>
@@ -87,7 +86,6 @@ export default function Advertise() {
       <section className="w-full bg-secondary-50 px-5 py-16 sm:px-8 sm:py-20" id="how-it-works" aria-labelledby="advertise-benefits-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Why advertise here</span>
             <h2 id="advertise-benefits-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach the right learners, with a relevant message.</h2>
             <p className="mt-4 text-base text-slate-600">Show learners opportunities that match their studies and career goals.</p>
           </div>
