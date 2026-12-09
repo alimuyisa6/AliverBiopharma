@@ -31,7 +31,6 @@ function ChallengeCard({ challenge, onOpen }) {
 
       <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-8 lg:p-10">
         <div>
-          <span className={UI.quizKicker}>Today's challenge</span>
           <h2 className={`${UI.sectionHeadingTitle} mt-3 break-words`}>{challenge.title}</h2>
           <p className="mt-3 text-base leading-7 text-muted">{challenge.description}</p>
         </div>
