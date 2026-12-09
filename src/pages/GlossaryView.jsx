@@ -42,8 +42,7 @@ export default function GlossaryView({
     <main className="min-h-screen w-full bg-background text-foreground">
       <header className="w-full bg-primary-900 px-5 py-10 text-white sm:px-8 sm:py-14">
         <div className="mx-auto grid w-full max-w-7xl gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-200">Study reference</span>
-          <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Learning Glossary</h1>
+                    <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Learning Glossary</h1>
           <p className="max-w-2xl text-sm leading-7 text-primary-100 sm:text-base">Look up key terms and open related study materials.</p>
           {selectedClass && <span className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${activeLevelTone}`}><span className="opacity-70">Your class:</span>{selectedClass}</span>}
         </div>
