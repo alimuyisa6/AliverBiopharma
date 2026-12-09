@@ -51,8 +51,7 @@ export default function Advertise() {
         <div className="absolute inset-0 -z-0 bg-primary-800/30" aria-hidden="true" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
           <div className="max-w-2xl">
-            <span className="inline-flex rounded-full border border-secondary-200/40 bg-secondary-400/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary-100">Advertise with AliverBiopharm</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Reach learners who are ready to discover opportunities.</h1>
+                        <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Reach learners who are ready to discover opportunities.</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-blue-100">Introduce your organisation to learners studying Biology and Pharmacy.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#start" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start your campaign <Icon name="arrow-right" /></a>
