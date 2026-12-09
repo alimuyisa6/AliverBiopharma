@@ -181,8 +181,7 @@ export default function RecallAnalyticsHub() {
           <div className="mt-6 flex items-start gap-3 rounded-xl border border-secondary-100 bg-secondary-50 p-4">
             <Icon name="lightbulb" className="h-5 w-5 shrink-0 text-secondary-700" />
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-secondary-800">Insight</span>
-              <p className="mt-1 text-sm leading-6 text-slate-700">{activeGraphData.insight}</p>
+                            <p className="text-sm leading-6 text-slate-700">{activeGraphData.insight}</p>
             </div>
           </div>
         </Card>
