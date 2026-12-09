@@ -387,13 +387,6 @@ html {
   box-shadow: 0 10px 24px rgb(48 75 142 / 10%);
 }
 .quiz-result-artwork { display: block; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; }
-.quiz-result-eyebrow {
-  color: #304B8E;
-  font-size: .75rem;
-  font-weight: 900;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
 .quiz-result-hero h2 {
   max-width: 52rem;
   margin: 0;
