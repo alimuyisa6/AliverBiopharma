@@ -143,25 +143,31 @@ function AppRoutes() {
 
     const direction = navigationType === 'POP' ? 'back' : 'forward';
     setTransitionDirection(direction);
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setRenderedLocation(location);
+      setTransitionPhase('idle');
+      return undefined;
+    }
+
     setTransitionPhase(direction === 'back' ? 'exit-right' : 'exit-left');
 
+    let exitTimer;
+    let enterTimer;
     let enterFrame;
-    const timers = [];
-
-    timers.push(window.setTimeout(() => {
+    exitTimer = window.setTimeout(() => {
       setRenderedLocation(location);
       setTransitionPhase('enter-start');
-
       enterFrame = window.requestAnimationFrame(() => {
         setTransitionPhase('enter');
-        timers.push(window.setTimeout(() => {
-          setTransitionPhase('idle');
-        }, 280));
+        enterTimer = window.setTimeout(() => setTransitionPhase('idle'), 280);
       });
-    }, 280));
+    }, 280);
 
     return () => {
-      timers.forEach(window.clearTimeout);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(enterTimer);
       if (enterFrame) window.cancelAnimationFrame(enterFrame);
     };
   }, [location, navigationType]);
