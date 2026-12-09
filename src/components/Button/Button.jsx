@@ -44,7 +44,6 @@ const Button = forwardRef(function Button(
   const classes = [
     UI.buttonBase,
     variantStyles[variant] || variantStyles.primary,
-    size === 'sm' && 'min-h-8 px-3 py-1.5 text-xs',
     size === 'lg' && 'min-h-12 px-5 py-3 text-base',
     radius === 'square' && 'rounded-md',
     radius === 'sm' && 'rounded-lg',
