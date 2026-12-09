@@ -150,7 +150,6 @@ export default function LearningJourney({
     return (
       <section className={`${UI.container} mt-12 border-t border-border py-10 lg:px-8`} aria-live="polite">
         <div className={`${UI.sectionHeading} max-w-3xl`}>
-          <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">Keep learning</span>
           <h2 className={UI.sectionHeadingTitle}>Finding your next steps</h2>
           <p>Connecting the reading, revision and practice materials for this learning area.</p>
         </div>
@@ -163,7 +162,6 @@ export default function LearningJourney({
   return (
     <section className="mt-8" aria-labelledby="learning-journey-title">
       <header className={UI.sectionHeading}>
-        <span className={UI.sectionKicker}>Keep learning</span>
         <h2 id="learning-journey-title" className={UI.sectionHeadingTitle}>Continue exploring{nodeName ? ' ' + nodeName : ''}</h2>
         <p className={UI.sectionHeadingDescription}>These materials are connected to the same curriculum area, so you can move naturally from reading to revision and exam practice.</p>
       </header>
