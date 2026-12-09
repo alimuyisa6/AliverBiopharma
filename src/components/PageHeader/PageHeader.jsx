@@ -9,7 +9,6 @@ import { UI } from '../../design-system';
 export default function PageHeader({
   title,
   subtitle,
-  label,
   icon,
   badges = [],
   illustration = null,
