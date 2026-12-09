@@ -62,8 +62,7 @@ export default function StickyNotePolaroidFrame({
       </div>
       <figcaption className="grid gap-4 p-3 sm:grid-cols-2">
         <div className="min-w-0">
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-secondary-700">Field note</span>
-          <strong className="mt-1 block text-sm font-bold leading-5 text-slate-900">{noteTitle}</strong>
+           <strong className="mt-1 block text-sm font-bold leading-5 text-slate-900">{noteTitle}</strong>
           {noteText && <p className="mt-1 text-xs leading-5 text-slate-600">{noteText}</p>}
           {noteFooter && <small className="mt-2 block text-[10px] leading-4 text-slate-500">{noteFooter}</small>}
         </div>
