@@ -225,10 +225,6 @@ export default function AdCampaignSuccess({
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
-                  Campaign details
-                </span>
-
                 <h2>
                   Your submission
                 </h2>
@@ -333,10 +329,6 @@ export default function AdCampaignSuccess({
               <AdStepIcon name="audience" size={32} />
             </div>
 
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-100">
-              Aliver audience
-            </span>
-
             <h2>
               Your campaign reaches a focused learning community.
             </h2>
@@ -352,10 +344,6 @@ export default function AdCampaignSuccess({
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-secondary-200">
               <AdStepIcon name="review" size={32} />
             </div>
-
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-100">
-              Responsible advertising
-            </span>
 
             <h2>
               Every campaign must support a suitable learning environment.
