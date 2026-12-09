@@ -178,8 +178,7 @@ export default function LearningJourney({
               <div className="mb-5 flex flex-wrap items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-50 text-secondary-800"><Icon name={stage.meta.icon} /></span>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wide text-primary-800">Stage {String(index + 1).padStart(2, '0')}</span>
-                  <h3 id={'learning-journey-' + stage.key} className="mt-1 text-base font-bold leading-6 text-slate-900">{stage.meta.title}</h3>
+                  <h3 id={'learning-journey-' + stage.key} className="text-base font-bold leading-6 text-slate-900">{stage.meta.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-slate-600">{stage.meta.description}</p>
                 </div>
                 <span className="ml-auto rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">{stage.items.length} {stage.items.length === 1 ? 'resource' : 'resources'}</span>
