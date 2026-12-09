@@ -153,8 +153,7 @@ export default function ResourcesView({ navigate, user }) {
         {user && activeGroupId && (
           <section className="mt-8 flex flex-col gap-5 rounded-2xl bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="resources-curriculum-heading">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-primary-700">Start with your syllabus</span>
-              <h2 id="resources-curriculum-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Browse the curriculum</h2>
+                            <h2 id="resources-curriculum-heading" className="text-2xl font-bold text-primary-900 sm:text-3xl">Browse the curriculum</h2>
               <p className="mt-2 text-sm leading-6 text-primary-800 sm:text-base">
                 {isPharmacy ? 'Browse your programme and open the learning materials linked to each course unit and lesson.' : 'Browse your syllabus and open the learning materials linked to each topic and lesson.'}
               </p>
