@@ -143,20 +143,17 @@ export default function QuizReview() {
                 </div>
 
                 <article className={UI.card}>
-                  <span className={UI.quizKicker}>Question</span>
                   <h2 className="mt-2 text-xl font-bold leading-8 text-primary-950">{selected.question_snapshot?.question_text || 'Essay question'}</h2>
                   {selected.question_snapshot?.question_data?.instructions && (
                     <p className="mt-4 rounded-xl border border-primary-100 bg-primary-50 p-4 text-sm leading-6 text-primary-950">{selected.question_snapshot.question_data.instructions}</p>
                   )}
                   {selected.rubric && (
                     <div className="mt-5 border-t border-border pt-4">
-                      <span className={UI.quizKicker}>Marking guidance</span>
                       <p className="mt-2 text-sm leading-6 text-slate-700">{selected.rubric}</p>
                     </div>
                   )}
                   {Array.isArray(selected.grading_criteria) && selected.grading_criteria.length > 0 && (
                     <div className="mt-5 border-t border-border pt-4">
-                      <span className={UI.quizKicker}>Assessment criteria</span>
                       <div className="mt-3 grid gap-2">
                         {selected.grading_criteria.map((criterion, index) => (
                           <div key={index} className="flex items-start justify-between gap-4 rounded-lg bg-slate-50 p-3 text-sm">
@@ -168,7 +165,6 @@ export default function QuizReview() {
                     </div>
                   )}
                   <div className="mt-5 border-t border-border pt-4">
-                    <span className={UI.quizKicker}>Learner response</span>
                     <div className="mt-2 whitespace-pre-wrap break-words rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">
                       {typeof selected.selected_answer === 'string'
                         ? selected.selected_answer
@@ -184,7 +180,6 @@ export default function QuizReview() {
                 <form className="grid gap-4 border-t border-border pt-6" onSubmit={submitGrade}>
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <span className={UI.quizKicker}>Your assessment</span>
                       <h2 className="mt-1 text-xl font-bold text-primary-950">Mark this response</h2>
                     </div>
                     <strong className="text-2xl font-extrabold text-primary-900">/ {selected.max_marks}</strong>
