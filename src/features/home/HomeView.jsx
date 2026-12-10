@@ -13,7 +13,7 @@ const TutorMarketplaceTeaser = lazy(() => import('../tutor-marketplace/TutorMark
 const AdsHomeSection = lazy(() => import('../../components/Advertising/AdsHomeSection'));
 import AdSlot from '../../components/Advertising/AdSlot';
 import LernwickHomeHero from './LernwickHomeHero';
-import ReferralProgramme from './ReferralProgramme';
+const ReferralProgramme = lazy(() => import('./ReferralProgramme'));
 import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
 const HomeDashboardCard = lazy(() => import('../../components/dashboard/HomeDashboardCard'));
 import DynamicActions from '../../components/DynamicActions';
@@ -262,7 +262,7 @@ export default function HomeView(props) {
 
       <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
       <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
-      <ReferralProgramme user={user} />
+      <DeferredHomeContent className="min-h-[36rem]"><Suspense fallback={null}><ReferralProgramme user={user} /></Suspense></DeferredHomeContent>
 
       {user && activeGroupId && (
         <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
