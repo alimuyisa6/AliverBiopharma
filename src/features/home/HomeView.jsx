@@ -20,7 +20,7 @@ import DynamicActions from '../../components/DynamicActions';
 import ThreeDButton from '../../components/buttons/ThreeDButton';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
-import { MoodCheckSection } from '../mood/MoodCheckSection';
+const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
@@ -269,7 +269,7 @@ export default function HomeView(props) {
           {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
-            <MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} />
+            <Suspense fallback={null}><MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} /></Suspense>
             <StorysetIllustration name="personalGoals" alt="Learner reflecting on their learning goals" className="mx-auto w-24 shrink-0 object-contain sm:w-40" />
           </div>
         </section>
