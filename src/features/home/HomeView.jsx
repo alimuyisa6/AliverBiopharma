@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
-import ClassSwitcher from '../../components/ClassSwitcher/ClassSwitcher';
+const ClassSwitcher = lazy(() => import('../../components/ClassSwitcher/ClassSwitcher'));
 const StatsGrid = lazy(() => import('./StatsGrid').then((module) => ({ default: module.StatsGrid })));
 const InteractiveMaterialRankings = lazy(() => import('./StatsGrid').then((module) => ({ default: module.InteractiveMaterialRankings })));
 const PricingCards = lazy(() => import('./PricingCards').then((module) => ({ default: module.PricingCards })));
@@ -266,7 +266,7 @@ export default function HomeView(props) {
 
       {user && activeGroupId && (
         <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
-          {!isDesktopViewport && <ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" />}
+          {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
             <MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} />
