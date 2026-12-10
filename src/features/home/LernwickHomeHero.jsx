@@ -8,13 +8,6 @@ const defaultBenefits = [
   { title: 'Reach your goals', detail: 'Build steady study habits and move towards your academic targets.', icon: 'reach' }
 ];
 
-const pharmacyAnimations = [
-  '/animations/study-medicines.json',
-  '/animations/practise-application.json',
-  '/animations/monitor-learning.json',
-  '/animations/professional-confidence.json'
-];
-
 function BenefitIcon({ name }) {
   const paths = {
     learn: <><path d="M7 9.5A3.5 3.5 0 0 1 10.5 6H22v29H10.5A3.5 3.5 0 0 0 7 38.5z" /><path d="M41 9.5A3.5 3.5 0 0 0 37.5 6H26v29h11.5a3.5 3.5 0 0 1 3.5 3.5z" /><path d="M13 13h5m-5 6h5m12-6h5m-5 6h5" /></>,
