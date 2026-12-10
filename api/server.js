@@ -1,5 +1,4 @@
- /* api/server.js */
-import { passGate, gatemanErrorResponse } from '../lib/gateman.js';
+ import { passGate, gatemanErrorResponse } from '../lib/gateman.js';
 import { getVagueErrorMessage } from '../lib/threat-shield.js';
 import { startRequestTelemetry } from '../lib/observability.js';
 
@@ -54,13 +53,34 @@ const MODULE_MAP = {
   maintenance: () => import('../lib/maintenance.js')
 };
 
+const CACHE_TTL_SECONDS = {
+  'platform:sections': 300,
+  'site-sections:get_all_site_sections': 300,
+  'subscriptions:plans': 300,
+  'interactions:get_public_stats': 120,
+  'maintenance:status': 15
+};
+
+function applyCachePolicy(req, res, moduleName, path) {
+  if (req.method !== 'GET') return;
+  const ttl = CACHE_TTL_SECONDS[`${moduleName}:${path}`];
+  if (!ttl) return;
+  const anonymous = !req.headers.authorization && !req.headers.cookie;
+  if (anonymous) {
+    res.setHeader('Cache-Control', `public, s-maxage=${ttl}, stale-while-revalidate=${ttl * 2}`);
+    return;
+  }
+  res.setHeader('Cache-Control', `private, max-age=${Math.min(ttl, 30)}, stale-while-revalidate=60`);
+}
+
 export default async function handler(req, res) {
   const moduleName = req.query?.module;
   const path = req.query?.path;
   const telemetry = startRequestTelemetry(req, res, { module: moduleName, path });
 
+  res.setHeader('Cache-Control', 'no-store');
+
   if (moduleName === 'ping') {
-    res.setHeader('Cache-Control', 'no-store');
     res.status(204).end();
     return;
   }
@@ -102,16 +122,21 @@ export default async function handler(req, res) {
     return;
   }
 
+  const modulePromise = importFn().then(
+    (loaded) => ({ loaded }),
+    (importErr) => ({ importErr })
+  );
+
   const ctx = await passGate(req, res, moduleName, path);
   if (!ctx) return;
 
-  let mod;
-  try {
-    mod = await importFn();
-  } catch (importErr) {
+  const { loaded: mod, importErr } = await modulePromise;
+  if (importErr) {
     console.error(`[IMPORT ERROR] ${moduleName}`, importErr.message);
     return res.status(500).json({ error: getVagueErrorMessage() });
   }
+
+  applyCachePolicy(req, res, moduleName, path);
 
   try {
     if (mod.setContext) await mod.setContext(ctx);
