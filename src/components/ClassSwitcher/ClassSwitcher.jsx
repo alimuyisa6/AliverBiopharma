@@ -37,9 +37,10 @@ export default function ClassSwitcher({ className = '' }) {
   const [open, setOpen] = useState(false);
   const toast = useToast();
 
-  if (!switchGroups?.length) return null;
+  const availableGroups = (switchGroups || []).filter((group) => group.level_id === level?.id);
+  if (!availableGroups.length) return null;
 
-  const current = switchGroups.find((group) => group.id === activeGroupId) || switchGroups[0];
+  const current = availableGroups.find((group) => group.id === activeGroupId) || availableGroups[0];
   const isPharmacy = /pharmacy/i.test(`${level?.display_name || ''} ${level?.name || ''}`);
   const label = 'Switch Class or Program';
 
@@ -83,10 +84,10 @@ export default function ClassSwitcher({ className = '' }) {
           <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,28rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl" role="menu" aria-label={label}>
             <div className="rounded-xl bg-primary-50 p-3">
               <strong className="mt-1 block break-words text-sm text-primary-950">{level?.display_name || level?.name || 'Your learning level'}</strong>
-              <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose any available class or programme.' : 'Choose any available class or programme.'}</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose a class within your approved curriculum level.' : 'Choose any available class or programme.'}</span>
             </div>
 
-            {switchGroups.map((group) => (
+            {availableGroups.map((group) => (
               <button
                 key={group.id}
                 type="button"
@@ -95,7 +96,7 @@ export default function ClassSwitcher({ className = '' }) {
                 role="menuitem"
                 aria-current={group.id === activeGroupId ? 'true' : undefined}
               >
-                <span>{group.level_id && group.level_id !== level?.id ? `${group.level_id} · ${group.name}` : group.name}</span>
+                <span>{group.name}</span>
                 {group.id === activeGroupId && <Icon name="check" className="h-4 w-4 shrink-0 text-primary-700" />}
               </button>
             ))}
@@ -104,7 +105,7 @@ export default function ClassSwitcher({ className = '' }) {
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 text-amber-700" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 19 6v5.3c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6l7-2.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
               </span>
-              <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">You can switch between any available class or programme at any time.</small></span>
+              <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">Changing to another curriculum level requires administrator approval.</small></span>
             </div>
           </div>
         </>
