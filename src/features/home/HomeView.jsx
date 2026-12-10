@@ -16,7 +16,7 @@ import LernwickHomeHero from './LernwickHomeHero';
 const ReferralProgramme = lazy(() => import('./ReferralProgramme'));
 import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
 const HomeDashboardCard = lazy(() => import('../../components/dashboard/HomeDashboardCard'));
-import DynamicActions from '../../components/DynamicActions';
+const DynamicActions = lazy(() => import('../../components/DynamicActions'));
 import ThreeDButton from '../../components/buttons/ThreeDButton';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
@@ -258,7 +258,7 @@ export default function HomeView(props) {
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
 
-      <DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" />
+      <DeferredHomeContent className="min-h-12"><Suspense fallback={null}><DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" /></Suspense></DeferredHomeContent>
 
       <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
       <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
