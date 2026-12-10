@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
-import ClassSwitcher from '../../components/ClassSwitcher/ClassSwitcher';
+const ClassSwitcher = lazy(() => import('../../components/ClassSwitcher/ClassSwitcher'));
 const StatsGrid = lazy(() => import('./StatsGrid').then((module) => ({ default: module.StatsGrid })));
 const InteractiveMaterialRankings = lazy(() => import('./StatsGrid').then((module) => ({ default: module.InteractiveMaterialRankings })));
 const PricingCards = lazy(() => import('./PricingCards').then((module) => ({ default: module.PricingCards })));
@@ -11,16 +11,16 @@ const NewsletterForm = lazy(() => import('./NewsletterForm').then((module) => ({
 const ClassroomTeaser = lazy(() => import('../classroom/ClassroomTeaser'));
 const TutorMarketplaceTeaser = lazy(() => import('../tutor-marketplace/TutorMarketplaceTeaser'));
 const AdsHomeSection = lazy(() => import('../../components/Advertising/AdsHomeSection'));
-import AdSlot from '../../components/Advertising/AdSlot';
+const AdSlot = lazy(() => import('../../components/Advertising/AdSlot'));
 import LernwickHomeHero from './LernwickHomeHero';
-import ReferralProgramme from './ReferralProgramme';
+const ReferralProgramme = lazy(() => import('./ReferralProgramme'));
 import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
 const HomeDashboardCard = lazy(() => import('../../components/dashboard/HomeDashboardCard'));
-import DynamicActions from '../../components/DynamicActions';
+const DynamicActions = lazy(() => import('../../components/DynamicActions'));
 import ThreeDButton from '../../components/buttons/ThreeDButton';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
-import { MoodCheckSection } from '../mood/MoodCheckSection';
+const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
@@ -258,18 +258,18 @@ export default function HomeView(props) {
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
 
-      <DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" />
+      <DeferredHomeContent className="min-h-12"><Suspense fallback={null}><DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" /></Suspense></DeferredHomeContent>
 
       <ProgrammeDiscovery activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} user={user} />
       <LearningPathways activeLevelName={activeLevelName} activeGroupName={activeGroupName} />
-      <ReferralProgramme user={user} />
+      <DeferredHomeContent className="min-h-[36rem]"><Suspense fallback={null}><ReferralProgramme user={user} /></Suspense></DeferredHomeContent>
 
       {user && activeGroupId && (
         <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
-          {!isDesktopViewport && <ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" />}
+          {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
-            <MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} />
+            <Suspense fallback={null}><MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} /></Suspense>
             <StorysetIllustration name="personalGoals" alt="Learner reflecting on their learning goals" className="mx-auto w-24 shrink-0 object-contain sm:w-40" />
           </div>
         </section>
@@ -293,7 +293,7 @@ export default function HomeView(props) {
       <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeLevelId={activeLevelId} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
       {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
       {(!user || activeGroupId) && <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
-      <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><AdSlot placement="homepage" pageContext="home" /></DeferredHomeContent></section>
+      <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><Suspense fallback={null}><AdSlot placement="homepage" pageContext="home" /></Suspense></DeferredHomeContent></section>
       <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm activeLevelName={activeLevelName} activeGroupName={activeGroupName} email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
       <Suspense fallback={null}><ChatWidget chatOpen={chatOpen} chatMessages={chatMessages} chatInput={chatInput} adminOnline={adminOnline} onToggle={() => setChatOpen(!chatOpen)} onSend={sendChat} onInputChange={setChatInput} onDeleteMsg={deleteChatMsg} sending={chatSending} deletingId={chatDeletingId} requestLoading={chatRequestLoading} chatBodyRef={chatBodyRef} /></Suspense>
     </div>

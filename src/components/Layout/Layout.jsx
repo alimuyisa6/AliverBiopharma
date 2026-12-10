@@ -5,10 +5,10 @@ import { useLayout } from '../../contexts/LayoutContext';
 import { useI18n } from '../../contexts/I18nContext';
 import { signout } from '../../api/client';
 const SearchOverlay = lazy(() => import('../SearchOverlay/SearchOverlay'));
-import AdminLauncher from '../AdminLauncher';
-import NetworkStatus from '../NetworkStatus/NetworkStatus';
-import NotificationCenter from '../NotificationCenter/NotificationCenter';
-import ClassSwitcher from '../ClassSwitcher/ClassSwitcher';
+const AdminLauncher = lazy(() => import('../AdminLauncher'));
+const NetworkStatus = lazy(() => import('../NetworkStatus/NetworkStatus'));
+const NotificationCenter = lazy(() => import('../NotificationCenter/NotificationCenter'));
+const ClassSwitcher = lazy(() => import('../ClassSwitcher/ClassSwitcher'));
 
 const SCROLL_STORAGE_KEY = 'scroll-positions';
 
@@ -101,18 +101,18 @@ export default function Layout({ children }) {
         { href: '/register', label: signupButton.label, icon: 'register' },
       ];
   return <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-    <NetworkStatus />
+    <Suspense fallback={null}><NetworkStatus /></Suspense>
     {!hideHeader && <header className={`sticky top-0 z-40 w-full border-b border-primary-800 bg-gradient-to-r from-primary-900 via-primary-700 to-secondary-500 text-white transition-shadow ${scrolled ? 'shadow-lg shadow-primary-950/20' : ''}`}><div className="mx-auto flex min-h-[68px] w-full max-w-7xl min-w-0 items-center gap-2 px-3 sm:min-h-[76px] sm:gap-4 sm:px-6 lg:gap-6">
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
       <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end gap-1.5 sm:gap-2">
-        {isAuthenticated && <div className="hidden min-w-0 max-w-[12rem] shrink min-[769px]:block"><ClassSwitcher /></div>}
+        {isAuthenticated && <div className="hidden min-w-0 max-w-[12rem] shrink min-[769px]:block"><Suspense fallback={null}><ClassSwitcher /></Suspense></div>}
         <button className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10" onClick={() => setSearchOpen(true)} aria-label={t('common.search')} type="button"><SearchGlyph /></button>
-        <span className="inline-flex shrink-0"><NotificationCenter /></span>
+        <span className="inline-flex shrink-0"><Suspense fallback={null}><NotificationCenter /></Suspense></span>
         <button type="button" onClick={toggleTheme} aria-label={t('common.toggleTheme')} title={t('common.toggleTheme')} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11"><ThemeGlyph isDark={isDarkTheme} /></button>
         <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen} type="button"><MenuGlyph isOpen={mobileOpen} /></button>
       </div>
     </div></header>}
-    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}<AdminLauncher />
+    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}<Suspense fallback={null}><AdminLauncher /></Suspense>
     {!hideHeader && <>
       <button className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} tabIndex={mobileOpen ? 0 : -1} type="button" />
       <section
