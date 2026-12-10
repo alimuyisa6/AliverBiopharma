@@ -11,7 +11,7 @@ const NewsletterForm = lazy(() => import('./NewsletterForm').then((module) => ({
 const ClassroomTeaser = lazy(() => import('../classroom/ClassroomTeaser'));
 const TutorMarketplaceTeaser = lazy(() => import('../tutor-marketplace/TutorMarketplaceTeaser'));
 const AdsHomeSection = lazy(() => import('../../components/Advertising/AdsHomeSection'));
-import AdSlot from '../../components/Advertising/AdSlot';
+const AdSlot = lazy(() => import('../../components/Advertising/AdSlot'));
 import LernwickHomeHero from './LernwickHomeHero';
 const ReferralProgramme = lazy(() => import('./ReferralProgramme'));
 import { ProgrammeDiscovery, LearningPathways } from './LernwickHomeSections';
@@ -293,7 +293,7 @@ export default function HomeView(props) {
       <DeferredHomeContent className="min-h-[32rem]"><Suspense fallback={null}><PricingCards plans={subscriptionPlans} user={user} activeLevelName={activeLevelName} activeLevelId={activeLevelId} activeGroupName={activeGroupName} activeGroupId={activeGroupId} /></Suspense></DeferredHomeContent>
       {(!user || activeGroupId) && <section className="w-full" id="classroom"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><ClassroomTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
       {(!user || activeGroupId) && <section className="w-full" id="instructors"><DeferredHomeContent className="min-h-[34rem]"><Suspense fallback={null}><TutorMarketplaceTeaser activeLevelName={activeLevelName} activeGroupName={activeGroupName} /></Suspense></DeferredHomeContent></section>}
-      <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><AdSlot placement="homepage" pageContext="home" /></DeferredHomeContent></section>
+      <section className="w-full"><DeferredHomeContent className="min-h-96"><Suspense fallback={null}><AdsHomeSection /></Suspense><Suspense fallback={null}><AdSlot placement="homepage" pageContext="home" /></Suspense></DeferredHomeContent></section>
       <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm activeLevelName={activeLevelName} activeGroupName={activeGroupName} email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
       <Suspense fallback={null}><ChatWidget chatOpen={chatOpen} chatMessages={chatMessages} chatInput={chatInput} adminOnline={adminOnline} onToggle={() => setChatOpen(!chatOpen)} onSend={sendChat} onInputChange={setChatInput} onDeleteMsg={deleteChatMsg} sending={chatSending} deletingId={chatDeletingId} requestLoading={chatRequestLoading} chatBodyRef={chatBodyRef} /></Suspense>
     </div>
