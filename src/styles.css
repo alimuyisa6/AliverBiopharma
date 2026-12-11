@@ -792,53 +792,54 @@ html {
   .ab-illustrated-card__art {
     position: relative;
     display: grid;
-    height: 9.25rem;
+    height: 10rem;
     flex: 0 0 auto;
     place-items: center;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 1.3rem 1.3rem 46% 8% / 1.3rem 1.3rem 17% 9%;
-    background: linear-gradient(145deg, #e4f3ff 0%, #d4eaff 58%, #c6e3fa 100%);
+    /* Asymmetric wave with rounded shoulders and a deep sweeping lower edge. */
+    border-radius: 1.35rem 1.35rem 48% 7% / 1.35rem 1.35rem 31% 12%;
+    background: linear-gradient(145deg, #eaf7ff 0%, #d9efff 52%, #c4e4fb 100%);
   }
   .ab-illustrated-card__art::before,
   .ab-illustrated-card__art::after {
     position: absolute;
     z-index: -1;
-    width: 150%;
-    height: 4.3rem;
+    width: 165%;
+    height: 5.4rem;
     border-radius: 50%;
     content: "";
     pointer-events: none;
     transform: rotate(-13deg);
   }
   .ab-illustrated-card__art::before {
-    right: -43%;
-    bottom: -.55rem;
-    border: 1.15rem solid rgb(86 174 226 / 48%);
+    right: -48%;
+    bottom: -.95rem;
+    border: 1.2rem solid rgb(86 174 226 / 62%);
   }
   .ab-illustrated-card__art::after {
-    right: -39%;
-    bottom: -1.15rem;
-    border: .7rem solid rgb(42 126 193 / 28%);
+    right: -43%;
+    bottom: -1.75rem;
+    border: .85rem solid rgb(42 126 193 / 42%);
   }
   .ab-illustrated-card__stripe {
     position: absolute;
     z-index: -1;
-    width: 9rem;
-    height: 2.6rem;
+    width: 10.5rem;
+    height: 3.1rem;
     border-radius: 50%;
     pointer-events: none;
     transform: rotate(-28deg);
   }
   .ab-illustrated-card__stripe--back {
-    top: 1.15rem;
-    left: -2.8rem;
-    border: .65rem solid rgb(108 192 235 / 42%);
+    top: 1rem;
+    left: -3.2rem;
+    border: .75rem solid rgb(108 192 235 / 58%);
   }
   .ab-illustrated-card__stripe--front {
     top: 1.55rem;
-    left: -2.35rem;
-    border: .4rem solid rgb(43 132 199 / 28%);
+    left: -2.7rem;
+    border: .48rem solid rgb(43 132 199 / 40%);
   }
   .ab-illustrated-card__image {
     position: relative;
