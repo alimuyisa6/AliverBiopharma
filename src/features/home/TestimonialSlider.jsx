@@ -8,7 +8,7 @@ const testimonialPortraits = [
 ];
 
 function getInitials(name = '') {
-  return name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AB';
+  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AB';
 }
 
 function TestimonialCard({ quote, index }) {
