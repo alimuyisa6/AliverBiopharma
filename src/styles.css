@@ -557,17 +557,8 @@ html {
   padding: clamp(1.35rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem) .25rem;
   text-align: center;
 }
-.auth-onboarding-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  color: #347f9f;
-  font-size: .68rem;
-  font-weight: 900;
-  letter-spacing: .14em;
-}
 .auth-onboarding-heading h2 {
-  margin: .65rem 0 .45rem;
+  margin: .15rem 0 .45rem;
   color: #1d305d;
   font-size: clamp(1.65rem, 4vw, 2.2rem);
   font-weight: 900;
