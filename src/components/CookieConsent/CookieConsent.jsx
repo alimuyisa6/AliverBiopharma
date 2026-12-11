@@ -142,15 +142,15 @@ export default function CookieConsent() {
 
   return (
     <div
-      className={`fixed inset-x-4 bottom-4 z-[80] mx-auto w-full max-w-2xl transition-all duration-300 ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+      className={`ab-cookie-consent ${visible ? 'is-visible' : 'is-hidden'}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
     >
-      <div className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-950/20 sm:p-7">
+      <div className="ab-cookie-panel">
         <button
           type="button"
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xl text-slate-700 hover:bg-slate-200"
+          className="ab-cookie-close"
           aria-label="Close cookie notice"
           onClick={close}
           disabled={saving}
@@ -158,16 +158,16 @@ export default function CookieConsent() {
           ×
         </button>
 
-        <div className="mb-4 pr-10">
+        <div className="ab-cookie-brand">
           {logo ? (
-            <img src={logo} alt={siteName} className="mb-3 block max-h-12 max-w-40 object-contain" />
+            <img src={logo} alt={siteName} className="ab-cookie-logo" />
           ) : (
-            <span className="text-base font-extrabold text-primary-900">{siteName}</span>
+            <span className="ab-cookie-site-name">{siteName}</span>
           )}
         </div>
 
-        <div className="space-y-4">
-          <h2 id="cookie-consent-title" className="text-xl font-bold leading-7 text-primary-900 sm:text-2xl sm:leading-8">Your cookie preferences</h2>
+        <div className="ab-cookie-content">
+          <h2 id="cookie-consent-title" className="ab-cookie-title">Your cookie preferences</h2>
           <p>
             AliverBiopharm uses essential cookies for secure account sessions.
             You can accept all cookies, reject all optional cookies, or choose
@@ -175,13 +175,13 @@ export default function CookieConsent() {
           </p>
 
           {showSettings && (
-            <div className="grid gap-3 rounded-xl bg-slate-50 p-4">
-              <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3 text-sm text-slate-700">
+            <div className="ab-cookie-settings">
+              <div className="ab-cookie-essential">
                 <div>
                   <strong>Essential</strong>
                   <span>Always active for secure sign-in and core site functions.</span>
                 </div>
-                <input type="checkbox" checked disabled aria-label="Essential cookies always active"  className="h-4 w-4 shrink-0 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" />
+                <input type="checkbox" checked disabled aria-label="Essential cookies always active"  className="ab-cookie-checkbox" />
               </div>
 
               {[
@@ -189,7 +189,7 @@ export default function CookieConsent() {
                 ['analytics', 'Analytics', 'Allow anonymous usage measurement where enabled by the platform.'],
                 ['marketing', 'Marketing', 'Allow advertising and campaign measurement cookies where enabled.']
               ].map(([key, label, description]) => (
-                <label key={key} className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                <label key={key} className="ab-cookie-option">
                   <div>
                     <strong>{label}</strong>
                     <span>{description}</span>
@@ -207,10 +207,10 @@ export default function CookieConsent() {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="ab-cookie-actions">
             <button
               type="button"
-              className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60"
+              className="ab-cookie-button ab-cookie-button-primary"
               disabled={saving}
               onClick={() => save({ preferences: true, analytics: true, marketing: true })}
             >
@@ -219,7 +219,7 @@ export default function CookieConsent() {
 
             <button
               type="button"
-              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary-200 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60"
+              className="ab-cookie-button ab-cookie-button-secondary"
               disabled={saving}
               onClick={() => save({ preferences: false, analytics: false, marketing: false })}
             >
@@ -229,7 +229,7 @@ export default function CookieConsent() {
             {showSettings ? (
               <button
                 type="button"
-                className="inline-flex min-h-10 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60"
+                className="ab-cookie-button ab-cookie-button-quiet"
                 disabled={saving}
                 onClick={() => save(choices)}
               >
