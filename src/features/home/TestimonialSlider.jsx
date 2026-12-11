@@ -36,14 +36,14 @@ function TestimonialCard({ quote, index }) {
         className="pointer-events-none absolute inset-0 rounded-[2rem]"
         style={{
           backgroundColor: 'var(--testimonial-accent)',
-          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94%)'
+          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94% round 12px)'
         }}
         aria-hidden="true"
       />
       <div
         className="relative mb-5 mr-3 flex min-h-[27rem] flex-col items-center rounded-[2rem] bg-white px-5 pb-7 pt-[6.8rem] text-center shadow-[0_10px_28px_-24px_rgba(34,33,50,0.45)] sm:min-h-[29rem] sm:px-7"
         style={{
-          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94%)'
+          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94% round 12px)'
         }}
       >
         <div
