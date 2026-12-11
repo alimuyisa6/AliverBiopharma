@@ -101,7 +101,7 @@ export default function Layout({ children }) {
         { href: '/login', label: loginButton.label, icon: 'signin' },
         { href: '/register', label: signupButton.label, icon: 'register' },
       ];
-  return <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  return <div className="min-h-screen flex flex-col bg-background text-foreground dark:bg-slate-950 dark:text-slate-100">
     <Suspense fallback={null}><NetworkStatus /></Suspense>
     {!hideHeader && <header className={`sticky top-0 z-40 w-full border-b border-primary-800 bg-gradient-to-r from-primary-900 via-primary-700 to-secondary-500 text-white transition-shadow ${scrolled ? 'shadow-lg shadow-primary-950/20' : ''}`}><div className="mx-auto flex min-h-[68px] w-full max-w-7xl min-w-0 items-center gap-2 px-3 sm:min-h-[76px] sm:gap-4 sm:px-6 lg:gap-6">
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
@@ -147,7 +147,7 @@ export default function Layout({ children }) {
         </nav>
       </section>
     </>}
-    <main id="main-content" tabIndex="-1" className={`min-h-[60vh] flex-1 ${location.pathname.startsWith('/profile') ? 'bg-primary-50/30' : ''}`}>{children}</main>
+    <main id="main-content" tabIndex="-1" className={`ab-main-layout min-h-[60vh] flex-1 ${location.pathname.startsWith('/profile') ? 'bg-primary-50/30' : ''}`}>{children}</main>
     {!isAuthRoute && <footer className="relative isolate mt-0 overflow-hidden bg-white text-white">
       <div className="pointer-events-none relative z-0 block h-28 overflow-hidden sm:h-32 lg:h-36" aria-label="Keep learning. Keep growing. Keep advancing.">
         <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false" aria-hidden="true">

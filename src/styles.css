@@ -174,6 +174,25 @@ html {
 }
 
 
+/* Global route frame: full-bleed sections remain full width while shared
+   content containers align to the same 80rem responsive grid. */
+.ab-main-layout {
+  width: 100%;
+  min-width: 0;
+  background: var(--color-background);
+}
+
+.ab-route-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.ab-route-shell > * {
+  min-width: 0;
+}
+
 /* CENTRAL CONTROL SYSTEM — reusable site-wide primitives.
    Target architecture: approximately 86% shared controls and 14% page-specific composition.
    Keep brand values in @theme above; use page-level Tailwind utilities for unique layouts. */
@@ -182,8 +201,13 @@ html {
   .text-secondary-400, .text-secondary-500, .text-secondary-600, .text-secondary-700 { color: var(--ab-secondary-ink); }
   .bg-secondary-400, .bg-secondary-500, .bg-secondary-600 { background-color: #83D7EA; color: var(--ab-text-on-secondary); }
 
-  .ab-page-shell {
-    @apply mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8;
+  .ab-page-shell,
+  .ab-section-inner {
+    width: 100%;
+    max-width: 80rem;
+    min-width: 0;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
   }
   .ab-page-stack {
     @apply flex min-w-0 flex-col gap-8 sm:gap-10;
@@ -196,9 +220,7 @@ html {
   .ab-section-band--blue { background: var(--color-section-blue); }
   .ab-section-band--deep { background: var(--color-section-deep); color: #ffffff; }
   .ab-section-band--deep :is(h1, h2, h3, h4, p, a) { color: inherit; }
-  .ab-section-inner {
-    @apply mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8;
-  }
+
   .ab-section-heading {
     @apply mb-7 flex min-w-0 flex-col gap-3 sm:mb-9;
   }
