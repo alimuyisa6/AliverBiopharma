@@ -48,7 +48,7 @@ const Card = forwardRef(function Card(
   if (isIllustrated) {
     return (
       <div ref={ref} className={cardClass} onClick={onClick} {...props}>
-        <div className="ab-illustrated-card__art" aria-hidden="true">
+        <div className="ab-illustrated-card__art" style={{ borderRadius: "1.3rem 1.3rem 50% 50% / 1.3rem 1.3rem 34% 34%" }} aria-hidden="true">
           <span className="ab-illustrated-card__stripe ab-illustrated-card__stripe--back" />
           <span className="ab-illustrated-card__stripe ab-illustrated-card__stripe--front" />
           {illustration && (
