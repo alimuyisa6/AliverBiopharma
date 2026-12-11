@@ -41,6 +41,30 @@ function validateFullNameRules(fullName) {
   return null;
 }
 
+function OnboardingIllustration({ step }) {
+  return step === 1 ? (
+    <svg className="auth-onboarding-art" viewBox="0 0 520 240" role="img" aria-label="Students and teachers learning together">
+      <circle cx="260" cy="120" r="105" fill="#E4F6FC"/><circle cx="260" cy="120" r="78" fill="#fff" opacity=".8"/>
+      <path d="M70 205c40-48 84-48 124 0m132 0c40-48 84-48 124 0" fill="none" stroke="#8CCFE8" strokeWidth="9" strokeLinecap="round"/>
+      <path d="M206 174c0-42 24-66 54-66s54 24 54 66v28H206z" fill="#315A9B"/><circle cx="260" cy="83" r="27" fill="#F2C7A5"/><path d="M234 80c2-28 48-39 58-5-14-9-34-10-58 5" fill="#243B68"/>
+      <path d="M118 181v-35c0-25 15-40 35-40s35 15 35 40v35" fill="#5BC3D8"/><circle cx="153" cy="87" r="22" fill="#DCA982"/><path d="M132 85c1-25 37-34 47-5-14-8-30-7-47 5" fill="#243B68"/>
+      <path d="M332 181v-35c0-25 15-40 35-40s35 15 35 40v35" fill="#7B9DD5"/><circle cx="367" cy="87" r="22" fill="#8C5D43"/><path d="M346 85c3-25 38-33 47-4-14-8-30-7-47 4" fill="#243B68"/>
+      <path d="M225 170l35 25 35-25" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M83 62l8 16 17 3-13 12 3 17-15-8-15 8 3-17-13-12 17-3z" fill="#F5C76B"/>
+    </svg>
+  ) : (
+    <svg className="auth-onboarding-art" viewBox="0 0 520 240" role="img" aria-label="Biology and pharmacy study pathway">
+      <circle cx="260" cy="120" r="105" fill="#E5F5FA"/><circle cx="260" cy="120" r="78" fill="#fff" opacity=".8"/>
+      <path d="M224 52h36v30l-10 18v68c0 15-12 25-26 25s-26-10-26-25v-68l-10-18V52h36" fill="#fff" stroke="#315A9B" strokeWidth="5" strokeLinejoin="round"/>
+      <path d="M204 132h48v36c0 13-10 22-24 22s-24-9-24-22z" fill="#65C8D8"/><path d="M204 132c13-8 29 8 52 0" fill="none" stroke="#315A9B" strokeWidth="4"/>
+      <path d="M329 65c-23 17-24 40 0 57 24-17 23-40 0-57z" fill="#5CB69A"/><path d="M329 76v43" stroke="#fff" strokeWidth="3"/>
+      <path d="M129 99c-13-17-34-13-37 7 14 11 31 8 37-7zM130 99c-7 13-18 21-32 23" fill="none" stroke="#4B9F91" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M390 171c-24-25-24-51 0-76 24 25 24 51 0 76z" fill="#7B9DD5"/><path d="M390 105v64" stroke="#fff" strokeWidth="3"/>
+      <path d="M415 54l8 16 17 3-13 12 3 17-15-8-15 8 3-17-13-12 17-3z" fill="#F5C76B"/>
+    </svg>
+  );
+}
+
 export default function Auth() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -619,16 +643,14 @@ export default function Auth() {
               </div>
             </div>
           ) : onboardingStep > 0 ? (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
-              <div className="mb-7 space-y-3">
-                <h2 className="text-3xl font-bold text-primary-900 sm:text-4xl">
-                  {t('auth.completeProfile')}
-                </h2>
-                <p className="text-base leading-7 text-slate-600">
-                  {t('auth.personaliseLearning')}
-                </p>
+            <div className="auth-onboarding-shell">
+              <div className="auth-onboarding-heading">
+                <span className="auth-onboarding-kicker">YOUR LEARNING JOURNEY · STEP {onboardingStep} OF 2</span>
+                <h2>{t('auth.completeProfile')}</h2>
+                <p>{t('auth.personaliseLearning')}</p>
               </div>
-
+              <OnboardingIllustration step={onboardingStep} />
+              <div className="auth-onboarding-card">
               <div className="auth-progress">
                 <div className="auth-progress-track">
                   <div
@@ -647,11 +669,9 @@ export default function Auth() {
 
               {onboardingStep === 1 && (
                 <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">
-                    {t('auth.iAmA')}
-                  </h3>
-
-                  <div className="auth-options">
+                  <h3 className="auth-step-title">{t('auth.iAmA')}</h3>
+                  <p className="auth-step-description">Select the role that best describes how you will use AliverBiopharm.</p>
+                  <div className="auth-options auth-role-options">
                     <Button
                       variant={role === 'student' ? 'primary' : 'secondary'}
                       onClick={() => {
@@ -677,9 +697,8 @@ export default function Auth() {
 
               {onboardingStep === 2 && (
                 <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">
-                    {t('auth.selectLevel')}
-                  </h3>
+                  <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
+                  <p className="auth-step-description">Pick your programme to see the right classes, lessons and revision resources.</p>
 
                   {levelsLoading && (
                     <div className="auth-levels-loading">
@@ -695,7 +714,7 @@ export default function Auth() {
                     <>
                       <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
                   {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                      <div className="auth-options">
+                      <div className="auth-options auth-level-options">
                       {levels.map((lvl) => {
                         const value = lvl.display_name;
                         const rowKey = lvl.key || lvl.id || value;
@@ -729,6 +748,7 @@ export default function Auth() {
                 </div>
               )}
             </div>
+              </div>
           ) : mode === 'login' ? (
               <LoginPage
                 email={email}
