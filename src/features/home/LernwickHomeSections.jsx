@@ -8,7 +8,6 @@ const pathways = [
     title: 'Build strong foundations',
     description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
-    icon: 'science',
     image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory equipment for practical science learning'
   },
@@ -18,7 +17,6 @@ const pathways = [
     title: 'Think across biological systems',
     description: 'Connect complex processes, interpret evidence and apply biological principles to unfamiliar problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
-    icon: 'atom',
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used to study cells and biological structures'
   },
@@ -28,7 +26,6 @@ const pathways = [
     title: 'Connect science with medicines',
     description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
-    icon: 'pharmacy',
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Pharmaceutical medicines arranged for study'
   }
@@ -116,9 +113,7 @@ function PublicPathways() {
                   decoding="async"
                 />
                 <span className="flex w-full flex-1 flex-col p-5">
-                  <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
-                  </span>
-                  <strong className="text-lg font-extrabold">{pathway.label}</strong>
+                                    <strong className="text-lg font-extrabold">{pathway.label}</strong>
                   <span className={`mt-2 text-sm leading-6 ${active ? 'text-primary-100' : 'text-slate-600'}`}>{pathway.title}</span>
                 </span>
               </button>
@@ -178,7 +173,6 @@ const learningStages = [
     description: 'Build understanding with structured notes and supporting documents.',
     destination: '/notes',
     action: 'Open study notes',
-    icon: 'book-open-reader',
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Open study books and learning materials'
   },
@@ -188,7 +182,6 @@ const learningStages = [
     description: 'Test your understanding with curriculum questions and custom assessments.',
     destination: '/question-bank',
     action: 'Explore question bank',
-    icon: 'clipboard-check',
     image: '/images/illustrations/practice-process.svg',
     imageAlt: 'Learner writing and practising study questions'
   },
@@ -198,7 +191,6 @@ const learningStages = [
     description: 'Work with examination questions and apply knowledge under exam conditions.',
     destination: '/past-papers',
     action: 'View past papers',
-    icon: 'file-lines',
     image: '/images/illustrations/achievement-journey.svg',
     imageAlt: 'Notebook used for applying and organising knowledge'
   },
@@ -208,7 +200,6 @@ const learningStages = [
     description: 'Use your learning history and feedback to decide what to strengthen next.',
     destination: '/dashboard',
     action: 'View learning progress',
-    icon: 'chart-line',
     image: '/images/illustrations/performance-insight.svg',
     imageAlt: 'Learners reviewing progress together'
   }
