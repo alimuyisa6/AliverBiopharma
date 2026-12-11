@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Card from '../../components/Card/Card';
 
 const pathways = [
   {
@@ -68,7 +69,7 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="ab-section-band--blue w-full overflow-hidden py-12 sm:py-16" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="ab-home-card-section w-full overflow-hidden py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
@@ -92,31 +93,29 @@ function PublicPathways() {
           />
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="ab-card-rail mt-7" role="group" aria-label="Available learning programmes">
           {pathways.map((pathway) => {
             const active = selectedId === pathway.id;
             return (
-              <button
+              <Card
                 key={pathway.id}
-                type="button"
-                aria-pressed={active}
+                variant="illustrated"
+                title={pathway.label}
+                description={pathway.title}
+                illustration={pathway.image}
+                illustrationAlt={pathway.imageAlt}
                 onClick={() => setSelectedId(pathway.id)}
-                className={`flex min-h-64 flex-col items-start overflow-hidden rounded-2xl border text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'border-primary-700 bg-primary-800 text-white shadow-lg' : 'border-secondary-200 bg-white text-primary-900 hover:border-primary-400 hover:shadow-md'}`}
-              >
-                <img
-                  src={pathway.image}
-                  alt={pathway.imageAlt}
-                  className="h-40 w-full object-cover sm:h-44"
-                  width="900"
-                  height="600"
-                  loading="eager"
-                  decoding="async"
-                />
-                <span className="flex w-full flex-1 flex-col p-5">
-                                    <strong className="text-lg font-extrabold">{pathway.label}</strong>
-                  <span className={`mt-2 text-sm leading-6 ${active ? 'text-primary-100' : 'text-slate-600'}`}>{pathway.title}</span>
-                </span>
-              </button>
+                role="button"
+                tabIndex={0}
+                aria-pressed={active}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setSelectedId(pathway.id);
+                  }
+                }}
+                className={active ? 'is-selected' : ''}
+              />
             );
           })}
         </div>
@@ -219,25 +218,31 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="w-full bg-primary-800 py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="ab-home-card-section w-full py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
-          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Learn, practise, apply and review</h2>
-          <p className="mt-3 text-sm leading-6 text-primary-100">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
+          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn, practise, apply and review</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
         </div>
-        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className="ab-card-rail" aria-label="Learning stages">
           {stages.map((stage) => (
-            <li key={stage.number} className="flex h-full flex-col overflow-hidden rounded-lg border border-primary-100 bg-white">
-              <img src={stage.image} alt={stage.imageAlt} className="h-36 w-full object-cover sm:h-40" width="720" height="480" loading="lazy" decoding="async" />
-              <div className="flex flex-1 flex-col p-4">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-100 text-lg font-extrabold text-primary-800">{stage.number}</span>
-              <h3 className="mt-3 text-lg font-extrabold text-primary-900">{stage.title}</h3>
-              <p className="mt-2 flex-1 text-xs leading-5 text-slate-700">{stage.description}</p>
-              <Link to={stage.destination} className="mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
-                {stage.action}
-              </Link>
-              </div>
+            <li key={stage.number} className="min-w-0">
+              <Card
+                variant="illustrated"
+                illustration={stage.image}
+                illustrationAlt={stage.imageAlt}
+                title={stage.title}
+                description={stage.description}
+                className="h-full"
+                footer={
+                  <Link to={stage.destination} className="inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
+                    {stage.action}
+                  </Link>
+                }
+              >
+                <span className="mt-2 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-xs font-extrabold text-primary-800">{stage.number}</span>
+              </Card>
             </li>
           ))}
         </ol>
