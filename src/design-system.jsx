@@ -13,7 +13,7 @@ import {
   MessageCircle, Bookmark, BookmarkCheck, ChartNoAxesCombined, Trophy,
   Target, Zap, Stethoscope, Pill, Microscope, Atom, Brain, Lightbulb,
   Sun, Moon, LogOut, Copy, Share2, CheckCircle2, XCircle, AlertTriangle,
-  ArrowLeft, Circle, CircleCheck, Route, Rocket, Flame, Medal, ClipboardCheck, ListChecks,
+  ArrowLeft, Circle, CircleCheck, Route, Rocket, Flame, Medal, ClipboardCheck, ListChecks, History, MessageSquareText,
   Grid2X2, List, Users, TriangleAlert, UserPen, MessageSquare, ChartLine, ChartPie, MailCheck,
   Bitcoin, Smartphone, CalendarClock, Layers, Expand, RotateCcw, IdCard, Pencil,
   KeyRound, Fingerprint, Laptop, SlidersHorizontal, Gift, CreditCard, Award, Terminal,
@@ -40,7 +40,7 @@ export const ICONS = Object.freeze({
   emailBrand: FaEnvelope, locationPin: FaLocationDot, linkedinBrand: FaLinkedinIn,
   xBrand: FaXTwitter, instagramBrand: FaInstagram, websiteBrand: FaGlobe,
   facebookBrand: FaFacebook, youtubeBrand: FaYoutube, whatsappBrand: FaWhatsapp,
-  arrowLeft: ArrowLeft, circle: Circle, route: Route, rocket: Rocket, flame: Flame,
+  arrowLeft: ArrowLeft, history: History, messageSquareText: MessageSquareText, circle: Circle, route: Route, rocket: Rocket, flame: Flame,
   medal: Medal, clipboardCheck: ClipboardCheck, listChecks: ListChecks, grid: Grid2X2,
   users: Users, list: List, userPen: UserPen, message: MessageSquare, chartLine: ChartLine,
   chartPie: ChartPie, mailCheck: MailCheck, bitcoin: Bitcoin, smartphone: Smartphone,
@@ -78,7 +78,7 @@ export const ICON_ALIASES = Object.freeze({
   'file-pdf': 'document', 'comment-dots': 'message', 'pen-fancy': 'pencil',
   'right-from-bracket': 'logout', 'file-export': 'fileDown', 'refresh-cw': 'refresh',
   'capsules': 'pharmacy', 'lock': 'lock', 'plus': 'add', 'calendar': 'calendar',
-  'circle': 'circle', 'flag': 'flag'
+  'circle': 'circle', 'history': 'history', 'message-square-text': 'messageSquareText', 'flag': 'flag'
 });
 
 export const ICON_SIZE = Object.freeze({ xs: 14, sm: 16, md: 20, lg: 24, xl: 32 });
