@@ -52,8 +52,6 @@ export default function Auth() {
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
-  const [pendingConfirmation, setPendingConfirmation] = useState(false);
-  const [confirmationMessage, setConfirmationMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(0);
   const [role, setRole] = useState(null);
@@ -431,12 +429,7 @@ export default function Auth() {
           navigate(redirectTo, { replace: true });
         }, 1500);
       } else {
-        setConfirmationMessage(
-          result?.message ||
-          "If an account can be created with this email, we'll send you a message with the next steps."
-        );
-
-        setPendingConfirmation(true);
+        throw new Error('Account creation did not establish a signed-in session. Please sign in or try again.');
       }
     } catch (err) {
       setError(err.message || 'We couldn’t create your account. Please try again.');
@@ -505,23 +498,7 @@ export default function Auth() {
 
       <main className="flex min-w-0 items-center justify-center px-4 py-10 sm:px-8 lg:px-12">
         <div className="w-full max-w-xl">
-          {pendingConfirmation ? (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
-              <div className="auth-state-icon-wrap">
-                <Icon name="envelope-circle" className="auth-state-icon" />
-              </div>
-              <h2 className="mt-5 text-2xl font-bold text-primary-900">
-                Check your inbox
-              </h2>
-              <p className="mt-3 leading-7 text-slate-600">
-                {confirmationMessage}
-              </p>
-              <Button variant="ghost" onClick={() => switchMode('login')}>
-                <Icon name="arrow-left" />
-                Back to sign in
-              </Button>
-            </div>
-          ) : success ? (
+          {success ? (
             <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
               <div className="auth-state-icon-wrap auth-state-icon-wrap-success">
                 <Icon name="circle-check" className="auth-state-icon" />
