@@ -201,7 +201,7 @@ export default function CookieConsent() {
                       ...prev,
                       [key]: event.target.checked
                     }))}
-                   className="h-4 w-4 shrink-0 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" />
+                   className="ab-cookie-checkbox" />
                 </label>
               ))}
             </div>
@@ -238,7 +238,7 @@ export default function CookieConsent() {
             ) : (
               <button
                 type="button"
-                className="inline-flex min-h-10 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60"
+                className="ab-cookie-button ab-cookie-button-quiet"
                 disabled={saving}
                 onClick={() => setShowSettings(true)}
               >
