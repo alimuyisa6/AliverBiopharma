@@ -111,7 +111,7 @@ export function InteractiveMaterialRankings({ stats = {} }) {
         </header>
         <div className="grid gap-4 lg:grid-cols-2">
           <RankingColumn title="Most passed across interactive materials" items={passed} metric="passes" />
-          <RankingColumn title="Most challenging materials" items={failed} metric="developing" />
+          <RankingColumn title="Materials needing more practice" items={failed} metric="responses needing practice" />
         </div>
       </div>
     </section>
