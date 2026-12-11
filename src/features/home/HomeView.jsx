@@ -206,7 +206,6 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
   if (!challenge) return null;
   const challengeType = challenge.challenge_type || challenge.type;
   const labels = { recall: 'Recall Challenge', flashcards: 'Flashcard Challenge', quiz: 'Quiz Challenge' };
-  const icons = { recall: 'brain', flashcards: 'layers', quiz: 'clipboard-check' };
   return (
     <section className="ab-section-band--cyan w-full py-10 sm:py-14" aria-labelledby="home-challenge-heading">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_180px] lg:px-8">
@@ -214,7 +213,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
           
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><span className="inline-flex items-center gap-2"><Icon name={icons[challengeType] || 'star'} />{labels[challengeType] || 'Challenge'}</span><span>+{challenge.reward_xp} XP</span></div>
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><span>{labels[challengeType] || 'Challenge'}</span><span>+{challenge.reward_xp} XP</span></div>
           <div className="mt-5"><ThreeDButton type="button" variant="solid" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
         </div>
         <StorysetIllustration name="onlineTest" alt="Learner taking a knowledge challenge" className="mx-auto hidden w-36 shrink-0 object-contain lg:block" />
