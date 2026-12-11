@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Icon from '../../components/Icon/Icon';
 
 const pathways = [
   {
@@ -118,7 +117,6 @@ function PublicPathways() {
                 />
                 <span className="flex w-full flex-1 flex-col p-5">
                   <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${active ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-800'}`}>
-                    <Icon name={pathway.icon} size="1.75rem" monochrome />
                   </span>
                   <strong className="text-lg font-extrabold">{pathway.label}</strong>
                   <span className={`mt-2 text-sm leading-6 ${active ? 'text-primary-100' : 'text-slate-600'}`}>{pathway.title}</span>
@@ -135,14 +133,14 @@ function PublicPathways() {
             <ul className="mt-5 grid gap-3 sm:grid-cols-3">
               {selected.focus.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
-                  <Icon name="circle-check" className="mt-1 shrink-0 text-secondary-700" />
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-700" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
           <Link to="/register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Get started <Icon name="arrow-right" />
+            Get started
           </Link>
         </div>
       </div>
@@ -165,7 +163,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
           <Link to={destination} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Explore your curriculum <Icon name="arrow-right" />
+            Explore your curriculum
           </Link>
         </div>
       </div>
@@ -246,7 +244,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
               <h3 className="mt-3 text-lg font-extrabold text-primary-900">{stage.title}</h3>
               <p className="mt-2 flex-1 text-xs leading-5 text-slate-700">{stage.description}</p>
               <Link to={stage.destination} className="mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
-                {stage.action} <Icon name="arrow-right" />
+                {stage.action}
               </Link>
               </div>
             </li>
@@ -266,7 +264,7 @@ export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGro
         <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
           <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
-          <Link to="/settings/scope" className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary-700 px-4 py-2 text-sm font-bold text-white">Review learning assignment <Icon name="arrow-right" /></Link>
+          <Link to="/settings/scope" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary-700 px-4 py-2 text-sm font-bold text-white">Review learning assignment</Link>
         </div>
       </section>
     );
