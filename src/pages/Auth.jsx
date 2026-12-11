@@ -496,17 +496,17 @@ export default function Auth() {
         <div className="relative z-10 my-auto max-w-xl py-16">
           <h1 className="text-4xl font-extrabold leading-tight text-white xl:text-5xl">Learn with clarity. Build confidence.</h1>
           <p>
-            Study Biology or Pharmacy with clear resources and practice tools that help you understand and remember what you learn.
+            Study Biology or Pharmacy with clear learning resources and practical tools that help you understand, retain, and apply what you learn.
           </p>
 
           <ul className="auth-feature-list">
             <li>
               <Icon name="book-open-reader" />
-              Learning resources for Biology and Pharmacy
+              Learning resources for biology and pharmacy
             </li>
             <li>
               <Icon name="clipboard-check" />
-              Notes, flashcards, quizzes, and revision practice
+              Notes, flashcards, quizzes, and revision activities
             </li>
             <li>
               <Icon name="chart-line" />
@@ -531,7 +531,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-slate-600">
-                Your account is ready. You have been assigned to the first class or programme in your selected pathway. You can change your class or programme whenever you need.
+                Your account is ready. You’ve been assigned to the first class or programme in your selected pathway. You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
@@ -669,7 +669,7 @@ export default function Auth() {
               {onboardingStep === 1 && (
                 <div className="auth-onboarding-step">
                   <h3 className="auth-step-title">{t('auth.iAmA')}</h3>
-                  <p className="auth-step-description">Select the role that best describes how you will use AliverBiopharm.</p>
+                  <p className="auth-step-description">Select the role that best describes how you’ll use AliverBiopharm.</p>
                   <div className="auth-options auth-role-options">
                     <Button
                       variant={role === 'student' ? 'primary' : 'secondary'}
@@ -697,7 +697,7 @@ export default function Auth() {
               {onboardingStep === 2 && (
                 <div className="auth-onboarding-step">
                   <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                  <p className="auth-step-description">Pick your programme to see the right classes, lessons and revision resources.</p>
+                  <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
 
                   {levelsLoading && (
                     <div className="auth-levels-loading">
