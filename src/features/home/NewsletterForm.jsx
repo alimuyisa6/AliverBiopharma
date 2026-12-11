@@ -11,7 +11,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
           <StorysetIllustration name="emailCampaign" alt="Email updates and newsletter" className="mx-auto mt-3 block w-48 bg-white object-contain sm:w-56 lg:w-60" />
           <p className="mt-3 text-sm leading-6 text-blue-100">Receive updates for {activeGroupName || activeLevelName || 'your learning interests'}, including relevant study tools and platform opportunities.</p>
         </div>
-        <form onSubmit={onSubmit} className="min-w-0 rounded-lg border border-white/15 bg-white p-4 text-slate-800" aria-label="Subscribe to AliverBiopharm updates">
+        <form onSubmit={onSubmit} className="min-w-0 rounded-lg border border-white/15 bg-white p-4 text-slate-800" aria-label="Subscribe to Aliver Biopharma updates">
           <label htmlFor="lernwick-newsletter-email" className="mb-3 block text-sm font-bold text-primary-900">Get learning updates in your inbox</label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input id="lernwick-newsletter-email" className="min-w-0 flex-1" type="email" placeholder="Enter your email address" value={email} onChange={onChange} required aria-label="Email address" />
