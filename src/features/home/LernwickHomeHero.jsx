@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '../../design-system.jsx';
 
 const defaultBenefits = [
   { title: 'Learn with clarity', detail: 'Follow structured lessons, topic explanations and guided study steps.', icon: 'learn' },
@@ -7,18 +6,6 @@ const defaultBenefits = [
   { title: 'Track your progress', detail: 'See completed work, learning activity and areas that need more practice.', icon: 'track' },
   { title: 'Reach your goals', detail: 'Build steady study habits and move towards your academic targets.', icon: 'reach' }
 ];
-
-function BenefitIcon({ name }) {
-  const paths = {
-    learn: <><path d="M7 9.5A3.5 3.5 0 0 1 10.5 6H22v29H10.5A3.5 3.5 0 0 0 7 38.5z" /><path d="M41 9.5A3.5 3.5 0 0 0 37.5 6H26v29h11.5a3.5 3.5 0 0 1 3.5 3.5z" /><path d="M13 13h5m-5 6h5m12-6h5m-5 6h5" /></>,
-    test: <><rect x="10" y="6" width="28" height="36" rx="4" /><path d="M18 6V4h12v2M16 17h7m-7 8 4 4 9-9m-13 15h16" /></>,
-    track: <><path d="M7 39V25m11 14V15m11 24V8m11 31H4" /><path d="m7 19 10-8 10 3 12-9" /></>,
-    reach: <><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="10" /><circle cx="24" cy="24" r="3" /><path d="m25 23 13-13" /><path d="M31 10h7v7" /></>
-  };
-  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">{paths[name] || paths.learn}</svg>;
-}
-
-const heroBackgroundImage = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=85';
 
 export default function LernwickHomeHero({
   user,
@@ -107,7 +94,6 @@ export default function LernwickHomeHero({
             to={primaryHref}
           >
             {primaryLabel}
-            <Icon name="arrowUpRight" size="sm" aria-hidden="true" />
           </Link>
           <Link
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/80 bg-white px-5 py-3 text-sm font-bold text-primary-900 transition hover:-translate-y-0.5 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -124,12 +110,8 @@ export default function LernwickHomeHero({
           aria-label="Learning benefits"
         >
           {benefits.map((benefit, index) => {
-            const iconName = benefit.icon || ['learn', 'test', 'track', 'reach'][index % 4];
             return (
               <div className="flex min-w-0 flex-col items-center rounded-2xl border border-white/20 bg-slate-950/45 p-3 text-center sm:p-4" key={benefit.id || benefit.title || index}>
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-400 text-primary-950">
-                  <BenefitIcon name={iconName} />
-                </span>
                 <strong className="block text-sm font-extrabold leading-5 text-white">{benefit.title}</strong>
                 <span className="mt-2 block text-xs leading-5 text-white/85">{benefit.detail}</span>
               </div>
