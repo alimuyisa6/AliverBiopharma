@@ -1,5 +1,3 @@
-import { Icon } from '../../design-system.jsx';
-
 const testimonialPortraits = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&h=480&q=85',
   'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&h=480&q=85',
@@ -39,7 +37,7 @@ function TestimonialCard({ quote, index }) {
       <div className="absolute inset-x-0 bottom-0 z-[1] flex h-[66%] flex-col justify-end px-5 pb-5 pt-12 sm:px-6 sm:pb-6">
         <span className="mb-1 text-5xl font-bold leading-none text-secondary-500" aria-hidden="true">“</span>
         <blockquote className="line-clamp-5 text-base font-medium leading-7 text-slate-800 sm:text-lg sm:leading-8">{content}</blockquote>
-        {rating > 0 && <div className="mt-3 flex shrink-0 gap-1 text-secondary-500" aria-label={`Rated ${rating} out of 5`}>{Array.from({ length: rating }, (_, star) => <Icon key={star} name="star" size={17} className="fill-current" aria-hidden="true" />)}</div>}
+        {rating > 0 && <p className="mt-3 text-sm font-semibold text-secondary-700" aria-label={`Rated ${rating} out of 5`}>Rating: {rating} out of 5</p>}
         <figcaption className="mt-3 flex min-w-0 shrink-0 items-center gap-3 border-t border-primary-200 pt-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold text-white" aria-hidden="true">{getInitials(name)}</span>
           <span className="flex min-w-0 flex-col"><strong className="break-words text-sm font-bold text-primary-950 sm:text-base">{name}</strong>{role && <small className="mt-0.5 text-xs leading-5 text-slate-600 sm:text-sm">{role}</small>}</span>
