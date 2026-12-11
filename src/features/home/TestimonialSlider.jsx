@@ -12,7 +12,7 @@ function getInitials(name = '') {
 }
 
 function TestimonialCard({ quote, index }) {
-  const name = quote.name || quote.author || 'AliverBiopharm learner';
+  const name = quote.name || quote.author || 'Aliver Biopharma learner';
   const content = quote.content || quote.text || '';
   const role = quote.role || quote.program || '';
   const avatar = quote.avatar || quote.avatar_url || testimonialPortraits[index % testimonialPortraits.length];
