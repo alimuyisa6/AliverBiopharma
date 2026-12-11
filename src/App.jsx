@@ -187,7 +187,7 @@ function AppRoutes() {
         <Suspense fallback={<PageSkeleton pathname={location.pathname} />}>
           {(
             <div
-              className={`w-full min-w-0 transform-gpu ${
+              className={`ab-route-shell w-full min-w-0 transform-gpu ${
                 transitionPhase === 'exit-left'
                   ? 'translate-x-[-100%] transition-transform duration-[280ms] ease-in-out'
                   : transitionPhase === 'exit-right'
