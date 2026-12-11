@@ -218,20 +218,18 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="ab-home-card-section w-full py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="w-full py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn, practise, apply and review</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
         </div>
-        <ol className="ab-card-rail" aria-label="Learning stages">
+        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning stages">
           {stages.map((stage) => (
             <li key={stage.number} className="min-w-0">
               <Card
-                variant="illustrated"
-                illustration={stage.image}
-                illustrationAlt={stage.imageAlt}
+                image={stage.image}
                 title={stage.title}
                 description={stage.description}
                 className="h-full"
