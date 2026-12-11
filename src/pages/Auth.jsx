@@ -502,21 +502,21 @@ export default function Auth() {
           <ul className="auth-feature-list">
             <li>
               <Icon name="book-open-reader" />
-              Learning resources for biology and pharmacy
+              Learning resources for Biology and Pharmacy.
             </li>
             <li>
               <Icon name="clipboard-check" />
-              Notes, flashcards, quizzes, and revision activities
+              Notes, flashcards, quizzes, and revision activities.
             </li>
             <li>
               <Icon name="chart-line" />
-              Track your progress as you learn
+              Track your progress as you learn.
             </li>
           </ul>
         </div>
 
         <div className="auth-brand-footer">
-          Helping you learn, practise, and make progress
+          Helping you learn, practise, and make progress.
         </div>
       </aside>
 
@@ -542,7 +542,7 @@ export default function Auth() {
               </div>
               <h2 className="mt-5 text-2xl font-bold text-primary-900">Waiting for further verification. Please wait.</h2>
               <p className="mt-3 leading-7 text-slate-600">
-                The server is verifying your administrator email, registered device, session, and security binding. Sign-in will continue automatically when verification succeeds.
+                The server is verifying your administrator email address, registered device, session, and security binding. Sign-in will continue automatically when verification succeeds.
               </p>
             </div>
           ) : mfaStep ? (
