@@ -540,3 +540,165 @@ html {
 @media (max-width: 640px) {
   .auth-feature-list { gap:.75rem; }
 }
+
+
+/* Illustrated, responsive registration onboarding */
+.auth-onboarding-shell {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #dce7f2;
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #f7fcff 0%, #ffffff 48%, #f3f7ff 100%);
+  box-shadow: 0 24px 70px rgb(29 48 93 / 10%);
+}
+.auth-onboarding-heading {
+  padding: clamp(1.35rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem) .25rem;
+  text-align: center;
+}
+.auth-onboarding-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #347f9f;
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+.auth-onboarding-heading h2 {
+  margin: .65rem 0 .45rem;
+  color: #1d305d;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.auth-onboarding-heading p {
+  max-width: 31rem;
+  margin: 0 auto;
+  color: #5b6b80;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.auth-onboarding-art {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  max-height: 15rem;
+  margin: .35rem auto .15rem;
+  overflow: visible;
+}
+.auth-onboarding-card {
+  margin: 0 clamp(.75rem, 3vw, 1.25rem) clamp(.75rem, 3vw, 1.25rem);
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+  border: 1px solid #e1e9f2;
+  border-radius: 1.35rem;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 8px 24px rgb(33 65 103 / 6%);
+}
+.auth-onboarding-card-heading {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.2rem;
+}
+.auth-onboarding-step-number {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #bcecf5;
+  border-radius: .9rem;
+  background: #effbfe;
+  color: #24558c;
+  font-size: 1rem;
+  font-weight: 900;
+}
+.auth-onboarding-card-heading h3 {
+  margin: 0;
+  color: #1d305d;
+  font-size: 1.05rem;
+  font-weight: 850;
+}
+.auth-onboarding-card-heading p {
+  margin: .2rem 0 0;
+  color: #64748b;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.auth-progress { margin: 0 0 1.35rem; }
+.auth-progress-track {
+  height: .45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8eff7;
+}
+.auth-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82b8, #56c4d8);
+  box-shadow: 0 0 12px rgb(86 196 216 / 30%);
+  transition: width .35s ease;
+}
+.auth-onboarding-step { display: grid; gap: .85rem; }
+.auth-step-title {
+  margin: 0;
+  color: #1d305d;
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+.auth-step-description {
+  margin: -.35rem 0 .3rem;
+  color: #64748b;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.auth-options { display: grid; gap: .75rem; }
+.auth-role-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auth-level-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auth-onboarding-card .auth-options > button {
+  display: flex;
+  min-width: 0;
+  min-height: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .85rem 1rem;
+  border-radius: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 3px 10px rgb(29 48 93 / 5%);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.auth-onboarding-card .auth-options > button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgb(29 48 93 / 10%);
+}
+.auth-onboarding-card .auth-options > button:focus-visible {
+  outline: 3px solid #56c4d8;
+  outline-offset: 3px;
+}
+.auth-level-options > button { justify-content: flex-start !important; text-align: left !important; }
+.auth-levels-loading {
+  display: grid;
+  min-height: 6rem;
+  place-items: center;
+  border: 1px dashed #cbd8e8;
+  border-radius: 1rem;
+  background: #f8fbff;
+}
+@media (max-width: 520px) {
+  .auth-onboarding-shell { border-radius: 1.25rem; }
+  .auth-onboarding-art { max-height: 11rem; }
+  .auth-onboarding-card { margin: 0 .65rem .65rem; padding: 1rem; }
+  .auth-role-options, .auth-level-options { grid-template-columns: 1fr; }
+  .auth-onboarding-card .auth-options > button { min-height: 3.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-progress-fill, .auth-onboarding-card .auth-options > button { transition: none; }
+  .auth-onboarding-card .auth-options > button:hover:not(:disabled) { transform: none; }
+}
