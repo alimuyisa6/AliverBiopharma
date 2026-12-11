@@ -24,6 +24,7 @@ function TestimonialCard({ quote, index }) {
   const avatar = quote.avatar || quote.avatar_url || testimonialPortraits[index % testimonialPortraits.length];
   const rating = Math.max(0, Math.min(5, Number(quote.rating) || 0));
   const accent = testimonialAccents[index % testimonialAccents.length];
+  const shapeClipId = `testimonial-card-shape-${index}`;
 
   if (!content) return null;
 
@@ -32,18 +33,25 @@ function TestimonialCard({ quote, index }) {
       className="relative isolate min-w-0 px-0 pb-3 pt-0"
       style={{ '--testimonial-accent': accent.color }}
     >
+      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
+        <defs>
+          <clipPath id={shapeClipId} clipPathUnits="objectBoundingBox">
+            <path d="M .12 0 C .053 0 0 .053 0 .12 L 0 .88 C 0 .94 .04 .98 .10 .96 L .88 .75 C .96 .73 1 .69 1 .61 L 1 .12 C 1 .053 .947 0 .88 0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
       <div
         className="pointer-events-none absolute inset-0 rounded-[2rem]"
         style={{
           backgroundColor: 'var(--testimonial-accent)',
-          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94% round 18px)'
+          clipPath: 'url(#${shapeClipId})'
         }}
         aria-hidden="true"
       />
       <div
         className="relative mb-5 mr-3 flex min-h-[27rem] flex-col items-center rounded-[2rem] bg-white px-5 pb-7 pt-[6.8rem] text-center shadow-[0_10px_28px_-24px_rgba(34,33,50,0.45)] sm:min-h-[29rem] sm:px-7"
         style={{
-          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94% round 18px)'
+          clipPath: 'url(#${shapeClipId})'
         }}
       >
         <div
