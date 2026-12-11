@@ -7,40 +7,106 @@ const testimonialPortraits = [
   'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=640&h=640&q=85'
 ];
 
+const testimonialAccents = [
+  { name: 'orange', color: '#F37F29' },
+  { name: 'pink', color: '#E72E78' },
+  { name: 'cyan', color: '#0292D3' }
+];
+
 function getInitials(name = '') {
-  return name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AB';
+  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AB';
 }
 
 function TestimonialCard({ quote, index }) {
-  const name = quote.name || quote.author || 'Aliver Biopharma learner';
+  const name = quote.name || quote.author || 'Aliver Biopharm learner';
   const content = quote.content || quote.text || '';
-  const role = quote.role || quote.program || '';
+  const role = quote.role || quote.program || quote.designation || '';
   const avatar = quote.avatar || quote.avatar_url || testimonialPortraits[index % testimonialPortraits.length];
   const rating = Math.max(0, Math.min(5, Number(quote.rating) || 0));
+  const accent = testimonialAccents[index % testimonialAccents.length];
 
   if (!content) return null;
 
   return (
-    <figure className={`ab-testimonial-card relative z-10 flex min-h-[25rem] min-w-0 flex-col rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_18px_48px_-28px_rgba(20,35,68,0.28)] sm:p-9 ${index % 2 === 1 ? 'md:mt-20' : ''}`}>
-      <img
-        src={avatar}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="mb-8 h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover shadow-sm sm:h-28 sm:w-28"
+    <figure
+      className="relative isolate min-w-0 px-0 pb-3 pt-0"
+      style={{ '--testimonial-accent': accent.color }}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[2rem]"
+        style={{
+          backgroundColor: 'var(--testimonial-accent)',
+          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94%)'
+        }}
+        aria-hidden="true"
       />
-      <blockquote className="max-w-[34rem] text-base font-medium leading-8 text-slate-700 sm:text-lg sm:leading-9">
-        {content}
-      </blockquote>
-      {rating > 0 && (
-        <p className="mt-3 text-sm font-semibold tracking-wide text-amber-600" aria-label={`Rated ${rating} out of 5`}>
-          {'★'.repeat(rating)}<span className="sr-only"> Rated {rating} out of 5</span>
-        </p>
-      )}
-      <figcaption className="mt-auto pt-8">
-        <strong className="block text-xl font-extrabold leading-tight text-slate-950 sm:text-2xl">{name}</strong>
-        {role && <span className="mt-1 block text-sm italic leading-6 text-slate-500 sm:text-base">{role}</span>}
-      </figcaption>
+      <div
+        className="relative mb-5 mr-3 flex min-h-[27rem] flex-col items-center rounded-[2rem] bg-white px-5 pb-7 pt-[6.8rem] text-center shadow-[0_10px_28px_-24px_rgba(34,33,50,0.45)] sm:min-h-[29rem] sm:px-7"
+        style={{
+          clipPath: 'polygon(0 0, 100% 0, 100% 72%, 9% 100%, 0 94%)'
+        }}
+      >
+        <div
+          className="absolute left-1/2 top-0 flex h-[7.8rem] w-[7.8rem] -translate-x-1/2 -translate-y-[34%] items-center justify-center rounded-full border-[5px] border-white shadow-sm"
+          style={{ backgroundColor: 'var(--testimonial-accent)' }}
+        >
+          <img
+            src={avatar}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+              event.currentTarget.nextElementSibling.style.display = 'flex';
+            }}
+            className="h-full w-full rounded-full object-cover"
+          />
+          <span
+            className="absolute inset-0 hidden items-center justify-center rounded-full text-3xl font-extrabold text-white"
+            aria-hidden="true"
+          >
+            {getInitials(name)}
+          </span>
+          <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#8CC63E] text-sm font-black text-white shadow-sm" aria-label="Verified testimonial">
+            ✓
+          </span>
+        </div>
+
+        <figcaption className="w-full">
+          <strong
+            className="block break-words text-[1.45rem] font-extrabold leading-tight sm:text-[1.6rem]"
+            style={{ color: 'var(--testimonial-accent)' }}
+          >
+            {name}
+          </strong>
+          {role && <span className="mt-1 block text-sm font-medium text-[#222132] sm:text-base">{role}</span>}
+        </figcaption>
+
+        {rating > 0 && (
+          <div
+            className="mt-4 inline-flex min-w-[8.8rem] items-center justify-center gap-1 rounded-full px-5 py-2 text-lg leading-none tracking-wide text-white shadow-sm"
+            style={{ backgroundColor: 'var(--testimonial-accent)' }}
+            role="img"
+            aria-label={`Rated ${rating} out of 5 stars`}
+          >
+            {Array.from({ length: 5 }, (_, starIndex) => (
+              <span key={starIndex} className={starIndex < rating ? 'opacity-100' : 'opacity-45'}>★</span>
+            ))}
+          </div>
+        )}
+
+        <blockquote className="mt-6 w-full max-w-[19rem] text-[0.9rem] italic leading-[1.65] text-[#777681] sm:text-[0.95rem]">
+          {content}
+        </blockquote>
+
+        <div
+          className="pointer-events-none absolute bottom-6 left-5 flex items-end gap-1 text-[5.3rem] font-black leading-[0.65] tracking-[-0.12em] sm:bottom-7 sm:left-6 sm:text-[5.8rem]"
+          style={{ color: 'var(--testimonial-accent)' }}
+          aria-hidden="true"
+        >
+          <span>“</span><span>“</span>
+        </div>
+      </div>
     </figure>
   );
 }
@@ -52,13 +118,12 @@ export function TestimonialSlider({ quotes = [] }) {
   if (!visibleQuotes.length) return null;
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#f8f9ff] px-5 py-14 sm:px-8 sm:py-20 lg:px-12" aria-labelledby="testimonials-heading">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 z-[-1] h-[38rem] w-[min(88vw,64rem)] -translate-x-1/2 -translate-y-1/2 rounded-[42%_58%_53%_47%/38%_37%_63%_62%] bg-[#f0f1ff]" aria-hidden="true" />
-      <div className="mx-auto max-w-6xl">
-        <header className="mx-auto mb-12 max-w-3xl text-center">
+    <section className="w-full bg-slate-100 px-5 py-14 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="testimonials-heading">
+      <div className="mx-auto max-w-7xl">
+        <header className="mx-auto mb-16 max-w-3xl text-center">
           <h2 id="testimonials-heading" className="text-3xl font-bold text-primary-900 sm:text-4xl">Experiences shared by our learners</h2>
         </header>
-        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
+        <div className="grid grid-cols-1 items-stretch gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
           {visibleQuotes.map((quote, index) => (
             <TestimonialCard
               key={quote.id || `${quote.name || quote.author || 'learner'}-${index}`}
