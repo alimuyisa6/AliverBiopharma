@@ -737,3 +737,150 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .ab-cookie-consent, .ab-cookie-button, .ab-cookie-option, .ab-cookie-close { transition: none !important; }
 }
+
+
+/* Compact illustrated card system used by the homepage carousels. */
+@layer components {
+  .ab-home-card-section {
+    background: #eaf5ff;
+  }
+  .ab-card-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-columns: clamp(13.75rem, 25vw, 17.5rem);
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .35rem .15rem 1rem;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #8fc9ed transparent;
+  }
+  .ab-card-rail > * {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .ab-illustrated-card {
+    display: flex;
+    min-height: 17.25rem;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 !important;
+    border: 1px solid #c9e2f6;
+    border-radius: 1.35rem 1.35rem .3rem .3rem;
+    background: #fff;
+    box-shadow: 0 5px 18px rgb(37 91 139 / 7%);
+    text-align: left;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .ab-illustrated-card:hover,
+  .ab-illustrated-card:focus-visible {
+    border-color: #78b9e8;
+    box-shadow: 0 12px 26px rgb(37 91 139 / 13%);
+  }
+  .ab-illustrated-card:focus-visible {
+    outline: 3px solid #56a9df;
+    outline-offset: 3px;
+  }
+  .ab-illustrated-card.is-selected {
+    border-color: #368bc8;
+    box-shadow: 0 0 0 2px rgb(54 139 200 / 14%), 0 10px 24px rgb(37 91 139 / 12%);
+  }
+  .ab-illustrated-card__art {
+    position: relative;
+    display: grid;
+    height: 9.25rem;
+    flex: 0 0 auto;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.3rem 1.3rem 46% 8% / 1.3rem 1.3rem 17% 9%;
+    background: linear-gradient(145deg, #e4f3ff 0%, #d4eaff 58%, #c6e3fa 100%);
+  }
+  .ab-illustrated-card__art::before,
+  .ab-illustrated-card__art::after {
+    position: absolute;
+    z-index: -1;
+    width: 150%;
+    height: 4.3rem;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    transform: rotate(-13deg);
+  }
+  .ab-illustrated-card__art::before {
+    right: -43%;
+    bottom: -.55rem;
+    border: 1.15rem solid rgb(86 174 226 / 48%);
+  }
+  .ab-illustrated-card__art::after {
+    right: -39%;
+    bottom: -1.15rem;
+    border: .7rem solid rgb(42 126 193 / 28%);
+  }
+  .ab-illustrated-card__stripe {
+    position: absolute;
+    z-index: -1;
+    width: 9rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: rotate(-28deg);
+  }
+  .ab-illustrated-card__stripe--back {
+    top: 1.15rem;
+    left: -2.8rem;
+    border: .65rem solid rgb(108 192 235 / 42%);
+  }
+  .ab-illustrated-card__stripe--front {
+    top: 1.55rem;
+    left: -2.35rem;
+    border: .4rem solid rgb(43 132 199 / 28%);
+  }
+  .ab-illustrated-card__image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 76%;
+    height: 7.5rem;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 9px rgb(34 91 139 / 10%));
+  }
+  .ab-illustrated-card__body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: .9rem 1rem 1rem;
+  }
+  .ab-illustrated-card__title {
+    margin: 0;
+    color: #173b67;
+    font-size: 1rem;
+    font-weight: 850;
+    line-height: 1.3;
+  }
+  .ab-illustrated-card__description {
+    margin: .35rem 0 0;
+    color: #52677d;
+    font-size: .78rem;
+    line-height: 1.55;
+  }
+}
+@media (max-width: 640px) {
+  .ab-card-rail {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-columns: min(78vw, 17.5rem);
+    gap: .8rem;
+  }
+  .ab-illustrated-card { min-height: 16.5rem; }
+  .ab-illustrated-card__art { height: 8.75rem; }
+  .ab-illustrated-card__image { height: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-illustrated-card { transition: none; }
+}
