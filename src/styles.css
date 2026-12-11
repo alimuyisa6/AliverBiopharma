@@ -693,3 +693,47 @@ html {
   .auth-progress-fill, .auth-onboarding-card .auth-options > button { transition: none; }
   .auth-onboarding-card .auth-options > button:hover:not(:disabled) { transform: none; }
 }
+
+
+/* Cookie consent — shared global component styling */
+@layer components {
+  .ab-cookie-consent {
+    @apply fixed inset-x-4 bottom-4 z-[80] mx-auto w-full max-w-2xl transition-all duration-300;
+  }
+  .ab-cookie-consent.is-visible { @apply translate-y-0 opacity-100; }
+  .ab-cookie-consent.is-hidden { @apply pointer-events-none translate-y-4 opacity-0; }
+  .ab-cookie-panel {
+    @apply relative rounded-card border border-border bg-white p-5 shadow-2xl sm:p-7;
+    box-shadow: 0 24px 70px rgb(15 23 42 / .22);
+  }
+  .ab-cookie-close {
+    @apply absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-primary-50 text-2xl leading-none text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600;
+  }
+  .ab-cookie-brand { @apply mb-4 min-h-10 pr-12; }
+  .ab-cookie-logo { @apply mb-3 block max-h-12 max-w-40 object-contain object-left; }
+  .ab-cookie-site-name { @apply text-base font-extrabold text-primary-900; }
+  .ab-cookie-content { @apply space-y-4; }
+  .ab-cookie-title { @apply m-0 pr-8 text-xl font-extrabold leading-7 text-primary-900 sm:text-2xl sm:leading-8; }
+  .ab-cookie-content > p { @apply m-0 text-sm leading-7 text-slate-600 sm:text-base; }
+  .ab-cookie-settings { @apply grid gap-3 rounded-card border border-border bg-primary-50/60 p-3 sm:p-4; }
+  .ab-cookie-essential { @apply flex items-center justify-between gap-4 border-b border-border pb-3 text-sm text-slate-700; }
+  .ab-cookie-option { @apply flex items-center justify-between gap-4 rounded-control border border-border bg-white p-3 text-sm text-slate-700 transition hover:border-primary-200; }
+  .ab-cookie-essential strong, .ab-cookie-option strong { @apply block font-bold text-primary-900; }
+  .ab-cookie-essential span, .ab-cookie-option span { @apply mt-1 block leading-5 text-slate-600; }
+  .ab-cookie-actions { @apply flex flex-wrap gap-2.5; }
+  .ab-cookie-button { @apply inline-flex min-h-11 items-center justify-center rounded-control border px-4 py-2 text-sm font-bold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60; }
+  .ab-cookie-button-primary { @apply border-primary-800 bg-primary-800 text-white hover:border-primary-900 hover:bg-primary-900; }
+  .ab-cookie-button-secondary { @apply border-border bg-white text-primary-800 hover:border-primary-300 hover:bg-primary-50; }
+  .ab-cookie-button-quiet { @apply border-transparent bg-transparent text-primary-800 hover:bg-primary-50; }
+  .ab-cookie-checkbox { @apply h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700; }
+}
+@media (max-width: 520px) {
+  .ab-cookie-consent { @apply inset-x-3 bottom-3 w-auto; }
+  .ab-cookie-panel { @apply max-h-[min(82vh,42rem)] overflow-y-auto rounded-2xl p-4; }
+  .ab-cookie-actions { @apply grid grid-cols-2; }
+  .ab-cookie-button { @apply w-full px-3 text-xs; }
+  .ab-cookie-button-primary { @apply col-span-2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-cookie-consent, .ab-cookie-button, .ab-cookie-option, .ab-cookie-close { transition: none !important; }
+}
