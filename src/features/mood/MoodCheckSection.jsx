@@ -31,7 +31,7 @@ export function MoodCheckSection({
             <div className="grid gap-3">
               <label htmlFor="mood-feedback" className="text-sm font-semibold text-slate-700">Tell us more (optional)</label>
               <textarea id="mood-feedback" className={`${UI.inputBase} min-h-32 resize-y border-border`} placeholder="Share anything that would help us improve your learning experience…" value={moodMessage} onChange={(event) => onMessageChange(event.target.value)} rows={3} />
-              <Button onClick={onSubmit} icon="paper-plane" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit'}</Button>
+              <Button onClick={onSubmit} disabled={submitting}>{submitting ? 'Submitting…' : 'Submit'}</Button>
             </div>
           )}
           {moodSubmitted && <p className={UI.status.success} role="status">Thanks for sharing!</p>}
