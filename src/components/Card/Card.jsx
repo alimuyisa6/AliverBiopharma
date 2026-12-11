@@ -6,6 +6,8 @@ const Card = forwardRef(function Card(
     image,
     icon,
     media,
+    illustration,
+    illustrationAlt = '',
     title,
     description,
     footer,
@@ -21,8 +23,10 @@ const Card = forwardRef(function Card(
   },
   ref
 ) {
+  const isIllustrated = variant === 'illustrated';
   const cardClass = [
     'relative min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7',
+    isIllustrated ? 'ab-illustrated-card p-0' : '',
     variant === 'interactive' ? 'transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md' : variant === 'primary' ? 'border-primary-100' : variant === 'secondary' ? 'border-secondary-100' : variant === 'success' ? 'border-emerald-100' : variant === 'warning' ? 'border-amber-200' : variant === 'danger' ? 'border-red-200' : '',
     onClick ? 'cursor-pointer focus-within:ring-2 focus-within:ring-primary-200' : '',
     className
@@ -37,6 +41,32 @@ const Card = forwardRef(function Card(
     return (
       <div ref={ref} className={`${cardClass} p-5 sm:p-6`} aria-busy="true" aria-label="Loading">
         <Skeleton variant="text" lines={loadingLines} />
+      </div>
+    );
+  }
+
+  if (isIllustrated) {
+    return (
+      <div ref={ref} className={cardClass} onClick={onClick} {...props}>
+        <div className="ab-illustrated-card__art" aria-hidden="true">
+          <span className="ab-illustrated-card__stripe ab-illustrated-card__stripe--back" />
+          <span className="ab-illustrated-card__stripe ab-illustrated-card__stripe--front" />
+          {illustration && (
+            <img
+              src={illustration}
+              alt={illustrationAlt}
+              className="ab-illustrated-card__image"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+        </div>
+        <div className="ab-illustrated-card__body">
+          {title && <h3 className="ab-illustrated-card__title">{title}</h3>}
+          {description && <p className="ab-illustrated-card__description">{description}</p>}
+          {children}
+          {footer && <div className="mt-3 border-t border-slate-100 pt-3">{footer}</div>}
+        </div>
       </div>
     );
   }
