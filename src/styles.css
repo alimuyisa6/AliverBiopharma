@@ -885,3 +885,156 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .ab-illustrated-card { transition: none; }
 }
+
+
+/* Learning stages: business-card-inspired panels, scoped to this section only. */
+@layer components {
+  .ab-learning-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ab-learning-stage-card {
+    position: relative;
+    display: flex;
+    min-height: 22rem;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #d9e5f0;
+    border-radius: 1.55rem;
+    background: #fff;
+    box-shadow: 0 14px 34px rgb(20 35 68 / 10%);
+  }
+  .ab-learning-stage-card__top {
+    position: relative;
+    display: flex;
+    min-height: 12.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fff 0%, #f5faff 100%);
+  }
+  .ab-learning-stage-card__top::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 76%;
+    height: 3.5rem;
+    border-radius: 0 0 2.5rem 0;
+    background: #42a9e1;
+    content: "";
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+  }
+  .ab-learning-stage-card__top::after {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -4.2rem;
+    width: 76%;
+    height: 8rem;
+    border-radius: 55% 0 0 0;
+    background: #142b4a;
+    content: "";
+    transform: rotate(-13deg);
+  }
+  .ab-learning-stage-card__ribbon {
+    position: absolute;
+    z-index: 2;
+    top: .95rem;
+    left: 1.1rem;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 900;
+    letter-spacing: .015em;
+  }
+  .ab-learning-stage-card__number {
+    position: absolute;
+    z-index: 2;
+    top: .8rem;
+    right: 1rem;
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid #c8e5f8;
+    border-radius: 50%;
+    background: #fff;
+    color: #173b67;
+    font-size: .75rem;
+    font-weight: 900;
+  }
+  .ab-learning-stage-card__image {
+    position: relative;
+    z-index: 1;
+    width: 8.5rem;
+    height: 7.5rem;
+    margin-top: 1.8rem;
+    object-fit: contain;
+    filter: drop-shadow(0 7px 10px rgb(12 39 68 / 10%));
+  }
+  .ab-learning-stage-card__detail {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: .85rem;
+    min-height: 6.5rem;
+    margin-top: -1.25rem;
+    padding: 1.8rem 1.2rem 1rem;
+    background: #142b4a;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .ab-learning-stage-card__detail p {
+    max-width: 28rem;
+    margin: 0 0 0 auto;
+    color: #f5faff;
+    font-size: .85rem;
+    line-height: 1.6;
+    text-align: right;
+  }
+  .ab-learning-stage-card__action {
+    display: flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .6rem;
+    margin: 0 -1.2rem -1rem;
+    padding: .65rem 1.2rem;
+    background: #42a9e1;
+    color: #102b4b;
+    font-size: .82rem;
+    font-weight: 900;
+    text-decoration: none;
+    transition: background-color .18s ease;
+  }
+  .ab-learning-stage-card__action:hover { background: #83d7ea; }
+  .ab-learning-stage-card__action span { font-size: 1.1rem; }
+  .ab-learning-stage-card__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .55rem 1rem;
+    background: #fff;
+    color: #52677d;
+    font-size: .62rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+  }
+  @media (min-width: 640px) {
+    .ab-learning-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+  }
+  @media (min-width: 1024px) {
+    .ab-learning-stage-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .ab-learning-stage-card { min-height: 23rem; }
+    .ab-learning-stage-card__top { min-height: 12rem; }
+    .ab-learning-stage-card__detail { padding-inline: 1rem; }
+    .ab-learning-stage-card__action { margin-inline: -1rem; padding-inline: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-learning-stage-card__action { transition: none; }
+  }
+}

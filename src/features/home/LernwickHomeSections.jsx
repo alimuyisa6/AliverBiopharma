@@ -225,22 +225,25 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn, practise, apply and review</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
         </div>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning stages">
+        <ol className="ab-learning-stage-grid" aria-label="Learning stages">
           {stages.map((stage) => (
             <li key={stage.number} className="min-w-0">
-              <Card
-                image={stage.image}
-                title={stage.title}
-                description={stage.description}
-                className="h-full"
-                footer={
-                  <Link to={stage.destination} className="inline-flex min-h-9 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-secondary-500 decoration-2 underline-offset-4 transition hover:text-secondary-800">
-                    {stage.action}
+              <article className="ab-learning-stage-card">
+                <div className="ab-learning-stage-card__top">
+                  <span className="ab-learning-stage-card__ribbon">{stage.title}</span>
+                  <span className="ab-learning-stage-card__number">{stage.number}</span>
+                  <img src={stage.image} alt={stage.imageAlt} className="ab-learning-stage-card__image" loading="lazy" decoding="async" />
+                </div>
+                <div className="ab-learning-stage-card__detail">
+                  <p>{stage.description}</p>
+                  <Link to={stage.destination} className="ab-learning-stage-card__action">
+                    {stage.action}<span aria-hidden="true">↗</span>
                   </Link>
-                }
-              >
-                <span className="mt-2 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-xs font-extrabold text-primary-800">{stage.number}</span>
-              </Card>
+                </div>
+                <div className="ab-learning-stage-card__footer" aria-hidden="true">
+                  <span>ALIVER BIOPHARMA</span><span>{stage.number} / 04</span>
+                </div>
+              </article>
             </li>
           ))}
         </ol>
