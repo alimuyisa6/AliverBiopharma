@@ -117,7 +117,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
   if (!children.length) return null;
 
   return (
-    <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level">
+    <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level.">
       {children.map((node) => {
         const childNodes = nodes.filter((item) => item.parent_id === node.id);
         const label = curriculumNodeLabel(node, isPharmacy);
@@ -162,7 +162,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
   const firstStepLabel = isPharmacy ? 'course unit' : 'topic';
   const configuredDescription = sections?.section_headings?.curriculum_subtitle;
   const description = isPharmacy
-    ? 'Choose a course unit to explore its next step. Open one level at a time, then continue into themes and lessons.'
+    ? 'Choose a course unit to explore the next step. Open one level at a time, then continue to themes and lessons.'
     : configuredDescription && !/sub?[- ]?course unit|course unit/i.test(configuredDescription)
       ? configuredDescription
       : 'Choose a Biology topic and explore one level at a time, from subtopics to themes and lessons.';
@@ -254,7 +254,7 @@ export default function HomeView(props) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="w-full" id="top" aria-label="Introduction">
+      <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
 
@@ -275,7 +275,7 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && activeGroupId && <section className="w-full px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities">
+      {user && activeGroupId && <section className="w-full px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
@@ -284,7 +284,7 @@ export default function HomeView(props) {
         <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
-      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics">
+      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics.">
         <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
       </section>}
 
