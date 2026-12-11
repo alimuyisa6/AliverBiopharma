@@ -645,7 +645,6 @@ export default function Auth() {
           ) : onboardingStep > 0 ? (
             <div className="auth-onboarding-shell">
               <div className="auth-onboarding-heading">
-                <span className="auth-onboarding-kicker">YOUR LEARNING JOURNEY · STEP {onboardingStep} OF 2</span>
                 <h2>{t('auth.completeProfile')}</h2>
                 <p>{t('auth.personaliseLearning')}</p>
               </div>
