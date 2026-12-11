@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Input from '../Input/Input';
 import Button from '../Button/Button';
 import Icon from '../Icon/Icon';
@@ -25,11 +25,34 @@ export function LoginPage({
   onRetryCaptcha
 }) {
   const emailId = useId();
+  const [timeGreeting, setTimeGreeting] = useState({ text: 'Welcome', emoji: '✨' });
+
+  useEffect(() => {
+    const updateGreeting = () => {
+      const hour = new Date().getHours();
+
+      if (hour >= 5 && hour < 12) {
+        setTimeGreeting({ text: 'Good morning', emoji: '🌅' });
+      } else if (hour >= 12 && hour < 17) {
+        setTimeGreeting({ text: 'Good afternoon', emoji: '☀️' });
+      } else {
+        setTimeGreeting({ text: 'Good evening', emoji: '🌙' });
+      }
+    };
+
+    updateGreeting();
+    const intervalId = window.setInterval(updateGreeting, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
       <div className="mb-8 space-y-3">
-        <h2 className="text-3xl font-bold tracking-tight text-primary-900 sm:text-4xl">Good afternoon! Welcome back!</h2>
+        <p className="text-sm font-semibold tracking-wide text-primary-700" aria-live="polite">
+          <span aria-hidden="true" className="mr-1.5">{timeGreeting.emoji}</span>
+          {timeGreeting.text}!
+        </p>
+        <h2 className="text-3xl font-bold tracking-tight text-primary-900 sm:text-4xl">Welcome back.</h2>
         <p className="text-base leading-7 text-slate-600">
           Sign in to continue your Biology and Pharmacy learning journey.
         </p>
