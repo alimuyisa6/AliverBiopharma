@@ -57,7 +57,8 @@ export default function Layout({ children }) {
   const location = useLocation(), navigate = useNavigate(), navigationType = useNavigationType();
   const { logo, siteName, footer, theme, toggleTheme, isAuthenticated, refreshUser, uiMap } = useLayout();
   const { t } = useI18n();
-  const hideHeader = false;
+  const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
+  const hideHeader = isAuthRoute;
   const scrollPositions = useRef(loadScrollMap()), persistTimeout = useRef(null), scrollFrame = useRef(null), routeKey = location.key || 'default';
   useEffect(() => { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; }, []);
   useEffect(() => { const handler = () => { if (scrollFrame.current !== null) return; scrollFrame.current = requestAnimationFrame(() => { scrollFrame.current = null; const scrollY = window.scrollY; setScrolled(scrollY > 10); scrollPositions.current.set(routeKey, scrollY); clearTimeout(persistTimeout.current); persistTimeout.current = setTimeout(() => persistScrollMap(scrollPositions.current), 200); }); }; window.addEventListener('scroll', handler, { passive: true }); return () => { window.removeEventListener('scroll', handler); if (scrollFrame.current !== null) { cancelAnimationFrame(scrollFrame.current); scrollFrame.current = null; } clearTimeout(persistTimeout.current); }; }, [routeKey]);
@@ -147,7 +148,7 @@ export default function Layout({ children }) {
       </section>
     </>}
     <main id="main-content" tabIndex="-1" className={`min-h-[60vh] flex-1 ${location.pathname.startsWith('/profile') ? 'bg-primary-50/30' : ''}`}>{children}</main>
-    <footer className="relative isolate mt-0 overflow-hidden bg-white text-white">
+    {!isAuthRoute && <footer className="relative isolate mt-0 overflow-hidden bg-white text-white">
       <div className="pointer-events-none relative z-0 block h-28 overflow-hidden sm:h-32 lg:h-36" aria-label="Keep learning. Keep growing. Keep advancing.">
         <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false" aria-hidden="true">
           <g transform="translate(0 42)">
@@ -189,6 +190,6 @@ export default function Layout({ children }) {
           {footer.resource_links?.length > 0 && <section><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{t('common.resources')}</h4><div className="grid content-start gap-3">{footer.resource_links.map((item, index) => <Link key={index} to={item.path} className="w-fit text-sm text-blue-100 no-underline transition-colors hover:text-white hover:underline">{item.label}</Link>)}</div></section>}
         </div>
       </div>
-    </div><div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-white/15 bg-primary-900 px-5 py-6 text-sm text-blue-100 sm:px-8 md:flex-row md:items-center md:justify-between"><p className="m-0">&copy; {new Date().getFullYear()} AliverBiopharm. All rights reserved.</p><nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal and company links"><Link to="/privacy" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.privacy')}</Link><Link to="/terms" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.terms')}</Link><Link to="/about" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.about')}</Link><a href="https://storyset.com/online" target="_blank" rel="noopener noreferrer" className="text-blue-100 no-underline hover:text-white hover:underline">Online illustrations by Storyset</a></nav></div></footer>
+    </div><div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-white/15 bg-primary-900 px-5 py-6 text-sm text-blue-100 sm:px-8 md:flex-row md:items-center md:justify-between"><p className="m-0">&copy; {new Date().getFullYear()} AliverBiopharm. All rights reserved.</p><nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal and company links"><Link to="/privacy" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.privacy')}</Link><Link to="/terms" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.terms')}</Link><Link to="/about" className="text-blue-100 no-underline hover:text-white hover:underline">{t('common.about')}</Link><a href="https://storyset.com/online" target="_blank" rel="noopener noreferrer" className="text-blue-100 no-underline hover:text-white hover:underline">Online illustrations by Storyset</a></nav></div></footer>}
   </div>;
 }
