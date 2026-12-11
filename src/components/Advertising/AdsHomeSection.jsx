@@ -11,7 +11,7 @@ export default function AdsHomeSection() {
             Advertising that reaches <span className="text-secondary-700">the right learners.</span>
           </h2>
           <div className="mt-5 grid max-w-3xl gap-3 text-sm leading-7 text-slate-600 sm:text-base">
-            <p>AliverBiopharm connects advertisers with learners studying Biology and Pharmacy. Campaigns can be targeted by learning level, class or programme.</p>
+            <p>Aliver Biopharma connects advertisers with learners studying Biology and Pharmacy. Campaigns can be targeted by learning level, class or programme.</p>
             <p>From scholarships and training opportunities to healthcare initiatives and educational resources, your message reaches an audience that's already engaged in learning.</p>
           </div>
         </div>
@@ -20,7 +20,7 @@ export default function AdsHomeSection() {
             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Education team planning an advertising campaign" className="aspect-[5/4] w-full object-cover" loading="lazy" />
           </div>
           <Link to="/advertise" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-primary-700 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
-            <span>Place Your Ad</span><Icon name="arrow-right" className="h-5 w-5" />
+            <span>Place your ad</span><Icon name="arrow-right" className="h-5 w-5" />
           </Link>
           <span className="mt-8 block text-xs text-slate-500">Reach learners with relevant opportunities.</span>
         </div>
