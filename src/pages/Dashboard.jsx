@@ -24,6 +24,7 @@ import Icon from '../components/Icon/Icon';
 import Container from '../components/Container/Container';
 import ProgressBar, { ProgressRing } from '../components/ProgressBar/ProgressBar';
 import { useI18n } from '../contexts/I18nContext';
+import ReferralDashboard from '../features/referrals/ReferralDashboard';
 
 const pageWrap = 'mx-auto w-full max-w-7xl space-y-7 px-3 py-6 sm:px-6 sm:py-10 lg:px-8';
 const cardBase = 'overflow-hidden rounded-2xl border shadow-card transition-shadow hover:shadow-card-hover';
@@ -510,6 +511,33 @@ export default function Dashboard() {
               </Link>
             )}
           </div>
+        </section>
+
+        <nav aria-label="Dashboard navigation" className="sticky top-2 z-30 -mx-1 rounded-2xl border border-primary-100 bg-white/95 p-2 shadow-lg backdrop-blur sm:mx-0 sm:p-3">
+          <div className="mb-2 flex items-center justify-between gap-3 px-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Quick navigation</span>
+            <span className="text-xs font-medium text-slate-500">Jump to a section</span>
+          </div>
+          <div className="flex gap-2 overflow-x-auto pb-1" role="list">
+            {[
+              ['welcome-title', 'Overview', 'house'],
+              ['dashboard-curriculum-section', 'Learning path', 'book-open'],
+              ['today-plan-section', 'Today’s plan', 'calendar-check'],
+              ['platform-stats-section', 'Progress', 'chart-line'],
+              ['learning-activity-section', 'Analytics', 'chart-column'],
+              ['referral-programme-section', 'Referrals', 'gift'],
+              ['recent-activity-section', 'Recent activity', 'clock']
+            ].map(([target, label, icon]) => (
+              <a key={target} href={`#${target}`} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-primary-800 no-underline transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+                <Icon name={icon} className="h-4 w-4" />
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <section id="referral-programme-section" className="scroll-mt-28">
+          <ReferralDashboard />
         </section>
 
         {summary.group_id && (
