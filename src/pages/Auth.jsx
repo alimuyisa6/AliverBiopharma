@@ -652,10 +652,7 @@ export default function Auth() {
               <div className="auth-onboarding-card">
               <div className="auth-progress">
                 <div className="auth-progress-track">
-                  <div
-                    className="auth-progress-fill ab-reading-progress-fill"
-                    data-progress={progressPct()}
-                  />
+                  <progress className="auth-progress-fill" value={progressPct()} max="100" aria-label="Onboarding progress" />
                 </div>
               </div>
 
