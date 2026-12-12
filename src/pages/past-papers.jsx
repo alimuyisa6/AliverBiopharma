@@ -543,13 +543,11 @@ export default function PastPapers() {
       </div>
 
       <div
-        className="section"
-        style={{ paddingTop: 'var(--space-6)' }}
+        className="section past-papers-section"
       >
         {!user && (
           <div
-            className="alert alert-info"
-            style={{ marginBottom: 'var(--space-6)' }}
+            className="alert alert-info past-papers-signin-alert"
           >
             <Icon name="lock" /> Sign in to download papers.
             You can browse freely.
@@ -824,10 +822,7 @@ export default function PastPapers() {
                 <div className="past-papers-skeleton-icon">
                   <Icon
                     name="file-pdf"
-                    style={{
-                      fontSize: '2.5rem',
-                      color: 'var(--border-default)'
-                    }}
+                    className="past-papers-skeleton-icon-glyph"
                   />
                 </div>
 
@@ -905,10 +900,7 @@ export default function PastPapers() {
                 <div className="card-image-placeholder paper-card-icon">
                   <Icon
                     name="file-pdf"
-                    style={{
-                      fontSize: '2.5rem',
-                      color: 'var(--error)'
-                    }}
+                    className="paper-card-icon-glyph"
                   />
 
                   {paper.is_premium && (
@@ -1265,12 +1257,7 @@ export default function PastPapers() {
               </div>
 
               {reviewsLoading ? (
-                <div
-                  style={{
-                    textAlign: 'center',
-                    padding: 'var(--space-4)'
-                  }}
-                >
+                <div className="past-papers-review-loading">
                   <Spinner size="sm" />
                 </div>
               ) : reviews.length === 0 ? (
