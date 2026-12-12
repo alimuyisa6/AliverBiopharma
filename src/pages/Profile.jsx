@@ -37,7 +37,8 @@ import {
   requestDataExport,
   requestAccountDeletion,
   getPasskeys,
-  deletePasskey
+  deletePasskey,
+  getPasswordStrength
 } from '../api/client';
 
 import PageHeader from '../components/PageHeader/PageHeader';
@@ -350,6 +351,29 @@ export default function Profile() {
   const [sectionError, setSectionError] = useState('');
 
   useEffect(() => {
+    if (!newPassword) {
+      setPasswordStrength(null);
+      return undefined;
+    }
+
+    let active = true;
+    const timer = window.setTimeout(() => {
+      getPasswordStrength(newPassword)
+        .then((result) => {
+          if (active) setPasswordStrength(result);
+        })
+        .catch(() => {
+          if (active) setPasswordStrength(null);
+        });
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [newPassword]);
+
+  useEffect(() => {
     if (user?.full_name) setFullName(user.full_name);
     if (user?.profile?.display_name) setDisplayName(user.profile.display_name);
   }, [user]);
@@ -613,18 +637,7 @@ export default function Profile() {
     [availableLevels, profileMeta]
   );
 
-  const passwordStrength = useMemo(() => {
-    if (!newPassword) return { score: 0, label: '' };
-    let score = 0;
-    if (newPassword.length >= 10) score++;
-    if (newPassword.length >= 14) score++;
-    if (/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword)) score++;
-    if (/[0-9]/.test(newPassword)) score++;
-    if (/[^A-Za-z0-9]/.test(newPassword)) score++;
-    if (score <= 2) return { score: 1, label: 'Weak' };
-    if (score <= 3) return { score: 2, label: 'Fair' };
-    return { score: 3, label: 'Strong' };
-  }, [newPassword]);
+  const [passwordStrength, setPasswordStrength] = useState(null);
 
   const setSaveResult = (key, status) => {
     setSaveStatus((prev) => ({ ...prev, [key]: status }));
@@ -1404,11 +1417,11 @@ export default function Profile() {
                       <div className="progress-track h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                         <div
                           className="progress-fill"
-                          data-progress={Math.round((passwordStrength.score / 3) * 100)}
+                          data-progress={Math.round(((passwordStrength?.score || 0) / 5) * 100)}
                         />
                       </div>
-                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength.score >= 3 ? 'text-emerald-700' : passwordStrength.score === 2 ? 'text-amber-700' : 'text-red-700'}`}>
-                        {passwordStrength.label}
+                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength?.strength === 'strong' ? 'text-emerald-700' : passwordStrength?.strength === 'fair' ? 'text-amber-700' : 'text-red-700'}`}>
+                        {passwordStrength?.strength || 'Checking…'}
                       </span>
                     </div>
                   )}
