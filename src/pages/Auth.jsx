@@ -653,7 +653,7 @@ export default function Auth() {
               <div className="auth-progress">
                 <div className="auth-progress-track">
                   <div
-                    className="auth-progress-fill"
+                    className="auth-progress-fill ab-reading-progress-fill"
                     data-progress={progressPct()}
                   />
                 </div>
