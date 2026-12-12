@@ -73,7 +73,7 @@ export default function ReferralDashboard() {
   const validRewards = rewards.filter((item) => item.status !== 'reversed' && (!item.currency || item.currency === currency));
   const totalEarnings = validRewards.reduce((sum, item) => sum + Number(item.amount || 0), 0);
   const todayEarnings = validRewards.filter((item) => item.created_at && new Date(item.created_at).toDateString() === new Date().toDateString()).reduce((sum, item) => sum + Number(item.amount || 0), 0);
-  const successful = referrals.filter((item) => ['successful', 'completed', 'premium', 'converted'].includes(String(item.status || '').toLowerCase())).length;
+  const successful = new Set(validRewards.filter((item) => item.reward_type === 'premium_referral_reward' && item.referred_user_id).map((item) => item.referred_user_id)).size;
   const trend = useMemo(() => {
     const result = [];
     for (let offset = period - 1; offset >= 0; offset -= 1) {
