@@ -45,27 +45,22 @@ export function ProgressRing({
 }
 
 export default function ProgressBar({ value = 0, max = 100, variant = 'primary', showLabel, size }) {
-  const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  const colors = {
-    primary: 'bg-primary-600',
-    secondary: 'bg-secondary-500',
-    success: 'bg-emerald-600',
-    warning: 'bg-amber-500',
-    danger: 'bg-red-600',
-    info: 'bg-sky-600',
-  };
-  const colorClass = colors[variant.replace(/^progress-/, '')] || 'bg-primary-600';
+  const safeMax = Number(max) > 0 ? Number(max) : 100;
+  const pct = Math.min(100, Math.max(0, (Number(value) / safeMax) * 100));
+  const variantKey = variant.replace(/^progress-/, '');
+  const supportedVariants = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
+  const colorVariant = supportedVariants.includes(variantKey) ? variantKey : 'primary';
   return (
-    <div className={`relative w-full overflow-hidden rounded-full bg-slate-100 ${size === 'sm' ? 'h-1.5' : 'h-2.5'}`}>
-      <div
-        className={`h-full rounded-full transition-[width] duration-500 ease-out ${colorClass}`}
-        style={{ width: `${pct}%` }}
-        role="progressbar"
-        aria-valuenow={value}
-        aria-valuemin={0}
-        aria-valuemax={max}
+    <div className={`ab-progress-shell ${size === 'sm' ? 'ab-progress-shell--small' : ''}`}>
+      <progress
+        className={`ab-progress-bar ab-progress-bar--${colorVariant}`}
+        value={pct}
+        max="100"
+        aria-valuenow={Number(value) || 0}
+        aria-valuemin="0"
+        aria-valuemax={safeMax}
       />
-      {showLabel && <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold leading-none text-slate-700">{Math.round(pct)}%</span>}
+      {showLabel && <span className="ab-progress-label">{Math.round(pct)}%</span>}
     </div>
   );
 }
