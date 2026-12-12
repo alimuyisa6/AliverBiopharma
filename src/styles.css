@@ -1,39 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #F1F4FA;
-  --color-primary-100: #E1E8F4;
-  --color-primary-200: #C3D1E8;
-  --color-primary-300: #9BB4D7;
-  --color-primary-400: #6F96C4;
-  --color-primary-500: #4688BD;
-  --color-primary-600: #3B73A3;
-  --color-primary-700: #304B8E;
-  --color-primary-800: #263D75;
-  --color-primary-900: #1D305D;
-  --color-primary-950: #142344;
+  --color-primary-50: #EAF8FF;
+  --color-primary-100: #D6F0FF;
+  --color-primary-200: #AEE2FF;
+  --color-primary-300: #7CD0FF;
+  --color-primary-400: #42BEFF;
+  --color-primary-500: #00B2FF;
+  --color-primary-600: #008FD6;
+  --color-primary-700: #006FB3;
+  --color-primary-800: #004B8F;
+  --color-primary-900: #003294;
+  --color-primary-950: #00266F;
 
-  --color-secondary-50: #F0FBFD;
-  --color-secondary-100: #DDF6FA;
-  --color-secondary-200: #BCECF5;
-  --color-secondary-300: #9AE2F0;
-  --color-secondary-400: #83D7EA;
-  --color-secondary-500: #83D7EA;
-  --color-secondary-600: #61C5DC;
-  --color-secondary-700: #42A9C5;
-  --color-secondary-800: #42A9C5;
-  --color-secondary-900: #226D82;
-  --color-secondary-950: #174B5A;
+  --color-secondary-50: #EAF7FC;
+  --color-secondary-100: #D2EFF9;
+  --color-secondary-200: #A8DFF2;
+  --color-secondary-300: #72C8E8;
+  --color-secondary-400: #35ACD8;
+  --color-secondary-500: #0292D3;
+  --color-secondary-600: #027BB4;
+  --color-secondary-700: #05658F;
+  --color-secondary-800: #07516F;
+  --color-secondary-900: #073E55;
+  --color-secondary-950: #062B3D;
 
-  --color-surface: #FFFEF9;
-  --color-background: #F0EFE0;
-  --color-foreground: #24334D;
-  --color-muted: #536477;
-  --color-border: #DDE3E8;
-  --color-section-ivory: #F0EFE0;
-  --color-section-cyan: #F0FBFD;
-  --color-section-blue: #E1E8F4;
-  --color-section-deep: #304B8E;
+  --color-accent-orange: #F37F29;
+  --color-accent-olive: #889922;
+  --color-surface: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-foreground: #222132;
+  --color-muted: #5C5B6C;
+  --color-border: #C5C5D2;
+  --color-section-ivory: #FFFFFF;
+  --color-section-cyan: #EAF7FC;
+  --color-section-blue: #EBEBF5;
+  --color-section-orange: #FFF3E9;
+  --color-section-deep: #003294;
   --color-success: #15803d;
   --color-warning: #d97706;
   --color-danger: #dc2626;
@@ -41,9 +44,9 @@
   --font-sans: "Maven Pro", ui-sans-serif, system-ui, sans-serif;
   --font-editorial: "Caveat", "Segoe Print", cursive;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
-  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.08), 0 14px 32px rgb(15 23 42 / 0.1);
-  --shadow-panel: 0 16px 40px rgb(15 23 42 / 0.08);
+  --shadow-card: 0 1px 2px rgb(34 33 50 / 0.05), 0 8px 24px rgb(34 33 50 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(34 33 50 / 0.08), 0 14px 32px rgb(34 33 50 / 0.1);
+  --shadow-panel: 0 16px 40px rgb(34 33 50 / 0.08);
 
   --radius-control: 0.75rem;
   --radius-card: 1.25rem;
@@ -57,12 +60,11 @@
   }
 }
 
-/* Central design and accessibility controls. Keep theme tokens in one place. */
 :root {
-  --ab-focus-color: #304B8E;
-  --ab-text-on-secondary: #1D305D;
-  --ab-link-color: #304B8E;
-  --ab-secondary-ink: #226D82;
+  --ab-focus-color: #003294;
+  --ab-text-on-secondary: #FFFFFF;
+  --ab-link-color: #006FB3;
+  --ab-secondary-ink: #07516F;
   color-scheme: light;
   font-family: var(--font-sans);
   background: var(--color-background);
@@ -70,8 +72,6 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-
-
 
 @utility scrollbar-hidden {
   scrollbar-width: none;
@@ -149,7 +149,7 @@ html {
 
 ::selection {
   color: #ffffff;
-  background: #4688BD;
+  background: #003294;
 }
 
 :focus-visible {
@@ -173,15 +173,8 @@ html {
   }
 }
 
-
-/* CENTRAL CONTROL SYSTEM — reusable site-wide primitives.
-   Target architecture: approximately 86% shared controls and 14% page-specific composition.
-   Keep brand values in @theme above; use page-level Tailwind utilities for unique layouts. */
 @layer components {
-  /* Page and section structure */
-  .text-secondary-400, .text-secondary-500, .text-secondary-600, .text-secondary-700 { color: var(--ab-secondary-ink); }
-  .bg-secondary-400, .bg-secondary-500, .bg-secondary-600 { background-color: #83D7EA; color: var(--ab-text-on-secondary); }
-
+  
   .ab-page-shell {
     @apply mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8;
   }
@@ -196,6 +189,7 @@ html {
   .ab-section-band--blue { background: var(--color-section-blue); }
   .ab-section-band--deep { background: var(--color-section-deep); color: #ffffff; }
   .ab-section-band--deep :is(h1, h2, h3, h4, p, a) { color: inherit; }
+  .ab-section-band--orange { background: var(--color-section-orange); }
   .ab-section-inner {
     @apply mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8;
   }
@@ -212,7 +206,7 @@ html {
     @apply grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3;
   }
 
-  /* Cards and panels */
+  
   .ab-card {
     @apply min-w-0 rounded-card border border-border bg-white p-4 shadow-card sm:p-6;
   }
@@ -238,7 +232,7 @@ html {
     @apply mt-5 flex min-w-0 flex-wrap items-center gap-3 border-t border-slate-100 pt-4;
   }
 
-  /* Buttons and icon controls */
+  
   .ab-btn {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border border-transparent px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50;
   }
@@ -264,7 +258,7 @@ html {
     @apply h-5 w-5 shrink-0;
   }
 
-  /* Forms */
+  
   .ab-field {
     @apply grid min-w-0 gap-2;
   }
@@ -286,7 +280,7 @@ html {
     @apply text-xs font-semibold leading-5 text-red-700;
   }
 
-  /* Status, feedback and small labels */
+  
   .ab-badge {
     @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none;
   }
@@ -316,7 +310,7 @@ html {
     @apply h-px w-full border-0 bg-slate-200;
   }
 
-  /* Long-form educational content */
+  
   .ab-reading-content {
     @apply min-w-0 break-words text-base leading-7 text-slate-700;
   }
@@ -340,13 +334,10 @@ html {
   .ab-reading-content td { @apply border border-border p-3; }
 }
 
-
-
 @media (max-width: 767px) {
   .ab-home-hero-background { background-position: 62% center; }
   .ab-home-hero-vignette { background-color: rgb(24 39 76 / 92%); }
 }
-
 
 .quiz-result-page {
   color: #24334D;
@@ -520,8 +511,6 @@ html {
   box-shadow: 0 18px 40px rgb(15 35 55 / 16%);
 }
 
-
-/* Authentication routes share the global Aliver design tokens and form primitives. */
 .auth-brand-top { display:flex; align-items:center; }
 .auth-brand-logo { display:inline-flex; align-items:center; gap:.8rem; color:#fff; font-size:1.15rem; font-weight:800; letter-spacing:-.02em; }
 .auth-brand-mark { display:inline-flex; width:2.75rem; height:2.75rem; align-items:center; justify-content:center; border:1px solid rgb(255 255 255 / .24); border-radius:1rem; background:rgb(255 255 255 / .12); }
@@ -541,8 +530,6 @@ html {
   .auth-feature-list { gap:.75rem; }
 }
 
-
-/* Illustrated, responsive registration onboarding */
 .auth-onboarding-shell {
   width: 100%;
   max-width: 42rem;
@@ -694,8 +681,6 @@ html {
   .auth-onboarding-card .auth-options > button:hover:not(:disabled) { transform: none; }
 }
 
-
-/* Cookie consent — shared global component styling */
 @layer components {
   .ab-cookie-consent {
     @apply fixed inset-x-4 bottom-4 z-[80] mx-auto w-full max-w-2xl transition-all duration-300;
@@ -738,8 +723,6 @@ html {
   .ab-cookie-consent, .ab-cookie-button, .ab-cookie-option, .ab-cookie-close { transition: none !important; }
 }
 
-
-/* Compact illustrated card system used by the homepage carousels. */
 @layer components {
   .ab-home-card-section {
     background: #eaf5ff;
@@ -797,7 +780,7 @@ html {
     place-items: center;
     isolation: isolate;
     overflow: hidden;
-    /* Asymmetric wave with rounded shoulders and a deep sweeping lower edge. */
+    
     border-radius: 1.35rem 1.35rem 48% 7% / 1.35rem 1.35rem 31% 12%;
     background: linear-gradient(145deg, #eaf7ff 0%, #d9efff 52%, #c4e4fb 100%);
   }
@@ -886,8 +869,6 @@ html {
   .ab-illustrated-card { transition: none; }
 }
 
-
-/* Learning stages: business-card-inspired panels, scoped to this section only. */
 @layer components {
   .ab-learning-stage-grid {
     display: grid;
