@@ -77,40 +77,6 @@ export default function AIAssistant({ initialOpen = false }) {
   const [error, setError] = useState('');
   const bodyRef = useRef(null);
   const abortRef = useRef(null);
-  const [footerOffset, setFooterOffset] = useState(0);
-
-  useEffect(() => {
-    let frame = 0;
-    const updateFooterOffset = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const footer = document.querySelector('footer');
-        if (!footer) {
-          setFooterOffset(0);
-          return;
-        }
-        const footerTop = footer.getBoundingClientRect().top;
-        const visibleFooter = window.innerHeight - footerTop;
-        const nextOffset = visibleFooter > 0 ? Math.ceil(visibleFooter + 16) : 0;
-        setFooterOffset((current) => current === nextOffset ? current : nextOffset);
-      });
-    };
-
-    updateFooterOffset();
-    window.addEventListener('scroll', updateFooterOffset, { passive: true });
-    window.addEventListener('resize', updateFooterOffset);
-    const observer = new MutationObserver(updateFooterOffset);
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', updateFooterOffset);
-      window.removeEventListener('resize', updateFooterOffset);
-      observer.disconnect();
-    };
-  }, []);
-
   const levelName = useMemo(() => levelLabel(level), [level]);
   const pageContext = location.pathname || '/';
 
@@ -216,7 +182,7 @@ export default function AIAssistant({ initialOpen = false }) {
   };
 
   return (
-    <div className="fixed right-4 z-[60] flex flex-col items-end gap-3 sm:right-6" style={{ bottom: `calc(1rem + ${footerOffset}px)` }}>
+    <div className="ab-ai-assistant-launcher fixed right-4 z-[60] flex flex-col items-end gap-3 sm:right-6">
       {open && (
         <section className="flex h-[min(76vh,680px)] max-h-[78vh] w-[min(92vw,430px)] min-w-0 flex-col overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-2xl shadow-slate-900/20" aria-label="AliverBiopharm AI Tutor">
           <header className="flex items-center justify-between gap-3 bg-primary-900 p-4 text-white">
