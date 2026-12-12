@@ -11,6 +11,10 @@ create table if not exists public.referral_reward_recoveries (
   unique (source_payment_id, beneficiary_user_id, currency)
 );
 
+alter table public.referral_reward_recoveries enable row level security;
+revoke all on table public.referral_reward_recoveries from public, anon, authenticated;
+grant select, insert, update, delete on table public.referral_reward_recoveries to service_role;
+
 create index if not exists referral_reward_recoveries_review_idx
   on public.referral_reward_recoveries (resolution_status, created_at desc);
 
