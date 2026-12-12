@@ -4,9 +4,8 @@ create table if not exists public.referral_reward_recoveries (
   beneficiary_user_id uuid not null,
   currency text not null,
   reversed_amount numeric(18,6) not null check (reversed_amount > 0),
-  paid_payout_amount numeric(18,6) not null default 0,
-  open_payout_amount numeric(18,6) not null default 0,
   resolution_status text not null default 'review_required' check (resolution_status in ('review_required', 'resolved', 'written_off')),
+  review_note text,
   created_at timestamptz not null default now(),
   resolved_at timestamptz,
   unique (source_payment_id, beneficiary_user_id, currency)
@@ -105,28 +104,15 @@ begin
     from reversed
     group by beneficiary_user_id, currency
   ),
-  exposures as (
-    select
-      t.beneficiary_user_id,
-      t.currency,
-      t.reversed_amount,
-      coalesce(sum(p.amount) filter (where p.status = 'paid'), 0)::numeric(18,6) as paid_payout_amount,
-      coalesce(sum(p.amount) filter (where p.status in ('requested', 'under_review', 'approved')), 0)::numeric(18,6) as open_payout_amount
-    from totals t
-    left join public.referral_payout_requests p
-      on p.user_id = t.beneficiary_user_id
-     and p.currency = t.currency
-    group by t.beneficiary_user_id, t.currency, t.reversed_amount
-  ),
   inserted as (
     insert into public.referral_reward_recoveries (
-      source_payment_id, beneficiary_user_id, currency, reversed_amount,
-      paid_payout_amount, open_payout_amount, resolution_status
+      source_payment_id, beneficiary_user_id, currency, reversed_amount, resolution_status,
+      review_note
     )
     select
-      p_payment_id, beneficiary_user_id, currency, reversed_amount,
-      paid_payout_amount, open_payout_amount, 'review_required'
-    from exposures
+      p_payment_id, beneficiary_user_id, currency, reversed_amount, 'review_required',
+      'Reconcile prior payout requests and completed payouts before any recovery action.'
+    from totals
     on conflict (source_payment_id, beneficiary_user_id, currency) do nothing
     returning id
   )
