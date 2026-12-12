@@ -839,7 +839,7 @@ export default function Auth() {
                           <span className="font-semibold text-primary-900">Password strength</span>
                           <span className="font-semibold capitalize text-muted">{passwordStrength?.strength || 'Checking…'}</span>
                         </div>
-                        <div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
+                        <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
                           {[1, 2, 3, 4, 5].map((level) => (
                             <span key={level} className={`h-1.5 rounded-full ${passwordStrength?.score >= level ? 'bg-primary-500' : 'bg-slate-200'}`} />
                           ))}
