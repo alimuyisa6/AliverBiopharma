@@ -33,24 +33,36 @@ export default function InteractiveSymbolExplorer({ config }) {
       {imageUrl && (
         <div className={UI.interactiveExplorerImage}>
           <img className="block h-auto w-full" src={imageUrl} alt={config?.image_alt || config?.title || 'Interactive learning diagram'} loading="lazy" />
-          {symbols.map((symbol, index) => {
-            const x = Number(symbol.x);
-            const y = Number(symbol.y);
-            if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 100 || y < 0 || y > 100) return null;
-            const id = String(symbol.id || symbol.label);
-            const selected = String(activeId) === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`absolute inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-md transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${selected ? 'bg-primary-800 ring-4 ring-primary-300/70' : 'bg-primary-600/90'}`}
-                style={{ left: x + '%', top: y + '%' }}
-                onClick={() => setActiveId(id)}
-                aria-label={`Explore ${symbol.label}`}
-                aria-pressed={selected}
-              >{index + 1}</button>
-            );
-          })}
+          <svg className="ab-symbol-explorer-markers absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="Interactive diagram markers">
+            {symbols.map((symbol, index) => {
+              const x = Number(symbol.x);
+              const y = Number(symbol.y);
+              if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 100 || y < 0 || y > 100) return null;
+              const id = String(symbol.id || symbol.label);
+              const selected = String(activeId) === id;
+              return (
+                <g
+                  key={id}
+                  className={`ab-symbol-explorer-marker ${selected ? 'is-selected' : ''}`}
+                  transform={`translate(${x} ${y})`}
+                  role="button"
+                  tabIndex="0"
+                  aria-label={`Explore ${symbol.label}`}
+                  aria-pressed={selected}
+                  onClick={() => setActiveId(id)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setActiveId(id);
+                    }
+                  }}
+                >
+                  <circle className="ab-symbol-explorer-marker__circle" r="4.2" />
+                  <text className="ab-symbol-explorer-marker__label" textAnchor="middle" dominantBaseline="central">{index + 1}</text>
+                </g>
+              );
+            })}
+          </svg>
         </div>
       )}
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">

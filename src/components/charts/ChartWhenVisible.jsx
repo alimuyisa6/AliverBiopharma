@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-/** Loads expensive dashboard chart modules only as their section approaches the viewport. */
 export default function ChartWhenVisible({ children }) {
   const hostRef = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -22,7 +21,7 @@ export default function ChartWhenVisible({ children }) {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={hostRef} className="w-full min-w-0" style={{ minHeight: visible ? undefined : 220 }}>
+  return <div ref={hostRef} className={`ab-chart-visibility-shell ${visible ? 'is-visible' : ''}`}>
     {visible ? children : <div className="flex min-h-48 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-5" aria-hidden="true" />}
   </div>;
 }

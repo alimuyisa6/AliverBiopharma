@@ -66,9 +66,11 @@ export default function ProfilePictureUpload({ currentUrl, onUpdate, size = 80 }
     }
   }
 
+  const sizeClass = ({ 48: 'ab-profile-picture--48', 64: 'ab-profile-picture--64', 80: 'ab-profile-picture--80', 96: 'ab-profile-picture--96', 120: 'ab-profile-picture--120', 160: 'ab-profile-picture--160' })[size] || 'ab-profile-picture--80';
+
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="relative overflow-hidden rounded-full border-2 border-slate-200 bg-slate-100 shadow-sm" style={{ width: size, height: size }}>
+      <div className={`ab-profile-picture relative overflow-hidden rounded-full border-2 border-slate-200 bg-slate-100 shadow-sm ${sizeClass}`}>
         {imageUrl ? (
           <img src={imageUrl} alt="Profile" className="h-full w-full object-cover" />
         ) : (

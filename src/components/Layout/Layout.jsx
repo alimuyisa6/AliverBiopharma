@@ -18,7 +18,8 @@ function persistScrollMap(map) { try { sessionStorage.setItem(SCROLL_STORAGE_KEY
 const NAV_ICON_BASE = '/images/icons/navigation/';
 
 function NavigationImage({ name, size = '2rem', className = '' }) {
-  return <img src={`${NAV_ICON_BASE}nav-${name}.svg`} alt="" aria-hidden="true" draggable="false" className={className} style={{ width: size, height: size, objectFit: 'contain' }} />;
+  const sizeClass = ({ '1rem': 'ab-nav-image--1', '1.2rem': 'ab-nav-image--1-2', '1.5rem': 'ab-nav-image--1-5', '2rem': 'ab-nav-image--2' })[size] || 'ab-nav-image--2';
+  return <img src={`${NAV_ICON_BASE}nav-${name}.svg`} alt="" aria-hidden="true" draggable="false" className={`ab-nav-image ${sizeClass} ${className}`} />;
 }
 
 function MenuGlyph({ isOpen }) {
@@ -176,7 +177,6 @@ export default function Layout({ children }) {
               </textPath>
             </text>
           </g>
-          <style>{'@media (prefers-reduced-motion: reduce) { svg animate, animateTransform { display: none; } }'}</style>
         </svg>
       </div>
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 bg-primary-900 px-5 pb-12 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-[1fr_1.5fr] lg:pt-14">

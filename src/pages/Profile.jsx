@@ -1404,7 +1404,7 @@ export default function Profile() {
                       <div className="progress-track h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                         <div
                           className="progress-fill"
-                          style={{ width: `${(passwordStrength.score / 3) * 100}%` }}
+                          data-progress={Math.round((passwordStrength.score / 3) * 100)}
                         />
                       </div>
                       <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength.score >= 3 ? 'text-emerald-700' : passwordStrength.score === 2 ? 'text-amber-700' : 'text-red-700'}`}>

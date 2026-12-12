@@ -20,8 +20,8 @@ export default function ChartTooltip({
         return (
           <div className="flex items-center gap-2 py-1.5 text-xs" key={item?.dataKey || item?.name || index}>
             <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full"
-              style={{ background: item?.color || 'var(--color-primary-500)' }}
+              className="ab-chart-tooltip-swatch h-2.5 w-2.5 shrink-0 rounded-full"
+              data-chart-color={item?.color || 'primary'}
               aria-hidden="true"
             />
             <span className="min-w-0 flex-1 text-slate-600">{item?.name || item?.dataKey || 'Value'}</span>

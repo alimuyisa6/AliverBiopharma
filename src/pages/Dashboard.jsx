@@ -713,9 +713,7 @@ export default function Dashboard() {
                     <span>Pass rate</span>
                     <strong className="text-primary-900">{quiz.recent_pass_rate ?? 0}%</strong>
                   </div>
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`${quiz.recent_pass_rate ?? 0}% recent pass rate`}>
-                    <span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.max(0, Math.min(100, Number(quiz.recent_pass_rate) || 0))}%` }} />
-                  </div>
+                  <progress className="ab-dashboard-progress ab-dashboard-progress--horizontal" value={Math.max(0, Math.min(100, Number(quiz.recent_pass_rate) || 0))} max="100" aria-label={`${quiz.recent_pass_rate ?? 0}% recent pass rate`} />
                   {Array.isArray(quiz.score_trend) && quiz.score_trend.length > 0 ? (
                     <div className="space-y-3 rounded-xl bg-white p-3 sm:p-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-slate-600">
@@ -728,9 +726,7 @@ export default function Dashboard() {
                           return (
                             <div className="flex min-w-10 flex-1 flex-col items-center gap-1" key={`${attempt.completed_at || 'attempt'}-${index}`} title={`${attempt.topic || 'Quiz'}: ${score}%`}>
                               <span className="text-xs font-bold text-primary-900">{score}%</span>
-                              <div className="flex h-24 w-full items-end overflow-hidden rounded-lg bg-slate-100">
-                                <span className={`block w-full rounded-lg ${attempt.passed ? 'bg-emerald-600' : 'bg-red-500'}`} style={{ height: `${Math.max(4, score)}%` }} />
-                              </div>
+                              <progress className={`ab-dashboard-progress ab-dashboard-progress--vertical ${attempt.passed ? 'is-passed' : 'is-failed'}`} value={Math.max(4, score)} max="100" aria-label={`${score}%`} />
                               <small className="text-[0.7rem] text-slate-500">{attempt.completed_at ? new Date(attempt.completed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : `#${index + 1}`}</small>
                             </div>
                           );
@@ -973,9 +969,7 @@ export default function Dashboard() {
                               </div>
                               <strong className="shrink-0 text-sm font-extrabold text-primary-900">{value}%</strong>
                             </div>
-                            <div className="h-2.5 overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`${value}% completed`}>
-                              <div className={`h-full rounded-full transition-all ${colors[index % colors.length]}`} style={{ width: `${value}%` }} />
-                            </div>
+                            <progress className={`ab-dashboard-progress ab-dashboard-progress--horizontal ab-dashboard-progress--tone-${index % 6}`} value={Math.max(0, Math.min(100, value))} max="100" aria-label={`${value}% completed`} />
                           </div>
                         );
                       })}
@@ -1123,10 +1117,7 @@ export default function Dashboard() {
               </div>
 
               <div className="relative mt-5" aria-label="Weekly learning activity">
-                <div
-                  className="pointer-events-none absolute inset-x-0 border-t border-dashed border-slate-300"
-                  style={{ bottom: `calc(1.5rem + ${activityAverageOffset}px)` }}
-                />
+                
                 <div className="absolute -top-5 right-0 text-xs font-bold text-slate-500">
                   Avg. {activityAverage}
                 </div>
@@ -1141,16 +1132,13 @@ export default function Dashboard() {
                     return (
                       <div className="flex min-w-0 flex-1 flex-col items-center gap-1" key={item.activity_date}>
                         <div className="flex h-[62px] w-full items-end justify-center">
-                          <div
-                            className={`relative w-full max-w-4 min-w-1 rounded-full ${isHighest ? 'bg-primary-700' : 'bg-primary-300'}`}
-                            style={{ height: `${height}px` }}
+                          <progress
+                            className={`ab-dashboard-progress ab-dashboard-progress--activity ${isHighest ? 'is-highest' : ''} ${isLowest ? 'is-lowest' : ''}`}
+                            value={height}
+                            max="62"
                             title={`${value} learning sessions on ${new Date(item.activity_date).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}`}
-                            role="img"
                             aria-label={`${dayLabel}: ${value} learning sessions`}
-                          >
-                            {isHighest && <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-secondary-500 bg-white" aria-hidden="true" />}
-                            {isLowest && <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-secondary-500 bg-white" aria-hidden="true" />}
-                          </div>
+                          />
                         </div>
                         <span className="h-5 text-xs text-slate-500">{dayLabel}</span>
                       </div>

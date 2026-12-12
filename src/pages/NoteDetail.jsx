@@ -77,7 +77,6 @@ export default function NoteDetail() {
   const [trialLoading, setTrialLoading] = useState(false);
   const [internalLinks, setInternalLinks] = useState({ inline_links: [], related_links: [], activities: { quiz: { question_count: 0 }, flashcards: [], recall: { question_count: 0 } }, related_articles: [], theme_activities: { theme_id: null, quiz: { question_count: 0 }, flashcards: { deck_count: 0 }, recall: { question_count: 0 } } });
   const [linkPreview, setLinkPreview] = useState(null);
-  const [linkPreviewPosition, setLinkPreviewPosition] = useState({ x: 0, y: 0 });
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(null);
   const [isBarFloating, setIsBarFloating] = useState(false);
@@ -353,13 +352,11 @@ export default function NoteDetail() {
       return;
     }
 
-    const rect = link.getBoundingClientRect();
     setLinkPreview({
       title: link.dataset.noteTitle,
       preview: link.dataset.notePreview,
       read_time: link.dataset.noteReadTime
     });
-    setLinkPreviewPosition({ x: rect.left, y: rect.bottom + 8 });
   }, []);
 
   const hideLinkPreview = useCallback(() => {
@@ -529,13 +526,12 @@ export default function NoteDetail() {
   return (
     <>
       {isBarFloating && createPortal(
-        <div
-          className="fixed left-0 top-0 z-50 h-1 w-full bg-primary-100"
-          role="progressbar"
-          aria-valuenow={readProgress}
-          aria-valuemin="0"
-          aria-valuemax="100"
-        ><span className="block h-full bg-primary-600 transition-[width] duration-300" style={{ width: `${readProgress}%` }} /></div>,
+        <progress
+          className="ab-reading-progress fixed left-0 top-0 z-50"
+          value={readProgress}
+          max="100"
+          aria-label="Reading progress"
+        />,
         document.body
       )}
 
@@ -548,8 +544,7 @@ export default function NoteDetail() {
 
       {linkPreview && (
         <div
-          className="fixed z-50 max-w-sm rounded-xl border border-border bg-white p-4 shadow-xl"
-          style={{ left: `${linkPreviewPosition.x}px`, top: `${linkPreviewPosition.y}px` }}
+          className="ab-note-link-preview fixed z-50 max-w-sm rounded-xl border border-border bg-white p-4 shadow-xl"
           onMouseEnter={() => {
             if (previewTimer.current) clearTimeout(previewTimer.current);
           }}
@@ -578,7 +573,7 @@ export default function NoteDetail() {
             <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900"><i className="fa-solid fa-list"></i> Contents</h4>
             <ul className="m-0 grid list-none gap-2 p-0">
               {toc.map((item, index) => (
-                <li key={index} className="m-0 list-none" style={{ paddingLeft: `${(item.level - 2) * 12}px` }}>
+                <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
                   <a
                     href={`#${item.anchor}`}
                     className="block rounded-lg px-3 py-2 text-sm leading-5 text-slate-600 no-underline transition hover:bg-primary-50 hover:text-primary-800"
@@ -605,7 +600,7 @@ export default function NoteDetail() {
                 <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900">Contents</h4>
                 <ul className="m-0 grid list-none gap-2 p-0">
                   {toc.map((item, index) => (
-                    <li key={index} className="m-0 list-none" style={{ paddingLeft: `${(item.level - 2) * 12}px` }}>
+                    <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
                       <a
                         href={`#${item.anchor}`}
                         className="block rounded-lg px-3 py-2 text-sm leading-5 text-slate-600 no-underline transition hover:bg-primary-50 hover:text-primary-800"
@@ -637,14 +632,13 @@ export default function NoteDetail() {
 
         <article ref={contentRef} className={`${UI.readingSurface} overflow-hidden border-primary-200 shadow-md`}>
           <header className={`${UI.readingHeader} border-b border-border bg-primary-50`}>
-            <div
+            <progress
               ref={progressBarRef}
-              className="h-1 w-full overflow-hidden bg-primary-100"
-              role="progressbar"
-              aria-valuenow={readProgress}
-              aria-valuemin="0"
-              aria-valuemax="100"
-            ><span className="block h-full bg-primary-600 transition-[width] duration-300" style={{ width: `${readProgress}%` }} /></div>
+              className="ab-reading-progress"
+              value={readProgress}
+              max="100"
+              aria-label="Reading progress"
+            />
 
             <h1 className={UI.readingTitle}>{note.title}</h1>
           </header>
