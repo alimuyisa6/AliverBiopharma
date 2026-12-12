@@ -244,9 +244,7 @@ export default function QuizChallengePage() {
         </div>
 
         <div className="mb-6 flex items-center gap-3 text-sm font-medium text-muted" aria-label={`${answeredCount} of ${questions.length} answered`}>
-          <div className={UI.quizProgressTrack}>
-            <span className={`${UI.quizProgressFill} ab-quiz-progress-fill`} data-progress={progress} />
-          </div>
+          <progress className={`${UI.quizProgressTrack} ab-quiz-progress`} value={progress} max="100" aria-label="Quiz progress" />
           <span>{answeredCount} / {questions.length}</span>
         </div>
 
