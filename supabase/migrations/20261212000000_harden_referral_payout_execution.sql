@@ -97,7 +97,7 @@ begin
   from public.referral_reward_ledger
   where beneficiary_user_id = p_user_id
     and reward_type = 'premium_referral_reward'
-    and status <> 'reversed';
+    and status in ('available', 'paid');
 
   if v_referral_count < v_settings.withdrawal_eligibility_referrals then
     raise exception 'You need % successful premium referrals before requesting a payout',
