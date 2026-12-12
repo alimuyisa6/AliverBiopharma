@@ -601,7 +601,7 @@ export default function NoteDetail() {
                 <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900">Contents</h4>
                 <ul className="m-0 grid list-none gap-2 p-0">
                   {toc.map((item, index) => (
-                    <li key={index} className="m-0 list-none" style={{ paddingLeft: `${(item.level - 2) * 12}px` }}>
+                    <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
                       <a
                         href={`#${item.anchor}`}
                         className="block rounded-lg px-3 py-2 text-sm leading-5 text-slate-600 no-underline transition hover:bg-primary-50 hover:text-primary-800"
