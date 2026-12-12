@@ -654,7 +654,7 @@ export default function Auth() {
                 <div className="auth-progress-track">
                   <div
                     className="auth-progress-fill"
-                    style={{ width: `${progressPct()}%` }}
+                    data-progress={progressPct()}
                   />
                 </div>
               </div>
