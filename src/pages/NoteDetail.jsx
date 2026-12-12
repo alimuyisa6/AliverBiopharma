@@ -640,7 +640,7 @@ export default function NoteDetail() {
               aria-valuenow={readProgress}
               aria-valuemin="0"
               aria-valuemax="100"
-            ><span className="block h-full bg-primary-600 transition-[width] duration-300" style={{ width: `${readProgress}%` }} /></div>
+            ><span className="ab-reading-progress-fill block h-full bg-primary-600 transition-[width] duration-300" data-progress={readProgress} /></div>
 
             <h1 className={UI.readingTitle}>{note.title}</h1>
           </header>
