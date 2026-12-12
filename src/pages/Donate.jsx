@@ -104,13 +104,6 @@ export default function Donate() {
     }
   };
 
-  const heroStyle = useMemo(
-    () => config?.background_image
-      ? { backgroundImage: `url("${config.background_image}")` }
-      : undefined,
-    [config?.background_image]
-  );
-
   if (loading) {
     return (
       <main className="min-h-screen bg-primary-50">
@@ -121,8 +114,8 @@ export default function Donate() {
 
   return (
     <main className="min-h-screen bg-primary-50 pb-10">
-      <section className="relative isolate overflow-hidden bg-primary-900 bg-cover bg-[center_48%] text-white max-md:bg-[60%_center] bg-[url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6')] px-5 py-14 sm:py-20" style={heroStyle}>
-        <div className="absolute inset-0 -z-0 bg-primary-900/85" aria-hidden="true" />
+      <section className="ab-donation-hero relative isolate overflow-hidden bg-primary-900 px-5 py-14 text-white sm:py-20">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src={config?.background_image || "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6"} alt="" aria-hidden="true" /><div className="absolute inset-0 -z-0 bg-primary-900/85" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid max-w-4xl justify-items-center gap-4 text-center">
           <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{config?.title || 'Help learners study Biology and Pharmacy'}</h1>
           <StorysetIllustration name="achievement" alt="Learners celebrating educational progress" className="mx-auto my-2 w-full max-w-[180px] object-contain" />
@@ -135,9 +128,7 @@ export default function Donate() {
           <div className="flex flex-wrap items-center justify-between gap-3 font-semibold text-primary-900">
             <span>Monthly support goal</span><strong>{percentage}%</strong>
           </div>
-          <div className="my-3 h-4 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full rounded-full bg-primary-600 transition-[width] duration-700" style={{ width: `${percentage}%` }} />
-          </div>
+          <progress className="ab-progress-bar ab-progress-bar--primary ab-progress-bar--donation" value={percentage} max="100" aria-label="Monthly donation progress" />
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-muted">
             <span>UGX {formatDonationAmount(raised)}</span><span>UGX {formatDonationAmount(goal)}</span>
           </div>
