@@ -28,7 +28,7 @@ export default function Skeleton({
     );
   }
   if (variant === 'avatar') {
-    return <div className={`animate-pulse rounded-full bg-slate-200 ${className}`.trim()} style={{ width: width || 60, height: height || 60 }} aria-hidden="true" />;
+    return <div className={`ab-skeleton-avatar animate-pulse rounded-full bg-slate-200 ${className}`.trim()} data-width={width || 60} data-height={height || 60} aria-hidden="true" />;
   }
-  return <div className={`animate-pulse bg-slate-200 ${className}`.trim()} style={{ width, height, borderRadius }} aria-hidden="true" />;
+  return <div className={`ab-skeleton-block animate-pulse bg-slate-200 ${className}`.trim()} data-width={width || '100%'} data-height={height} data-radius={borderRadius || '0.5rem'} aria-hidden="true" />;
 }
