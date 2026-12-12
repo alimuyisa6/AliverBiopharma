@@ -10,7 +10,7 @@ const COLUMN_CLASSES = {
   6: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'
 };
 
-const GAP_CLASSES = Object.fromEntries(Array.from({ length: 13 }, (_, index) => [index, `gap-${index}`]));
+const GAP_CLASSES = { 0: 'gap-0', 1: 'gap-1', 2: 'gap-2', 3: 'gap-3', 4: 'gap-4', 5: 'gap-5', 6: 'gap-6', 7: 'gap-7', 8: 'gap-8', 9: 'gap-9', 10: 'gap-10', 11: 'gap-11', 12: 'gap-12' };
 
 export default function Grid({ children, cols = 3, gap, className = '' }) {
   return (
