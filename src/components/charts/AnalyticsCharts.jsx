@@ -7,7 +7,7 @@ import ChartTooltip from './ChartTooltip';
 import useChartTheme from './useChartTheme';
 
 function Frame({ children, height = 260, summary }) {
-  return <><div className="w-full min-w-0 overflow-hidden" data-chart-height={height}>{children}</div><span className="sr-only">{summary}</span></>;
+  return <><div className="ab-chart-frame w-full min-w-0 overflow-hidden" data-chart-height={height}>{children}</div><span className="sr-only">{summary}</span></>;
 }
 
 function ActivityBars({ data = [] }) {
