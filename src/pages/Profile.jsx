@@ -20,8 +20,6 @@ import {
   revokeDevice,
   getBillingSummary,
   createSubscriptionCryptoInvoice,
-  getReferralStats,
-  requestReferralPayout,
   getCertificates,
   getApiKeys,
   createApiKey,
@@ -131,7 +129,6 @@ const SECTIONS = [
   { id: 'security', key: 'securityLogin' },
   { id: 'devices', key: 'connectedDevices' },
   { id: 'preferences', key: 'preferencesTheme' },
-  { id: 'referral', key: 'referralProgram' },
   { id: 'parent', key: 'parentGuardian' },
   { id: 'billing', key: 'billingPayments' },
   { id: 'certificates', key: 'certificates' },
@@ -266,6 +263,13 @@ export default function Profile() {
   const paymentStatus = searchParams.get('payment');
 
   useEffect(() => {
+    if (searchParams.get('section') === 'referral') {
+      navigate('/dashboard#referral-programme-section', { replace: true });
+    }
+  }, [searchParams, navigate]);
+
+
+  useEffect(() => {
     if (requestedPlanId) setActiveSection('billing');
   }, [requestedPlanId]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -310,14 +314,6 @@ export default function Profile() {
     if (paymentState === 'cancelled') return 'Checkout was cancelled. You can choose a plan and try again whenever you are ready.';
     return '';
   });
-  const [referral, setReferral] = useState(null);
-  const [payoutAmount, setPayoutAmount] = useState('');
-  const [payoutCurrency, setPayoutCurrency] = useState('USD');
-  const [payoutMethod, setPayoutMethod] = useState('mobile_money');
-  const [payoutAccountName, setPayoutAccountName] = useState('');
-  const [payoutAccount, setPayoutAccount] = useState('');
-  const [payoutNetwork, setPayoutNetwork] = useState('');
-  const [submittingPayout, setSubmittingPayout] = useState(false);
   const [certificates, setCertificates] = useState([]);
   const [apiKeys, setApiKeys] = useState([]);
   const [webhooks, setWebhooks] = useState([]);
@@ -467,26 +463,6 @@ export default function Profile() {
   }, [profileMeta, availableLevels.length, availableLevelsLoading, loadCurriculumLevels]);
 
 
-  const handleReferralPayout = async (event) => {
-    event.preventDefault();
-    if (submittingPayout) return;
-    setSubmittingPayout(true);
-    try {
-      const payout_details = payoutMethod === 'crypto'
-        ? { wallet_address: payoutAccount, network: payoutNetwork, account_name: payoutAccountName }
-        : { account_name: payoutAccountName, ...(payoutMethod === 'mobile_money' ? { phone_number: payoutAccount, provider: payoutNetwork } : { account_number: payoutAccount, provider: payoutNetwork }) };
-      await requestReferralPayout({ amount: Number(payoutAmount), currency: payoutCurrency, payout_method: payoutMethod, payout_details });
-      const refreshed = await getReferralStats();
-      setReferral(refreshed);
-      setPayoutAmount('');
-      addToast('Payout request submitted for review.', 'success');
-    } catch (error) {
-      addToast(error.message || 'Unable to submit payout request.', 'error');
-    } finally {
-      setSubmittingPayout(false);
-    }
-  };
-
   const loadSection = useCallback(
     async (id) => {
       setSectionLoading(true);
@@ -511,10 +487,6 @@ export default function Profile() {
           data = await getBillingSummary();
           if (!data || typeof data !== 'object') throw new Error(`Billing request returned invalid data: ${JSON.stringify(data)}`);
           setBilling(data);
-        } else if (id === 'referral') {
-          data = await getReferralStats();
-          if (!data || typeof data !== 'object') throw new Error(`Referral request returned invalid data: ${JSON.stringify(data)}`);
-          setReferral(data);
         } else if (id === 'certificates') {
           data = await getCertificates();
           if (!Array.isArray(data)) throw new Error(`Certificates request returned invalid data: ${JSON.stringify(data)}`);
@@ -1767,50 +1739,6 @@ export default function Profile() {
                   );
                 })}
               </Card>
-            )}
-
-            {activeSection === 'referral' && (
-              <div className="space-y-6">
-                <section className="rounded-2xl bg-primary-800 p-6 text-white sm:p-8">
-                  <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Your referral dashboard</h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-primary-50">Share your personal code, follow invited learners and review the experience points recorded for your referrals.</p>
-                  {sectionLoading ? <div className="mt-6"><Spinner context="data" size="sm" /></div> : referral ? (
-                    <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div><p className="text-xs font-semibold uppercase tracking-wide text-primary-100">Your referral code</p><p className="mt-1 break-all text-2xl font-extrabold tracking-wider text-white">{referral.referral_code || 'Not available'}</p></div>
-                      <button type="button" disabled={!referral.referral_code} className="ab-btn-primary self-start" onClick={async () => { try { await navigator.clipboard.writeText(referral.referral_code); addToast(t('profile.referralCopied'), 'success'); } catch { addToast('Unable to copy your referral code.', 'error'); } }}><Icon name="copy" />Copy code</button>
-                      <button type="button" disabled={!referral.referral_code} className="ab-btn-primary self-start" onClick={async () => { const link = `${window.location.origin}/register?ref=${encodeURIComponent(referral.referral_code)}`; try { await navigator.clipboard.writeText(link); addToast('Referral link copied. Share it with a friend.', 'success'); } catch { addToast('Unable to copy your referral link.', 'error'); } }}><Icon name="link" />Copy invite link</button>
-                    </div>
-                  ) : <p className="mt-5 text-sm text-primary-100">Referral information is not available right now.</p>}
-                </section>
-                {!sectionLoading && referral && (
-                  <>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="rounded-xl border border-border bg-white p-5"><p className="text-sm font-semibold text-muted">Learners referred</p><p className="mt-2 text-3xl font-extrabold text-primary-800">{Number(referral.referral_count) || 0}</p></div>
-                      <div className="rounded-xl border border-border bg-white p-5"><p className="text-sm font-semibold text-muted">XP recorded</p><p className="mt-2 text-3xl font-extrabold text-primary-800">{Number(referral.total_xp_earned) || 0}</p></div>
-                    </div>
-                    <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
-                      <h3 className="text-xl font-extrabold text-primary-900">Reward balances</h3>
-                      {referral.balances && Object.keys(referral.balances).length ? <div className="mt-4 grid gap-3 sm:grid-cols-2">{Object.entries(referral.balances).map(([currency, amount]) => <div key={currency} className="rounded-xl bg-primary-50 p-4"><p className="text-sm font-semibold text-primary-800">{currency} balance</p><p className="mt-1 text-2xl font-extrabold text-primary-900">{Number(amount).toFixed(2)}</p></div>)}</div> : <p className="mt-3 text-sm leading-6 text-muted">No monetary rewards have been recorded yet.</p>}
-                      {referral.programme?.is_active && <p className="mt-4 text-sm leading-6 text-muted">Current programme: {referral.programme.referral_reward_amount} {referral.programme.referral_reward_currency} for an eligible premium referral. Withdrawal eligibility begins at {referral.programme.withdrawal_eligibility_referrals} successful premium referrals. Subscription commission unlocks at {referral.programme.commission_unlock_referrals} referrals.</p>}
-                    </section>
-                    <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
-                      <h3 className="text-xl font-extrabold text-primary-900">Reward history</h3>
-                      {Array.isArray(referral.rewards) && referral.rewards.length ? <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-sm"><thead><tr className="border-b border-border text-xs uppercase tracking-wide text-muted"><th className="px-3 py-3">Date</th><th className="px-3 py-3">Reward</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Amount</th></tr></thead><tbody>{referral.rewards.map(item => <tr key={item.id} className="border-b border-slate-100 last:border-0"><td className="px-3 py-3">{item.created_at ? new Date(item.created_at).toLocaleDateString() : '—'}</td><td className="px-3 py-3">{String(item.reward_type || '').replace(/_/g, ' ')}</td><td className="px-3 py-3">{String(item.status || '').replace(/_/g, ' ')}</td><td className="px-3 py-3 text-right font-bold">{Number(item.amount).toFixed(2)} {item.currency}</td></tr>)}</tbody></table></div> : <p className="mt-3 text-sm text-muted">No monetary rewards have been earned yet.</p>}
-                    </section>
-                    <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
-                      <h3 className="text-xl font-extrabold text-primary-900">Payout requests</h3>
-                      {Array.isArray(referral.payouts) && referral.payouts.length ? <div className="mt-4 space-y-3">{referral.payouts.map(item => <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 p-4"><div><p className="font-bold text-primary-900">{Number(item.amount).toFixed(2)} {item.currency}</p><p className="text-xs text-muted">{item.created_at ? new Date(item.created_at).toLocaleDateString() : '—'} · {item.payout_method || 'Payout method not set'}</p></div><span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-bold capitalize text-primary-800">{String(item.status || '').replace(/_/g, ' ')}</span></div>)}</div> : <p className="mt-3 text-sm text-muted">No payout requests yet.</p>}
-                    </section>
-                    <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-xl font-extrabold text-primary-900">Referral activity</h3><span className="text-sm text-muted">{Array.isArray(referral.referrals) ? referral.referrals.length : 0} records</span></div>
-                      {Array.isArray(referral.referrals) && referral.referrals.length ? (
-                        <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[540px] text-left text-sm"><thead><tr className="border-b border-border text-xs uppercase tracking-wide text-muted"><th className="px-3 py-3">Date</th><th className="px-3 py-3">Referral</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">XP</th></tr></thead><tbody>{referral.referrals.map((item) => <tr key={item.id} className="border-b border-slate-100 last:border-0"><td className="px-3 py-4 text-slate-700">{item.created_at ? new Date(item.created_at).toLocaleDateString() : '—'}</td><td className="px-3 py-4 font-semibold text-primary-900">Invited learner</td><td className="px-3 py-4"><span className="inline-flex rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-800">{String(item.status || 'pending').replace(/[_-]/g, ' ')}</span></td><td className="px-3 py-4 text-right font-bold text-primary-800">{Number(item.xp_awarded) || 0}</td></tr>)}</tbody></table></div>
-                      ) : <p className="mt-5 text-sm leading-6 text-muted">No referral activity has been recorded yet. Share your code to invite your first learner.</p>}
-                    </section>
-                  </>
-                )}
-                <div className="flex flex-wrap gap-3"><Link to="/referrals/how-it-works" className="ab-btn-primary">How referrals work</Link><Link to="/referrals/activity" className="ab-btn-primary">Referral programme details</Link></div>
-              </div>
             )}
 
             {activeSection === 'parent' && (

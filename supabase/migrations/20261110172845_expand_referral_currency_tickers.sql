@@ -48,13 +48,22 @@ begin
   v_amount:=coalesce(nullif(v_payment.metadata->>'price_amount','')::numeric,nullif(v_payment.amount,'')::numeric,v_plan.price_amount);
   v_currency:=upper(coalesce(nullif(v_payment.metadata->>'price_currency',''),nullif(v_payment.metadata->>'currency',''),v_plan.currency,'UGX'));
   if v_amount is null or v_amount<=0 or v_currency !~ '^[A-Z]{3}$' then return jsonb_build_object('processed',false,'reason','invalid_payment_amount_or_currency'); end if;
-  insert into public.referral_reward_ledger(beneficiary_user_id,referred_user_id,source_payment_id,reward_type,amount,currency,status,description,metadata)
-  values(v_referrer,v_referred_user,p_payment_id,'premium_referral_reward',v_settings.referral_reward_amount,v_settings.referral_reward_currency,'available',
-    'First successful premium subscription referral reward',jsonb_build_object('payment_currency',v_currency,'payment_amount',v_amount))
-  on conflict do nothing;
+  perform pg_advisory_xact_lock(hashtextextended(v_referrer::text || ':' || v_referred_user::text || ':premium_referral_reward', 0));
+  if not exists (
+    select 1 from public.referral_reward_ledger
+    where beneficiary_user_id = v_referrer
+      and referred_user_id = v_referred_user
+      and reward_type = 'premium_referral_reward'
+      and status in ('available', 'paid')
+  ) then
+    insert into public.referral_reward_ledger(beneficiary_user_id,referred_user_id,source_payment_id,reward_type,amount,currency,status,description,metadata)
+    values(v_referrer,v_referred_user,p_payment_id,'premium_referral_reward',v_settings.referral_reward_amount,v_settings.referral_reward_currency,'available',
+      'First successful premium subscription referral reward',jsonb_build_object('payment_currency',v_currency,'payment_amount',v_amount))
+    on conflict do nothing;
+  end if;
   get diagnostics v_rows=row_count; v_reward_inserted:=v_rows>0;
   select count(distinct referred_user_id)::integer into v_paid_referrals from public.referral_reward_ledger
-    where beneficiary_user_id=v_referrer and reward_type='premium_referral_reward' and status<>'reversed';
+    where beneficiary_user_id=v_referrer and reward_type='premium_referral_reward' and status in ('available','paid');
   v_net_amount:=nullif(v_payment.metadata->>'net_amount','')::numeric;
   v_net_currency:=upper(coalesce(nullif(v_payment.metadata->>'net_currency',''),v_currency));
   if v_paid_referrals>=v_settings.commission_unlock_referrals and v_net_amount>0 and v_net_currency~'^[A-Z0-9]{3,12}$' then
