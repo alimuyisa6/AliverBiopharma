@@ -713,10 +713,6 @@ export default function Profile() {
       addToast('Passwords do not match', 'error');
       return;
     }
-    if (newPassword.length < 10) {
-      addToast('Password must be at least 10 characters', 'error');
-      return;
-    }
     if (!passwordCaptchaToken) {
       addToast('Please complete the security verification before changing your password.', 'error');
       return;
