@@ -513,29 +513,35 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <nav aria-label="Dashboard navigation" className="sticky top-2 z-30 -mx-1 rounded-2xl border border-primary-100 bg-white/95 p-2 shadow-lg backdrop-blur sm:mx-0 sm:p-3">
-          <div className="mb-2 flex items-center justify-between gap-3 px-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Quick navigation</span>
-            <span className="text-xs font-medium text-slate-500">Jump to a section</span>
-          </div>
-          <div className="flex gap-2 overflow-x-auto pb-1" role="list">
-            {[
-              ['welcome-title', 'Overview', 'house'],
-              ['dashboard-curriculum-section', 'Learning path', 'book-open'],
-              ['today-plan-section', 'Today’s plan', 'calendar-check'],
-              ['platform-stats-section', 'Progress', 'chart-line'],
-              ['learning-activity-section', 'Analytics', 'chart-column'],
-              ['referral-programme-section', 'Referrals', 'gift'],
-              ['recent-activity-section', 'Recent activity', 'clock']
-            ].map(([target, label, icon]) => (
-              <a key={target} href={`#${target}`} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-primary-800 no-underline transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-                <Icon name={icon} className="h-4 w-4" />
-                {label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
+        <div className="grid min-w-0 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
+          <nav aria-label="Dashboard navigation" className="rounded-2xl border border-primary-100 bg-white p-4 shadow-card lg:sticky lg:top-5">
+            <div className="mb-4 border-b border-slate-200 pb-4">
+              <p className="text-lg font-extrabold tracking-tight text-primary-950">AliverBiopharm</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Learner workspace</p>
+            </div>
+            <p className="mb-3 px-2 text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Navigation</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+              {[
+                ['welcome-title', 'Overview', 'home'],
+                ['dashboard-curriculum-section', 'Learning path', 'book-open'],
+                ['today-plan-section', 'Today’s plan', 'calendar'],
+                ['platform-stats-section', 'Progress', 'analytics'],
+                ['learning-activity-section', 'Analytics', 'chartLine'],
+                ['referral-programme-section', 'Referral programme', 'gift'],
+                ['recent-activity-section', 'Recent activity', 'clock']
+              ].map(([target, label, icon]) => (
+                <a key={target} href={`#${target}`} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold no-underline transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${target === 'referral-programme-section' ? 'bg-primary-50 text-primary-900' : 'text-slate-700 hover:bg-primary-50 hover:text-primary-900'}`}>
+                  <Icon name={icon} className="h-4 w-4 shrink-0" /><span>{label}</span>
+                </a>
+              ))}
+            </div>
+            <div className="mt-5 rounded-xl border border-primary-100 bg-primary-50 p-3">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Refer a learner</p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">Share your invitation link and follow your rewards in one place.</p>
+              <a href="#referral-programme-section" className="mt-3 inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-primary-600 px-3 py-2 text-xs font-extrabold text-white no-underline transition hover:bg-primary-700">Open referrals</a>
+            </div>
+          </nav>
+          <div className="min-w-0 space-y-7">
         <section id="referral-programme-section" className="scroll-mt-28">
           <ReferralDashboard />
         </section>
@@ -1462,6 +1468,8 @@ export default function Dashboard() {
           </aside>
         </div>
       </div>
-    </Container></div>
+              </div>
+        </div>
+      </Container></div>
   );
 }
