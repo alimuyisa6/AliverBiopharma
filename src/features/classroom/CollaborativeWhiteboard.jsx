@@ -409,7 +409,7 @@ export default function CollaborativeWhiteboard({ roomId, user, isTutor = false 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">Ink</span>
-              {COLORS.map((swatch) => <button key={swatch} type="button" onClick={() => { setColor(swatch); if (tool === 'eraser') setTool('pen'); }} aria-label={`Choose ${swatch} ink`} aria-pressed={color === swatch && tool !== 'eraser'} className={`h-7 w-7 rounded-full border-2 transition ${color === swatch && tool !== 'eraser' ? 'scale-110 border-primary-900 ring-2 ring-primary-200' : 'border-white shadow-sm ring-1 ring-slate-200'}`} style={{ backgroundColor: swatch }} />)}
+              {COLORS.map((swatch) => <button key={swatch} type="button" onClick={() => { setColor(swatch); if (tool === 'eraser') setTool('pen'); }} aria-label={`Choose ${swatch} ink`} aria-pressed={color === swatch && tool !== 'eraser'} className={`ab-whiteboard-swatch h-7 w-7 rounded-full border-2 transition ${color === swatch && tool !== 'eraser' ? 'scale-110 border-primary-900 ring-2 ring-primary-200' : 'border-white shadow-sm ring-1 ring-slate-200'}`} data-swatch={swatch} />)}
             </div>
             <label className="flex items-center gap-3 text-xs font-semibold text-slate-600">Stroke width <input type="range" min="1" max="12" value={width} onChange={(event) => setWidth(Number(event.target.value))} className="w-28 accent-primary-800" /><span className="w-4 text-right tabular-nums">{width}</span></label>
           </div>
