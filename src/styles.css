@@ -1094,3 +1094,13 @@ html {
 .ab-chart-visibility-shell.is-visible {
   min-height: 0;
 }
+
+
+.ab-chart-frame[data-chart-height="240"] { height: 240px; }
+.ab-chart-frame[data-chart-height="260"] { height: 260px; }
+.ab-chart-frame[data-chart-height="280"] { height: 280px; }
+.ab-chart-frame[data-chart-height="300"] { height: 300px; }
+.ab-chart-frame[data-chart-height="320"] { height: 320px; }
+.ab-chart-frame[data-chart-height="360"] { height: 360px; }
+.ab-chart-frame[data-chart-height="400"] { height: 400px; }
+.ab-chart-frame:not([data-chart-height]) { height: 280px; }
