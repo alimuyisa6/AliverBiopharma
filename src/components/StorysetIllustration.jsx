@@ -3,7 +3,6 @@ const illustrations = {
   blogging: 'Blogging-rafiki.svg',
   careerProgress: 'Career progress-cuate.svg',
   connectingTeams: 'Connecting teams-rafiki.svg',
-  emailCampaign: 'Email campaign-rafiki.svg',
   goodTeam: 'Good team-rafiki.svg',
   inProgress: 'In progress-pana.svg',
   knowledge: 'Knowledge-rafiki.svg',
