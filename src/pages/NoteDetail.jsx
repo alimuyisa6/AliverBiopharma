@@ -526,13 +526,12 @@ export default function NoteDetail() {
   return (
     <>
       {isBarFloating && createPortal(
-        <div
-          className="fixed left-0 top-0 z-50 h-1 w-full bg-primary-100"
-          role="progressbar"
-          aria-valuenow={readProgress}
-          aria-valuemin="0"
-          aria-valuemax="100"
-        ><progress className="ab-reading-progress" value={readProgress} max="100" aria-label="Reading progress" /></div>,
+        <progress
+          className="ab-reading-progress fixed left-0 top-0 z-50"
+          value={readProgress}
+          max="100"
+          aria-label="Reading progress"
+        />,
         document.body
       )}
 
