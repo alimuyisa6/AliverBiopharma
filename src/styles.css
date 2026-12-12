@@ -1131,3 +1131,35 @@ html {
 .ab-stat-icon--danger { color: var(--color-danger); }
 .ab-stat-icon--orange { color: var(--color-accent-orange); }
 .ab-stat-icon--olive { color: var(--color-accent-olive); }
+
+
+.ab-chart-frame[data-chart-height="240"] { height: 240px; }
+.ab-chart-frame[data-chart-height="260"] { height: 260px; }
+.ab-chart-frame[data-chart-height="280"] { height: 280px; }
+.ab-chart-frame[data-chart-height="300"] { height: 300px; }
+.ab-chart-frame[data-chart-height="320"] { height: 320px; }
+.ab-chart-frame[data-chart-height="360"] { height: 360px; }
+.ab-chart-frame[data-chart-height="400"] { height: 400px; }
+.ab-chart-tooltip-swatch { background: var(--color-primary-500); }
+.ab-chart-tooltip-swatch[data-chart-color="var(--color-primary-500)"] { background: var(--color-primary-500); }
+.ab-chart-tooltip-swatch[data-chart-color="var(--color-primary-600)"] { background: var(--color-primary-600); }
+.ab-chart-tooltip-swatch[data-chart-color="var(--color-secondary-500)"] { background: var(--color-secondary-500); }
+.ab-profile-picture { flex: none; }
+.ab-profile-picture--48 { width: 3rem; height: 3rem; }
+.ab-profile-picture--64 { width: 4rem; height: 4rem; }
+.ab-profile-picture--80 { width: 5rem; height: 5rem; }
+.ab-profile-picture--96 { width: 6rem; height: 6rem; }
+.ab-profile-picture--120 { width: 7.5rem; height: 7.5rem; }
+.ab-profile-picture--160 { width: 10rem; height: 10rem; }
+.ab-stat-icon--primary { color: var(--color-primary-600); }
+.ab-stat-icon--secondary { color: var(--color-secondary-500); }
+.ab-stat-icon--success { color: var(--color-success); }
+.ab-stat-icon--warning { color: var(--color-warning); }
+.ab-stat-icon--danger { color: var(--color-danger); }
+.ab-stat-icon--orange { color: var(--color-accent-orange); }
+.ab-stat-icon--olive { color: var(--color-accent-olive); }
+.ab-progress-bar--challenge { height: 0.625rem; border-radius: 9999px; background: #e2e8f0; }
+.ab-progress-bar--donation { height: 1rem; border-radius: 9999px; background: #e2e8f0; }
+.ab-donation-hero { background-position: center 48%; }
+@media (max-width: 767px) { .ab-donation-hero { background-position: 60% center; } }
+.ab-home-hero-image { object-position: center 42%; }
