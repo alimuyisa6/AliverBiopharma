@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -14,23 +14,6 @@ import { loadTurnstile } from '../utils/turnstile';
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAADknPpI_XcH1KfPe';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validatePasswordRules(password) {
-  if (!password || password.length < 10) return 'Use at least 10 characters for your password.';
-  if (password.length > 128) return 'Use no more than 128 characters for your password.';
-
-  const hasUpper = /[A-Z]/.test(password);
-  const hasLower = /[a-z]/.test(password);
-  const hasDigit = /[0-9]/.test(password);
-  const hasSpecial = /[^A-Za-z0-9]/.test(password);
-  const categories = [hasUpper, hasLower, hasDigit, hasSpecial].filter(Boolean).length;
-
-  if (categories < 3) {
-    return 'Use at least 3 of these: uppercase letters, lowercase letters, numbers, or symbols.';
-  }
-
-  return null;
-}
 
 function validateFullNameRules(fullName) {
   const trimmed = fullName.trim();
@@ -72,6 +55,7 @@ export default function Auth() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordStrength, setPasswordStrength] = useState(null);
   const [confirm, setConfirm] = useState('');
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
@@ -107,6 +91,29 @@ export default function Auth() {
     : '/dashboard';
 
   const referralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+
+  useEffect(() => {
+    if (mode !== 'register' || !password) {
+      setPasswordStrength(null);
+      return undefined;
+    }
+
+    let active = true;
+    const timer = window.setTimeout(() => {
+      getPasswordStrength(password)
+        .then((result) => {
+          if (active) setPasswordStrength(result);
+        })
+        .catch(() => {
+          if (active) setPasswordStrength(null);
+        });
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [mode, password]);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -402,13 +409,6 @@ export default function Auth() {
 
     if (password !== confirm) {
       setError('Your passwords don’t match.');
-      return;
-    }
-
-    const passwordError = validatePasswordRules(password);
-
-    if (passwordError) {
-      setError(passwordError);
       return;
     }
 
@@ -833,29 +833,33 @@ export default function Auth() {
                       }
                       className="auth-field"
                     />
-  
                     {mode === 'register' && password.length > 0 && (
-                      <div className="auth-password-strength">
-                        <div className="auth-strength-bars">
-                          {[1, 2, 3, 4].map((level) => {
-                            const active =
-                              password.length >= 10
-                                ? [
-                                    password.length >= 10,
-                                    /[A-Z]/.test(password) && /[a-z]/.test(password),
-                                    /[0-9]/.test(password),
-                                    /[^A-Za-z0-9]/.test(password) && password.length >= 12
-                                  ].filter(Boolean).length >= level
-                                : false;
-  
-                            return (
-                              <span
-                                key={level}
-                                className={active ? 'active' : ''}
-                              />
-                            );
-                          })}
+                      <div className="mt-3 space-y-3" aria-live="polite">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="font-semibold text-primary-900">Password strength</span>
+                          <span className="font-semibold capitalize text-muted">{passwordStrength?.strength || 'Checking…'}</span>
                         </div>
+                        <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
+                          {[1, 2, 3, 4, 5].map((level) => (
+                            <span key={level} className={`h-1.5 rounded-full ${passwordStrength?.score >= level ? 'bg-primary-500' : 'bg-slate-200'}`} />
+                          ))}
+                        </div>
+                        <ul className="grid grid-cols-1 gap-1 text-xs text-muted sm:grid-cols-2">
+                          {[
+                            ['minimumLength', 'At least 10 characters'],
+                            ['maximumLength', 'No more than 128 characters'],
+                            ['uppercase', 'An uppercase letter'],
+                            ['lowercase', 'A lowercase letter'],
+                            ['number', 'A number'],
+                            ['symbol', 'A special character'],
+                            ['characterVariety', 'At least 3 character types']
+                          ].map(([key, label]) => (
+                            <li key={key} className="flex items-center gap-2">
+                              <span className={passwordStrength?.checks?.[key] ? 'font-bold text-green-700' : 'text-muted'} aria-hidden="true">{passwordStrength?.checks?.[key] ? '✓' : '○'}</span>
+                              {label}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     )}
                   </div>

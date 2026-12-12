@@ -342,6 +342,10 @@ export async function signout() {
 return apiCall('auth', 'signout', {});
 }
 
+export async function getPasswordStrength(password) {
+return apiCall('auth', 'password_strength', { password });
+}
+
 export async function signup(
 email,
 password,
