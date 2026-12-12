@@ -234,10 +234,10 @@ html {
 
   
   .ab-btn {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border border-transparent px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:pointer-events-none disabled:opacity-50;
   }
   .ab-btn-primary {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-primary-800 bg-primary-800 text-white shadow-sm hover:border-primary-900 hover:bg-primary-900;
+    @apply border-primary-700 bg-primary-700 text-white shadow-sm hover:border-primary-800 hover:bg-primary-800;
   }
   .ab-btn-secondary {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-secondary-500 bg-secondary-500 text-primary-900 shadow-sm hover:border-secondary-600 hover:bg-secondary-600;
