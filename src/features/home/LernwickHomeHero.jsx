@@ -64,8 +64,7 @@ export default function LernwickHomeHero({
         fetchPriority="high"
         loading="eager"
         decoding="async"
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
-        style={{ objectPosition: 'center 42%' }}
+        className="ab-home-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-slate-950/65" aria-hidden="true" />
 
