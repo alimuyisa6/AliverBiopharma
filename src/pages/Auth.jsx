@@ -15,23 +15,6 @@ import { loadTurnstile } from '../utils/turnstile';
 const TURNSTILE_SITE_KEY = '0x4AAAAAADknPpI_XcH1KfPe';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validatePasswordRules(password) {
-  if (!password || password.length < 10) return 'Use at least 10 characters for your password.';
-  if (password.length > 128) return 'Use no more than 128 characters for your password.';
-
-  const hasUpper = /[A-Z]/.test(password);
-  const hasLower = /[a-z]/.test(password);
-  const hasDigit = /[0-9]/.test(password);
-  const hasSpecial = /[^A-Za-z0-9]/.test(password);
-  const categories = [hasUpper, hasLower, hasDigit, hasSpecial].filter(Boolean).length;
-
-  if (categories < 3) {
-    return 'Use at least 3 of these: uppercase letters, lowercase letters, numbers, or symbols.';
-  }
-
-  return null;
-}
-
 function validateFullNameRules(fullName) {
   const trimmed = fullName.trim();
 
@@ -402,13 +385,6 @@ export default function Auth() {
 
     if (password !== confirm) {
       setError('Your passwords don’t match.');
-      return;
-    }
-
-    const passwordError = validatePasswordRules(password);
-
-    if (passwordError) {
-      setError(passwordError);
       return;
     }
 
@@ -834,30 +810,6 @@ export default function Auth() {
                       className="auth-field"
                     />
   
-                    {mode === 'register' && password.length > 0 && (
-                      <div className="auth-password-strength">
-                        <div className="auth-strength-bars">
-                          {[1, 2, 3, 4].map((level) => {
-                            const active =
-                              password.length >= 10
-                                ? [
-                                    password.length >= 10,
-                                    /[A-Z]/.test(password) && /[a-z]/.test(password),
-                                    /[0-9]/.test(password),
-                                    /[^A-Za-z0-9]/.test(password) && password.length >= 12
-                                  ].filter(Boolean).length >= level
-                                : false;
-  
-                            return (
-                              <span
-                                key={level}
-                                className={active ? 'active' : ''}
-                              />
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
                   </div>
   
                   {mode === 'register' && (
