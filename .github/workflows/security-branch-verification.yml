@@ -35,3 +35,5 @@ jobs:
           node --check lib/admin-trusted-devices.js
           node --check lib/admin-session-reference.js
           node --check lib/security-middleware.js
+          node --check lib/profile.js
+          node --check lib/subscriptions.js
