@@ -969,7 +969,7 @@ export default function Dashboard() {
                               </div>
                               <strong className="shrink-0 text-sm font-extrabold text-primary-900">{value}%</strong>
                             </div>
-                            <progress className={`ab-dashboard-progress ab-dashboard-progress--horizontal ${colors[index % colors.length]}`} value={Math.max(0, Math.min(100, value))} max="100" aria-label={`${value}% completed`} />
+                            <progress className={`ab-dashboard-progress ab-dashboard-progress--horizontal ab-dashboard-progress--tone-${index % 6}`} value={Math.max(0, Math.min(100, value))} max="100" aria-label={`${value}% completed`} />
                           </div>
                         );
                       })}
