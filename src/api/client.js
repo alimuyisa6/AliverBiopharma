@@ -1583,8 +1583,8 @@ return getRequest(
 );
 }
 
-export async function getReferralStats() {
-return getRequest('profile', 'referral_stats');
+export async function getReferralStats(period = 15) {
+return getRequest('profile', 'referral_stats', { period });
 }
 
 export async function requestReferralPayout(payload) {
