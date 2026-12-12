@@ -6,7 +6,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
     <section className="ab-section-band--blue w-full overflow-hidden py-10 sm:py-14 lg:py-16" aria-labelledby="lernwick-newsletter-title">
       <div className="ab-section-inner">
         <div className="mx-auto w-full max-w-3xl">
-          <div className="mx-auto w-full max-w-[26rem]">
+          <div className="mx-auto w-full max-w-[14rem] sm:max-w-[17rem]">
             <img
               src="/images/newsletter-envelope.svg"
               alt="An open envelope with a newsletter and a paper plane"
