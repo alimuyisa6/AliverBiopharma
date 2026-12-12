@@ -71,6 +71,16 @@ begin
     return jsonb_build_object('processed', true, 'already_refunded', true);
   end if;
 
+  perform pg_advisory_xact_lock(
+    hashtextextended(rewards.beneficiary_user_id::text || ':' || upper(rewards.currency), 0)
+  )
+  from (
+    select distinct beneficiary_user_id, currency
+    from public.referral_reward_ledger
+    where source_payment_id = p_payment_id
+      and status in ('available', 'paid')
+  ) rewards;
+
   update public.momo_donations
   set status = 'failed',
       metadata = v_metadata || jsonb_build_object(
