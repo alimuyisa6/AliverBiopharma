@@ -64,9 +64,7 @@ function ChallengeCard({ challenge, onOpen }) {
             <span className="font-medium text-muted">{completed ? 'Challenge completed' : 'Your progress'}</span>
             <span className="font-bold tabular-nums text-primary-950">{Math.round(progress)}%</span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full rounded-full bg-primary-600 transition-all duration-500" style={{ width: progress + '%' }} />
-          </div>
+          <progress className="ab-progress-bar ab-progress-bar--primary ab-progress-bar--challenge" value={progress} max="100" aria-label="Challenge progress" />
         </div>
 
         <button type="button" onClick={() => onOpen(meta.route, challenge.id)} className={`${UI.primaryButton} w-full sm:w-auto sm:self-start`}>
