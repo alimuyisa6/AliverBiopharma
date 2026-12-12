@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -55,6 +55,7 @@ export default function Auth() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordStrength, setPasswordStrength] = useState(null);
   const [confirm, setConfirm] = useState('');
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
@@ -90,6 +91,29 @@ export default function Auth() {
     : '/dashboard';
 
   const referralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+
+  useEffect(() => {
+    if (mode !== 'register' || !password) {
+      setPasswordStrength(null);
+      return undefined;
+    }
+
+    let active = true;
+    const timer = window.setTimeout(() => {
+      getPasswordStrength(password)
+        .then((result) => {
+          if (active) setPasswordStrength(result);
+        })
+        .catch(() => {
+          if (active) setPasswordStrength(null);
+        });
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [mode, password]);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -809,7 +833,35 @@ export default function Auth() {
                       }
                       className="auth-field"
                     />
-  
+                    {mode === 'register' && password.length > 0 && (
+                      <div className="mt-3 space-y-3" aria-live="polite">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="font-semibold text-primary-900">Password strength</span>
+                          <span className="font-semibold capitalize text-muted">{passwordStrength?.strength || 'Checking…'}</span>
+                        </div>
+                        <div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
+                          {[1, 2, 3, 4].map((level) => (
+                            <span key={level} className={`h-1.5 rounded-full ${passwordStrength?.score >= level ? 'bg-primary-500' : 'bg-slate-200'}`} />
+                          ))}
+                        </div>
+                        <ul className="grid grid-cols-1 gap-1 text-xs text-muted sm:grid-cols-2">
+                          {[
+                            ['minimumLength', 'At least 10 characters'],
+                            ['maximumLength', 'No more than 128 characters'],
+                            ['uppercase', 'An uppercase letter'],
+                            ['lowercase', 'A lowercase letter'],
+                            ['number', 'A number'],
+                            ['symbol', 'A special character'],
+                            ['characterVariety', 'At least 3 character types']
+                          ].map(([key, label]) => (
+                            <li key={key} className="flex items-center gap-2">
+                              <span className={passwordStrength?.checks?.[key] ? 'font-bold text-green-700' : 'text-muted'} aria-hidden="true">{passwordStrength?.checks?.[key] ? '✓' : '○'}</span>
+                              {label}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
   
                   {mode === 'register' && (
