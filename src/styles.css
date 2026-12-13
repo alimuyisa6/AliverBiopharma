@@ -1540,3 +1540,5 @@ html {
 .ab-home-page .ab-home-action:disabled,
 .ab-home-page a.ab-btn-primary:disabled,
 .ab-home-page button.ab-btn-primary:disabled { opacity: .6; }
+
+.ab-home-page .ab-referral-section { background: #EAF7FC; }
