@@ -1516,9 +1516,9 @@ html {
 .ab-home-page a.ab-btn-primary,
 .ab-home-page button.ab-btn-primary {
   display: inline-flex;
-  width: 13rem;
+  width: 15rem;
   max-width: 100%;
-  min-height: 3rem;
+  min-height: 3.5rem;
   align-items: center;
   justify-content: center;
   gap: .6rem;
