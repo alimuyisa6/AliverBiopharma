@@ -31,7 +31,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
               aria-label="Email address"
             />
             <div className="flex justify-center">
-              <Button className="w-full max-w-xs" type="submit" loading={loading} loadingContext="brand" loadingLabel="Subscribing…">Subscribe now!</Button>
+              <Button className="ab-home-action w-full max-w-xs" type="submit" loading={loading} loadingContext="brand" loadingLabel="Subscribing…">Subscribe now!</Button>
             </div>
             {status && <p className={`rounded-control px-4 py-3 text-center text-sm font-semibold ${status.success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`} role="status" aria-live="polite">{status.message}</p>}
           </form>
