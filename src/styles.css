@@ -1542,3 +1542,7 @@ html {
 .ab-home-page button.ab-btn-primary:disabled { opacity: .6; }
 
 .ab-home-page .ab-referral-section { background: #EAF7FC; }
+
+.ab-home-page { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+.ab-home-page > section,
+.ab-home-page > div { min-width: 0; max-width: 100%; }
