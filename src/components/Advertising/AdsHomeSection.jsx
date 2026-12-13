@@ -19,7 +19,7 @@ export default function AdsHomeSection() {
           <div className="w-full max-w-[360px] overflow-hidden rounded-2xl bg-secondary-100 shadow-lg">
             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Education team planning an advertising campaign" className="aspect-[5/4] w-full object-cover" loading="lazy" />
           </div>
-          <Link to="/advertise" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-primary-700 px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
+          <Link to="/advertise" className="ab-home-action inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
             <span>Place your ad</span><Icon name="arrow-right" className="h-5 w-5" />
           </Link>
           <span className="mt-8 block text-xs text-slate-500">Reach learners with relevant opportunities.</span>
