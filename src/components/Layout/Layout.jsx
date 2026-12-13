@@ -135,9 +135,8 @@ export default function Layout({ children }) {
               <span className="flex h-12 w-12 shrink-0 items-center justify-center">
                 <AccountMenuIcon name={link.icon} size="2rem" />
               </span>
-              <span className="flex min-w-0 flex-1 items-center justify-between gap-3 text-base font-bold sm:text-lg">
+              <span className="flex min-w-0 flex-1 items-center text-base font-bold sm:text-lg">
                 {link.label}
-                <span className="shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><AccountMenuIcon name="arrow" size="1rem" /></span>
               </span>
             </Link>;
           })}
