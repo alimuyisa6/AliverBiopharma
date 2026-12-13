@@ -66,7 +66,7 @@ export default function ClassSwitcher({ className = '' }) {
     <div className={`relative z-30 w-full min-w-0 max-w-full sm:w-auto sm:max-w-[15rem] ${safeClassName}`.trim()}>
       <button
         type="button"
-        className="flex min-h-10 w-full min-w-0 max-w-full items-center gap-2 rounded-xl border border-primary-100 bg-white px-3 py-2 text-left text-sm font-semibold text-primary-900 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait"
+        className="flex min-h-10 w-full min-w-0 max-w-full items-center gap-2 rounded-xl border border-primary-100 bg-white px-3 py-2 text-left text-sm font-semibold leading-5 text-primary-900 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait"
         onClick={() => setOpen((value) => !value)}
         disabled={switching}
         aria-label={open ? 'Close class switcher' : label}
@@ -74,14 +74,14 @@ export default function ClassSwitcher({ className = '' }) {
         aria-expanded={open}
       >
         <SwitchGlyph />
-        <span className="min-w-0 flex-1 truncate">{switching ? 'Switching…' : current?.name || 'Select'}</span>
+        <span className="min-w-0 flex-1 whitespace-normal break-words">{switching ? 'Switching…' : current?.name || 'Select'}</span>
         <Icon name="chevron-down" className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
         <>
           <button type="button" className="fixed inset-0 z-40 cursor-default bg-slate-950/10" onClick={() => setOpen(false)} aria-label="Close class switcher menu" />
-          <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,28rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl" role="menu" aria-label={label}>
+          <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,28rem)] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl sm:left-auto sm:right-0 sm:w-[min(19rem,calc(100vw-2rem))]" role="menu" aria-label={label}>
             <div className="rounded-xl bg-primary-50 p-3">
               <strong className="mt-1 block break-words text-sm text-primary-950">{level?.display_name || level?.name || 'Your learning level'}</strong>
               <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose a class within your approved curriculum level.' : 'Choose any available class or programme.'}</span>
@@ -96,7 +96,7 @@ export default function ClassSwitcher({ className = '' }) {
                 role="menuitem"
                 aria-current={group.id === activeGroupId ? 'true' : undefined}
               >
-                <span>{group.name}</span>
+                <span className="min-w-0 flex-1 whitespace-normal break-words">{group.name}</span>
                 {group.id === activeGroupId && <Icon name="check" className="h-4 w-4 shrink-0 text-primary-700" />}
               </button>
             ))}
