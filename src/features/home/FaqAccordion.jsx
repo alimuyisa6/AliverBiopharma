@@ -201,7 +201,7 @@ export function FaqAccordion({ items, data, standalone = false }) {
         <div className="grid justify-items-start gap-3">
           <h2 className="text-2xl font-extrabold text-white sm:text-3xl">{faq.support.title}</h2>
           <p className="max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">{faq.support.description}</p>
-          <a className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-primary-900 shadow-sm transition hover:bg-primary-50" href={faq.support.href || '/contact'}>{faq.support.button || 'Contact Support'} <FaqSvgIcon name="arrow-right" size={18} /></a>
+          <a className="ab-home-action inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition" href={faq.support.href || '/contact'}>{faq.support.button || 'Contact Support'} <FaqSvgIcon name="arrow-right" size={18} /></a>
         </div>
         <div className="mx-auto hidden h-36 w-36 overflow-hidden rounded-full border-4 border-white/20 bg-primary-800 lg:block"><img className="h-full w-full object-cover" src={faqSupportIllustration.imageUrl} alt={faqSupportIllustration.alt || 'Friendly tutor providing learning support'} /></div>
       </section>

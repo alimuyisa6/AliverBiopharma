@@ -9,7 +9,7 @@ export function SectionTeaser({
   const image = imageUrl || null;
   const storysetName = teaserIllustrations[illustrationType];
   const reverse = imageSide === 'left';
-  const backgroundClass = backgroundTone === 'secondary' ? 'bg-secondary-50' : 'bg-primary-50';
+  const backgroundClass = backgroundTone === 'secondary' ? 'bg-[#EBEBF5]' : 'bg-[#EAF7FC]';
 
   return (
     <section className={`w-full px-5 py-8 sm:px-8 sm:py-10 lg:px-12 ${backgroundClass}`} aria-label={title}>
@@ -18,7 +18,7 @@ export function SectionTeaser({
           <h2 className="max-w-xl text-2xl font-bold leading-tight text-primary-900 sm:text-3xl">{title}</h2>
           {intro && <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{intro}</p>}
           <div className="mt-7">
-            <Button variant="primary" onClick={onCtaClick}>{ctaLabel}</Button>
+            <Button variant="primary" className="ab-home-action" onClick={onCtaClick}>{ctaLabel}</Button>
           </div>
         </div>
         {(image || storysetName) && (

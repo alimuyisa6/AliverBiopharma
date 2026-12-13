@@ -126,7 +126,7 @@ export function TestimonialSlider({ quotes = [] }) {
   if (!visibleQuotes.length) return null;
 
   return (
-    <section className="w-full bg-slate-100 px-5 py-14 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="testimonials-heading">
+    <section className="w-full bg-[#FFF3E9] px-5 py-14 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto mb-16 max-w-3xl text-center">
           <h2 id="testimonials-heading" className="text-3xl font-bold text-primary-900 sm:text-4xl">Experiences shared by our learners</h2>

@@ -47,7 +47,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
   };
 
   return (
-    <section className="w-full bg-secondary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" id="membership" aria-labelledby="pricing-title">
+    <section className="w-full bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-12" id="membership" aria-labelledby="pricing-title">
       <div className="mx-auto max-w-7xl">
         <header className="mb-5 max-w-3xl">
           
@@ -76,7 +76,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500" onClick={() => choosePlan(plan)}>
+                <button type="button" className="ab-home-action inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500" onClick={() => choosePlan(plan)}>
                   Continue with USDT
                 </button>
               </article>

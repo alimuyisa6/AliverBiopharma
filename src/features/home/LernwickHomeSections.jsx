@@ -69,7 +69,7 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="ab-home-card-section w-full overflow-hidden py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="ab-home-card-section w-full overflow-hidden bg-[#FFF3E9] py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
@@ -133,7 +133,7 @@ function PublicPathways() {
               ))}
             </ul>
           </div>
-          <Link to="/register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to="/register" className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Get started
           </Link>
         </div>
@@ -156,7 +156,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
         </div>
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
-          <Link to={destination} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to={destination} className="ab-home-action inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Explore your curriculum
           </Link>
         </div>
@@ -218,7 +218,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="w-full py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="w-full bg-[#EBEBF5] py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
@@ -236,7 +236,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
                 </div>
                 <div className="ab-learning-stage-card__detail">
                   <p>{stage.description}</p>
-                  <Link to={stage.destination} className="ab-learning-stage-card__action">
+                  <Link to={stage.destination} className="ab-learning-stage-card__action ab-home-action">
                     {stage.action}<span aria-hidden="true">↗</span>
                   </Link>
                 </div>
@@ -261,7 +261,7 @@ export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGro
         <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
           <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
-          <Link to="/settings/scope" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary-700 px-4 py-2 text-sm font-bold text-white">Review learning assignment</Link>
+          <Link to="/settings/scope" className="ab-home-action mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold text-white">Review learning assignment</Link>
         </div>
       </section>
     );

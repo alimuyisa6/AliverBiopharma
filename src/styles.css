@@ -1510,3 +1510,35 @@ html {
 .ab-referral-step .ab-referral-sample-image{height:12rem;min-height:12rem;object-fit:cover}
 .ab-referral-activity-art.ab-referral-sample-image{height:20rem;min-height:20rem}
 @media(max-width:640px){.ab-referral-step .ab-referral-sample-image{height:10rem;min-height:10rem}.ab-referral-activity-art.ab-referral-sample-image{height:14rem;min-height:14rem}}
+
+
+.ab-home-page .ab-home-action,
+.ab-home-page a.ab-btn-primary,
+.ab-home-page button.ab-btn-primary {
+  display: inline-flex;
+  width: 15rem;
+  max-width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 1px solid #00B2FF;
+  border-radius: .75rem;
+  background: #00B2FF;
+  color: #FFFFFF !important;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.ab-home-page .ab-home-action:hover,
+.ab-home-page a.ab-btn-primary:hover,
+.ab-home-page button.ab-btn-primary:hover {
+  border-color: #0292D3;
+  background: #0292D3;
+  color: #FFFFFF !important;
+}
+.ab-home-page .ab-home-action:disabled,
+.ab-home-page a.ab-btn-primary:disabled,
+.ab-home-page button.ab-btn-primary:disabled { opacity: .6; }
+
+.ab-home-page .ab-referral-section { background: #EAF7FC; }

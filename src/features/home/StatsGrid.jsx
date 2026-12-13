@@ -36,10 +36,10 @@ function MetricTicker({ items, direction = 1, label }) {
     <div className="overflow-hidden" aria-label={label}>
       <div ref={trackRef} className="flex w-max gap-3 py-1">
         {loop.map((item, index) => (
-          <article key={`${item.label}-${index}`} className="flex min-w-[17rem] items-center gap-4 rounded-xl border border-primary-700 bg-primary-800 px-4 py-4 text-white sm:min-w-[19rem] sm:px-5">
+          <article key={`${item.label}-${index}`} className="flex min-w-[17rem] items-center gap-4 rounded-xl border border-white bg-white px-4 py-4 text-[#222132] shadow-sm sm:min-w-[19rem] sm:px-5">
             <span className="min-w-0">
-              <strong className="block text-2xl font-extrabold leading-none tracking-tight tabular-nums sm:text-3xl">{formatNumber(item.value)}</strong>
-              <span className="mt-2 block text-xs font-semibold leading-5 text-primary-100 sm:text-sm">{item.label}</span>
+              <strong className="block text-2xl font-extrabold leading-none tracking-tight text-[#0292D3] tabular-nums sm:text-3xl">{formatNumber(item.value)}</strong>
+              <span className="mt-2 block text-xs font-semibold leading-5 text-[#5C5B6C] sm:text-sm">{item.label}</span>
             </span>
           </article>
         ))}
@@ -78,17 +78,14 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
   ];
 
   return (
-    <section className="w-full overflow-hidden bg-primary-900 px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
+    <section className="w-full overflow-hidden bg-[#F3F5E8] px-5 py-10 text-[#222132] sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-6 flex flex-col gap-3 border-b border-primary-700 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <header className="mb-6 flex flex-col gap-3 border-b border-[#C5C5D2] pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h2 id="platform-impact-title" className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Learning is happening here</h2>
-            <p className="mt-2 text-sm leading-6 text-primary-100 sm:text-base">A snapshot of learning activity across {scopeLabel}, drawn from recorded platform events.</p>
+            <h2 id="platform-impact-title" className="text-2xl font-extrabold tracking-tight text-[#222132] sm:text-3xl">Learning is happening here</h2>
+            <p className="mt-2 text-sm leading-6 text-[#5C5B6C] sm:text-base">A snapshot of learning activity across {scopeLabel}, drawn from recorded platform events.</p>
           </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary-600 bg-primary-800 px-3 py-2 text-xs font-semibold text-primary-50">
-            <span className="h-2 w-2 rounded-full bg-secondary-400" aria-hidden="true" />
-            Recorded platform activity
-          </span>
+          
         </header>
         <div className="grid gap-3" aria-label="Learning activity counters">
           <MetricTicker items={counters.slice(0, 3)} direction={1} label="Activity moving forward" />
@@ -103,7 +100,7 @@ export function InteractiveMaterialRankings({ stats = {} }) {
   const passed = Array.isArray(stats.most_passed) ? stats.most_passed : [];
   const failed = Array.isArray(stats.most_failed) ? stats.most_failed : [];
   return (
-    <section className="w-full bg-slate-100 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-label="Interactive material rankings">
+    <section className="w-full bg-[#EAF7FC] px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-label="Interactive material rankings">
       <div className="mx-auto max-w-7xl">
         <header className="mb-5">
           <h2 className="text-2xl font-extrabold tracking-tight text-primary-950 sm:text-3xl">Explore how learners are progressing</h2>

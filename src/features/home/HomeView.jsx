@@ -214,7 +214,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><span>{labels[challengeType] || 'Challenge'}</span><span>+{challenge.reward_xp} XP</span></div>
-          <div className="mt-5"><ThreeDButton type="button" variant="solid" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
+          <div className="mt-5"><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
         </div>
         <StorysetIllustration name="onlineTest" alt="Learner taking a knowledge challenge" className="mx-auto hidden w-36 shrink-0 object-contain lg:block" />
       </div>
@@ -232,7 +232,7 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
         <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
         <div className="grid gap-3 rounded-lg border border-border bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
           {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
-          <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
+          <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
         </div>
       </div>
     </section>
@@ -252,7 +252,7 @@ export default function HomeView(props) {
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="ab-home-page min-h-screen bg-background text-foreground">
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
@@ -264,7 +264,7 @@ export default function HomeView(props) {
       <DeferredHomeContent className="min-h-[36rem]"><Suspense fallback={null}><ReferralProgramme user={user} /></Suspense></DeferredHomeContent>
 
       {user && activeGroupId && (
-        <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
+        <section className="w-full bg-[#EAF7FC] px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
           {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
@@ -274,7 +274,7 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && activeGroupId && <section className="w-full px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
+      {user && activeGroupId && <section className="w-full bg-[#FFF3E9] px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
@@ -283,7 +283,7 @@ export default function HomeView(props) {
         <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
-      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics.">
+      {(!user || activeGroupId) && <section className="w-full bg-[#F3F5E8]" aria-label="Platform statistics.">
         <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
       </section>}
 

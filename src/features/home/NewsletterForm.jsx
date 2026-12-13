@@ -3,7 +3,7 @@ import Input from '../../components/Input/Input';
 
 export function NewsletterForm({ email, status, loading = false, onChange, onSubmit }) {
   return (
-    <section className="ab-section-band--blue w-full overflow-hidden py-10 sm:py-14 lg:py-16" aria-labelledby="lernwick-newsletter-title">
+    <section className="w-full overflow-hidden bg-[#EAF7FC] py-10 sm:py-14 lg:py-16" aria-labelledby="lernwick-newsletter-title">
       <div className="ab-section-inner">
         <div className="mx-auto w-full max-w-3xl">
           <div className="mx-auto w-full max-w-[14rem] sm:max-w-[17rem]">
@@ -31,7 +31,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
               aria-label="Email address"
             />
             <div className="flex justify-center">
-              <Button className="w-full max-w-xs" type="submit" loading={loading} loadingContext="brand" loadingLabel="Subscribing…">Subscribe now!</Button>
+              <Button className="ab-home-action w-full max-w-xs" type="submit" loading={loading} loadingContext="brand" loadingLabel="Subscribing…">Subscribe now!</Button>
             </div>
             {status && <p className={`rounded-control px-4 py-3 text-center text-sm font-semibold ${status.success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`} role="status" aria-live="polite">{status.message}</p>}
           </form>
