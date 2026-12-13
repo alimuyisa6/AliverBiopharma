@@ -47,7 +47,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
   };
 
   return (
-    <section className="w-full bg-secondary-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" id="membership" aria-labelledby="pricing-title">
+    <section className="w-full bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-12" id="membership" aria-labelledby="pricing-title">
       <div className="mx-auto max-w-7xl">
         <header className="mb-5 max-w-3xl">
           
