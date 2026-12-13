@@ -69,7 +69,7 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="ab-home-card-section w-full overflow-hidden py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="ab-home-card-section w-full overflow-hidden bg-[#FFF3E9] py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
@@ -218,7 +218,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="w-full py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="w-full bg-[#EBEBF5] py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
