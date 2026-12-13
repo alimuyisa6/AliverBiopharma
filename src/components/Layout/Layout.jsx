@@ -23,7 +23,7 @@ function NavigationImage({ name, size = '2rem', className = '' }) {
 }
 
 function MenuGlyph({ isOpen }) {
-  return <NavigationImage name={isOpen ? 'close' : 'menu'} size="1.5rem" />;
+  return <NavigationImage name={isOpen ? 'close' : 'menu'} size="1.25rem" />;
 }
 
 function SearchGlyph() {
