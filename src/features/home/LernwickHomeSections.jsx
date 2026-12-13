@@ -236,7 +236,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
                 </div>
                 <div className="ab-learning-stage-card__detail">
                   <p>{stage.description}</p>
-                  <Link to={stage.destination} className="ab-learning-stage-card__action">
+                  <Link to={stage.destination} className="ab-learning-stage-card__action ab-home-action">
                     {stage.action}<span aria-hidden="true">↗</span>
                   </Link>
                 </div>
