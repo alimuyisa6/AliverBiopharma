@@ -252,7 +252,7 @@ export default function HomeView(props) {
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="ab-home-page min-h-screen bg-background text-foreground">
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
@@ -264,7 +264,7 @@ export default function HomeView(props) {
       <DeferredHomeContent className="min-h-[36rem]"><Suspense fallback={null}><ReferralProgramme user={user} /></Suspense></DeferredHomeContent>
 
       {user && activeGroupId && (
-        <section className="ab-section-band--blue w-full px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
+        <section className="w-full bg-[#EAF7FC] px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
           {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
@@ -274,7 +274,7 @@ export default function HomeView(props) {
         </section>
       )}
 
-      {user && activeGroupId && <section className="w-full px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
+      {user && activeGroupId && <section className="w-full bg-[#FFF3E9] px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
         <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
@@ -283,7 +283,7 @@ export default function HomeView(props) {
         <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
-      {(!user || activeGroupId) && <section className="w-full" aria-label="Platform statistics.">
+      {(!user || activeGroupId) && <section className="w-full bg-[#F3F5E8]" aria-label="Platform statistics.">
         <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
       </section>}
 
