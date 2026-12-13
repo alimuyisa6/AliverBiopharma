@@ -18,7 +18,7 @@ export function SectionTeaser({
           <h2 className="max-w-xl text-2xl font-bold leading-tight text-primary-900 sm:text-3xl">{title}</h2>
           {intro && <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{intro}</p>}
           <div className="mt-7">
-            <Button variant="primary" onClick={onCtaClick}>{ctaLabel}</Button>
+            <Button variant="primary" className="ab-home-action" onClick={onCtaClick}>{ctaLabel}</Button>
           </div>
         </div>
         {(image || storysetName) && (
