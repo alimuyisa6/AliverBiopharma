@@ -252,7 +252,7 @@ export default function HomeView(props) {
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
-    <div className="ab-home-page min-h-screen bg-background text-foreground">
+    <div className="ab-home-page min-h-screen w-full min-w-0 max-w-full overflow-x-clip bg-background text-foreground">
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
