@@ -1,65 +1,95 @@
 import { Link } from 'react-router-dom';
 
-function ShareIllustration() {
-  return <svg viewBox="0 0 260 210" role="img" aria-label="A learner sharing an invitation link" className="h-auto w-full max-w-[260px]"><circle cx="130" cy="104" r="88" fill="#eaf3fb" /><circle cx="49" cy="53" r="13" fill="#f4bd91" /><circle cx="216" cy="151" r="10" fill="#f4bd91" /><rect x="65" y="62" width="130" height="86" rx="16" fill="#fff" stroke="#2563a6" strokeWidth="3" /><rect x="80" y="79" width="100" height="12" rx="6" fill="#cfe2f4" /><rect x="80" y="101" width="65" height="8" rx="4" fill="#DCE8EB" /><rect x="80" y="118" width="83" height="8" rx="4" fill="#DCE8EB" /><circle cx="184" cy="132" r="25" fill="#f4bd91" stroke="#fff" strokeWidth="5" /><path d="M174 132h19m-7-7 7 7-7 7" fill="none" stroke="#15304b" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M46 150c8-18 20-26 35-26 8 0 15 3 21 8" fill="none" stroke="#194775" strokeWidth="5" strokeLinecap="round" /><circle cx="47" cy="129" r="13" fill="#E9A17C" /><path d="M34 128c1-13 8-20 17-20 8 0 13 5 15 13-10-3-20 0-32 7Z" fill="#243B53" /><path d="M27 177c2-18 10-27 23-27 14 0 22 9 24 27" fill="#2563a6" /></svg>;
-}
-function JoinIllustration() {
-  return <svg viewBox="0 0 260 210" role="img" aria-label="A new learner joining a learning community" className="h-auto w-full max-w-[260px]"><circle cx="130" cy="105" r="88" fill="#eff6fc" /><circle cx="130" cy="89" r="28" fill="#E9A17C" /><path d="M102 86c2-22 13-34 29-34 17 0 28 13 29 34-13-8-39-9-58 0Z" fill="#263C55" /><path d="M77 174c5-38 23-58 53-58s48 20 53 58" fill="#2563a6" /><path d="m110 125 20 19 20-19" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="58" cy="91" r="18" fill="#f4bd91" /><path d="M50 91h16m-8-8v16" stroke="#15304b" strokeWidth="3" strokeLinecap="round" /><circle cx="202" cy="74" r="17" fill="#f4bd91" /><path d="m194 74 6 6 11-13" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-function RewardIllustration() {
-  return <svg viewBox="0 0 260 210" role="img" aria-label="A learner celebrating a reward" className="h-auto w-full max-w-[260px]"><circle cx="130" cy="105" r="88" fill="#eaf3fb" /><path d="M94 81h72v73H94z" fill="#f4bd91" stroke="#15304b" strokeWidth="3" /><path d="M130 81v73m-36-49h72" stroke="#fff" strokeWidth="8" /><path d="M130 81c-29-2-37-13-28-24 10-12 25 4 28 24Zm0 0c29-2 37-13 28-24-10-12-25 4-28 24Z" fill="#f4bd91" stroke="#15304b" strokeWidth="3" /><path d="m58 68 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#2563a6" /><path d="M91 166c-12-8-20-19-24-32m102 32c12-8 20-19 24-32" fill="none" stroke="#194775" strokeWidth="5" strokeLinecap="round" /><circle cx="130" cy="174" r="9" fill="#f4bd91" /></svg>;
-}
-const steps = [
-  { number: '01', title: 'Share your link', description: 'Invite friends, classmates and fellow learners using your personal referral code.', Illustration: ShareIllustration },
-  { number: '02', title: 'Your friend joins', description: 'When someone follows your invitation and creates an account, your referral can be tracked.', Illustration: JoinIllustration },
-  { number: '03', title: 'Follow your rewards', description: 'Eligible referrals and any recorded rewards appear in your referral dashboard.', Illustration: RewardIllustration }
+const journey = [
+  { number: '01', title: 'Share your invitation', detail: 'Send your personal referral link to friends and fellow learners.', color: 'blue' },
+  { number: '02', title: 'A learner joins', detail: 'Their registration is associated with your invitation.', color: 'orange' },
+  { number: '03', title: 'Eligibility is checked', detail: 'The programme verifies qualifying activity on the server.', color: 'green' },
+  { number: '04', title: 'Follow your rewards', detail: 'Approved rewards and payout progress appear in your dashboard.', color: 'sky' }
 ];
 
-export default function ReferralProgramme({ user }) {
+const activity = [
+  { title: 'Invitation shared', detail: 'Your referral link is sent', status: 'Invitation', color: 'blue' },
+  { title: 'Account created', detail: 'A referred learner registers', status: 'Registered', color: 'orange' },
+  { title: 'Eligibility confirmed', detail: 'The qualifying activity is verified', status: 'Verified', color: 'green' },
+  { title: 'Reward recorded', detail: 'An eligible reward is added to your ledger', status: 'Recorded', color: 'sky' }
+];
+
+const colorStyles = {
+  blue: 'bg-[#E5F7FF] text-[#0292D3]',
+  orange: 'bg-[#FFF1E5] text-[#C45A12]',
+  green: 'bg-[#F1F4E5] text-[#66751A]',
+  sky: 'bg-[#E5F5FA] text-[#0279A8]'
+};
+
+function ArrowIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+function ReferralVisual() {
   return (
-    <section id="referral-programme" className="w-full overflow-hidden bg-background">
-      <div className="relative isolate bg-gradient-to-br from-primary-50 via-white to-background px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary-200/50 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+    <div className="relative mx-auto w-full max-w-xl">
+      <div className="rounded-[1.75rem] border border-[#DCEAF0] bg-white p-4 shadow-[0_20px_60px_rgba(2,146,211,0.10)] sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF1F3] pb-4">
+          <div><p className="text-sm font-extrabold text-[#222132]">Referral overview</p><p className="mt-1 text-xs text-[#5C5B6C]">A preview of your referral workspace</p></div>
+          <span className="rounded-full bg-[#E5F7FF] px-3 py-1.5 text-xs font-bold text-[#0279A8]">Your activity</span>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-[#E5F7FF] p-4"><span className="text-xs font-semibold text-[#0279A8]">Referrals</span><div className="mt-2 text-xl font-extrabold text-[#222132]">Track</div><p className="mt-1 text-xs text-[#5C5B6C]">Invitations and registrations</p></div>
+          <div className="rounded-2xl bg-[#FFF1E5] p-4"><span className="text-xs font-semibold text-[#C45A12]">Rewards</span><div className="mt-2 text-xl font-extrabold text-[#222132]">Review</div><p className="mt-1 text-xs text-[#5C5B6C]">Verified earnings and XP</p></div>
+        </div>
+        <div className="mt-4 rounded-2xl border border-[#E8ECEF] p-4">
+          <div className="flex items-center justify-between gap-3"><p className="text-sm font-extrabold text-[#222132]">Referral journey</p><span className="text-xs font-semibold text-[#5C5B6C]">Activity preview</span></div>
+          <div className="mt-4 space-y-4">
+            {activity.map((item, index) => <div key={item.title} className="flex items-start gap-3"><span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${colorStyles[item.color]}`}>{index + 1}</span><div className="min-w-0 flex-1 border-b border-[#F0F1F2] pb-3 last:border-0 last:pb-0"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-bold text-[#222132]">{item.title}</p><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${colorStyles[item.color]}`}>{item.status}</span></div><p className="mt-1 text-xs leading-5 text-[#5C5B6C]">{item.detail}</p></div></div>)}
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F1F4E5] p-4"><div><p className="text-sm font-extrabold text-[#222132]">Payout centre</p><p className="mt-1 text-xs text-[#5C5B6C]">Eligible balance and payout requests</p></div><span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#66751A]">Securely managed</span></div>
+      </div>
+      <div className="absolute -right-2 -top-4 hidden rounded-2xl bg-[#F37F29] px-4 py-3 text-white shadow-lg sm:block"><p className="text-xs font-bold">Share knowledge</p><p className="text-sm font-extrabold">Grow together</p></div>
+    </div>
+  );
+}
+
+export default function ReferralProgramme({ user }) {
+  const dashboardHref = user ? '/dashboard#referral-programme-section' : '/register';
+
+  return (
+    <section id="referral-programme" className="w-full overflow-hidden bg-white" aria-labelledby="referral-programme-heading">
+      <div className="bg-[#F5FBFD] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold leading-tight text-primary-900 sm:text-4xl lg:text-5xl">Did you know you could earn <span className="relative inline-block whitespace-nowrap">money and XP<svg aria-hidden="true" viewBox="0 0 180 14" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full overflow-visible"><path d="M2 4.5 C24 1.5 42 7 66 4.5 S111 2 134 4.5 S160 6 178 3.5" fill="none" stroke="#f28c28" strokeWidth="2.4" strokeLinecap="round" /><path d="M1 10 C25 7 43 12 68 9.5 S112 7 136 10 S161 11.5 179 8.5" fill="none" stroke="#f28c28" strokeWidth="2.2" strokeLinecap="round" /></svg></span> by referring friends?</h2>
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">Good learning is worth sharing. Invite friends to explore Biology and Pharmacy learning resources with you, and keep track of eligible referrals from your account.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link to={user ? '/profile?section=referral' : '/register'} className="ab-btn-primary">Start referring</Link>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E5F7FF] px-3 py-1.5 text-xs font-extrabold text-[#0279A8]"><span className="h-2 w-2 rounded-full bg-[#00B2FF]" /> ALIVER REFERRAL PROGRAMME</span>
+            <h2 id="referral-programme-heading" className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#222132] sm:text-4xl lg:text-5xl">Share what you learn. <span className="text-[#0292D3]">Earn as you grow.</span></h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#5C5B6C] sm:text-lg">Invite friends to learn with AliverBiopharm. Follow each referral from invitation to verification, see eligible rewards, and manage payout requests from one secure dashboard.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to={dashboardHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#00B2FF] px-6 py-3 text-sm font-extrabold text-white no-underline transition hover:bg-[#0292D3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0292D3]">{user ? 'Open referral dashboard' : 'Join the programme'} <ArrowIcon /></Link>
+              <a href="#referral-how-it-works" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#B9DDEB] bg-white px-6 py-3 text-sm font-bold text-[#0279A8] no-underline transition hover:bg-[#E5F7FF]">How it works</a>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#5C5B6C]">
+              <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#889922]" />Verified referral activity</span>
+              <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#F37F29]" />Reward progress</span>
+              <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#0292D3]" />Payout tracking</span>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-xl">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="University learners studying and sharing ideas together" loading="lazy" className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-xl shadow-primary-900/10" />
-            <div className="absolute -bottom-6 -left-4 hidden rounded-2xl bg-white/95 px-5 py-4 shadow-lg sm:block"><p className="text-sm font-extrabold text-primary-900">Knowledge grows</p><p className="mt-1 text-xs font-medium text-slate-600">when it is shared.</p></div>
+          <ReferralVisual />
+        </div>
+      </div>
+
+      <div id="referral-how-it-works" className="px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl"><h3 className="text-2xl font-extrabold tracking-tight text-[#222132] sm:text-3xl">A clear journey from invite to reward</h3><p className="mt-3 text-sm leading-7 text-[#5C5B6C] sm:text-base">Every stage is recorded and checked before reward balances or payout options are updated.</p></div>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {journey.map((step) => <article key={step.number} className="rounded-2xl border border-[#E7ECEF] bg-white p-5"><div className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-extrabold ${colorStyles[step.color]}`}>{step.number}</div><h4 className="mt-4 text-base font-extrabold text-[#222132]">{step.title}</h4><p className="mt-2 text-sm leading-6 text-[#5C5B6C]">{step.detail}</p></article>)}
           </div>
+        </div>
+      </div>
+
+      <div className="bg-[#FFF8F1] px-5 py-12 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div><h3 className="text-2xl font-extrabold text-[#222132]">Your rewards, activity and payouts in one place</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-[#5C5B6C] sm:text-base">The homepage introduces the programme. Your signed-in dashboard shows your actual referral records, verified earnings, milestone progress, available balance and payout history. Personal financial information is never displayed publicly.</p></div>
+          <Link to={dashboardHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F37F29] px-6 py-3 text-sm font-extrabold text-white no-underline transition hover:bg-[#D96B1C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B1C]">{user ? 'Go to my referrals' : 'Get started'} <ArrowIcon /></Link>
         </div>
       </div>
     </section>
-  );
-}
-
-export function ReferralHowItWorks() {
-  return (
-    <main className="w-full bg-primary-50 px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center"><h1 className="text-3xl font-extrabold text-primary-900 sm:text-4xl">How referrals work</h1><p className="mt-4 text-base leading-7 text-slate-700">Three clear steps connect your invitation to your referral activity.</p></div>
-        <div className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
-          <div className="pointer-events-none absolute left-[16%] right-[16%] top-24 hidden border-t-2 border-dashed border-primary-200 md:block" />
-          {steps.map(({ number, title, description, Illustration }) => <article key={number} className="relative z-10 flex flex-col items-center px-3 text-center"><div className="flex min-h-[190px] w-full items-center justify-center"><Illustration /></div><h2 className="mt-5 text-xl font-extrabold text-primary-900">{title}</h2><p className="mt-3 max-w-sm text-sm leading-7 text-slate-700">{description}</p></article>)}
-        </div>
-        <div className="mt-12 flex justify-center"><Link to="/referrals/activity" className="ab-btn-primary">View your referral activity <span aria-hidden="true">→</span></Link></div>
-      </div>
-    </main>
-  );
-}
-
-export function ReferralActivity() {
-  return (
-    <main className="relative w-full overflow-hidden bg-primary-900 px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="overflow-hidden"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1100&q=85" alt="Learners celebrating a shared academic achievement" loading="lazy" className="aspect-[5/4] w-full rounded-[2rem] object-cover" /></div>
-        <div><h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">See your invitations make a difference.</h1><p className="mt-5 max-w-xl text-base leading-8 text-primary-50">Your referral dashboard brings your referral code, invited learners, referral status and recorded XP together. Reward eligibility and status are shown there, so you can see what has actually been earned.</p><Link to="/profile?section=referral" className="ab-btn-primary mt-8">Open referral dashboard <span aria-hidden="true">→</span></Link></div>
-      </div>
-    </main>
   );
 }
