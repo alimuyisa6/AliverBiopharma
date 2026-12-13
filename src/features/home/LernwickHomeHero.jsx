@@ -51,7 +51,7 @@ export default function LernwickHomeHero({
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-slate-950"
+      className="relative isolate w-full overflow-hidden bg-[#222132]"
       aria-labelledby="ab-home-hero-title"
     >
       <img
@@ -66,7 +66,7 @@ export default function LernwickHomeHero({
         decoding="async"
         className="ab-home-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-slate-950/65" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-[#222132]/65" aria-hidden="true" />
 
       <div className="mx-auto flex min-h-[680px] w-full max-w-7xl flex-col justify-center px-5 py-16 sm:min-h-[720px] sm:px-8 sm:py-20 lg:min-h-[760px] lg:px-12 lg:py-24">
         {name && (
@@ -87,15 +87,15 @@ export default function LernwickHomeHero({
           {description}
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
           <Link
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary-700 bg-primary-700 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             to={primaryHref}
           >
             {primaryLabel}
           </Link>
           <Link
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/80 bg-white px-5 py-3 text-sm font-bold text-primary-900 transition hover:-translate-y-0.5 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             to={secondaryHref}
           >
             {secondaryLabel}
