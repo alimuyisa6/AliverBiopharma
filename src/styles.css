@@ -1502,3 +1502,11 @@ html {
 @media(max-width:900px){.ab-referral-inner{grid-template-columns:1fr;gap:2rem}.ab-referral-intro{max-width:42rem}}
 @media(max-width:640px){.ab-referral-section{padding:2.75rem 1rem}.ab-referral-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:.65rem}.ab-referral-tile{min-height:11rem;flex-direction:column;padding:.7rem;gap:.6rem}.ab-referral-tile--share,.ab-referral-tile--rewards{grid-column:span 2;flex-direction:row}.ab-referral-tile--join,.ab-referral-tile--learn{grid-column:span 1}.ab-referral-tile-copy h3{font-size:.92rem}.ab-referral-tile-copy p{font-size:.72rem}.ab-referral-steps-grid,.ab-referral-activity-inner{grid-template-columns:1fr}.ab-referral-step-art{min-height:10rem}.ab-referral-activity-art{min-height:14rem}}
 @media(prefers-reduced-motion:reduce){.ab-referral-tile{animation:none}}
+
+
+.ab-referral-sample-image{display:block;width:100%;height:100%;min-width:0;object-fit:cover;border:0;border-radius:.8rem}
+.ab-referral-tile .ab-referral-sample-image{min-height:5.5rem;flex:1 1 48%}
+.ab-referral-tile--join .ab-referral-sample-image,.ab-referral-tile--learn .ab-referral-sample-image{min-height:6.5rem;flex:1 1 auto}
+.ab-referral-step .ab-referral-sample-image{height:12rem;min-height:12rem;object-fit:cover}
+.ab-referral-activity-art.ab-referral-sample-image{height:20rem;min-height:20rem}
+@media(max-width:640px){.ab-referral-step .ab-referral-sample-image{height:10rem;min-height:10rem}.ab-referral-activity-art.ab-referral-sample-image{height:14rem;min-height:14rem}}
