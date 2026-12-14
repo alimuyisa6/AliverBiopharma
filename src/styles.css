@@ -1546,3 +1546,121 @@ html {
 .ab-home-page { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
 .ab-home-page > section,
 .ab-home-page > div { min-width: 0; max-width: 100%; }
+
+/* Consistent low-saturation brand treatment across every route */
+:root {
+  --color-background: #E9E8E1;
+  --color-surface: #F0EFE9;
+  --color-foreground: #55535A;
+  --color-muted: #85838A;
+  --color-border: #D0CEC5;
+  --color-primary-500: #668FA0;
+  --color-primary-600: #5E8292;
+  --color-primary-700: #536F80;
+  --color-primary-800: #4B5F70;
+  --color-primary-900: #414F68;
+  --color-secondary-500: #6F9297;
+  --color-secondary-600: #66848A;
+  --color-secondary-700: #5B747A;
+  --color-accent-orange: #B78B6D;
+  --color-accent-olive: #85896C;
+  --ab-focus-color: #536F80;
+  --ab-link-color: #536F80;
+  --ab-secondary-ink: #4E6268;
+  --shadow-card: 0 1px 2px rgb(55 53 46 / 0.035), 0 3px 10px rgb(55 53 46 / 0.035);
+  --shadow-card-hover: 0 2px 5px rgb(55 53 46 / 0.055);
+  --shadow-panel: 0 4px 14px rgb(55 53 46 / 0.045);
+}
+
+html, body, #root {
+  background-color: #E9E8E1 !important;
+  color: #55535A;
+}
+body { background: #E9E8E1 !important; }
+
+/* Neutralise bright utility backgrounds while preserving each component's layout. */
+#root .bg-white { background-color: #F0EFE9 !important; }
+#root .bg-slate-50, #root .bg-gray-50 { background-color: #E9E8E1 !important; }
+#root .bg-slate-100, #root .bg-gray-100 { background-color: #E3E2DA !important; }
+#root .bg-slate-200, #root .bg-gray-200 { background-color: #D9D8D0 !important; }
+#root .bg-primary-50, #root .bg-blue-50 { background-color: #E8EBEA !important; }
+#root .bg-primary-100, #root .bg-blue-100 { background-color: #DDE5E5 !important; }
+#root .bg-secondary-50, #root .bg-cyan-50 { background-color: #E8ECE9 !important; }
+#root .bg-secondary-100, #root .bg-cyan-100 { background-color: #DDE5E2 !important; }
+#root .bg-orange-50, #root .bg-amber-50, #root .bg-yellow-50 { background-color: #EEE9E1 !important; }
+#root .bg-orange-100, #root .bg-amber-100, #root .bg-yellow-100 { background-color: #E6DED3 !important; }
+#root .bg-green-50, #root .bg-emerald-50 { background-color: #E8EBE2 !important; }
+#root .bg-green-100, #root .bg-emerald-100 { background-color: #DDE3D6 !important; }
+#root .bg-red-50, #root .bg-rose-50 { background-color: #EEE6E2 !important; }
+#root .bg-red-100, #root .bg-rose-100 { background-color: #E5DAD5 !important; }
+
+/* Tone down strong text and utility colour variants consistently. */
+#root .text-slate-950, #root .text-slate-900, #root .text-gray-900,
+#root .text-slate-800, #root .text-gray-800 { color: #55535A !important; }
+#root .text-slate-700, #root .text-slate-600, #root .text-gray-700,
+#root .text-gray-600 { color: #6D6B72 !important; }
+#root .text-slate-500, #root .text-slate-400, #root .text-gray-500,
+#root .text-gray-400 { color: #85838A !important; }
+#root .text-primary-500, #root .text-primary-600, #root .text-primary-700,
+#root .text-primary-800, #root .text-primary-900,
+#root .text-blue-500, #root .text-blue-600, #root .text-blue-700,
+#root .text-blue-800, #root .text-blue-900 { color: #536F80 !important; }
+#root .text-secondary-500, #root .text-secondary-600,
+#root .text-secondary-700, #root .text-cyan-600,
+#root .text-cyan-700 { color: #5B747A !important; }
+#root .text-orange-600, #root .text-orange-700,
+#root .text-amber-700, #root .text-yellow-700 { color: #9B795E !important; }
+#root .text-green-700, #root .text-emerald-700 { color: #68785F !important; }
+#root .text-red-700, #root .text-rose-700 { color: #966F69 !important; }
+
+/* Reduce intensity of common gradient surfaces without flattening the layout. */
+#root .bg-gradient-to-r,
+#root .bg-gradient-to-l,
+#root .bg-gradient-to-br,
+#root .bg-gradient-to-bl,
+#root .bg-gradient-to-t,
+#root .bg-gradient-to-b {
+  background-image: linear-gradient(120deg, #E8E7E1, #E2E4DF) !important;
+}
+#root header.bg-gradient-to-r {
+  background-image: linear-gradient(90deg, #414F68, #536879) !important;
+}
+#root .bg-primary-900, #root .bg-blue-900,
+#root .bg-primary-950, #root .bg-blue-950 {
+  background-color: #414F68 !important;
+}
+#root .bg-primary-700, #root .bg-blue-700 { background-color: #536F80 !important; }
+#root .bg-secondary-500, #root .bg-cyan-600 { background-color: #6F9297 !important; }
+#root .bg-orange-500, #root .bg-orange-600 { background-color: #B78B6D !important; }
+
+/* Keep borders, controls and cards quiet across page-specific components. */
+#root [class*="border-slate-"], #root [class*="border-gray-"],
+#root [class*="border-primary-"], #root [class*="border-secondary-"] {
+  border-color: #D0CEC5 !important;
+}
+#root [class*="shadow-"] {
+  box-shadow: 0 1px 3px rgb(55 53 46 / 0.05) !important;
+}
+#root .ab-card, #root .ab-card-muted, #root .ab-empty-state,
+#root [class*="rounded-"][class*="border"][class*="bg-white"] {
+  border-color: #D0CEC5 !important;
+}
+#root .ab-input, #root .ab-select, #root .ab-textarea,
+#root input, #root select, #root textarea {
+  border-color: #D0CEC5;
+}
+#root .ab-btn-primary {
+  background: #536F80 !important;
+  border-color: #536F80 !important;
+  box-shadow: none !important;
+}
+#root .ab-btn-secondary {
+  background: #6F9297 !important;
+  border-color: #6F9297 !important;
+  color: #F7F5EF !important;
+  box-shadow: none !important;
+}
+
+/* Mute the home hero's dark overlay while retaining its photography and structure. */
+#root .ab-home-hero-image + div { background-color: rgb(48 55 62 / 0.76) !important; }
+
