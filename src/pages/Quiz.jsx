@@ -804,7 +804,7 @@ export default function Quiz() {
                           </Button>
                         ) : null
                       }
-                      className="p-4 sm:p-5"
+                      className="quiz-topic-card"
                     />
                   </div>
                 );
@@ -886,7 +886,7 @@ export default function Quiz() {
                         </Button>
                       ) : null
                     }
-                    className="p-4 sm:p-5"
+                    className="quiz-topic-card"
                   />
                 );
               })
