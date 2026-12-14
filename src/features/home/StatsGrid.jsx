@@ -4,47 +4,32 @@ function formatNumber(value) {
   return Math.round(Number(value) || 0).toLocaleString();
 }
 
-function MetricTicker({ items, direction = 1, label }) {
-  const trackRef = useRef(null);
-  const positionRef = useRef(0);
+const CARD_STYLES = [
+  'from-[#D8F8E5] via-[#C3F2D7] to-[#A8EAC7] text-[#164B35] border-[#A8EAC7]',
+  'from-[#003294] via-[#0754B8] to-[#00A3D7] text-white border-[#1479C8]',
+  'from-[#FFE4D3] via-[#FFD2B8] to-[#F7B58F] text-[#713719] border-[#F7B58F]',
+  'from-[#E7E4FF] via-[#D6D0FF] to-[#BDB5FF] text-[#342C79] border-[#BDB5FF]',
+  'from-[#D9F4FA] via-[#BCEAF5] to-[#8ED8EA] text-[#104B5B] border-[#8ED8EA]',
+  'from-[#FFE0E4] via-[#FFC8D0] to-[#F5A6B2] text-[#702D3A] border-[#F5A6B2]',
+  'from-[#EAF2C9] via-[#DCEBAA] to-[#C8DC82] text-[#3F4C16] border-[#C8DC82]',
+  'from-[#222132] via-[#34334A] to-[#4A4963] text-white border-[#5C5B6C]',
+  'from-[#DCEBFF] via-[#C7DEFF] to-[#A8CCFA] text-[#173D73] border-[#A8CCFA]',
+  'from-[#FBE8C5] via-[#F6D99F] to-[#EFC575] text-[#684711] border-[#EFC575]'
+];
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frame;
-    let previous = 0;
-    const step = (time) => {
-      if (previous) {
-        const delta = Math.min(32, time - previous);
-        positionRef.current += direction * delta * 0.022;
-        const half = track.scrollWidth / 2;
-        if (half > 0) {
-          if (positionRef.current >= half) positionRef.current -= half;
-          if (positionRef.current <= 0) positionRef.current += half;
-          track.style.transform = `translate3d(${-positionRef.current}px,0,0)`;
-        }
-      }
-      previous = time;
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [direction, items.length]);
-
-  const loop = items.length > 1 ? [...items, ...items] : items;
+function MetricCard({ item, index }) {
   return (
-    <div className="overflow-hidden" aria-label={label}>
-      <div ref={trackRef} className="flex w-max gap-3 py-1">
-        {loop.map((item, index) => (
-          <article key={`${item.label}-${index}`} className="flex min-w-[17rem] items-center gap-4 rounded-xl border border-white bg-white px-4 py-4 text-[#222132] shadow-sm sm:min-w-[19rem] sm:px-5">
-            <span className="min-w-0">
-              <strong className="block text-2xl font-extrabold leading-none tracking-tight text-[#0292D3] tabular-nums sm:text-3xl">{formatNumber(item.value)}</strong>
-              <span className="mt-2 block text-xs font-semibold leading-5 text-[#5C5B6C] sm:text-sm">{item.label}</span>
-            </span>
-          </article>
-        ))}
+    <article className={`group relative flex min-h-[7.6rem] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-3.5 shadow-[0_8px_22px_rgba(34,33,50,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(34,33,50,0.14)] sm:min-h-[8.2rem] sm:p-4 ${CARD_STYLES[index % CARD_STYLES.length]} ${index % 4 === 1 ? 'lg:translate-y-3' : index % 4 === 3 ? 'lg:-translate-y-2' : ''}`}>
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.13em] opacity-75">Platform metric</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/25 text-lg font-bold leading-none" aria-hidden="true">↗</span>
       </div>
-    </div>
+      <div className="mt-2 min-w-0">
+        <strong className="block truncate text-[1.65rem] font-extrabold leading-none tracking-tight tabular-nums sm:text-3xl">{formatNumber(item.value)}</strong>
+        <span className="mt-2 block truncate text-xs font-bold leading-4 sm:text-sm">{item.label}</span>
+      </div>
+      <span className="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full border-[12px] border-white/10" aria-hidden="true" />
+    </article>
   );
 }
 
@@ -74,22 +59,29 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
     { label: 'Active quiz learners', value: stats.quiz_active_users },
     { label: 'Active Recall learners', value: stats.recall_active_users },
     { label: 'Learning resources', value: stats.resources_count },
-    { label: 'Available to download', value: stats.downloadable_count }
+    { label: 'Available to download', value: stats.downloadable_count },
+    { label: 'Quiz participants', value: stats.quiz_users },
+    { label: 'Recall participants', value: stats.recall_users },
+    { label: 'Recall questions', value: stats.recall_questions },
+    { label: 'Quiz attempts needing practice', value: stats.quiz_failures }
   ];
 
   return (
-    <section className="w-full overflow-hidden bg-[#F3F5E8] px-5 py-10 text-[#222132] sm:px-8 sm:py-12 lg:px-12" aria-labelledby="platform-impact-title">
+    <section className="w-full overflow-hidden bg-gradient-to-br from-[#F3F5E8] via-[#EDF5E9] to-[#EAF7FC] px-5 py-9 text-[#222132] sm:px-8 sm:py-11 lg:px-12" aria-labelledby="platform-impact-title">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-6 flex flex-col gap-3 border-b border-[#C5C5D2] pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <header className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h2 id="platform-impact-title" className="text-2xl font-extrabold tracking-tight text-[#222132] sm:text-3xl">Learning is happening here</h2>
-            <p className="mt-2 text-sm leading-6 text-[#5C5B6C] sm:text-base">A snapshot of learning activity across {scopeLabel}, drawn from recorded platform events.</p>
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-primary-700">Platform activity</span>
+            <h2 id="platform-impact-title" className="mt-1 text-2xl font-extrabold tracking-tight text-[#222132] sm:text-3xl">Learning is happening here</h2>
+            <p className="mt-1.5 text-sm leading-6 text-[#5C5B6C] sm:text-base">A live snapshot across {scopeLabel}, based on recorded learning activity.</p>
           </div>
-          
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-[11px] font-bold text-[#5C5B6C] shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-[#889922]" />
+            Recorded totals
+          </span>
         </header>
-        <div className="grid gap-3" aria-label="Learning activity counters">
-          <MetricTicker items={counters.slice(0, 3)} direction={1} label="Activity moving forward" />
-          <MetricTicker items={counters.slice(3)} direction={-1} label="Activity moving in the opposite direction" />
+        <div className="grid grid-cols-2 items-start gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5 lg:gap-4" aria-label="Learning activity statistics">
+          {counters.map((item, index) => <MetricCard key={item.label} item={item} index={index} />)}
         </div>
       </div>
     </section>
