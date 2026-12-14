@@ -251,10 +251,10 @@ export default function NotesPage() {
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search notes"
                 aria-label="Search notes"
-                className="block min-h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-sm leading-6 text-foreground outline-none placeholder:text-slate-400 focus:ring-0 disabled:cursor-not-allowed disabled:text-slate-500"
+                className="block min-h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-sm leading-6 text-foreground outline-none placeholder:text-slate-400 focus:ring-0 disabled:cursor-not-allowed disabled:text-muted"
               />
               {searchTerm && (
-                <button type="button" className="rounded-lg p-2 text-muted hover:bg-slate-100 hover:text-primary-800" onClick={() => setSearchTerm('')} aria-label="Clear note search">
+                <button type="button" className="rounded-lg p-2 text-muted hover:bg-background hover:text-primary-800" onClick={() => setSearchTerm('')} aria-label="Clear note search">
                   <Icon name="xmark" />
                 </button>
               )}
@@ -267,7 +267,7 @@ export default function NotesPage() {
             <Skeleton height={220} /><Skeleton height={220} /><Skeleton height={220} />
           </div>
         ) : error ? (
-          <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900">
+          <div className="mt-8 rounded-2xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-6 text-[color:var(--color-danger)]">
             <h3 className="text-lg font-bold">We couldn’t load your notes</h3>
             <p className="mt-2 text-sm leading-6">{error}</p>
             <button type="button" className="mt-4 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-800" onClick={() => loadContent(() => true, true)}>Try again</button>
