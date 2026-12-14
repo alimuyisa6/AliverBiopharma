@@ -25,9 +25,9 @@ const Card = forwardRef(function Card(
 ) {
   const isIllustrated = variant === 'illustrated';
   const cardClass = [
-    'relative min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7',
+    'relative min-w-0 overflow-hidden rounded-card border border-border bg-surface p-5 shadow-card sm:p-7',
     isIllustrated ? 'ab-illustrated-card p-0' : '',
-    variant === 'interactive' ? 'transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md' : variant === 'primary' ? 'border-primary-100' : variant === 'secondary' ? 'border-secondary-100' : variant === 'success' ? 'border-emerald-100' : variant === 'warning' ? 'border-amber-200' : variant === 'danger' ? 'border-red-200' : '',
+    variant === 'interactive' ? 'transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md' : variant === 'primary' ? 'border-primary-100' : variant === 'secondary' ? 'border-secondary-100' : variant === 'success' ? 'border-secondary-200' : variant === 'warning' ? 'border-amber-200' : variant === 'danger' ? 'border-red-200' : '',
     onClick ? 'cursor-pointer focus-within:ring-2 focus-within:ring-primary-200' : '',
     className
   ].filter(Boolean).join(' ');
