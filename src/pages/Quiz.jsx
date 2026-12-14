@@ -787,7 +787,7 @@ export default function Quiz() {
                 const allDone = topic.all_done ?? (blockCount > 0 && topic.completed_blocks?.length === blockCount);
 
                 return (
-                  <div key={topic.unit_id} className="relative min-w-0">
+                  <div key={topic.unit_id} className="relative h-full min-w-0">
                     {allDone && (
                       <span className={UI.quizTopicStatusRibbon} aria-label="Completed">
                         Completed
