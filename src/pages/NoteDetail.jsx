@@ -295,8 +295,8 @@ export default function NoteDetail() {
     const diagrams = metadata.diagrams || [];
 
     const imageHtml = (img) => {
-      const caption = img.caption ? `<figcaption class="mt-3 text-center text-sm leading-6 text-slate-600">${img.caption}</figcaption>` : '';
-      return `<figure class="my-6 grid justify-items-center gap-2 overflow-hidden rounded-2xl border border-border bg-slate-50 p-3 sm:p-5" data-image-src="${img.src}">
+      const caption = img.caption ? `<figcaption class="mt-3 text-center text-sm leading-6 text-muted">${img.caption}</figcaption>` : '';
+      return `<figure class="my-6 grid justify-items-center gap-2 overflow-hidden rounded-2xl border border-border bg-background p-3 sm:p-5" data-image-src="${img.src}">
         <img src="${img.src}" alt="${img.caption || 'Illustration for this note'}" loading="lazy" />
         ${caption}
       </figure>`;
@@ -304,7 +304,7 @@ export default function NoteDetail() {
 
     const diagramHtml = (diagram) => {
       if (diagram.type === 'mermaid') {
-        const caption = diagram.caption ? `<figcaption class="mt-3 text-center text-sm leading-6 text-slate-600">${diagram.caption}</figcaption>` : '';
+        const caption = diagram.caption ? `<figcaption class="mt-3 text-center text-sm leading-6 text-muted">${diagram.caption}</figcaption>` : '';
         return `<figure class="my-6 overflow-x-auto rounded-2xl border border-border bg-white p-4 sm:p-6">
           <div class="mermaid">${diagram.code}</div>
           ${caption}
@@ -536,8 +536,8 @@ export default function NoteDetail() {
       )}
 
       {user && (
-        <div className="fixed bottom-4 right-4 z-40 rounded-full border border-border bg-white px-3 py-2 font-mono text-xs font-semibold text-slate-700 shadow-lg">
-          <i className={`fa-solid fa-circle ${progressSaved ? 'text-emerald-500' : 'text-amber-400'}`}></i>
+        <div className="fixed bottom-4 right-4 z-40 rounded-full border border-border bg-white px-3 py-2 font-mono text-xs font-semibold text-foreground shadow-lg">
+          <i className={`fa-solid fa-circle ${progressSaved ? 'text-secondary-700' : 'text-primary-600'}`}></i>
           {readProgress}% read {progressSaved && '· saved'}
         </div>
       )}
@@ -552,10 +552,10 @@ export default function NoteDetail() {
         >
           <strong className="block text-sm font-bold text-primary-900">{linkPreview.title}</strong>
           {linkPreview.preview && (
-            <p className="mt-2 text-sm leading-6 text-slate-600">{linkPreview.preview.slice(0, 120)}...</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{linkPreview.preview.slice(0, 120)}...</p>
           )}
           {linkPreview.read_time && (
-            <span className="mt-2 block font-mono text-xs text-slate-600">{linkPreview.read_time}</span>
+            <span className="mt-2 block font-mono text-xs text-muted">{linkPreview.read_time}</span>
           )}
         </div>
       )}
@@ -576,7 +576,7 @@ export default function NoteDetail() {
                 <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
                   <a
                     href={`#${item.anchor}`}
-                    className="block rounded-lg px-3 py-2 text-sm leading-5 text-slate-600 no-underline transition hover:bg-primary-50 hover:text-primary-800"
+                    className="block rounded-lg px-3 py-2 text-sm leading-5 text-muted no-underline transition hover:bg-primary-50 hover:text-primary-800"
                     onClick={(e) => handleTocLinkClick(e, item.anchor)}
                   >
                     {item.text}
@@ -603,7 +603,7 @@ export default function NoteDetail() {
                     <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
                       <a
                         href={`#${item.anchor}`}
-                        className="block rounded-lg px-3 py-2 text-sm leading-5 text-slate-600 no-underline transition hover:bg-primary-50 hover:text-primary-800"
+                        className="block rounded-lg px-3 py-2 text-sm leading-5 text-muted no-underline transition hover:bg-primary-50 hover:text-primary-800"
                         onClick={(e) => handleTocLinkClick(e, item.anchor)}
                       >
                         {item.text}
@@ -644,7 +644,7 @@ export default function NoteDetail() {
           </header>
 
           <div
-            className={`${UI.readingContent} text-slate-800 [&_p]:mb-5 [&_p]:text-base [&_p]:leading-8 [&_h2]:mt-10 [&_h2]:text-primary-950 [&_h2]:text-2xl [&_h3]:mt-8 [&_h3]:text-primary-900 [&_h3]:text-xl [&_li]:text-slate-800 [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_strong]:text-slate-950`}
+            className={`${UI.readingContent} text-foreground [&_p]:mb-5 [&_p]:text-base [&_p]:leading-8 [&_h2]:mt-10 [&_h2]:text-primary-950 [&_h2]:text-2xl [&_h3]:mt-8 [&_h3]:text-primary-900 [&_h3]:text-xl [&_li]:text-foreground [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_strong]:text-slate-950`}
             dangerouslySetInnerHTML={{ __html: finalContent || '<p>Content not available.</p>' }}
           />
         </article>
@@ -656,7 +656,7 @@ export default function NoteDetail() {
             <div className="max-w-3xl">
               <p className="font-editorial text-xl italic leading-none text-secondary-800">Pause and reflect</p>
               <h2 id="note-understanding-title" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">How well did you understand this note?</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Choose what would help you next. This practice is separate from formal quizzes and does not award quiz XP or BioRecall XP.</p>
+              <p className="mt-3 text-sm leading-7 text-foreground sm:text-base">Choose what would help you next. This practice is separate from formal quizzes and does not award quiz XP or BioRecall XP.</p>
               <Link to="/learning/explanation" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:text-primary-950">View saved explanations <span aria-hidden="true">→</span></Link>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -671,7 +671,7 @@ export default function NoteDetail() {
             {understanding === 'no' && (
               <form className="mt-6 grid max-w-3xl gap-4 rounded-2xl bg-white p-5 sm:p-6" onSubmit={handleLearningQuestionSubmit}>
                 <label htmlFor="note-learning-question" className="text-base font-bold text-primary-950">What would you like explained?</label>
-                {learningError && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="alert">{learningError}</p>}
+                {learningError && <p className="rounded-lg border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-3 text-sm text-[color:var(--color-danger)]" role="alert">{learningError}</p>}
                 <textarea
                   id="note-learning-question"
                   value={learningQuestion}
@@ -681,7 +681,7 @@ export default function NoteDetail() {
                   rows={4}
                   required
                   placeholder="Tell your AI tutor what you would like explained."
-                 className="block min-h-32 w-full min-w-0 resize-y rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500" />
+                 className="block min-h-32 w-full min-w-0 resize-y rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-background disabled:text-muted" />
                 <button type="submit" disabled={learningSubmitting || learningQuestion.trim().length < 3} className="inline-flex min-h-11 w-fit items-center justify-center rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-not-allowed disabled:opacity-50">
                   {learningSubmitting ? 'Saving your question…' : 'Open my explanation'}
                 </button>
@@ -701,7 +701,7 @@ export default function NoteDetail() {
                       {question.image_url && <img src={question.image_url} alt={question.image_alt_text || ''} loading="lazy" />}
                       <div className="mt-4 grid gap-3">
                         {question.options.map((option) => (
-                          <label key={option.key} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${trialAnswers[question.id] === option.key ? 'border-primary-400 bg-primary-50 text-primary-950 ring-1 ring-primary-200' : 'border-border bg-white text-slate-700 hover:border-primary-300 hover:bg-primary-50'}`}>
+                          <label key={option.key} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${trialAnswers[question.id] === option.key ? 'border-primary-400 bg-primary-50 text-primary-950 ring-1 ring-primary-200' : 'border-border bg-white text-foreground hover:border-primary-300 hover:bg-primary-50'}`}>
                             <input
                               type="radio"
                               name={`trial-${question.id}`}
@@ -716,7 +716,7 @@ export default function NoteDetail() {
                       </div>
                       {!feedback && <button type="button" onClick={() => handleTrialAnswer(question.id)} disabled={!trialAnswers[question.id]}>Check answer</button>}
                       {feedback && (
-                        <div className={`mt-3 rounded-lg border p-3 text-sm font-semibold ${feedback.correct ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-950'}`} role="status">
+                        <div className={`mt-3 rounded-lg border p-3 text-sm font-semibold ${feedback.correct ? 'border-secondary-200 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'}`} role="status">
                           {feedback.error || (feedback.correct ? 'Correct.' : 'Not quite.')}
                           {feedback.explanation && <p>{feedback.explanation}</p>}
                         </div>
@@ -739,7 +739,7 @@ export default function NoteDetail() {
         {internalLinks.related_articles?.length > 0 && (
           <section className="mt-10 rounded-2xl border border-primary-200 bg-white p-5 sm:p-7" aria-labelledby="note-related-articles-title">
             <h2 id="note-related-articles-title" className="mb-4 text-2xl font-bold text-primary-900">Related reading</h2>
-            <p className="text-base leading-7 text-slate-700">Continue with articles selected for this note.</p>
+            <p className="text-base leading-7 text-foreground">Continue with articles selected for this note.</p>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {internalLinks.related_articles.map((article) => (
                 <Card
@@ -756,7 +756,7 @@ export default function NoteDetail() {
         )}
 
         <section className="mt-8 rounded-2xl border border-primary-200 bg-white p-5 sm:p-7" aria-label="Note feedback">
-          <p className="text-sm font-semibold text-slate-600">Was this helpful?</p>
+          <p className="text-sm font-semibold text-muted">Was this helpful?</p>
           <div className="mt-3 flex flex-wrap gap-3">
             {[
               { type: 'like', icon: 'fa-thumbs-up', label: 'Helpful' },
@@ -767,7 +767,7 @@ export default function NoteDetail() {
                 key={type}
                 type="button"
                 data-reaction-type={type}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-sm transition ${reactions.user.includes(type) ? 'border-primary-300 bg-primary-50 text-primary-900' : 'border-border bg-white text-slate-700 hover:bg-slate-50'}`}
+                className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-sm transition ${reactions.user.includes(type) ? 'border-primary-300 bg-primary-50 text-primary-900' : 'border-border bg-white text-foreground hover:bg-background'}`}
                 onClick={() => handleReaction(type)}
                 aria-pressed={reactions.user.includes(type)}
                 disabled={reactionLoading === type}
@@ -779,7 +779,7 @@ export default function NoteDetail() {
                   </svg>
                 ) : <i className={`fa-regular ${icon}`} aria-hidden="true" />}
                 <span className="text-sm font-semibold">{label}</span>
-                <span className="font-mono text-xs text-slate-600">{reactions.counts?.[type] || 0}</span>
+                <span className="font-mono text-xs text-muted">{reactions.counts?.[type] || 0}</span>
               </button>
             ))}
           </div>
@@ -795,7 +795,7 @@ export default function NoteDetail() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 type="text"
-                className="block min-h-12 w-full min-w-0 rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className="block min-h-12 w-full min-w-0 rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-muted hover:border-border focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-background disabled:text-muted"
                 placeholder="Share a thought about this note..."
                 value={commentInput}
                 onChange={(event) => setCommentInput(event.target.value)}
@@ -804,7 +804,7 @@ export default function NoteDetail() {
               <Button className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-800" variant="primary" onClick={handleComment} disabled={!commentInput.trim() || commentSubmitting} loading={commentSubmitting} loadingLabel="Posting…">Post</Button>
             </div>
           ) : (
-            <div className="text-sm text-slate-600">
+            <div className="text-sm text-muted">
               <p>Sign in to join the discussion</p>
               <Link to="/login" className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary-700 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-primary-800">Sign In</Link>
             </div>
@@ -812,15 +812,15 @@ export default function NoteDetail() {
 
           <div className="mt-6 grid gap-4">
             {comments.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-border bg-slate-50 p-5 text-sm text-slate-600">No comments yet.</p>
+              <p className="rounded-xl border border-dashed border-border bg-background p-5 text-sm text-muted">No comments yet.</p>
             ) : (
               comments.filter(Boolean).map((comment) => (
                 <div key={comment.id || comment.created_at} className="rounded-xl border border-border bg-white p-4">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                     <strong className="text-sm font-bold text-primary-900">{comment.user_name}</strong>
-                    <span className="font-mono text-xs text-slate-600">{new Date(comment.created_at).toLocaleDateString()}</span>
+                    <span className="font-mono text-xs text-muted">{new Date(comment.created_at).toLocaleDateString()}</span>
                   </div>
-                  <p className="text-sm leading-6 text-slate-700">{comment.body || comment.comment}</p>
+                  <p className="text-sm leading-6 text-foreground">{comment.body || comment.comment}</p>
                 </div>
               ))
             )}
