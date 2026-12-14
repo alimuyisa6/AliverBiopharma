@@ -238,8 +238,8 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="rounded-lg bg-slate-100 px-3 py-1 font-bold text-slate-700">{index + 1} / {cards.length}</span>
-          {deck?.title && <span className="font-semibold text-slate-500">{deck.title}</span>}
+          <span className="rounded-lg bg-background px-3 py-1 font-bold text-foreground">{index + 1} / {cards.length}</span>
+          {deck?.title && <span className="font-semibold text-muted">{deck.title}</span>}
         </div>
 
         {mode === 'flip' && (
@@ -260,7 +260,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
             <Button
               type="button"
               variant="secondary"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
               onClick={() => setFlipped((current) => !current)}
               aria-pressed={flipped}
             >
@@ -294,7 +294,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
             </div>
 
             {feedback && (
-              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-900"}`}>
+              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-secondary-200 bg-secondary-50 text-secondary-900" : "border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]"}`}>
                 <Icon name={feedback.correct ? 'circle-check' : 'circle-xmark'} />
                 <span>
                   {feedback.correct ? 'Correct. ' : 'Incorrect. '}
@@ -336,11 +336,11 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
                 })}
               </div>
             ) : (
-              <p className="mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">No MCQ options for this card.</p>
+              <p className="mt-3 rounded-xl border border-dashed border-border bg-background p-4 text-sm text-muted">No MCQ options for this card.</p>
             )}
 
             {feedback && (
-              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-900"}`}>
+              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-secondary-200 bg-secondary-50 text-secondary-900" : "border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]"}`}>
                 <Icon name={feedback.correct ? 'circle-check' : 'circle-xmark'} />
                 <span>
                   {feedback.correct ? 'Correct. ' : `Incorrect. Answer: `}
@@ -358,8 +358,8 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
               {card.image_url ? (
                 <img src={card.image_url} alt={card.structure_name || 'Structure'} className="max-h-[28rem] w-full rounded-xl object-contain" />
               ) : (
-                <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl bg-slate-100 p-5 text-center text-slate-500">
-                  <Icon name="image" className="h-8 w-8 text-slate-400" />
+                <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl bg-background p-5 text-center text-muted">
+                  <Icon name="image" className="h-8 w-8 text-muted" />
                   <p>{card.structure_name || 'Image coming soon'}</p>
                 </div>
               )}
@@ -391,7 +391,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
             </div>
 
             {feedback && (
-              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-900"}`}>
+              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${feedback.correct ? "border-secondary-200 bg-secondary-50 text-secondary-900" : "border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]"}`}>
                 <Icon name={feedback.correct ? 'circle-check' : 'circle-xmark'} />
                 <span>
                   {feedback.correct ? 'Correct. ' : 'Not quite. '}
@@ -404,7 +404,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
           </div>
         )}
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-4">
+        <div className="mt-6 flex flex-col gap-4 border-t border-border pt-4">
           <div className="flex flex-wrap gap-2">
             <Button variant="ghost" size="sm" onClick={() => handleRate('easy')} disabled={locked}>Easy</Button>
             <Button variant="ghost" size="sm" onClick={() => handleRate('medium')} disabled={locked}>Medium</Button>
@@ -430,7 +430,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
           )}
         </div>
 
-        <p className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
+        <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
           <Icon name="keyboard" /> Arrow keys navigate · Space flips
         </p>
         </div>
