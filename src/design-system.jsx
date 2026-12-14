@@ -210,7 +210,7 @@ export const UI = Object.freeze({
   challengeMetaValue: 'break-words text-sm font-semibold text-slate-800',
   challengeEmptyCard: 'mx-auto flex max-w-xl flex-col items-center rounded-3xl border border-border bg-white p-6 text-center shadow-sm sm:p-10',
   quizTopicGrid: 'grid grid-cols-3 gap-2 sm:gap-4',
-  quizTopicStatusRibbon: 'absolute right-3 top-3 z-10 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900',
+  quizTopicStatusRibbon: 'absolute right-1 top-1 z-10 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[8px] font-bold leading-3 text-emerald-900',
   quizBlockButton: 'flex min-h-24 w-full flex-col items-start justify-center gap-2 rounded-2xl border p-5 text-left text-sm font-bold shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60',
   quizBlockButtonPassed: 'border-emerald-200 bg-emerald-50 text-emerald-900',
   quizBlockButtonPending: 'border-primary-200 bg-primary-50 text-primary-900',
