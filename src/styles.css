@@ -1,42 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #EDF3F4;
-  --color-primary-100: #DCE8EB;
-  --color-primary-200: #C3DCE4;
-  --color-primary-300: #9FCAD8;
-  --color-primary-400: #75B2C8;
-  --color-primary-500: #398EAF;
-  --color-primary-600: #347D9C;
-  --color-primary-700: #316A86;
-  --color-primary-800: #315674;
-  --color-primary-900: #30476F;
-  --color-primary-950: #293B5C;
+  --color-primary-50: #F0F1EF;
+  --color-primary-100: #E6E9E7;
+  --color-primary-200: #D1DADC;
+  --color-primary-300: #B3C5CC;
+  --color-primary-400: #8FAFBA;
+  --color-primary-500: #668FA0;
+  --color-primary-600: #5E8292;
+  --color-primary-700: #536F80;
+  --color-primary-800: #4B5F70;
+  --color-primary-900: #414F68;
+  --color-primary-950: #353F51;
 
-  --color-secondary-50: #EDF1EF;
-  --color-secondary-100: #DDE9E8;
-  --color-secondary-200: #C5DDDF;
-  --color-secondary-300: #9EC4CC;
-  --color-secondary-400: #76AEBB;
-  --color-secondary-500: #4B899E;
-  --color-secondary-600: #42788D;
-  --color-secondary-700: #3C6579;
-  --color-secondary-800: #365568;
-  --color-secondary-900: #304653;
-  --color-secondary-950: #293940;
+  --color-secondary-50: #F0F0EC;
+  --color-secondary-100: #E5E8E3;
+  --color-secondary-200: #D0DAD6;
+  --color-secondary-300: #B1C4C0;
+  --color-secondary-400: #8DAFAF;
+  --color-secondary-500: #6F9297;
+  --color-secondary-600: #66848A;
+  --color-secondary-700: #5B747A;
+  --color-secondary-800: #4E6268;
+  --color-secondary-900: #414F52;
+  --color-secondary-950: #343E3F;
 
-  --color-accent-orange: #C27D4F;
-  --color-accent-olive: #7E8950;
-  --color-surface: #F5F3EC;
-  --color-background: #EFEEE8;
-  --color-foreground: #45434D;
-  --color-muted: #777580;
-  --color-border: #C9C6BD;
-  --color-section-ivory: #F1EFE7;
-  --color-section-cyan: #E9EEEB;
-  --color-section-blue: #E9E9EE;
-  --color-section-orange: #F0EAE1;
-  --color-section-deep: #30476F;
+  --color-accent-orange: #B78B6D;
+  --color-accent-olive: #85896C;
+  --color-surface: #F0EFE9;
+  --color-background: #E9E8E1;
+  --color-foreground: #55535A;
+  --color-muted: #85838A;
+  --color-border: #D0CEC5;
+  --color-section-ivory: #EDECE5;
+  --color-section-cyan: #E6EAE6;
+  --color-section-blue: #E6E6E9;
+  --color-section-orange: #ECE7E0;
+  --color-section-deep: #414F68;
   --color-success: #71836A;
   --color-warning: #A98250;
   --color-danger: #A76F69;
@@ -44,13 +44,13 @@
   --font-sans: "Maven Pro", ui-sans-serif, system-ui, sans-serif;
   --font-editorial: "Caveat", "Segoe Print", cursive;
 
-  --shadow-card: 0 1px 2px rgb(34 33 50 / 0.05), 0 8px 24px rgb(34 33 50 / 0.06);
-  --shadow-card-hover: 0 2px 4px rgb(34 33 50 / 0.08), 0 14px 32px rgb(34 33 50 / 0.1);
-  --shadow-panel: 0 16px 40px rgb(34 33 50 / 0.08);
+  --shadow-card: 0 1px 2px rgb(55 53 46 / 0.035), 0 3px 10px rgb(55 53 46 / 0.035);
+  --shadow-card-hover: 0 2px 5px rgb(55 53 46 / 0.055);
+  --shadow-panel: 0 4px 14px rgb(55 53 46 / 0.045);
 
-  --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-panel: 1.75rem;
+  --radius-control: 0.6rem;
+  --radius-card: 0.85rem;
+  --radius-panel: 1rem;
 
   --animate-shimmer: shimmer 1.4s ease-in-out infinite;
 
