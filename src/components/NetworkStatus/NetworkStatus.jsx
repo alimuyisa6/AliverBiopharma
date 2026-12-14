@@ -24,25 +24,25 @@ function getReadDuration(text) {
 
 const TONE_STYLES = {
   offline: {
-    panel: 'border-red-200 bg-red-50 text-red-950',
-    icon: 'bg-red-100 text-red-700 ring-red-200',
+    panel: 'border-[#E2D8D5] bg-[#EEE8E6] text-[#8B6568]',
+    icon: 'bg-[#E5DAD5] text-[#8B6568] ring-[#E2D8D5]',
     label: 'Connection lost',
     labelText: 'text-red-700',
-    close: 'text-red-700 hover:bg-red-100 focus-visible:outline-red-500'
+    close: 'text-[#8B6568] hover:bg-[#E5DAD5] focus-visible:outline-[#A77D76]'
   },
   slow: {
-    panel: 'border-amber-200 bg-amber-50 text-amber-950',
-    icon: 'bg-amber-100 text-amber-700 ring-amber-200',
+    panel: 'border-[#E2DACE] bg-[#EEEAE0] text-[#88765B]',
+    icon: 'bg-[#E6DED3] text-[#88765B] ring-[#E2DACE]',
     label: 'Slow connection',
     labelText: 'text-amber-800',
-    close: 'text-amber-800 hover:bg-amber-100 focus-visible:outline-amber-500'
+    close: 'text-[#88765B] hover:bg-[#E6DED3] focus-visible:outline-[#B98563]'
   },
   good: {
-    panel: 'border-emerald-200 bg-emerald-50 text-emerald-950',
-    icon: 'bg-emerald-100 text-emerald-700 ring-emerald-200',
+    panel: 'border-secondary-200 bg-secondary-50 text-secondary-800',
+    icon: 'bg-secondary-100 text-secondary-700 ring-secondary-200',
     label: 'Connection restored',
     labelText: 'text-emerald-800',
-    close: 'text-emerald-800 hover:bg-emerald-100 focus-visible:outline-emerald-500'
+    close: 'text-secondary-800 hover:bg-secondary-100 focus-visible:outline-secondary-600'
   }
 };
 
