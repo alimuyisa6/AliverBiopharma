@@ -237,8 +237,8 @@ function ProfileError({ error, title = "We couldn't load this section", onRetry,
         <AliverProfileGlyph name="alert-circle" />
       </div>
       <div className={UI.profile.errorBody}>
-        <h4 className="text-sm font-bold text-red-800">{title}</h4>
-        <p className="mb-3 mt-1 text-sm leading-6 text-slate-700">{error}</p>
+        <h4 className="text-sm font-bold text-[color:var(--color-danger)]">{title}</h4>
+        <p className="mb-3 mt-1 text-sm leading-6 text-foreground">{error}</p>
         {onRetry && (
           <Button type="button" variant="outline" size="sm" onClick={onRetry}>
             {t('common.retry')}
@@ -1355,7 +1355,7 @@ export default function Profile() {
               <form onSubmit={handlePasswordSubmit}>
                 <Card variant="inset" className={UI.profile.card}>
                   <h3 className={UI.profile.detailTitle}>
-                    <AliverProfileGlyph name="key" className="text-amber-700" />
+                    <AliverProfileGlyph name="key" className="text-primary-700" />
                     Password & Security
                   </h3>
                   <p className={UI.profile.detailDescription}>
@@ -1382,13 +1382,13 @@ export default function Profile() {
 
                   {newPassword && (
                     <div className="mb-4 flex items-center gap-3">
-                      <div className="progress-track h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                      <div className="progress-track h-2 flex-1 overflow-hidden rounded-full bg-background">
                         <div
                           className="progress-fill"
                           data-progress={Math.round(((passwordStrength?.score || 0) / 5) * 100)}
                         />
                       </div>
-                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength?.strength === 'strong' ? 'text-emerald-700' : passwordStrength?.strength === 'fair' ? 'text-amber-700' : 'text-red-700'}`}>
+                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength?.strength === 'strong' ? 'text-secondary-700' : passwordStrength?.strength === 'fair' ? 'text-primary-700' : 'text-[color:var(--color-danger)]'}`}>
                         {passwordStrength?.strength || 'Checking…'}
                       </span>
                     </div>
@@ -1785,7 +1785,7 @@ export default function Profile() {
             {activeSection === 'billing' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="credit-card" className="text-emerald-700" />
+                  <AliverProfileGlyph name="credit-card" className="text-secondary-700" />
                   {t('profile.billingPayments')}
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1894,7 +1894,7 @@ export default function Profile() {
                 </p>
 
                 {revealedKey && (
-                  <div className={`${UI.profile.notificationRow} mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4`}>
+                  <div className={`${UI.profile.notificationRow} mt-3 rounded-xl border border-primary-200 bg-primary-50 p-4`}>
                     <div>
                       <div className="text-sm font-semibold text-primary-900">
                         {t('profile.copyKeyWarning')}
@@ -1966,9 +1966,9 @@ export default function Profile() {
                   ))}
                 </div>
                 {webhookSecret && (
-                  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+                  <div className="mt-3 rounded-xl border border-primary-200 bg-primary-50 p-3">
                     <strong className="text-primary-900">Save this webhook secret now. You won't be able to view it again here.</strong>
-                    <code className="mt-2 block break-all font-mono text-xs text-amber-950">{webhookSecret}</code>
+                    <code className="mt-2 block break-all font-mono text-xs text-primary-900">{webhookSecret}</code>
                   </div>
                 )}
 
@@ -2005,7 +2005,7 @@ export default function Profile() {
             {activeSection === 'account' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="shield" className="text-red-700" />
+                  <AliverProfileGlyph name="shield" className="text-[color:var(--color-danger)]" />
                   {t('profile.accountData')}
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -2014,7 +2014,7 @@ export default function Profile() {
 
                 <div className="mb-2 flex items-center gap-3">
                   <span
-                    className={`${UI.profile.statusIndicatorDot} ${profileMeta?.is_active === false ? 'bg-red-600' : 'bg-emerald-600'}`}
+                    className={`${UI.profile.statusIndicatorDot} ${profileMeta?.is_active === false ? 'bg-[color:var(--color-danger)]' : 'bg-emerald-600'}`}
                   />
                   <span className="text-sm leading-6 text-muted">
                     {profileMeta?.is_active === false ? t('profile.inactiveAccount') : t('profile.activeAccount')}

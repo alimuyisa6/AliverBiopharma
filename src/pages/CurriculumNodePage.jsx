@@ -224,7 +224,7 @@ export default function CurriculumNodePage() {
   if (error || !node) {
     return (
       <Container className="min-h-screen w-full bg-background text-foreground">
-        <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900">
+        <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-6 text-[color:var(--color-danger)]">
           <Icon name="triangle-exclamation" />
           <h1>This learning item isn’t available</h1>
           <p>{error || 'We couldn’t find the learning item you requested.'}</p>
@@ -281,11 +281,11 @@ export default function CurriculumNodePage() {
             {blocks.map((block) => (
               <article
                 key={block.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm sm:p-7 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-primary-950 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-900 [&_p]:text-base [&_p]:leading-7 [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-slate-900"
+                className="rounded-2xl border border-border bg-white p-5 text-foreground shadow-sm sm:p-7 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-primary-950 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_p]:text-base [&_p]:leading-7 [&_p]:text-foreground [&_li]:text-foreground [&_strong]:text-foreground"
               >
                 {block.title && <h3>{block.title}</h3>}
                 {block.locked ? (
-                  <div className="my-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+                  <div className="my-8 rounded-2xl border border-primary-200 bg-primary-50 p-6 text-primary-900">
                     <p>This lesson is part of premium access.</p>
                     <Link to={getSubscriptionPath(location, { preserveCurrent: true, reason: 'premium' })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Unlock this lesson</Link>
                   </div>
@@ -329,10 +329,10 @@ export default function CurriculumNodePage() {
       )}
 
       {isLesson && (
-        <section className="mt-8 rounded-2xl border border-border bg-white p-6 text-slate-800 shadow-sm sm:p-8">
+        <section className="mt-8 rounded-2xl border border-border bg-white p-6 text-foreground shadow-sm sm:p-8">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-primary-950">Build a test from this lesson</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-700">Search the questions linked to this lesson, select the concepts you want to practise and save a custom assessment.</p>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">Search the questions linked to this lesson, select the concepts you want to practise and save a custom assessment.</p>
           </div>
           <Link to={`/question-bank?unit_id=${encodeURIComponent(node.id)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
             Open lesson question bank <Icon name="arrow-right" />

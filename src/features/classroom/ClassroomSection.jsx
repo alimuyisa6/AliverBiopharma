@@ -86,7 +86,7 @@ export function ClassroomSection({ user }) {
         </header>
 
         {feedError && feed.length > 0 && (
-          <div role="status" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <div role="status" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-900">
             <span>Live classroom updates are temporarily unavailable. Showing the latest rooms we loaded.</span>
             <Button size="sm" variant="secondary" onClick={() => setRetryKey((value) => value + 1)}>Retry updates</Button>
           </div>

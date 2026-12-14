@@ -176,7 +176,7 @@ export default function TutorDashboard() {
     approved: { label: 'Approved tutor', tone: 'success', icon: 'circle-check' },
     rejected: { label: 'Application rejected', tone: 'error', icon: 'circle-xmark' }
   };
-  const statusTone = { warning: 'bg-amber-100 text-amber-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-secondary-100 text-secondary-900', success: 'bg-emerald-100 text-emerald-900', error: 'bg-red-100 text-red-900' };
+  const statusTone = { warning: 'bg-primary-100 text-primary-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-secondary-100 text-secondary-900', success: 'bg-secondary-100 text-secondary-900', error: 'bg-[color:color-mix(in_srgb,var(--color-danger)_14%,white)] text-[color:var(--color-danger)]' };
   const levelName = displayName || '';
 
   return (
@@ -189,13 +189,13 @@ export default function TutorDashboard() {
         {application && !isApproved && statusLabels[application.status] && (
           <section className={`${UI.card} mx-auto grid w-full max-w-2xl gap-5 p-6 sm:p-8`}>
             <div className="flex flex-wrap items-center gap-4"><span className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${statusTone[statusLabels[application.status].tone]}`}><Icon name={statusLabels[application.status].icon} size="1.5rem" /></span><div><span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${statusTone[statusLabels[application.status].tone]}`}>{statusLabels[application.status].label}</span><p className="mt-2 text-xs text-muted">Applied {new Date(application.created_at).toLocaleDateString()}</p></div></div>
-            <div className="grid gap-3 border-t border-border pt-5 text-sm text-slate-700"><p><strong>Level:</strong> {application.level}</p><p><strong>Class:</strong> {application.class_name}</p><p><strong>Subjects:</strong> {(application.subjects || []).join(', ')}</p></div>
+            <div className="grid gap-3 border-t border-border pt-5 text-sm text-foreground"><p><strong>Level:</strong> {application.level}</p><p><strong>Class:</strong> {application.class_name}</p><p><strong>Subjects:</strong> {(application.subjects || []).join(', ')}</p></div>
           </section>
         )}
 
         {isApproved && (
           <div className="grid gap-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5"><div className="flex items-center gap-3 text-sm font-bold text-emerald-900"><Icon name="circle-check" />Approved tutor — {application.display_name || 'Tutor'}</div><div className="flex flex-wrap gap-2"><Button variant="secondary" size="sm" onClick={() => navigate('/quiz/review')} icon="clipboard-check">Essay marking</Button><Button variant={showCreateForm ? 'secondary' : 'primary'} size="sm" onClick={() => { setShowCreateForm((value) => !value); setCreateError(null); }} icon={showCreateForm ? 'xmark' : 'plus'}>{showCreateForm ? 'Cancel' : 'Create Classroom'}</Button></div></div>
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-secondary-200 bg-secondary-50 p-4 sm:p-5"><div className="flex items-center gap-3 text-sm font-bold text-secondary-900"><Icon name="circle-check" />Approved tutor — {application.display_name || 'Tutor'}</div><div className="flex flex-wrap gap-2"><Button variant="secondary" size="sm" onClick={() => navigate('/quiz/review')} icon="clipboard-check">Essay marking</Button><Button variant={showCreateForm ? 'secondary' : 'primary'} size="sm" onClick={() => { setShowCreateForm((value) => !value); setCreateError(null); }} icon={showCreateForm ? 'xmark' : 'plus'}>{showCreateForm ? 'Cancel' : 'Create Classroom'}</Button></div></div>
 
             {showCreateForm && (
               <section className={`${UI.card} grid gap-5 p-5 sm:p-7`}>

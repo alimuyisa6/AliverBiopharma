@@ -480,7 +480,7 @@ export default function Auth() {
   }
 
   return (
-    <div className="grid min-h-screen w-full bg-slate-50 lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
+    <div className="grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-primary-900 px-10 py-12 text-white lg:flex xl:px-16">
         <div className="auth-brand-top">
           <div className="auth-brand-logo" aria-label="AliverBiopharm">
@@ -523,35 +523,35 @@ export default function Auth() {
       <main className="flex min-w-0 items-center justify-center px-4 py-10 sm:px-8 lg:px-12">
         <div className="w-full max-w-xl">
           {success ? (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
+            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-white p-8 text-center shadow-xl shadow-slate-900/5">
               <div className="auth-state-icon-wrap auth-state-icon-wrap-success">
                 <Icon name="circle-check" className="auth-state-icon" />
               </div>
               <h2 className="mt-5 text-2xl font-bold text-primary-900">
                 {t('auth.accountCreated')}
               </h2>
-              <p className="mt-3 leading-7 text-slate-600">
+              <p className="mt-3 leading-7 text-muted">
                 Your account is ready. You’ve been assigned to the first class or programme in your selected pathway. You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
           ) : mfaStep && verificationPending ? (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5" role="status" aria-live="polite">
+            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-white p-8 text-center shadow-xl shadow-slate-900/5" role="status" aria-live="polite">
               <div className="auth-state-icon-wrap">
                 <Spinner context="brand" />
               </div>
               <h2 className="mt-5 text-2xl font-bold text-primary-900">Waiting for further verification. Please wait.</h2>
-              <p className="mt-3 leading-7 text-slate-600">
+              <p className="mt-3 leading-7 text-muted">
                 The server is verifying your administrator email address, registered device, session, and security binding. Sign-in will continue automatically when verification succeeds.
               </p>
             </div>
           ) : mfaStep ? (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
+            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
               <div className="mb-7 space-y-3">
                 <h2 className="text-3xl font-bold text-primary-900 sm:text-4xl">
                   {deviceApprovalRequired ? 'Confirm it’s you' : t('auth.twoFactor')}
                 </h2>
-                <p className="text-base leading-7 text-slate-600">
+                <p className="text-base leading-7 text-muted">
                   {deviceApprovalRequired
                     ? 'For your security, confirm your identity before continuing.'
                     : passkeyMfaToken
@@ -561,7 +561,7 @@ export default function Auth() {
               </div>
 
               {mfaError && (
-                <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                   <Icon name="exclamation-triangle" />
                   <span>{mfaError}</span>
                 </div>
@@ -608,8 +608,8 @@ export default function Auth() {
 
                 {!passkeyMfaToken && (
                   <>
-                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
-                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                   </>
                 )}
 
@@ -624,7 +624,7 @@ export default function Auth() {
                 </Button>
               </form>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-6 text-sm text-slate-600">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-2 border-t border-border pt-6 text-sm text-muted">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -657,7 +657,7 @@ export default function Auth() {
               </div>
 
               {error && (
-                <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                   <Icon name="exclamation-triangle" />
                   <span>{error}</span>
                 </div>
@@ -708,8 +708,8 @@ export default function Auth() {
 
                   {!levelsLoading && !levelsError && (
                     <>
-                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
-                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                       <div className="auth-options auth-level-options">
                       {levels.map((lvl) => {
                         const value = lvl.display_name;
@@ -764,7 +764,7 @@ export default function Auth() {
                 onRetryCaptcha={retryTurnstile}
               />
             ) : (
-              <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
+              <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
   
                 <div className="mb-7 space-y-3">
                   <h2 className="text-3xl font-bold text-primary-900 sm:text-4xl">
@@ -772,7 +772,7 @@ export default function Auth() {
                       ? t('auth.loginTitle')
                       : t('auth.registerTitle')}
                   </h2>
-                  <p className="text-base leading-7 text-slate-600">
+                  <p className="text-base leading-7 text-muted">
                     {mode === 'login'
                       ? t('auth.accessAccount')
                       : t('auth.joinLearners')}
@@ -780,7 +780,7 @@ export default function Auth() {
                 </div>
   
                 {error && (
-                  <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                  <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                     <Icon name="exclamation-triangle" />
                     <span>{error}</span>
                   </div>
@@ -841,7 +841,7 @@ export default function Auth() {
                         </div>
                         <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
                           {[1, 2, 3, 4, 5].map((level) => (
-                            <span key={level} className={`h-1.5 rounded-full ${passwordStrength?.score >= level ? 'bg-primary-500' : 'bg-slate-200'}`} />
+                            <span key={level} className={`h-1.5 rounded-full ${passwordStrength?.score >= level ? 'bg-primary-500' : 'bg-border'}`} />
                           ))}
                         </div>
                         <ul className="grid grid-cols-1 gap-1 text-xs text-muted sm:grid-cols-2">
@@ -855,7 +855,7 @@ export default function Auth() {
                             ['characterVariety', 'At least 3 character types']
                           ].map(([key, label]) => (
                             <li key={key} className="flex items-center gap-2">
-                              <span className={passwordStrength?.checks?.[key] ? 'font-bold text-green-700' : 'text-muted'} aria-hidden="true">{passwordStrength?.checks?.[key] ? '✓' : '○'}</span>
+                              <span className={passwordStrength?.checks?.[key] ? 'font-bold text-secondary-700' : 'text-muted'} aria-hidden="true">{passwordStrength?.checks?.[key] ? '✓' : '○'}</span>
                               {label}
                             </li>
                           ))}
@@ -879,8 +879,8 @@ export default function Auth() {
   
                   {onboardingStep === 0 && (
                     <>
-                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3" />
-                      {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-slate-600" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                      {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                     </>
                   )}
   
@@ -892,7 +892,7 @@ export default function Auth() {
                         onChange={(event) => setTermsAccepted(event.target.checked)}
                         disabled={submitting}
                        className="h-4 w-4 shrink-0 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" />
-                      <span className="!text-slate-900 text-sm font-semibold leading-6">
+                      <span className="!text-foreground text-sm font-semibold leading-6">
                         I agree to the{' '}
                         <a href="/terms" className="!text-primary-800 font-bold underline decoration-2 underline-offset-2">Terms of Service</a>{' '}
                         and{' '}
@@ -933,7 +933,7 @@ export default function Auth() {
                   </Button>
                 )}
   
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-6 text-sm text-slate-600">
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-2 border-t border-border pt-6 text-sm text-muted">
                   <span>
                     {mode === 'login'
                       ? t('auth.noAccount')
