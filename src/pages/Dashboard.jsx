@@ -65,10 +65,10 @@ const classroomStatusStyles = {
 };
 
 const activityIconStyles = {
-  recall: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',
-  quiz: 'bg-primary-100 text-primary-800 ring-1 ring-sky-200',
-  flashcards: 'bg-primary-100 text-primary-800 ring-1 ring-amber-200',
-  reading: 'bg-secondary-100 text-secondary-800 ring-1 ring-emerald-200'
+  recall: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
+  quiz: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
+  flashcards: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
+  reading: 'bg-secondary-100 text-secondary-800 ring-1 ring-secondary-200'
 };
 
 function ChartFallback() {
@@ -501,9 +501,9 @@ export default function Dashboard() {
             <h1 id="welcome-title" className="text-3xl text-white sm:text-4xl lg:text-5xl">
               Welcome back{userName ? `, ${userName}` : ''}
             </h1>
-            <p id="welcome-subtitle" className="mt-3 max-w-2xl text-blue-100">
+            <p id="welcome-subtitle" className="mt-3 max-w-2xl text-primary-100">
               {platform.rank_title} · {levelName}
-              <span className="mt-1 block text-blue-100">Ready to learn? Check your progress, practise with a quiz, or continue where you left off.</span>
+              <span className="mt-1 block text-primary-100">Ready to learn? Check your progress, practise with a quiz, or continue where you left off.</span>
             </p>
             {user?.profile?.role === 'teacher' && user?.profile?.is_approved_teacher && user?.profile?.level_approval_status === 'approved' && (
               <Link to="/quiz/review" className={`${sectionLink} mt-4`}>
@@ -675,8 +675,8 @@ export default function Dashboard() {
                     const tone = {
                       emerald: 'border-secondary-100 bg-secondary-50 text-secondary-700',
                       amber: 'border-primary-100 bg-primary-50 text-primary-700',
-                      violet: 'border-violet-100 bg-violet-50 text-violet-700',
-                      blue: 'border-sky-100 bg-primary-50 text-primary-700'
+                      violet: 'border-secondary-100 bg-secondary-50 text-secondary-700',
+                      blue: 'border-primary-100 bg-primary-50 text-primary-700'
                     }[stat.tone];
                     return (
                       <div key={stat.key} className="group flex min-h-32 flex-col items-center gap-2 rounded-2xl border border-border bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -731,7 +731,7 @@ export default function Dashboard() {
                     <span className={metricLabel}>Not passed</span>
                   </div>
                   <div className={metricBox}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-50 text-secondary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
                     <span className={metricValue}>{quiz.average_score ?? 0}%</span>
                     <span className={metricLabel}>Average score</span>
                   </div>
