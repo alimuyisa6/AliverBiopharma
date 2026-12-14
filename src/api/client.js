@@ -2037,8 +2037,9 @@ unit_id: unitId
 export async function updateFlashcardSession(
 sessionId,
 cardId,
-correct,
-index
+userAnswer,
+index,
+checkType = 'answer'
 ) {
 return apiCall(
 'flashcards',
@@ -2046,7 +2047,8 @@ return apiCall(
 {
 session_id: sessionId,
 card_id: cardId,
-correct,
+user_answer: userAnswer,
+check_type: checkType,
 current_index: index
 }
 );
