@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { Link, useParams, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import Container from '../components/Container/Container';
 import PageHeader from '../components/PageHeader/PageHeader';
@@ -70,7 +71,9 @@ function renderBlockContent(block, node) {
     );
   }
 
-  return content ? <p>{content}</p> : null;
+  return content ? (
+    <div className="ab-lesson-rich-content" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content, { USE_PROFILES: { html: true, svg: true, svgFilters: true, mathMl: true }, ADD_ATTR: ['viewBox', 'role', 'aria-label', 'xmlns', 'preserveAspectRatio'] }) }} />
+  ) : null;
 }
 
 export default function CurriculumNodePage() {
@@ -270,18 +273,18 @@ export default function CurriculumNodePage() {
       />
 
       {isLeaf && blocks.length > 0 && (
-        <section className="mt-10 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-7">
+        <section className="ab-lesson-study mt-8 border-y border-border bg-surface py-6 sm:py-9">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-primary-950 sm:text-3xl">Study {node.name}</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Study {node.name}</h2>
             </div>
           </div>
 
-          <div className="mt-6 grid gap-5">
+          <div className="mt-6 grid gap-8 sm:gap-10">
             {blocks.map((block) => (
               <article
                 key={block.id}
-                className="rounded-2xl border border-border bg-white p-5 text-foreground shadow-sm sm:p-7 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-primary-950 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_p]:text-base [&_p]:leading-7 [&_p]:text-foreground [&_li]:text-foreground [&_strong]:text-foreground"
+                className="ab-lesson-block min-w-0 text-foreground [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_p]:mb-4 [&_p]:text-base [&_p]:leading-8 [&_p]:text-foreground [&_li]:text-foreground [&_strong]:text-foreground"
               >
                 {block.title && <h3>{block.title}</h3>}
                 {block.locked ? (
@@ -329,7 +332,7 @@ export default function CurriculumNodePage() {
       )}
 
       {isLesson && (
-        <section className="mt-8 rounded-2xl border border-border bg-white p-6 text-foreground shadow-sm sm:p-8">
+        <section className="mt-8 border-y border-border bg-surface py-6 text-foreground sm:py-8">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-primary-950">Build a test from this lesson</h2>
             <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">Search the questions linked to this lesson, select the concepts you want to practise and save a custom assessment.</p>
