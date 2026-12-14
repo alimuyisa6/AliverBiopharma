@@ -30,45 +30,45 @@ const pageWrap = 'mx-auto w-full max-w-7xl space-y-7 px-3 py-6 sm:px-6 sm:py-10 
 const cardBase = 'overflow-hidden rounded-2xl border shadow-card transition-shadow hover:shadow-card-hover';
 const cardPrimary = `${cardBase} border-primary-200 bg-white`;
 const cardSecondary = `${cardBase} border-secondary-200 bg-secondary-50`;
-const panelHeader = 'flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-primary-50/70 px-3 py-4 sm:px-6';
+const panelHeader = 'flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-50/70 px-3 py-4 sm:px-6';
 const panelBody = 'space-y-4 p-3 sm:p-6';
 const panelTitle = 'text-xl font-extrabold text-primary-950 sm:text-2xl';
-const sectionIntro = 'max-w-3xl text-sm leading-7 text-slate-700 sm:text-base';
-const noteText = 'text-sm leading-7 text-slate-700';
-const graphGuide = 'rounded-xl border border-slate-200 bg-white p-3 text-sm leading-7 text-slate-700 sm:p-4';
-const insightChart = 'space-y-3 rounded-xl border border-slate-200 bg-white p-3 sm:p-4';
+const sectionIntro = 'max-w-3xl text-sm leading-7 text-foreground sm:text-base';
+const noteText = 'text-sm leading-7 text-foreground';
+const graphGuide = 'rounded-xl border border-border bg-white p-3 text-sm leading-7 text-foreground sm:p-4';
+const insightChart = 'space-y-3 rounded-xl border border-border bg-white p-3 sm:p-4';
 const sectionLink = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-primary-200 bg-white px-4 py-2 text-sm font-bold text-primary-800 no-underline transition hover:border-primary-400 hover:bg-primary-50 hover:text-primary-900';
 const listGrid = 'grid gap-2';
-const listItem = 'flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white px-3 py-3 text-slate-700 no-underline';
+const listItem = 'flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white px-3 py-3 text-foreground no-underline';
 const listItemLink = `${listItem} transition hover:border-primary-200 hover:bg-primary-50`;
-const itemText = 'flex min-w-0 flex-col text-slate-700 [&_small]:text-xs [&_small]:text-slate-500';
-const metricBox = 'flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4';
-const metricBoxPass = 'flex flex-col gap-1 rounded-xl border border-emerald-200 bg-emerald-50 p-4';
-const metricBoxFail = 'flex flex-col gap-1 rounded-xl border border-red-200 bg-red-50 p-4';
+const itemText = 'flex min-w-0 flex-col text-foreground [&_small]:text-xs [&_small]:text-muted';
+const metricBox = 'flex flex-col gap-1 rounded-xl border border-border bg-white p-4';
+const metricBoxPass = 'flex flex-col gap-1 rounded-xl border border-secondary-200 bg-secondary-50 p-4';
+const metricBoxFail = 'flex flex-col gap-1 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4';
 const metricValue = 'text-2xl font-extrabold text-primary-900';
-const metricLabel = 'text-xs font-bold text-slate-700';
-const statCell = 'flex flex-col rounded-xl border border-slate-200 bg-white p-3 [&_strong]:text-xl [&_strong]:font-extrabold [&_strong]:text-primary-900 [&_span]:text-xs [&_span]:font-semibold [&_span]:text-slate-600';
-const chartLoading = 'flex min-h-40 items-center justify-center text-sm font-semibold text-slate-600';
-const skeletonBlock = 'animate-shimmer rounded-xl bg-slate-200';
+const metricLabel = 'text-xs font-bold text-foreground';
+const statCell = 'flex flex-col rounded-xl border border-border bg-white p-3 [&_strong]:text-xl [&_strong]:font-extrabold [&_strong]:text-primary-900 [&_span]:text-xs [&_span]:font-semibold [&_span]:text-muted';
+const chartLoading = 'flex min-h-40 items-center justify-center text-sm font-semibold text-muted';
+const skeletonBlock = 'animate-shimmer rounded-xl bg-border';
 
 const downloadStatusStyles = {
-  link_issued: 'bg-emerald-50 text-emerald-800',
+  link_issued: 'bg-secondary-50 text-secondary-800',
   premium_blocked: 'bg-secondary-50 text-secondary-800',
-  network_error: 'bg-slate-100 text-slate-700',
-  request_failed: 'bg-red-50 text-red-800'
+  network_error: 'bg-background text-foreground',
+  request_failed: 'bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]'
 };
 
 const classroomStatusStyles = {
-  live: 'bg-red-50 text-red-700',
-  open_floor: 'bg-emerald-50 text-emerald-800',
+  live: 'bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]',
+  open_floor: 'bg-secondary-50 text-secondary-800',
   upcoming: 'bg-primary-50 text-primary-800'
 };
 
 const activityIconStyles = {
   recall: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',
-  quiz: 'bg-sky-100 text-sky-800 ring-1 ring-sky-200',
-  flashcards: 'bg-amber-100 text-amber-800 ring-1 ring-amber-200',
-  reading: 'bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200'
+  quiz: 'bg-primary-100 text-primary-800 ring-1 ring-sky-200',
+  flashcards: 'bg-primary-100 text-primary-800 ring-1 ring-amber-200',
+  reading: 'bg-secondary-100 text-secondary-800 ring-1 ring-emerald-200'
 };
 
 function ChartFallback() {
@@ -515,11 +515,11 @@ export default function Dashboard() {
 
         <div className="grid min-w-0 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
           <nav aria-label="Dashboard navigation" className="rounded-2xl border border-primary-100 bg-white p-4 shadow-card lg:sticky lg:top-5">
-            <div className="mb-4 border-b border-slate-200 pb-4">
+            <div className="mb-4 border-b border-border pb-4">
               <p className="text-lg font-extrabold tracking-tight text-primary-950">AliverBiopharm</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Learner workspace</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Learner workspace</p>
             </div>
-            <p className="mb-3 px-2 text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Navigation</p>
+            <p className="mb-3 px-2 text-[11px] font-extrabold uppercase tracking-widest text-muted">Navigation</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
               {[
                 ['welcome-title', 'Overview', 'home'],
@@ -530,14 +530,14 @@ export default function Dashboard() {
                 ['referral-programme-section', 'Referral programme', 'gift'],
                 ['recent-activity-section', 'Recent activity', 'clock']
               ].map(([target, label, icon]) => (
-                <a key={target} href={`#${target}`} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold no-underline transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${target === 'referral-programme-section' ? 'bg-primary-50 text-primary-900' : 'text-slate-700 hover:bg-primary-50 hover:text-primary-900'}`}>
+                <a key={target} href={`#${target}`} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold no-underline transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${target === 'referral-programme-section' ? 'bg-primary-50 text-primary-900' : 'text-foreground hover:bg-primary-50 hover:text-primary-900'}`}>
                   <Icon name={icon} className="h-4 w-4 shrink-0" /><span>{label}</span>
                 </a>
               ))}
             </div>
             <div className="mt-5 rounded-xl border border-primary-100 bg-primary-50 p-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Refer a learner</p>
-              <p className="mt-1 text-xs leading-5 text-slate-600">Share your invitation link and follow your rewards in one place.</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Share your invitation link and follow your rewards in one place.</p>
               <a href="#referral-programme-section" className="mt-3 inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-primary-600 px-3 py-2 text-xs font-extrabold text-white no-underline transition hover:bg-primary-700">Open referrals</a>
             </div>
           </nav>
@@ -563,9 +563,9 @@ export default function Dashboard() {
                 Explore your selected class or programme from {curriculumRootLabel.toLowerCase()} through to sub-levels, themes and lessons. Open a lesson to see its available learning materials.
               </p>
               {curriculumLoading ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600" role="status">Loading your learning pathway…</div>
+                <div className="rounded-xl border border-border bg-white p-4 text-sm text-muted" role="status">Loading your learning pathway…</div>
               ) : curriculumError ? (
-                <div className="space-y-3 rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm text-slate-600" role="status">
+                <div className="space-y-3 rounded-xl border border-dashed border-border bg-white p-5 text-sm text-muted" role="status">
                   <p>{curriculumError}</p>
                   <Link to="/resources" className={sectionLink}>Explore learning resources</Link>
                 </div>
@@ -586,19 +586,19 @@ export default function Dashboard() {
                         { label: 'Past papers', value: Number(resourceCounts.past_papers || 0) }
                       ].filter((resource) => resource.value > 0);
                       return (
-                        <Link key={item.id} to={detailPath} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-primary-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg sm:p-5">
+                        <Link key={item.id} to={detailPath} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg sm:p-5">
                           <span className="flex items-center justify-between gap-2">
                             <span className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{curriculumRootLabel}</span>
                             {item.is_premium && <span className="rounded-full bg-secondary-50 px-2.5 py-1 text-xs font-bold text-secondary-800">Premium</span>}
                           </span>
                           <strong className="break-words text-lg font-bold text-primary-900">{item.name}</strong>
-                          <span className="text-sm leading-6 text-slate-600">
+                          <span className="text-sm leading-6 text-muted">
                             {childCount} {childCount === 1 ? (curriculumIsPharmacy ? 'sub-course unit' : 'subtopic') : curriculumChildLabel}
                           </span>
                           {availableCounts.length > 0 && (
                             <span className="flex flex-wrap gap-2">
                               {availableCounts.map((count) => (
-                                <span key={count.label} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+                                <span key={count.label} className="rounded-full bg-background px-2.5 py-1 text-xs text-foreground">
                                   <strong className="font-bold text-primary-900">{count.value}</strong> {count.label}
                                 </span>
                               ))}
@@ -610,19 +610,19 @@ export default function Dashboard() {
                     })}
                   </div>
                   {curriculumRoots.length > 6 && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
                       <span>Showing 6 of {curriculumRoots.length} {curriculumIsPharmacy ? 'course units' : 'topics'}.</span>
                       <Link to={`/curriculum/${encodeURIComponent(summary.group_id)}`} className={sectionLink}>View all</Link>
                     </div>
                   )}
                 </>
               ) : (
-                <div className="space-y-3 rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm text-slate-600">
+                <div className="space-y-3 rounded-xl border border-dashed border-border bg-white p-5 text-sm text-muted">
                   <p>No topics are available for your selected class or programme yet.</p>
                   <Link to="/resources" className={sectionLink}>Browse available resources</Link>
                 </div>
               )}
-              <p className="text-sm text-slate-600 [&_strong]:text-primary-900">
+              <p className="text-sm text-muted [&_strong]:text-primary-900">
                 <strong>Learning sequence:</strong> {curriculumIsPharmacy ? 'Course Unit' : 'Topic'} <span aria-hidden="true">→</span> {curriculumIsPharmacy ? 'Sub-course Unit' : 'Subtopic'} <span aria-hidden="true">→</span> Theme <span aria-hidden="true">→</span> Lesson
               </p>
             </div>
@@ -673,23 +673,23 @@ export default function Dashboard() {
                     { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz Blocks Done', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
                   ].map((stat) => {
                     const tone = {
-                      emerald: 'border-emerald-100 bg-emerald-50 text-emerald-700',
-                      amber: 'border-amber-100 bg-amber-50 text-amber-700',
+                      emerald: 'border-secondary-100 bg-secondary-50 text-secondary-700',
+                      amber: 'border-primary-100 bg-primary-50 text-primary-700',
                       violet: 'border-violet-100 bg-violet-50 text-violet-700',
-                      blue: 'border-sky-100 bg-sky-50 text-sky-700'
+                      blue: 'border-sky-100 bg-primary-50 text-primary-700'
                     }[stat.tone];
                     return (
-                      <div key={stat.key} className="group flex min-h-32 flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                      <div key={stat.key} className="group flex min-h-32 flex-col items-center gap-2 rounded-2xl border border-border bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                         <span className={`flex h-12 w-12 items-center justify-center rounded-xl border ${tone}`}>
                           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{stat.icon}</svg>
                         </span>
                         <span className="text-2xl font-extrabold text-primary-900">{stat.value}</span>
-                        <span className="text-xs font-semibold text-slate-600">{stat.label}</span>
+                        <span className="text-xs font-semibold text-muted">{stat.label}</span>
                       </div>
                     );
                   })}
                   <div className="col-span-2 space-y-2 lg:col-span-4">
-                    <div className="flex justify-between text-xs font-bold text-slate-600">
+                    <div className="flex justify-between text-xs font-bold text-muted">
                       <span id="xp-current">{platform.xp_progress.xpIntoLevel} XP</span>
                       <span id="xp-next">{platform.xp_progress.nextLevelXp} XP</span>
                     </div>
@@ -698,7 +698,7 @@ export default function Dashboard() {
                       max={platform.xp_progress.nextLevelXp}
                       variant="primary"
                     />
-                    <p className="text-sm text-slate-600" id="xp-progress-text">
+                    <p className="text-sm text-muted" id="xp-progress-text">
                       {platform.xp_progress.xpIntoLevel}/{platform.xp_progress.nextLevelXp} XP to next level
                     </p>
                   </div>
@@ -721,12 +721,12 @@ export default function Dashboard() {
                     <span className={metricLabel}>Attempts recorded</span>
                   </div>
                   <div className={metricBoxPass}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-100 text-secondary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
                     <span className={metricValue}>{quiz.passed_count ?? 0}</span>
                     <span className={metricLabel}>Passed</span>
                   </div>
                   <div className={metricBoxFail}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[color:color-mix(in_srgb,var(--color-danger)_14%,white)] text-[color:var(--color-danger)]" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></span>
                     <span className={metricValue}>{quiz.failed_count ?? 0}</span>
                     <span className={metricLabel}>Not passed</span>
                   </div>
@@ -738,19 +738,19 @@ export default function Dashboard() {
                 </div>
                 {Number(quiz.total_attempts) > 0 && quizOutcomeChart.some((item) => item.value > 0) && (
                   <div className={insightChart}>
-                    <ChartBlock><DonutChart data={quizOutcomeChart.map((item) => item.value)} labels={quizOutcomeChart.map((item) => item.label)} segmentColors={['#16a34a', '#e11d48']} title="Quiz outcomes" subtitle="Passed versus not-passed recorded attempts." height={220} /></ChartBlock>
+                    <ChartBlock><DonutChart data={quizOutcomeChart.map((item) => item.value)} labels={quizOutcomeChart.map((item) => item.label)} segmentColors={['var(--color-success)', 'var(--color-danger)']} title="Quiz outcomes" subtitle="Passed versus not-passed recorded attempts." height={220} /></ChartBlock>
                     <p className={graphGuide}>Each slice shows the share of quiz attempts that passed or did not pass. Compare the slices to see your recent quiz results.</p>
                   </div>
                 )}
                 <div className="space-y-3" aria-label="Quiz pass and not-passed comparison">
-                  <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <div className="flex items-center justify-between text-sm font-semibold text-foreground">
                     <span>Pass rate</span>
                     <strong className="text-primary-900">{quiz.recent_pass_rate ?? 0}%</strong>
                   </div>
                   <progress className="ab-dashboard-progress ab-dashboard-progress--horizontal" value={Math.max(0, Math.min(100, Number(quiz.recent_pass_rate) || 0))} max="100" aria-label={`${quiz.recent_pass_rate ?? 0}% recent pass rate`} />
                   {Array.isArray(quiz.score_trend) && quiz.score_trend.length > 0 ? (
                     <div className="space-y-3 rounded-xl bg-white p-3 sm:p-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-slate-600">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted">
                         <strong className="text-primary-900">Recent score trend</strong>
                         <span>Last {quiz.score_trend.length} recorded attempts</span>
                       </div>
@@ -761,7 +761,7 @@ export default function Dashboard() {
                             <div className="flex min-w-10 flex-1 flex-col items-center gap-1" key={`${attempt.completed_at || 'attempt'}-${index}`} title={`${attempt.topic || 'Quiz'}: ${score}%`}>
                               <span className="text-xs font-bold text-primary-900">{score}%</span>
                               <progress className={`ab-dashboard-progress ab-dashboard-progress--vertical ${attempt.passed ? 'is-passed' : 'is-failed'}`} value={Math.max(4, score)} max="100" aria-label={`${score}%`} />
-                              <small className="text-[0.7rem] text-slate-500">{attempt.completed_at ? new Date(attempt.completed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : `#${index + 1}`}</small>
+                              <small className="text-[0.7rem] text-muted">{attempt.completed_at ? new Date(attempt.completed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : `#${index + 1}`}</small>
                             </div>
                           );
                         })}
@@ -806,14 +806,14 @@ export default function Dashboard() {
                   <h3 className={panelTitle}>
                     Learning Activity
                   </h3>
-                  <div className="inline-flex rounded-xl bg-slate-100 p-1" role="group" aria-label="Learning activity period">
+                  <div className="inline-flex rounded-xl bg-background p-1" role="group" aria-label="Learning activity period">
                     {['day', 'week', 'month'].map((range) => (
                       <button
                         key={range}
                         type="button"
                         className={activityRange === range
                           ? 'min-h-9 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-primary-900 shadow-sm transition'
-                          : 'min-h-9 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 transition hover:text-primary-800'}
+                          : 'min-h-9 rounded-lg px-3 py-1.5 text-sm font-semibold text-muted transition hover:text-primary-800'}
                         aria-pressed={activityRange === range}
                         onClick={() => setActivityRange(range)}
                       >
@@ -868,11 +868,11 @@ export default function Dashboard() {
                   ) : (
                     <p className={graphGuide}>No unit mastery scores are available yet. Complete a scored assessment to see your results here and identify topics for further study.</p>
                   )}
-                  <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
+                  <div className="flex items-center gap-4 rounded-xl border border-border bg-white p-4">
                     <ProgressRing value={overallMastery} size="lg" tone="mastery" ariaLabel={`${overallMastery}% assessed mastery`} />
                     <div>
                       <strong className="text-primary-900">{overallMastery}% Overall Mastery</strong>
-                      <p className="text-sm text-slate-600">Based on your assessed curriculum units.</p>
+                      <p className="text-sm text-muted">Based on your assessed curriculum units.</p>
                     </div>
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -902,9 +902,9 @@ export default function Dashboard() {
               <div className={panelBody}>
                 <p className={sectionIntro}>Keep track of your past-paper downloads and find help if a file doesn’t open.</p>
                 <DashboardSectionAside>Choose a paper for your level and practise under timed conditions when you feel ready.</DashboardSectionAside>
-                <div className="flex items-baseline gap-2 rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex items-baseline gap-2 rounded-xl border border-border bg-white p-4">
                   <strong className="text-3xl font-extrabold text-primary-900">{downloadHistory.total}</strong>
-                  <span className="text-sm text-slate-600">Recorded download-link events</span>
+                  <span className="text-sm text-muted">Recorded download-link events</span>
                 </div>
                 {downloadOutcomeChart.some((value) => value > 0) && (
                   <div className={insightChart}>
@@ -925,7 +925,7 @@ export default function Dashboard() {
                           <strong className="font-semibold text-primary-900">{paper.title || 'Past paper PDF'}</strong>
                           <small>{paper.subject || 'Study resource'}{paper.year ? ` · ${paper.year}` : ''}</small>
                         </span>
-                        <span className="shrink-0 text-xs text-slate-500">
+                        <span className="shrink-0 text-xs text-muted">
                           {paper.downloaded_at ? new Date(paper.downloaded_at).toLocaleDateString() : 'Recorded'}
                         </span>
                       </div>
@@ -953,13 +953,13 @@ export default function Dashboard() {
                             <strong className="font-semibold text-primary-900">{attempt.paper_title || 'Past paper PDF'}</strong>
                             {attempt.reason && <small>{attempt.reason}</small>}
                           </span>
-                          <time className="text-xs text-slate-500" dateTime={attempt.created_at}>{new Date(attempt.created_at).toLocaleDateString()}</time>
+                          <time className="text-xs text-muted" dateTime={attempt.created_at}>{new Date(attempt.created_at).toLocaleDateString()}</time>
                         </div>
                       );
                     })}
                   </div>
                 )}
-                <div className="rounded-xl border border-primary-100 bg-white p-4 text-sm text-slate-700">
+                <div className="rounded-xl border border-primary-100 bg-white p-4 text-sm text-foreground">
                   <strong className="text-primary-900">Having trouble downloading?</strong>
                   <ul className="mt-2 list-disc space-y-1 pl-5">
                     <li>Check your internet connection and try again.</li>
@@ -992,14 +992,14 @@ export default function Dashboard() {
                         const value = Math.max(0, Math.min(100, Math.round(Number(item.progress_percentage) || 0)));
                         const colors = ['bg-primary-700', 'bg-primary-500', 'bg-secondary-700', 'bg-primary-800', 'bg-secondary-900', 'bg-secondary-600'];
                         return (
-                          <div key={item.note_id || item.id || item.title || index} className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                          <div key={item.note_id || item.id || item.title || index} className="min-w-0 rounded-xl border border-border bg-background p-4">
                             <div className="mb-3 flex items-start gap-3">
                               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${colors[index % colors.length]} text-white`} aria-hidden="true">
                                 <Icon name="book-open-reader" className="h-5 w-5" />
                               </span>
                               <div className="min-w-0 flex-1">
                                 <p className="line-clamp-2 break-words text-sm font-bold leading-5 text-slate-800">{item.title || 'Study note'}</p>
-                                <p className="mt-1 text-xs text-slate-500">Reading progress</p>
+                                <p className="mt-1 text-xs text-muted">Reading progress</p>
                               </div>
                               <strong className="shrink-0 text-sm font-extrabold text-primary-900">{value}%</strong>
                             </div>
@@ -1008,7 +1008,7 @@ export default function Dashboard() {
                         );
                       })}
                     </div>
-                    {notes.reading_analytics.recent_progress.length > 6 && <p className="text-xs text-slate-500">Showing the 6 most recently updated notes.</p>}
+                    {notes.reading_analytics.recent_progress.length > 6 && <p className="text-xs text-muted">Showing the 6 most recently updated notes.</p>}
                     <p className={graphGuide}>Each spacious card shows one note and its saved completion percentage. Resume the lowest-progress note to continue reading.</p>
                   </div>
                 </div>
@@ -1032,11 +1032,11 @@ export default function Dashboard() {
                         <Link
                           key={item.note_id}
                           to={`/notes/read?id=${item.note_id}`}
-                          className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 no-underline transition hover:border-primary-300 hover:shadow-md"
+                          className="flex items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 no-underline transition hover:border-primary-300 hover:shadow-md"
                         >
                           <div className="min-w-0">
                             <h4 className="break-words text-base font-bold text-primary-900">{item.title}</h4>
-                            <p className="text-sm text-slate-600">{progress}% completed</p>
+                            <p className="text-sm text-muted">{progress}% completed</p>
                           </div>
                           <ProgressRing
                             value={progress}
@@ -1076,10 +1076,10 @@ export default function Dashboard() {
                           : 'Flashcards';
 
                       return (
-                        <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+                        <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
                           <span className="w-fit rounded-full bg-secondary-50 px-2.5 py-1 text-xs font-bold text-secondary-800">{typeLabel}</span>
                           <h4 className="text-base font-bold text-primary-900">{item.title}</h4>
-                          <p className="text-sm text-slate-600">{item.reason}</p>
+                          <p className="text-sm text-muted">{item.reason}</p>
                         </Link>
                       );
                     })}
@@ -1108,10 +1108,10 @@ export default function Dashboard() {
           </main>
 
           <aside className="min-w-0 space-y-6">
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card" aria-labelledby="weekly-activity-title">
+            <section className="rounded-2xl border border-border bg-white p-5 shadow-card" aria-labelledby="weekly-activity-title">
               <div className="space-y-3">
                 <h3 id="weekly-activity-title" className="text-xl font-bold text-primary-900 sm:text-2xl">{activityPeriodLabel} Activity</h3>
-                <p className="text-sm text-slate-600">Your recent study activity, grouped by the time period you choose.</p>
+                <p className="text-sm text-muted">Your recent study activity, grouped by the time period you choose.</p>
                 <DashboardSectionAside>Use the daily, weekly, or monthly view to notice your study rhythm and plan your next session.</DashboardSectionAside>
                 <button
                   type="button"
@@ -1141,10 +1141,10 @@ export default function Dashboard() {
                 <span className="text-3xl font-extrabold text-primary-900">
                   {activityMin}–{activityMaxRaw}
                 </span>
-                <span className="text-sm text-slate-600">sessions</span>
+                <span className="text-sm text-muted">sessions</span>
               </div>
 
-              <div className="mt-1 text-sm text-slate-500">
+              <div className="mt-1 text-sm text-muted">
                 {new Date(heatmapValues[0]?.activity_date).toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}
                 {' – '}
                 {new Date(heatmapValues[heatmapValues.length - 1]?.activity_date).toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}
@@ -1152,7 +1152,7 @@ export default function Dashboard() {
 
               <div className="relative mt-5" aria-label="Weekly learning activity">
                 
-                <div className="absolute -top-5 right-0 text-xs font-bold text-slate-500">
+                <div className="absolute -top-5 right-0 text-xs font-bold text-muted">
                   Avg. {activityAverage}
                 </div>
                 <div className="flex items-end gap-1.5">
@@ -1174,7 +1174,7 @@ export default function Dashboard() {
                             aria-label={`${dayLabel}: ${value} learning sessions`}
                           />
                         </div>
-                        <span className="h-5 text-xs text-slate-500">{dayLabel}</span>
+                        <span className="h-5 text-xs text-muted">{dayLabel}</span>
                       </div>
                     );
                   })}
@@ -1182,11 +1182,11 @@ export default function Dashboard() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="flex flex-col rounded-xl bg-primary-50 p-3 text-sm text-slate-600 [&_strong]:text-primary-900">
+                <div className="flex flex-col rounded-xl bg-primary-50 p-3 text-sm text-muted [&_strong]:text-primary-900">
                   <span>{new Date().toLocaleDateString(undefined, { weekday: 'short' })}</span>
                   <strong>{heatmapValues[heatmapValues.length - 1]?.count || 0} sessions</strong>
                 </div>
-                <div className="flex flex-col rounded-xl bg-primary-50 p-3 text-sm text-slate-600 [&_strong]:text-primary-900">
+                <div className="flex flex-col rounded-xl bg-primary-50 p-3 text-sm text-muted [&_strong]:text-primary-900">
                   <span>{activityRange === 'day' ? 'Daily average' : activityRange === 'month' ? 'Monthly average' : 'Weekly average'}</span>
                   <strong>{activityAverage} sessions</strong>
                 </div>
@@ -1205,19 +1205,19 @@ export default function Dashboard() {
                   <DashboardSectionAside>Use your best result as encouragement, then set a small goal for your next session.</DashboardSectionAside>
                   <div className={listGrid} id="personal-records-stats">
                     <div className={listItem}>
-                      <span className="min-w-0 text-slate-700">{t('common.bestRecallMastery')}</span>
+                      <span className="min-w-0 text-foreground">{t('common.bestRecallMastery')}</span>
                       <span className="font-bold text-primary-800">{recall.best_mastery}%</span>
                     </div>
                     <div className={listItem}>
-                      <span className="min-w-0 text-slate-700">{t('common.recallTopics')}</span>
+                      <span className="min-w-0 text-foreground">{t('common.recallTopics')}</span>
                       <span className="font-bold text-primary-800">{recall.topics_practiced}</span>
                     </div>
                     <div className={listItem}>
-                      <span className="min-w-0 text-slate-700">{t('common.quizBlocksDone')}</span>
+                      <span className="min-w-0 text-foreground">{t('common.quizBlocksDone')}</span>
                       <span className="font-bold text-primary-800">{quiz.blocks_completed}</span>
                     </div>
                     <div className={listItem}>
-                      <span className="min-w-0 text-slate-700">{t('common.readingStreak')}</span>
+                      <span className="min-w-0 text-foreground">{t('common.readingStreak')}</span>
                       <span className="font-bold text-secondary-700">🔥 {notes.reading_streak}</span>
                     </div>
                   </div>
@@ -1244,7 +1244,7 @@ export default function Dashboard() {
                       .filter(([key]) => personalRecords[key] !== null && personalRecords[key] !== undefined && personalRecords[key] !== 0)
                       .map(([key, label]) => (
                         <div className={listItem} key={key}>
-                          <span className="min-w-0 text-slate-700">{label}</span>
+                          <span className="min-w-0 text-foreground">{label}</span>
                           <span className="font-bold text-primary-800">{personalRecords[key]}</span>
                         </div>
                       ))}
@@ -1262,14 +1262,14 @@ export default function Dashboard() {
                 <DashboardSectionAside>Learn at your own pace with resources matched to your programme.</DashboardSectionAside>
                 {levelUserCounts.available ? (
                   <>
-                    <div className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+                    <div className="flex flex-col rounded-xl border border-border bg-white p-4">
                       <strong className="text-3xl font-extrabold text-primary-900">{Number(levelUserCounts.total || 0).toLocaleString()}</strong>
-                      <span className="text-sm text-slate-600">learners across the programmes</span>
+                      <span className="text-sm text-muted">learners across the programmes</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600 [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>O-Level</span><strong>{levelUserCounts.o_level ?? 0}</strong></div>
-                      <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600 [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>A-Level</span><strong>{levelUserCounts.a_level ?? 0}</strong></div>
-                      <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600 [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>Pharmacy</span><strong>{levelUserCounts.pharmacy ?? 0}</strong></div>
+                      <div className="flex flex-col items-center rounded-xl border border-border bg-white p-3 text-xs text-muted [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>O-Level</span><strong>{levelUserCounts.o_level ?? 0}</strong></div>
+                      <div className="flex flex-col items-center rounded-xl border border-border bg-white p-3 text-xs text-muted [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>A-Level</span><strong>{levelUserCounts.a_level ?? 0}</strong></div>
+                      <div className="flex flex-col items-center rounded-xl border border-border bg-white p-3 text-xs text-muted [&_strong]:text-lg [&_strong]:font-extrabold [&_strong]:text-primary-900"><span>Pharmacy</span><strong>{levelUserCounts.pharmacy ?? 0}</strong></div>
                     </div>
                   </>
                 ) : (
@@ -1304,7 +1304,7 @@ export default function Dashboard() {
                     ))}
                   </div>
                 ) : (
-                  <div className="space-y-3 rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
+                  <div className="space-y-3 rounded-xl border border-dashed border-border bg-white p-4 text-sm text-muted">
                     <p>There are no live or upcoming classrooms for your class or programme right now.</p>
                     <Link to="/classroom" className={sectionLink}>View classroom schedule</Link>
                   </div>
@@ -1335,8 +1335,8 @@ export default function Dashboard() {
                         to={weak.unit_id ? `/quiz?unit_id=${encodeURIComponent(weak.unit_id)}` : '/quiz'}
                         className={listItemLink}
                       >
-                        <span className="min-w-0 text-slate-700">{weak.concept}</span>
-                        <span className="shrink-0 font-bold text-red-700">
+                        <span className="min-w-0 text-foreground">{weak.concept}</span>
+                        <span className="shrink-0 font-bold text-[color:var(--color-danger)]">
                           {weak.incorrect_attempts} incorrect
                         </span>
                       </Link>
@@ -1369,7 +1369,7 @@ export default function Dashboard() {
                   )}
                   {recentActivityMix.some((item) => item.value > 0) && (
                     <div className={insightChart}>
-                      <ChartBlock><DonutChart data={recentActivityMix.map((item) => item.value)} labels={recentActivityMix.map((item) => item.label)} segmentColors={['#0284c7', '#7c3aed', '#059669', '#d97706']} title="Learning Activity Distribution" subtitle="A view of your recent reading, quiz, recall, and flashcard activity." height={220} /></ChartBlock>
+                      <ChartBlock><DonutChart data={recentActivityMix.map((item) => item.value)} labels={recentActivityMix.map((item) => item.label)} segmentColors={['var(--color-primary-600)', 'var(--color-secondary-600)', 'var(--color-success)', 'var(--color-accent-orange)']} title="Learning Activity Distribution" subtitle="A view of your recent reading, quiz, recall, and flashcard activity." height={220} /></ChartBlock>
                       <p className={graphGuide}>Each segment represents a type of learning activity recorded recently. Compare the segments to see how your recent study time is distributed across reading, quizzes, recall practice, and flashcards.</p>
                     </div>
                   )}
@@ -1400,7 +1400,7 @@ export default function Dashboard() {
                               <div className="flex min-w-0 flex-col">
                                 <span className="text-xs font-bold uppercase tracking-wide text-primary-700">{contentLabel}</span>
                                 <span className="break-words text-sm font-semibold text-slate-800">{activity.details}</span>
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-muted">
                                   {new Date(activity.date).toLocaleDateString(undefined, {
                                     month: 'short',
                                     day: 'numeric'
@@ -1452,7 +1452,7 @@ export default function Dashboard() {
                           to={unitPath(unit, unit.unit_id ? `/quiz?unit_id=${encodeURIComponent(unit.unit_id)}` : '/quiz')}
                           className={listItemLink}
                         >
-                          <span className="min-w-0 break-words font-semibold text-slate-700">{unit.unit_name || 'Unit'}</span>
+                          <span className="min-w-0 break-words font-semibold text-foreground">{unit.unit_name || 'Unit'}</span>
                           <span className="shrink-0 whitespace-nowrap font-bold text-primary-800">{unit.xp.toLocaleString()} XP</span>
                         </Link>
                       ))}
