@@ -1595,3 +1595,55 @@ html {
 .ab-home-page { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
 .ab-home-page > section,
 .ab-home-page > div { min-width: 0; max-width: 100%; }
+
+
+/* Curriculum lesson reading content */
+.ab-lesson-rich-content {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-foreground);
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.ab-lesson-rich-content > :first-child { margin-top: 0; }
+.ab-lesson-rich-content > :last-child { margin-bottom: 0; }
+.ab-lesson-rich-content h1,
+.ab-lesson-rich-content h2,
+.ab-lesson-rich-content h3,
+.ab-lesson-rich-content h4 {
+  margin: 2rem 0 .85rem;
+  color: var(--color-foreground);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.ab-lesson-rich-content h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.ab-lesson-rich-content h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); }
+.ab-lesson-rich-content h3 { font-size: 1.125rem; }
+.ab-lesson-rich-content p { margin: 0 0 1.15rem; color: var(--color-foreground); font-size: 1rem; line-height: 1.85; }
+.ab-lesson-rich-content ul,
+.ab-lesson-rich-content ol { margin: .75rem 0 1.35rem; padding-left: 1.5rem; }
+.ab-lesson-rich-content ul { list-style: disc; }
+.ab-lesson-rich-content ol { list-style: decimal; }
+.ab-lesson-rich-content li { margin: .4rem 0; padding-left: .2rem; line-height: 1.75; }
+.ab-lesson-rich-content strong,
+.ab-lesson-rich-content b { color: var(--color-foreground); font-weight: 800; }
+.ab-lesson-rich-content a { color: var(--color-primary-700); text-decoration: underline; text-underline-offset: .2em; }
+.ab-lesson-rich-content img,
+.ab-lesson-rich-content video,
+.ab-lesson-rich-content iframe { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; border-radius: var(--radius-card); }
+.ab-lesson-rich-content svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 1.5rem auto; overflow: visible; }
+.ab-lesson-rich-content table { display: block; width: 100%; max-width: 100%; margin: 1.5rem 0; overflow-x: auto; border-collapse: collapse; }
+.ab-lesson-rich-content th,
+.ab-lesson-rich-content td { padding: .65rem .8rem; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.ab-lesson-rich-content th { background: var(--color-section-ivory); font-weight: 800; }
+.ab-lesson-rich-content blockquote { margin: 1.5rem 0; padding: .75rem 1rem; border-left: 3px solid var(--color-primary-600); background: var(--color-section-ivory); }
+.ab-lesson-rich-content pre { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-section-ivory); }
+.ab-lesson-rich-content code { overflow-wrap: anywhere; }
+.ab-lesson-rich-content hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--color-border); }
+.ab-lesson-study { min-width: 0; }
+.ab-lesson-block { min-width: 0; }
+@media (max-width: 639px) {
+  .ab-lesson-rich-content p { font-size: .95rem; line-height: 1.75; }
+  .ab-lesson-rich-content th,
+  .ab-lesson-rich-content td { padding: .5rem .6rem; }
+}
