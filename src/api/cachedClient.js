@@ -2050,14 +2050,16 @@ updates
 export const updateFlashcardSession = (
 sessionId,
 cardId,
-correct,
-index
+userAnswer,
+index,
+checkType = 'answer'
 ) =>
 api.updateFlashcardSession(
 sessionId,
 cardId,
-correct,
-index
+userAnswer,
+index,
+checkType
 );
 
 export const updateInfoSection = (
