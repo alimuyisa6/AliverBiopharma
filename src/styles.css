@@ -244,7 +244,7 @@ html {
     @apply flex h-full min-w-0 flex-col rounded-xl p-2 shadow-none sm:p-3;
   }
   .quiz-topic-card > img {
-    @apply mb-2 h-16 max-h-16 w-full rounded-lg object-cover;
+    @apply mb-1 h-10 max-h-10 w-full rounded-lg object-cover;
   }
   .quiz-topic-card > .space-y-2 {
     display: flex;
@@ -253,31 +253,27 @@ html {
     gap: 0.125rem;
   }
   .quiz-topic-card h3 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    display: block;
+    overflow: visible;
     overflow-wrap: anywhere;
-    font-size: 9px;
+    white-space: normal;
+    font-size: 7px;
     font-weight: 700;
-    min-height: 2.25rem;
-    line-height: 0.75rem;
+    line-height: 0.625rem;
   }
   .quiz-topic-card p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    display: block;
+    overflow: visible;
     overflow-wrap: anywhere;
-    min-height: 1.25rem;
-    font-size: 8px;
+    white-space: normal;
+    font-size: 7px;
     line-height: 0.625rem;
   }
   .quiz-topic-card button {
     min-height: 1.25rem;
     padding: 0.125rem 0.375rem;
-    font-size: 9px;
-    line-height: 0.75rem;
+    font-size: 7px;
+    line-height: 0.625rem;
   }
   .quiz-topic-card footer,
   .quiz-topic-card > div:last-child {

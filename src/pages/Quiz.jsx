@@ -796,7 +796,7 @@ export default function Quiz() {
                     <Card
                       image={topic.topic_image_url || 'https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
                       title={topic.topic_name}
-                      description={questionCount > 0 ? questionCount + ' questions · ' + blockCount + ' blocks' : 'Questions are being prepared for this learning area.'}
+                      description={questionCount > 0 ? questionCount + ' questions · ' + blockCount + ' blocks' : 'Questions in preparation.'}
                       footer={
                         questionCount > 0 && blockCount > 0 && !allDone ? (
                           <Button variant="primary" size="sm" onClick={() => openTopicBlocks({ ...topic, total_blocks: blockCount })} disabled={locked}>
@@ -878,7 +878,7 @@ export default function Quiz() {
                     key={topic.unit_id}
                     image={topic.topic_image_url || 'https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
                     title={topic.topic_name}
-                    description={questionCount > 0 ? questionCount + ' questions · ' + blockCount + ' blocks' : 'Questions are being prepared for this learning area.'}
+                    description={questionCount > 0 ? questionCount + ' questions · ' + blockCount + ' blocks' : 'Questions in preparation.'}
                     footer={
                       questionCount > 0 && blockCount > 0 && !allDone ? (
                         <Button variant="primary" size="sm" onClick={() => openTopicBlocks({ ...topic, total_blocks: blockCount })} disabled={locked}>
