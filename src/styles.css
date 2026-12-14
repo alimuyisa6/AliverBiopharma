@@ -232,6 +232,22 @@ html {
     @apply mt-5 flex min-w-0 flex-wrap items-center gap-3 border-t border-slate-100 pt-4;
   }
 
+  .quiz-topic-card {
+    @apply min-w-0 rounded-xl p-2 shadow-none sm:p-3;
+  }
+  .quiz-topic-card > img {
+    @apply mb-2 h-16 max-h-16 w-full rounded-lg object-cover;
+  }
+  .quiz-topic-card h3 {
+    @apply line-clamp-3 break-words text-xs font-bold leading-4;
+  }
+  .quiz-topic-card p {
+    @apply line-clamp-2 break-words text-[10px] leading-3;
+  }
+  .quiz-topic-card button {
+    @apply min-h-7 px-2 py-1 text-[11px];
+  }
+
   
   .ab-btn {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:pointer-events-none disabled:opacity-50;
