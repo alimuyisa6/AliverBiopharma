@@ -217,3 +217,7 @@ grant execute on function public.fn_submit_ad_campaign_placement(uuid, uuid, uui
 
 revoke all on function public.fn_calculate_ad_price(uuid, uuid, uuid) from public, anon, authenticated;
 grant execute on function public.fn_calculate_ad_price(uuid, uuid, uuid) to service_role;
+revoke insert, update, delete on public.ad_advertisers from anon, authenticated;
+revoke insert, update, delete on public.ad_campaign_targets from anon, authenticated;
+revoke insert, update, delete on public.ad_clicks from anon, authenticated;
+
