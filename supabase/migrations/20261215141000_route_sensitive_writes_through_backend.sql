@@ -365,3 +365,6 @@ revoke all on function public.send_classroom_message_atomically(uuid, uuid, text
 grant execute on function public.send_support_chat_message_atomically(uuid, uuid, text, uuid, text) to service_role;
 grant execute on function public.delete_support_chat_message_atomically(uuid, uuid) to service_role;
 grant execute on function public.send_classroom_message_atomically(uuid, uuid, text) to service_role;
+revoke insert, update, delete on public.classrooms from anon, authenticated;
+revoke insert, update, delete on public.admin_master from anon, authenticated;
+
