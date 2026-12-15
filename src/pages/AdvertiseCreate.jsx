@@ -13,6 +13,7 @@ createAdAdvertiser,
 createAdCampaign,
 createAdCreative,
 submitAdPlacement,
+getAdPriceQuote,
 } from '../api/client';
 
 const INITIAL_FORM = {
@@ -77,6 +78,8 @@ const [loadingConfig, setLoadingConfig] = useState(true);
 const [submitting, setSubmitting] = useState(false);
 const [error, setError] = useState('');
 const [success, setSuccess] = useState(null);
+const [estimatedPrice, setEstimatedPrice] = useState(null);
+const [priceLoading, setPriceLoading] = useState(false);
 
 useEffect(() => {
 let active = true;
@@ -163,34 +166,36 @@ config.levels.find(
 [config.levels, form.levelId]
 );
 
-const estimatedPrice = useMemo(() => {
-if (
-!selectedPlacement ||
-!selectedScope ||
-!selectedDuration
-) {
-return null;
-}
+useEffect(() => {
+  if (!form.placementId || !form.scopeId || !form.durationTierId) {
+    setEstimatedPrice(null);
+    setPriceLoading(false);
+    return undefined;
+  }
 
-const price =
-  Number(selectedPlacement.base_price_amount || 0) *
-  Number(selectedScope.price_multiplier || 1) *
-  Number(selectedDuration.price_factor || 1);
+  let active = true;
+  setPriceLoading(true);
+  setEstimatedPrice(null);
 
-if (!Number.isFinite(price)) {
-  return null;
-}
+  getAdPriceQuote(form.placementId, form.scopeId, form.durationTierId)
+    .then((quote) => {
+      if (!active) return;
+      setEstimatedPrice({
+        amount: Number(quote?.final_price),
+        currency: quote?.currency || '',
+      });
+    })
+    .catch(() => {
+      if (active) setEstimatedPrice(null);
+    })
+    .finally(() => {
+      if (active) setPriceLoading(false);
+    });
 
-return {
-  amount: Math.round(price * 100) / 100,
-  currency: selectedPlacement.currency || '',
-};
-
-}, [
-selectedPlacement,
-selectedScope,
-selectedDuration,
-]);
+  return () => {
+    active = false;
+  };
+}, [form.placementId, form.scopeId, form.durationTierId]);
 
 const availableGroups = selectedLevel?.groups || [];
 
