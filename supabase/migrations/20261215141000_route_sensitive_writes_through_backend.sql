@@ -221,3 +221,147 @@ revoke insert, update, delete on public.ad_advertisers from anon, authenticated;
 revoke insert, update, delete on public.ad_campaign_targets from anon, authenticated;
 revoke insert, update, delete on public.ad_clicks from anon, authenticated;
 
+
+create or replace function public.send_support_chat_message_atomically(
+  p_room_id uuid,
+  p_user_id uuid,
+  p_sender_type text,
+  p_admin_id uuid,
+  p_content text
+)
+returns public.chat_messages
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.chat_rooms%rowtype;
+  v_message public.chat_messages%rowtype;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_room_id is null or p_user_id is null
+    or p_sender_type not in ('user', 'admin')
+    or p_content is null or length(btrim(p_content)) = 0 or length(p_content) > 4000 then
+    raise exception 'Invalid chat message' using errcode = '22023';
+  end if;
+
+  select * into v_room from public.chat_rooms where id = p_room_id for update;
+  if not found then
+    raise exception 'Chat room not found' using errcode = 'P0002';
+  end if;
+  if v_room.status <> 'active' then
+    raise exception 'Chat room is not active' using errcode = '55000';
+  end if;
+
+  if p_sender_type = 'user' and v_room.user_id is distinct from p_user_id then
+    raise exception 'Not authorized to send to this chat' using errcode = '42501';
+  end if;
+
+  if p_sender_type = 'admin'
+    and v_room.assigned_admin is not null
+    and v_room.assigned_admin is distinct from p_admin_id
+    and v_room.assigned_admin is distinct from p_user_id then
+    raise exception 'Chat is assigned to another administrator' using errcode = '42501';
+  end if;
+
+  insert into public.chat_messages (room_id, sender_type, content, deleted_by_user, created_at)
+  values (p_room_id, p_sender_type, btrim(p_content), false, now())
+  returning * into v_message;
+
+  return v_message;
+end;
+$$;
+
+create or replace function public.delete_support_chat_message_atomically(
+  p_message_id uuid,
+  p_user_id uuid
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room_id uuid;
+  v_sender_type text;
+  v_owner uuid;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  select m.room_id, m.sender_type, r.user_id
+  into v_room_id, v_sender_type, v_owner
+  from public.chat_messages m
+  join public.chat_rooms r on r.id = m.room_id
+  where m.id = p_message_id
+  for update of m;
+
+  if v_room_id is null then
+    raise exception 'Chat message not found' using errcode = 'P0002';
+  end if;
+
+  if v_owner is distinct from p_user_id or v_sender_type <> 'user' then
+    raise exception 'Not authorized to delete this message' using errcode = '42501';
+  end if;
+
+  update public.chat_messages set deleted_by_user = true where id = p_message_id;
+  return true;
+end;
+$$;
+
+create or replace function public.send_classroom_message_atomically(
+  p_room_id uuid,
+  p_user_id uuid,
+  p_content text
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.classrooms%rowtype;
+  v_participant public.classroom_participants%rowtype;
+  v_message_id uuid;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_room_id is null or p_user_id is null
+    or p_content is null or length(btrim(p_content)) = 0 or length(p_content) > 2000 then
+    raise exception 'Invalid classroom message' using errcode = '22023';
+  end if;
+
+  select * into v_room from public.classrooms where id = p_room_id for share;
+  if not found or v_room.status not in ('live', 'open_floor', 'upcoming') then
+    raise exception 'Classroom is not available for chat' using errcode = '55000';
+  end if;
+
+  select * into v_participant
+  from public.classroom_participants
+  where room_id = p_room_id and user_id = p_user_id
+  for update;
+
+  if not found or v_participant.left_at is not null then
+    raise exception 'Active classroom membership required' using errcode = '42501';
+  end if;
+
+  insert into public.classroom_messages (room_id, user_id, content, message_type)
+  values (p_room_id, p_user_id, btrim(p_content), 'chat')
+  returning id into v_message_id;
+
+  return v_message_id;
+end;
+$$;
+
+revoke all on function public.send_support_chat_message_atomically(uuid, uuid, text, uuid, text) from public, anon, authenticated;
+revoke all on function public.delete_support_chat_message_atomically(uuid, uuid) from public, anon, authenticated;
+revoke all on function public.send_classroom_message_atomically(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.send_support_chat_message_atomically(uuid, uuid, text, uuid, text) to service_role;
+grant execute on function public.delete_support_chat_message_atomically(uuid, uuid) to service_role;
+grant execute on function public.send_classroom_message_atomically(uuid, uuid, text) to service_role;
