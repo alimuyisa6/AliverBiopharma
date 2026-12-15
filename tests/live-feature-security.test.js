@@ -20,12 +20,13 @@ test('support chat rejects inactive rooms and protects administrator messages', 
 });
 
 test('AI Tutor ignores client-authored assistant history and consumes a backend quota', () => {
-  assert.match(ai, /filter\(\(message\) => message\.role === 'user'\)/);
-  assert.match(ai, /trustedMessages = latestMessage \? \[\{ role: 'user'/);
+  assert.match(ai, /latestIncoming\?\.role !== 'user'/);
+  assert.match(ai, /append_ai_tutor_message/);
   assert.match(ai, /consume_ai_tutor_quota/);
   assert.match(ai, /ai_tutor_conversations/);
   assert.match(ai, /X-Aliver-Conversation-Id/);
   assert.match(aiMigration, /create table if not exists public\.ai_tutor_conversations/);
+  assert.match(aiMigration, /append_ai_tutor_message/);
   assert.match(membershipMigration, /request_count integer not null default 0/);
   assert.match(membershipMigration, /v_count <= 30/);
 });
