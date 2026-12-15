@@ -94,7 +94,7 @@ create function public.fn_submit_ad_campaign_placement(
 returns uuid
 language plpgsql
 security definer
-set search_path = public, extensions, pg_temp
+set search_path = ''
 as $$
 declare
   v_owner uuid;
