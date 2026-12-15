@@ -73,6 +73,7 @@ export default function AIAssistant({ initialOpen = false }) {
   const [mode, setMode] = useState('learn');
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
+  const [conversationId, setConversationId] = useState('');
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState('');
   const bodyRef = useRef(null);
@@ -126,6 +127,8 @@ export default function AIAssistant({ initialOpen = false }) {
         level: levelKey(level),
         mode,
         pageContext,
+        conversationId,
+        onConversationId: setConversationId,
         signal: controller.signal,
         onChunk: (_chunk, fullText) => {
           setMessages((current) =>
