@@ -372,7 +372,8 @@ export default function Dashboard() {
     unit_xp,
     flashcards = {},
     analytics,
-    level_user_counts: levelUserCounts = {}
+    level_user_counts: levelUserCounts = {},
+    daily_learning_goal: dailyLearningGoal = null
   } = summary;
 
   const levelName = level?.display_name || 'No Level';
@@ -1109,7 +1110,7 @@ export default function Dashboard() {
           </main>
 
           <aside className="min-w-0 space-y-6">
-            <LearningGoalsGauge value={heatmapValues[heatmapValues.length - 1]?.count || 0} target={10} />
+            <LearningGoalsGauge summary={dailyLearningGoal} />
             <section className="rounded-2xl border border-border bg-white p-5 shadow-card" aria-labelledby="weekly-activity-title">
               <div className="space-y-3">
                 <h3 id="weekly-activity-title" className="text-xl font-bold text-primary-900 sm:text-2xl">{activityPeriodLabel} Activity</h3>
