@@ -74,3 +74,114 @@ create unique index if not exists chat_rooms_one_open_room_per_user
 on public.chat_rooms (user_id)
 where status in ('requested', 'active');
 
+
+create or replace function public.join_classroom_atomically(p_room_id uuid, p_user_id uuid)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.classrooms%rowtype;
+  v_existing public.classroom_participants%rowtype;
+  v_count integer;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_room_id is null or p_user_id is null then
+    raise exception 'Room and user are required' using errcode = '22023';
+  end if;
+
+  select * into v_room from public.classrooms where id = p_room_id for update;
+  if not found then
+    raise exception 'Classroom not found' using errcode = 'P0002';
+  end if;
+  if v_room.status in ('ended', 'offline') then
+    raise exception 'Classroom is not active' using errcode = '55000';
+  end if;
+
+  select * into v_existing
+  from public.classroom_participants
+  where room_id = p_room_id and user_id = p_user_id
+  for update;
+
+  if found and v_existing.left_at is null then
+    return 'already_joined';
+  end if;
+
+  select count(*)::integer into v_count
+  from public.classroom_participants
+  where room_id = p_room_id and left_at is null;
+
+  if v_count >= v_room.max_participants then
+    raise exception 'Classroom is full' using errcode = '54000';
+  end if;
+
+  if found then
+    update public.classroom_participants
+    set left_at = null, is_muted = true, hand_raised = false, hand_raised_at = null, joined_at = now()
+    where id = v_existing.id;
+  else
+    insert into public.classroom_participants (room_id, user_id, role, is_muted)
+    values (p_room_id, p_user_id, 'learner', true);
+  end if;
+
+  update public.classrooms set participant_count = v_count + 1 where id = p_room_id;
+  insert into public.classroom_messages (room_id, user_id, content, message_type)
+  values (p_room_id, p_user_id, 'joined the classroom', 'system');
+
+  return 'joined';
+end;
+$$;
+
+create or replace function public.leave_classroom_atomically(p_room_id uuid, p_user_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room_exists boolean;
+  v_changed integer;
+  v_count integer;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_room_id is null or p_user_id is null then
+    raise exception 'Room and user are required' using errcode = '22023';
+  end if;
+
+  select exists(select 1 from public.classrooms where id = p_room_id for update) into v_room_exists;
+  if not v_room_exists then
+    raise exception 'Classroom not found' using errcode = 'P0002';
+  end if;
+
+  update public.classroom_participants
+  set left_at = now(), hand_raised = false, hand_raised_at = null
+  where room_id = p_room_id and user_id = p_user_id and left_at is null;
+
+  get diagnostics v_changed = row_count;
+  if v_changed = 0 then
+    return false;
+  end if;
+
+  select count(*)::integer into v_count
+  from public.classroom_participants
+  where room_id = p_room_id and left_at is null;
+
+  update public.classrooms set participant_count = v_count where id = p_room_id;
+  insert into public.classroom_messages (room_id, user_id, content, message_type)
+  values (p_room_id, p_user_id, 'left the classroom', 'system');
+
+  return true;
+end;
+$$;
+
+revoke all on function public.join_classroom_atomically(uuid, uuid) from public, anon, authenticated;
+revoke all on function public.leave_classroom_atomically(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.join_classroom_atomically(uuid, uuid) to service_role;
+grant execute on function public.leave_classroom_atomically(uuid, uuid) to service_role;
