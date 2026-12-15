@@ -69,3 +69,8 @@ for each row execute function public.prevent_classroom_participant_privilege_cha
 
 revoke all on function public.prevent_classroom_participant_privilege_changes() from public, anon, authenticated;
 grant execute on function public.prevent_classroom_participant_privilege_changes() to service_role;
+
+create unique index if not exists chat_rooms_one_open_room_per_user
+on public.chat_rooms (user_id)
+where status in ('requested', 'active');
+
