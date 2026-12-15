@@ -1,5 +1,5 @@
- import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+ import { lazy, Suspense, useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../Icon/Icon';
 import { useLayout } from '../../contexts/LayoutContext';
 import { useI18n } from '../../contexts/I18nContext';
@@ -9,11 +9,6 @@ const AdminLauncher = lazy(() => import('../AdminLauncher'));
 const NetworkStatus = lazy(() => import('../NetworkStatus/NetworkStatus'));
 const NotificationCenter = lazy(() => import('../NotificationCenter/NotificationCenter'));
 const ClassSwitcher = lazy(() => import('../ClassSwitcher/ClassSwitcher'));
-
-const SCROLL_STORAGE_KEY = 'scroll-positions';
-
-function loadScrollMap() { try { return new Map(JSON.parse(sessionStorage.getItem(SCROLL_STORAGE_KEY) || '[]')); } catch { return new Map(); } }
-function persistScrollMap(map) { try { sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify([...map.entries()])); } catch {} }
 
 const NAV_ICON_BASE = '/images/icons/navigation/';
 
@@ -55,20 +50,17 @@ function AccountMenuIcon({ name, size = '2rem' }) {
 
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false), [searchOpen, setSearchOpen] = useState(false), [scrolled, setScrolled] = useState(false), [signingOut, setSigningOut] = useState(false);
-  const location = useLocation(), navigate = useNavigate(), navigationType = useNavigationType();
+  const location = useLocation(), navigate = useNavigate();
   const { logo, siteName, footer, theme, toggleTheme, isAuthenticated, refreshUser, uiMap } = useLayout();
   const { t } = useI18n();
   const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
   const hideHeader = isAuthRoute;
-  const scrollPositions = useRef(loadScrollMap()), persistTimeout = useRef(null), scrollFrame = useRef(null), routeKey = location.key || 'default';
-  useEffect(() => { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; }, []);
-  useEffect(() => { const handler = () => { if (scrollFrame.current !== null) return; scrollFrame.current = requestAnimationFrame(() => { scrollFrame.current = null; const scrollY = window.scrollY; setScrolled(scrollY > 10); scrollPositions.current.set(routeKey, scrollY); clearTimeout(persistTimeout.current); persistTimeout.current = setTimeout(() => persistScrollMap(scrollPositions.current), 200); }); }; window.addEventListener('scroll', handler, { passive: true }); return () => { window.removeEventListener('scroll', handler); if (scrollFrame.current !== null) { cancelAnimationFrame(scrollFrame.current); scrollFrame.current = null; } clearTimeout(persistTimeout.current); }; }, [routeKey]);
-  useLayoutEffect(() => {
-    const top = navigationType === 'POP' && scrollPositions.current.has(routeKey)
-      ? scrollPositions.current.get(routeKey)
-      : 0;
-    window.scrollTo({ left: 0, top, behavior: 'instant' });
-  }, [routeKey, navigationType]);
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 10);
+    handler();
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
   useEffect(() => { setMobileOpen(false); setSearchOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!mobileOpen) return undefined;
