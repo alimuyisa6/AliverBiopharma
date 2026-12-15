@@ -3461,6 +3461,14 @@ export async function getAdConfig() {
   return getRequest('ads', 'config');
 }
 
+export async function getAdPriceQuote(placementId, scopeId, durationTierId) {
+  return getRequest('ads', 'quote', {
+    placement_id: placementId,
+    scope_id: scopeId,
+    duration_tier_id: durationTierId,
+  });
+}
+
 export async function getAd(
   placementCode,
   sessionFingerprint,
