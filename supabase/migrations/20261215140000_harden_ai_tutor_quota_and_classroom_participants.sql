@@ -270,7 +270,7 @@ begin
   end if;
 
   if p_conversation_id is null or p_user_id is null
-    or p_role not in ('user', 'assistant')
+    or p_role is null or p_role not in ('user', 'assistant')
     or p_content is null
     or length(btrim(p_content)) = 0
     or length(p_content) > 12000 then
@@ -328,7 +328,7 @@ begin
 
   if p_tutor_id is null or p_unit_id is null
     or p_title is null or length(btrim(p_title)) = 0 or length(p_title) > 160
-    or p_room_type not in ('free', 'hard_topic', 'premium') then
+    or p_room_type is null or p_room_type not in ('free', 'hard_topic', 'premium') then
     raise exception 'Invalid classroom details' using errcode = '22023';
   end if;
 
