@@ -16,7 +16,11 @@ test('support chat rejects inactive rooms and protects administrator messages', 
   assert.match(chat, /room\.status !== 'active'/);
   assert.match(chat, /msg\.sender_type !== 'user'/);
   assert.match(chat, /\.eq\('status', 'requested'\)/);
+  assert.match(chat, /send_support_chat_message_atomically/);
+  assert.match(chat, /delete_support_chat_message_atomically/);
   assert.match(backendMigration, /revoke insert, update, delete on public\.chat_messages from anon, authenticated/i);
+  assert.match(backendMigration, /send_support_chat_message_atomically/);
+  assert.match(backendMigration, /send_classroom_message_atomically/);
 });
 
 test('AI Tutor ignores client-authored assistant history and consumes a backend quota', () => {
@@ -44,7 +48,9 @@ test('advertising derives anonymous identity on the server and records impressio
 });
 
 test('classroom membership transitions are atomic and active membership gates chat reads', () => {
+  assert.match(classroom, /create_classroom_with_tutor_atomically/);
   assert.match(classroom, /join_classroom_atomically/);
+  assert.match(classroom, /send_classroom_message_atomically/);
   assert.match(classroom, /leave_classroom_atomically/);
   assert.match(classroom, /end_classroom_atomically/);
   assert.match(classroom, /requireActiveClassroomParticipant\(room_id, ctx\)/);
