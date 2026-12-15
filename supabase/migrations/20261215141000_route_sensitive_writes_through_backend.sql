@@ -237,6 +237,7 @@ as $$
 declare
   v_room public.chat_rooms%rowtype;
   v_message public.chat_messages%rowtype;
+  v_admin_assignment_id uuid := coalesce(p_admin_id, p_user_id);
 begin
   if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
     raise exception 'Backend authorization required' using errcode = '42501';
@@ -260,11 +261,15 @@ begin
     raise exception 'Not authorized to send to this chat' using errcode = '42501';
   end if;
 
-  if p_sender_type = 'admin'
-    and v_room.assigned_admin is not null
-    and v_room.assigned_admin is distinct from p_admin_id
-    and v_room.assigned_admin is distinct from p_user_id then
-    raise exception 'Chat is assigned to another administrator' using errcode = '42501';
+  if p_sender_type = 'admin' then
+    if v_room.assigned_admin is not null
+      and v_room.assigned_admin is distinct from v_admin_assignment_id
+      and v_room.assigned_admin is distinct from p_user_id then
+      raise exception 'Chat is assigned to another administrator' using errcode = '42501';
+    end if;
+    if v_room.assigned_admin is null then
+      update public.chat_rooms set assigned_admin = v_admin_assignment_id where id = p_room_id;
+    end if;
   end if;
 
   insert into public.chat_messages (room_id, sender_type, content, deleted_by_user, created_at)
