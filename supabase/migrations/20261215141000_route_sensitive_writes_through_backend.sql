@@ -373,3 +373,95 @@ grant execute on function public.send_classroom_message_atomically(uuid, uuid, t
 revoke insert, update, delete on public.classrooms from anon, authenticated;
 revoke insert, update, delete on public.admin_master from anon, authenticated;
 
+
+create or replace function public.submit_ad_payment_reference_atomically(
+  p_campaign_placement_id uuid,
+  p_user_id uuid,
+  p_transaction_reference text,
+  p_payment_method text
+)
+returns table(payment_id bigint, payment_status text)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_owner uuid;
+  v_amount numeric;
+  v_currency text;
+  v_current_status text;
+  v_existing_payment_id bigint;
+  v_payment_id bigint;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_campaign_placement_id is null or p_user_id is null
+    or p_transaction_reference is null
+    or length(btrim(p_transaction_reference)) = 0
+    or length(p_transaction_reference) > 180
+    or p_payment_method not in ('mtn_momo', 'airtel_money', 'bank_transfer', 'cash', 'other') then
+    raise exception 'Invalid payment reference details' using errcode = '22023';
+  end if;
+
+  select a.created_by, cp.final_price, cp.currency, cp.payment_status, cp.payment_id
+  into v_owner, v_amount, v_currency, v_current_status, v_existing_payment_id
+  from public.ad_campaign_placements cp
+  join public.ad_campaigns c on c.id = cp.campaign_id
+  join public.ad_advertisers a on a.id = c.advertiser_id
+  where cp.id = p_campaign_placement_id
+  for update of cp;
+
+  if v_owner is null then
+    raise exception 'Campaign placement not found' using errcode = 'P0002';
+  end if;
+
+  if v_owner is distinct from p_user_id then
+    raise exception 'Campaign placement not found or not owned by you' using errcode = '42501';
+  end if;
+
+  if v_current_status = 'paid' then
+    raise exception 'Campaign has already been paid' using errcode = 'P0004';
+  end if;
+
+  if v_existing_payment_id is not null then
+    raise exception 'A payment reference has already been submitted' using errcode = 'P0005';
+  end if;
+
+  insert into public.momo_donations (
+    user_id, name, amount, txid, status, payment_type, payment_method, provider, metadata
+  ) values (
+    p_user_id,
+    'Advertising campaign',
+    v_amount::text,
+    btrim(p_transaction_reference),
+    'pending',
+    'one_time_purchase',
+    p_payment_method,
+    p_payment_method,
+    jsonb_build_object(
+      'purpose', 'advertising',
+      'campaign_placement_id', p_campaign_placement_id,
+      'currency', v_currency,
+      'transaction_reference', btrim(p_transaction_reference)
+    )
+  )
+  returning id into v_payment_id;
+
+  update public.ad_campaign_placements
+  set payment_id = v_payment_id, updated_at = now()
+  where id = p_campaign_placement_id
+    and payment_status = 'pending_payment'
+    and payment_id is null;
+
+  if not found then
+    raise exception 'Payment reference could not be attached to campaign' using errcode = 'P0005';
+  end if;
+
+  return query select v_payment_id, v_current_status;
+end;
+$$;
+
+revoke all on function public.submit_ad_payment_reference_atomically(uuid, uuid, text, text) from public, anon, authenticated;
+grant execute on function public.submit_ad_payment_reference_atomically(uuid, uuid, text, text) to service_role;
