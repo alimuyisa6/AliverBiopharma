@@ -1,4 +1,3 @@
-// src/api/client.js
 
 let csrfToken = null;
 
@@ -294,10 +293,6 @@ const url =
 `&path=${encodeURIComponent(path)}` +
 `${query ? `&${query}` : ''}`;
 
-// Some authenticated lists depend on the user's active curriculum scope,
- // which is resolved server-side and is not part of the URL query. Include the
- // scope in the in-flight request key so a class switch cannot reuse a prior
- // class's still-pending response. This key is client-side only.
 const requestScope = options?.requestScope == null ? '' : String(options.requestScope);
 const priority = options?.priority === 'background' ? -1 : 0;
 const cacheKey = `GET:${moduleName}:${path}:${query}:scope=${requestScope}`;
@@ -497,7 +492,6 @@ export async function getInfoSection(section) {
   const cached = getCached(cacheKey);
 
   if (cached) {
-    // Cache-first: public informational pages render immediately. Refresh in the background.
     getRequest('site-sections', 'get_info_section', { section })
       .then((data) => setCache(cacheKey, data))
       .catch(() => {});
@@ -2237,8 +2231,6 @@ level
 export async function getPdfsByLevel(unitId, activeGroupId = null, requestScope = activeGroupId, options = {}) {
 const params = {};
 if (unitId) params.unit_id = unitId;
-// Only send a real curriculum group ID to the backend. requestScope is a
-// client-side deduplication key and may also contain level/class fallback text.
 if (activeGroupId) params.group_id = activeGroupId;
 
 const data = await getRequest(
