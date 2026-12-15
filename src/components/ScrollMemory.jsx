@@ -1,33 +1,37 @@
-/* src/components/ScrollMemory.jsx */
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
-const scrollPositions = {};
+const STORAGE_KEY = 'aliver-scroll-positions';
+
+function readPositions() {
+  try {
+    return new Map(JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]'));
+  } catch {
+    return new Map();
+  }
+}
 
 function ScrollMemory() {
   const location = useLocation();
+  const navigationType = useNavigationType();
+  const positions = useRef(readPositions());
 
-  useEffect(() => {
-    const handleScroll = () => {
-      scrollPositions[location.pathname] = window.scrollY;
-    };
+  useLayoutEffect(() => {
+    const routeKey = location.key || 'default';
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const savedPosition = scrollPositions[location.pathname];
-    
-    if (savedPosition && location.state?.fromBack) {
-      // Restore position when coming back
-      window.scrollTo(0, savedPosition);
-      delete scrollPositions[location.pathname];
-    } else {
-      // New navigation - start at top
-      window.scrollTo(0, 0);
+    if (navigationType === 'POP') {
+      const savedPosition = positions.current.get(routeKey) || 0;
+      window.scrollTo({ left: 0, top: savedPosition, behavior: 'instant' });
     }
-  }, [location.pathname]);
+
+    return () => {
+      positions.current.set(routeKey, window.scrollY);
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...positions.current.entries()]));
+      } catch {
+      }
+    };
+  }, [location.key, navigationType]);
 
   return null;
 }
