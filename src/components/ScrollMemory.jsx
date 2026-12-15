@@ -17,6 +17,14 @@ function ScrollMemory() {
   const positions = useRef(readPositions());
 
   useLayoutEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => {
+      window.history.scrollRestoration = previousRestoration;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
     const routeKey = location.key || 'default';
 
     if (navigationType === 'POP') {
