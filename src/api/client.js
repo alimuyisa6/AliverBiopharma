@@ -3604,7 +3604,6 @@ export async function reviewAdPlacement(
 export async function streamAIAssistant(
   messages,
   {
-    level = '',
     mode = 'learn',
     pageContext = '',
     noteContext = '',
@@ -3632,7 +3631,6 @@ export async function streamAIAssistant(
     signal,
     body: JSON.stringify({
       messages,
-      level,
       mode,
       page_context: pageContext,
       note_context: noteContext,
