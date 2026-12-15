@@ -10,7 +10,8 @@ export default function LearningGoalsGauge({ summary }) {
     ? Number(summary.progress_percent)
     : null;
   const hasTarget = target !== null;
-  const chartValue = hasTarget ? Math.min(completed, target) : 0;
+  const chartValue = hasTarget ? Number(summary?.chart_value) || 0 : 0;
+  const chartDomainMax = hasTarget ? Number(summary?.chart_domain_max) || target : 1;
 
   return (
     <section className="min-w-0 rounded-2xl border border-border bg-white p-5 shadow-card" aria-labelledby="learning-goal-title">
@@ -30,7 +31,7 @@ export default function LearningGoalsGauge({ summary }) {
                 startAngle={90}
                 endAngle={-270}
               >
-                <PolarAngleAxis type="number" domain={[0, target || 1]} tick={false} />
+                <PolarAngleAxis type="number" domain={[0, chartDomainMax]} tick={false} />
                 <RadialBar
                   dataKey="value"
                   cornerRadius={999}
