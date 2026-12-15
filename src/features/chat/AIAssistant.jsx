@@ -38,14 +38,6 @@ const STARTERS = {
   pharmacy: 'Help me understand a pharmacy concept or calculation.',
 };
 
-function levelKey(level) {
-  const value = typeof level === 'string'
-    ? level
-    : level?.slug || level?.id || level?.key || level?.name || '';
-
-  return String(value).toLowerCase();
-}
-
 function levelLabel(level) {
   const key = levelKey(level);
 
@@ -124,7 +116,6 @@ export default function AIAssistant({ initialOpen = false }) {
 
     try {
       await streamAIAssistant(nextMessages, {
-        level: levelKey(level),
         mode,
         pageContext,
         conversationId,
