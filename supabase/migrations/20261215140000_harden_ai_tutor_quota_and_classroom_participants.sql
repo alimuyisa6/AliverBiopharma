@@ -187,3 +187,51 @@ revoke all on function public.join_classroom_atomically(uuid, uuid) from public,
 revoke all on function public.leave_classroom_atomically(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.join_classroom_atomically(uuid, uuid) to service_role;
 grant execute on function public.leave_classroom_atomically(uuid, uuid) to service_role;
+
+create or replace function public.end_classroom_atomically(
+  p_room_id uuid,
+  p_user_id uuid,
+  p_is_admin boolean
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.classrooms%rowtype;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  select * into v_room from public.classrooms where id = p_room_id for update;
+  if not found then
+    raise exception 'Classroom not found' using errcode = 'P0002';
+  end if;
+
+  if v_room.tutor_id is distinct from p_user_id and not coalesce(p_is_admin, false) then
+    raise exception 'Only the room tutor or an authorized administrator may end this classroom' using errcode = '42501';
+  end if;
+
+  if v_room.status in ('ended', 'offline') then
+    return false;
+  end if;
+
+  update public.classrooms
+  set status = 'ended', ended_at = now(), participant_count = 0
+  where id = p_room_id;
+
+  update public.classroom_participants
+  set left_at = now(), hand_raised = false, hand_raised_at = null
+  where room_id = p_room_id and left_at is null;
+
+  insert into public.classroom_messages (room_id, user_id, content, message_type)
+  values (p_room_id, p_user_id, 'The session has ended', 'system');
+
+  return true;
+end;
+$$;
+
+revoke all on function public.end_classroom_atomically(uuid, uuid, boolean) from public, anon, authenticated;
+grant execute on function public.end_classroom_atomically(uuid, uuid, boolean) to service_role;
