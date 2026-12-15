@@ -75,3 +75,145 @@ $$;
 
 revoke all on function public.record_ad_impression_atomically(uuid, uuid, text, text, boolean) from public, anon, authenticated;
 grant execute on function public.record_ad_impression_atomically(uuid, uuid, text, text, boolean) to service_role;
+
+drop function if exists public.fn_submit_ad_campaign_placement(uuid, uuid, uuid, uuid, uuid, date, text, text);
+
+create function public.fn_submit_ad_campaign_placement(
+  p_campaign_id uuid,
+  p_placement_id uuid,
+  p_scope_id uuid,
+  p_duration_tier_id uuid,
+  p_creative_id uuid,
+  p_start_date date,
+  p_level_id text,
+  p_class_name text,
+  p_user_id uuid,
+  p_is_admin boolean
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
+as $$
+declare
+  v_owner uuid;
+  v_scope_type text;
+  v_duration_days integer;
+  v_price record;
+  v_new_id uuid;
+  v_max_concurrent integer;
+  v_active_count integer;
+  v_creative_ok boolean;
+  v_class_ok boolean;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_user_id is null then
+    raise exception 'Authenticated user required' using errcode = '42501';
+  end if;
+
+  select a.created_by into v_owner
+  from public.ad_campaigns c join public.ad_advertisers a on a.id = c.advertiser_id
+  where c.id = p_campaign_id;
+
+  if v_owner is null then
+    raise exception 'Campaign not found' using errcode = 'P0002';
+  end if;
+
+  if v_owner <> p_user_id and not coalesce(p_is_admin, false) then
+    raise exception 'Not authorized to submit placements for this campaign' using errcode = '42501';
+  end if;
+
+  select exists(
+    select 1 from public.ad_creatives
+    where id = p_creative_id and campaign_id = p_campaign_id and is_active = true
+  ) into v_creative_ok;
+
+  if not v_creative_ok then
+    raise exception 'Creative not found for this campaign' using errcode = 'P0001';
+  end if;
+
+  select scope_type into v_scope_type from public.ad_targeting_scopes where id = p_scope_id;
+
+  if v_scope_type = 'specific_level' and p_level_id is null then
+    raise exception 'A specific-level campaign requires a level_id' using errcode = 'P0001';
+  end if;
+
+  if v_scope_type = 'specific_class' and (p_level_id is null or p_class_name is null) then
+    raise exception 'A specific-class campaign requires level_id and class_name' using errcode = 'P0001';
+  end if;
+
+  if v_scope_type = 'all_levels' and (p_level_id is not null or p_class_name is not null) then
+    raise exception 'all_levels targeting cannot include a specific level or class' using errcode = 'P0001';
+  end if;
+
+  if p_level_id is not null and p_class_name is not null then
+    select exists(
+      select 1 from public.curriculum_groups
+      where level_id = p_level_id and name = p_class_name and is_active = true
+    ) into v_class_ok;
+
+    if not v_class_ok then
+      raise exception 'class_name does not belong to the selected level' using errcode = 'P0001';
+    end if;
+  end if;
+
+  select duration_days into v_duration_days
+  from public.ad_pricing_duration_tiers where id = p_duration_tier_id;
+
+  if v_duration_days is null then
+    raise exception 'Invalid duration tier' using errcode = 'P0001';
+  end if;
+
+  select * into v_price
+  from public.fn_calculate_ad_price(p_placement_id, p_scope_id, p_duration_tier_id);
+
+  perform 1 from public.ad_placements where id = p_placement_id for update;
+
+  select max_concurrent_ads into v_max_concurrent
+  from public.ad_placements where id = p_placement_id;
+
+  if v_max_concurrent is null then
+    raise exception 'Invalid ad placement' using errcode = 'P0001';
+  end if;
+
+  select count(*) into v_active_count
+  from public.ad_campaign_placements
+  where placement_id = p_placement_id
+    and lifecycle_status in ('active', 'scheduled')
+    and daterange(start_date, end_date, '[]')
+        && daterange(p_start_date, p_start_date + v_duration_days, '[]');
+
+  if v_active_count >= v_max_concurrent then
+    raise exception 'Placement is fully booked for the requested dates' using errcode = 'P0003';
+  end if;
+
+  insert into public.ad_campaign_placements (
+    campaign_id, placement_id, scope_id, duration_tier_id, creative_id, start_date, end_date,
+    base_price_snapshot, multiplier_snapshot, duration_factor_snapshot, final_price, currency
+  ) values (
+    p_campaign_id, p_placement_id, p_scope_id, p_duration_tier_id, p_creative_id,
+    p_start_date, p_start_date + v_duration_days,
+    v_price.base_price, v_price.multiplier, v_price.duration_factor, v_price.final_price, v_price.currency
+  ) returning id into v_new_id;
+
+  if p_level_id is not null or p_class_name is not null then
+    insert into public.ad_campaign_targets (campaign_placement_id, level_id, class_name)
+    values (v_new_id, p_level_id, p_class_name);
+  end if;
+
+  insert into public.ad_audit_log (entity_type, entity_id, action, actor_id, metadata)
+  values ('ad_campaign_placement', v_new_id, 'submitted', p_user_id,
+          jsonb_build_object('price', v_price.final_price, 'currency', v_price.currency));
+
+  return v_new_id;
+end;
+$$;
+
+revoke all on function public.fn_submit_ad_campaign_placement(uuid, uuid, uuid, uuid, uuid, date, text, text, uuid, boolean) from public, anon, authenticated;
+grant execute on function public.fn_submit_ad_campaign_placement(uuid, uuid, uuid, uuid, uuid, date, text, text, uuid, boolean) to service_role;
+
+revoke all on function public.fn_calculate_ad_price(uuid, uuid, uuid) from public, anon, authenticated;
+grant execute on function public.fn_calculate_ad_price(uuid, uuid, uuid) to service_role;
