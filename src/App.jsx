@@ -6,6 +6,8 @@ import { ChatProvider } from './contexts/ChatContext';
 import { ToastProvider } from './components/Toast/Toast';
 import { NotificationProvider } from './contexts/NotificationContext';
 import Layout from './components/Layout/Layout';
+import ScrollToTop from './components/ScrollToTop';
+import ScrollMemory from './components/ScrollMemory';
 import PageSkeleton from './components/Loading/PageSkeleton';
 import Seo from './components/Seo/Seo';
 import { trackPageView } from './api/client';
@@ -175,6 +177,8 @@ function AppRoutes() {
   }, [user?.id]);
   return (
     <>
+      <ScrollMemory />
+      <ScrollToTop />
       <Seo />
       <Layout>
         <Suspense fallback={<PageSkeleton pathname={location.pathname} />}>
