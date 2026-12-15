@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const chat = read('../lib/chat.js');
 const ai = read('../lib/ai-assistant.js');
+const adPage = read('../src/pages/AdvertiseCreate.jsx');
+const aiMigration = read('../supabase/migrations/20261215140000_harden_ai_tutor_quota_and_classroom_participants.sql');
 const ads = read('../lib/ads.js');
 const classroom = read('../lib/classroom.js');
 const membershipMigration = read('../supabase/migrations/20261215140000_harden_ai_tutor_quota_and_classroom_participants.sql');
@@ -21,6 +23,9 @@ test('AI Tutor ignores client-authored assistant history and consumes a backend 
   assert.match(ai, /filter\(\(message\) => message\.role === 'user'\)/);
   assert.match(ai, /trustedMessages = latestMessage \? \[\{ role: 'user'/);
   assert.match(ai, /consume_ai_tutor_quota/);
+  assert.match(ai, /ai_tutor_conversations/);
+  assert.match(ai, /X-Aliver-Conversation-Id/);
+  assert.match(aiMigration, /create table if not exists public\.ai_tutor_conversations/);
   assert.match(membershipMigration, /request_count integer not null default 0/);
   assert.match(membershipMigration, /v_count <= 30/);
 });
@@ -29,6 +34,9 @@ test('advertising derives anonymous identity on the server and records impressio
   assert.match(ads, /createHmac\('sha256'/);
   assert.match(ads, /record_ad_impression_atomically/);
   assert.match(ads, /fn_submit_ad_campaign_placement/);
+  assert.match(ads, /fn_calculate_ad_price/);
+  assert.match(adPage, /getAdPriceQuote/);
+  assert.doesNotMatch(adPage, /base_price_amount[\s\S]{0,180}price_multiplier/);
   assert.doesNotMatch(ads, /getUserClient\(/);
   assert.match(backendMigration, /record_ad_impression_atomically/);
   assert.match(backendMigration, /revoke all on function public\.fn_submit_ad_campaign_placement/);
