@@ -466,3 +466,22 @@ $$;
 
 revoke all on function public.submit_ad_payment_reference_atomically(uuid, uuid, text, text) from public, anon, authenticated;
 grant execute on function public.submit_ad_payment_reference_atomically(uuid, uuid, text, text) to service_role;
+
+create or replace function public.is_classroom_member(p_room_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.classroom_participants
+    where room_id = p_room_id
+      and user_id = auth.uid()
+      and left_at is null
+  );
+$$;
+
+revoke all on function public.is_classroom_member(uuid) from public, anon;
+grant execute on function public.is_classroom_member(uuid) to authenticated, service_role;
