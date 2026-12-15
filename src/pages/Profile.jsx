@@ -843,6 +843,30 @@ export default function Profile() {
     }
   };
 
+  const handleDailyLearningGoalChange = async (value) => {
+    setSavingUIPreference('daily_learning_goal');
+    try {
+      const updated = await updatePreferences({
+        preferences: {
+          daily_learning_goal: value === '' ? null : Number(value)
+        }
+      });
+      setBundle((prev) => (
+        prev
+          ? { ...prev, profile: { ...prev.profile, ...updated.profile } }
+          : prev
+      ));
+      await refresh();
+      addToast('Daily learning goal updated', 'success');
+    } catch (err) {
+      const message = getExactErrorMessage(err, 'Failed to update daily learning goal');
+      logProfileError('handleDailyLearningGoalChange failed', err);
+      addToast(message, 'error');
+    } finally {
+      setSavingUIPreference(null);
+    }
+  };
+
   const handleAccessibilityToggle = async (key, currentValue) => {
     const accessibility = { ...(bundle?.profile?.accessibility || {}), [key]: !currentValue };
     try {
@@ -1548,6 +1572,26 @@ export default function Profile() {
                 <p className={UI.profile.preferencesDescription}>
                   {t('profile.preferencesDescription')}
                 </p>
+
+                <div className={UI.profile.formGroup}>
+                  <label htmlFor="daily-learning-goal">Daily learning target</label>
+                  <select
+                    id="daily-learning-goal"
+                    className={`${UI.selectBase} border-border`}
+                    value={bundle?.profile?.preferences?.daily_learning_goal ?? ''}
+                    disabled={savingUIPreference === 'daily_learning_goal'}
+                    onChange={(event) => handleDailyLearningGoalChange(event.target.value)}
+                  >
+                    <option value="">No daily target</option>
+                    <option value="3">3 completed activities</option>
+                    <option value="5">5 completed activities</option>
+                    <option value="8">8 completed activities</option>
+                    <option value="10">10 completed activities</option>
+                    <option value="15">15 completed activities</option>
+                    <option value="20">20 completed activities</option>
+                  </select>
+                  <p className="text-sm leading-6 text-muted">Choose how many completed quizzes, recall sessions, full flashcard decks and readings make up your daily learning goal.</p>
+                </div>
 
                 <div className={UI.profile.formGroup}>
                   <label>{t('profile.appearance')}</label>
