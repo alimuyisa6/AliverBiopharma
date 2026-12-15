@@ -1,4 +1,5 @@
  import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import LearningGoalsGauge from '../components/charts/LearningGoalsGauge';
 import ChartWhenVisible from '../components/charts/ChartWhenVisible';
 const TotalLearningActivity = lazy(() => import('../components/charts/AnalyticsCharts').then((m) => ({ default: m.TotalLearningActivity })));
 const ActivityDistribution = lazy(() => import('../components/charts/AnalyticsCharts').then((m) => ({ default: m.ActivityDistribution })));
@@ -481,7 +482,7 @@ export default function Dashboard() {
     const date = new Date();
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() - (activityDays - 1 - index));
-    const key = date.toISOString().slice(0, 10);
+    const key = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
     return activityMap.get(key) || { activity_date: key, count: 0 };
   });
 
@@ -1108,6 +1109,7 @@ export default function Dashboard() {
           </main>
 
           <aside className="min-w-0 space-y-6">
+            <LearningGoalsGauge value={heatmapValues[heatmapValues.length - 1]?.count || 0} target={10} />
             <section className="rounded-2xl border border-border bg-white p-5 shadow-card" aria-labelledby="weekly-activity-title">
               <div className="space-y-3">
                 <h3 id="weekly-activity-title" className="text-xl font-bold text-primary-900 sm:text-2xl">{activityPeriodLabel} Activity</h3>
