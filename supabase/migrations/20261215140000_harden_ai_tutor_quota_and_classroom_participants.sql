@@ -85,6 +85,7 @@ declare
   v_room public.classrooms%rowtype;
   v_existing public.classroom_participants%rowtype;
   v_count integer;
+  v_existing_found boolean := false;
 begin
   if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
     raise exception 'Backend authorization required' using errcode = '42501';
@@ -106,8 +107,9 @@ begin
   from public.classroom_participants
   where room_id = p_room_id and user_id = p_user_id
   for update;
+  v_existing_found := found;
 
-  if found and v_existing.left_at is null then
+  if v_existing_found and v_existing.left_at is null then
     return 'already_joined';
   end if;
 
@@ -119,7 +121,7 @@ begin
     raise exception 'Classroom is full' using errcode = '54000';
   end if;
 
-  if found then
+  if v_existing_found then
     update public.classroom_participants
     set left_at = null, is_muted = true, hand_raised = false, hand_raised_at = null, joined_at = now()
     where id = v_existing.id;
@@ -143,7 +145,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_room_exists boolean;
+  v_room_id uuid;
   v_changed integer;
   v_count integer;
 begin
@@ -155,8 +157,8 @@ begin
     raise exception 'Room and user are required' using errcode = '22023';
   end if;
 
-  select exists(select 1 from public.classrooms where id = p_room_id for update) into v_room_exists;
-  if not v_room_exists then
+  select id into v_room_id from public.classrooms where id = p_room_id for update;
+  if v_room_id is null then
     raise exception 'Classroom not found' using errcode = 'P0002';
   end if;
 
