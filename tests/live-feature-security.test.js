@@ -38,17 +38,20 @@ test('AI Tutor ignores client-authored assistant history and consumes a backend 
 test('advertising derives anonymous identity on the server and records impressions atomically', () => {
   assert.match(ads, /createHmac\('sha256'/);
   assert.match(ads, /record_ad_impression_atomically/);
+  assert.match(ads, /submit_ad_payment_reference_atomically/);
   assert.match(ads, /fn_submit_ad_campaign_placement/);
   assert.match(ads, /fn_calculate_ad_price/);
   assert.match(adPage, /getAdPriceQuote/);
   assert.doesNotMatch(adPage, /base_price_amount[\s\S]{0,180}price_multiplier/);
   assert.doesNotMatch(ads, /getUserClient\(/);
   assert.match(backendMigration, /record_ad_impression_atomically/);
+  assert.match(backendMigration, /submit_ad_payment_reference_atomically/);
   assert.match(backendMigration, /revoke all on function public\.fn_submit_ad_campaign_placement/);
 });
 
 test('classroom membership transitions are atomic and active membership gates chat reads', () => {
   assert.match(classroom, /create_classroom_with_tutor_atomically/);
+  assert.match(backendMigration, /send_classroom_message_atomically/);
   assert.match(classroom, /join_classroom_atomically/);
   assert.match(classroom, /send_classroom_message_atomically/);
   assert.match(classroom, /leave_classroom_atomically/);
