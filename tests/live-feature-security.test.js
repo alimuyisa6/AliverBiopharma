@@ -13,8 +13,8 @@ const membershipMigration = read('../supabase/migrations/20261215140000_harden_a
 const backendMigration = read('../supabase/migrations/20261215141000_route_sensitive_writes_through_backend.sql');
 
 test('support chat rejects inactive rooms and protects administrator messages', () => {
-  assert.match(chat, /room\.status !== 'active'/);
-  assert.match(chat, /msg\.sender_type !== 'user'/);
+  assert.match(backendMigration, /v_room\.status <> 'active'/);
+  assert.match(backendMigration, /v_sender_type <> 'user'/);
   assert.match(chat, /\.eq\('status', 'requested'\)/);
   assert.match(chat, /send_support_chat_message_atomically/);
   assert.match(chat, /delete_support_chat_message_atomically/);
