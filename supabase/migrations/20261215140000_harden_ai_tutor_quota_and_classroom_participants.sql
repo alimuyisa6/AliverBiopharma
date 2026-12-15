@@ -115,7 +115,7 @@ begin
 
   select count(*)::integer into v_count
   from public.classroom_participants
-  where room_id = p_room_id and left_at is null;
+  where room_id = p_room_id and left_at is null and role = 'learner';
 
   if v_count >= v_room.max_participants then
     raise exception 'Classroom is full' using errcode = '54000';
@@ -173,7 +173,7 @@ begin
 
   select count(*)::integer into v_count
   from public.classroom_participants
-  where room_id = p_room_id and left_at is null;
+  where room_id = p_room_id and left_at is null and role = 'learner';
 
   update public.classrooms set participant_count = v_count where id = p_room_id;
   insert into public.classroom_messages (room_id, user_id, content, message_type)
@@ -304,3 +304,64 @@ $$;
 
 revoke all on function public.append_ai_tutor_message(uuid, uuid, text, text) from public, anon, authenticated;
 grant execute on function public.append_ai_tutor_message(uuid, uuid, text, text) to service_role;
+
+create or replace function public.create_classroom_with_tutor_atomically(
+  p_title text,
+  p_unit_id uuid,
+  p_room_type text,
+  p_scheduled_at timestamptz,
+  p_tutor_id uuid
+)
+returns public.classrooms
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_status text;
+  v_started_at timestamptz;
+  v_room public.classrooms%rowtype;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_tutor_id is null or p_unit_id is null
+    or p_title is null or length(btrim(p_title)) = 0 or length(p_title) > 160
+    or p_room_type not in ('free', 'hard_topic', 'premium') then
+    raise exception 'Invalid classroom details' using errcode = '22023';
+  end if;
+
+  if not exists (
+    select 1 from public.curriculum_units
+    where id = p_unit_id and is_active = true
+  ) then
+    raise exception 'Active curriculum unit required' using errcode = '22023';
+  end if;
+
+  v_status := case
+    when p_room_type = 'free' then 'open_floor'
+    when p_scheduled_at > now() then 'upcoming'
+    else 'live'
+  end;
+
+  v_started_at := case when v_status in ('live', 'open_floor') then now() else null end;
+
+  insert into public.classrooms (
+    title, unit_id, room_type, tutor_id, status, scheduled_at,
+    started_at, participant_count, created_at
+  ) values (
+    btrim(p_title), p_unit_id, p_room_type, p_tutor_id, v_status, p_scheduled_at,
+    v_started_at, 0, now()
+  )
+  returning * into v_room;
+
+  insert into public.classroom_participants (room_id, user_id, role, is_muted)
+  values (v_room.id, p_tutor_id, 'tutor', false);
+
+  return v_room;
+end;
+$$;
+
+revoke all on function public.create_classroom_with_tutor_atomically(text, uuid, text, timestamptz, uuid) from public, anon, authenticated;
+grant execute on function public.create_classroom_with_tutor_atomically(text, uuid, text, timestamptz, uuid) to service_role;
