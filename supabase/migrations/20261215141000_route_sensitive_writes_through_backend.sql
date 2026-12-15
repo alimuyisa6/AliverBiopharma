@@ -244,7 +244,7 @@ begin
   end if;
 
   if p_room_id is null or p_user_id is null
-    or p_sender_type not in ('user', 'admin')
+    or p_sender_type is null or p_sender_type not in ('user', 'admin')
     or p_content is null or length(btrim(p_content)) = 0 or length(p_content) > 4000 then
     raise exception 'Invalid chat message' using errcode = '22023';
   end if;
@@ -401,7 +401,7 @@ begin
     or p_transaction_reference is null
     or length(btrim(p_transaction_reference)) = 0
     or length(p_transaction_reference) > 180
-    or p_payment_method not in ('mtn_momo', 'airtel_money', 'bank_transfer', 'cash', 'other') then
+    or p_payment_method is null or p_payment_method not in ('mtn_momo', 'airtel_money', 'bank_transfer', 'cash', 'other') then
     raise exception 'Invalid payment reference details' using errcode = '22023';
   end if;
 
