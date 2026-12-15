@@ -21,7 +21,7 @@ test('AI Tutor ignores client-authored assistant history and consumes a backend 
   assert.match(ai, /filter\(\(message\) => message\.role === 'user'\)/);
   assert.match(ai, /trustedMessages = latestMessage \? \[\{ role: 'user'/);
   assert.match(ai, /consume_ai_tutor_quota/);
-  assert.match(membershipMigration, /request_count <= 0/);
+  assert.match(membershipMigration, /request_count integer not null default 0/);
   assert.match(membershipMigration, /v_count <= 30/);
 });
 
