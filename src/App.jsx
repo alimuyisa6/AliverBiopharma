@@ -1,5 +1,5 @@
  import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
 import { ChatProvider } from './contexts/ChatContext';
@@ -137,38 +137,31 @@ function AppRoutes() {
   const [transitionDirection, setTransitionDirection] = useState('forward');
   const previousLocationKey = useRef(location.key);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previousLocationKey.current === location.key) return undefined;
     previousLocationKey.current = location.key;
 
     const direction = navigationType === 'POP' ? 'back' : 'forward';
-    setTransitionDirection(direction);
-
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    setTransitionDirection(direction);
+    setRenderedLocation(location);
+
     if (prefersReducedMotion) {
-      setRenderedLocation(location);
       setTransitionPhase('idle');
       return undefined;
     }
 
-    setTransitionPhase(direction === 'back' ? 'exit-right' : 'exit-left');
-
-    let exitTimer;
+    setTransitionPhase('enter-start');
     let enterTimer;
-    let enterFrame;
-    exitTimer = window.setTimeout(() => {
-      setRenderedLocation(location);
-      setTransitionPhase('enter-start');
-      enterFrame = window.requestAnimationFrame(() => {
-        setTransitionPhase('enter');
-        enterTimer = window.setTimeout(() => setTransitionPhase('idle'), 280);
-      });
-    }, 280);
+    const enterFrame = window.requestAnimationFrame(() => {
+      setTransitionPhase('enter');
+      enterTimer = window.setTimeout(() => setTransitionPhase('idle'), 280);
+    });
 
     return () => {
-      window.clearTimeout(exitTimer);
+      window.cancelAnimationFrame(enterFrame);
       window.clearTimeout(enterTimer);
-      if (enterFrame) window.cancelAnimationFrame(enterFrame);
     };
   }, [location, navigationType]);
 
