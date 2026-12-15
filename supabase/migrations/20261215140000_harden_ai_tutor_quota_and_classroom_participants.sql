@@ -250,3 +250,57 @@ on public.ai_tutor_conversations (user_id, updated_at desc);
 alter table public.ai_tutor_conversations enable row level security;
 revoke all on table public.ai_tutor_conversations from public, anon, authenticated;
 grant all on table public.ai_tutor_conversations to service_role;
+
+create or replace function public.append_ai_tutor_message(
+  p_conversation_id uuid,
+  p_user_id uuid,
+  p_role text,
+  p_content text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_messages jsonb;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend authorization required' using errcode = '42501';
+  end if;
+
+  if p_conversation_id is null or p_user_id is null
+    or p_role not in ('user', 'assistant')
+    or p_content is null
+    or length(btrim(p_content)) = 0
+    or length(p_content) > 12000 then
+    raise exception 'Invalid conversation message' using errcode = '22023';
+  end if;
+
+  select messages into v_messages
+  from public.ai_tutor_conversations
+  where id = p_conversation_id and user_id = p_user_id
+  for update;
+
+  if not found then
+    raise exception 'AI Tutor conversation not found' using errcode = 'P0002';
+  end if;
+
+  v_messages := coalesce(v_messages, '[]'::jsonb) || jsonb_build_array(
+    jsonb_build_object('role', p_role, 'content', p_content)
+  );
+
+  while jsonb_array_length(v_messages) > 12 loop
+    v_messages := v_messages - 0;
+  end loop;
+
+  update public.ai_tutor_conversations
+  set messages = v_messages, updated_at = now()
+  where id = p_conversation_id and user_id = p_user_id;
+
+  return v_messages;
+end;
+$$;
+
+revoke all on function public.append_ai_tutor_message(uuid, uuid, text, text) from public, anon, authenticated;
+grant execute on function public.append_ai_tutor_message(uuid, uuid, text, text) to service_role;
