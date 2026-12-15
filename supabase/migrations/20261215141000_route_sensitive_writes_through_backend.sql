@@ -35,6 +35,7 @@ begin
     or p_session_fingerprint is null
     or length(p_session_fingerprint) < 32
     or length(p_session_fingerprint) > 128
+    or p_is_anonymous is null
     or length(coalesce(p_page_context, '')) > 160
     or (p_is_anonymous and p_user_id is not null)
     or (not p_is_anonymous and p_user_id is null) then
