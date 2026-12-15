@@ -1,5 +1,3 @@
-/* src/pages/AdvertiseCreate.jsx */
-
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon/Icon';
@@ -1045,6 +1043,8 @@ Advertising
               </div>
             )}
           </div>
+
+          {priceLoading && <p className="mt-5 text-sm font-semibold text-muted">Calculating current campaign price…</p>}
 
           {estimatedPrice && (
             <div className="mt-5 rounded-2xl border border-secondary-200 bg-secondary-50 p-5 text-secondary-900">
