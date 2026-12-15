@@ -3608,6 +3608,8 @@ export async function streamAIAssistant(
     mode = 'learn',
     pageContext = '',
     noteContext = '',
+    conversationId = '',
+    onConversationId,
     signal,
     onChunk,
   } = {}
@@ -3634,6 +3636,7 @@ export async function streamAIAssistant(
       mode,
       page_context: pageContext,
       note_context: noteContext,
+      conversation_id: conversationId || null,
     }),
   });
 
@@ -3649,6 +3652,9 @@ export async function streamAIAssistant(
     error.data = data;
     throw error;
   }
+
+  const nextConversationId = response.headers.get('X-Aliver-Conversation-Id');
+  if (nextConversationId) onConversationId?.(nextConversationId);
 
   if (!response.body) {
     throw new Error('The AI assistant returned no response stream.');
