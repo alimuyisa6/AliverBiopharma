@@ -1,8 +1,5 @@
 begin;
 
-alter table public.user_daily_activity
-  add column if not exists daily_learning_goal_version smallint;
-
 alter table public.user_flashcard_sessions
   add column if not exists deck_complete boolean;
 
