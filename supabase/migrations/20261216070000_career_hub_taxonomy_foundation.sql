@@ -441,7 +441,7 @@ insert into public.career_hub_compensation_policies (
 select
   'full_time_certificate_baseline',
   1,
-  'active',
+  'draft',
   et.id,
   ql.id,
   500000,
@@ -450,7 +450,7 @@ select
   'Full-time monthly employment benchmark for certificate-level holders. It is an AliverBiopharm platform benchmark, not a universal salary, salary ceiling, qualification-only pay rule, or statement of statutory minimum wage.',
   'UGX 500,000 per month is the platform starting compensation benchmark for full-time employment at certificate level. Actual compensation should also reflect relevant experience, professional credentials and licences, demonstrated competence, responsibilities, specialisation, and skills. Higher qualifications do not automatically determine a fixed salary.',
   now(),
-  now(),
+  null,
   null
 from public.career_hub_employment_types et
 cross join public.career_hub_qualification_levels ql
@@ -465,13 +465,5 @@ where et.code = 'full_time'
       and p.version = 1
   );
 
-update public.career_hub_compensation_policies
-set status = 'draft',
-    approved_at = null,
-    approved_by = null
-where policy_key = 'full_time_certificate_baseline'
-  and version = 1
-  and status = 'active'
-  and approved_by is null;
 
 commit;
