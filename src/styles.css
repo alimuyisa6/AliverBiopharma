@@ -2029,3 +2029,211 @@ html {
   .career-hub .career-hub-navigation { gap: .5rem 1rem; }
   .career-hub .career-hub-navigation-link { min-height: 2.75rem; }
 }
+
+
+.platform-onboarding {
+  --onboarding-ink: #222132;
+  --onboarding-muted: #5c5b6c;
+  --onboarding-border: #dedee8;
+  --onboarding-surface: #ffffff;
+  --onboarding-wash: #f5f7fb;
+  width: 100%;
+  min-height: calc(100vh - 5rem);
+  padding: clamp(2.25rem, 6vw, 5.5rem) 1rem;
+  color: var(--onboarding-ink);
+  background: var(--onboarding-wash);
+}
+
+.platform-onboarding__inner {
+  width: min(100%, 76rem);
+  margin: 0 auto;
+}
+
+.platform-onboarding__intro {
+  max-width: 48rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.platform-onboarding__title {
+  margin: 0;
+  color: var(--onboarding-ink);
+  font-family: 'Maven Pro', sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.platform-onboarding__description {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  color: var(--onboarding-muted);
+  font-size: clamp(.98rem, 1.5vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.platform-onboarding__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.platform-onboarding__option {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  min-width: 0;
+  min-height: 13.5rem;
+  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--onboarding-border);
+  border-radius: 1.25rem;
+  background: var(--onboarding-surface);
+  box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.platform-onboarding__option:hover {
+  transform: translateY(-2px);
+  border-color: #8bd7f7;
+  box-shadow: 0 14px 34px rgb(34 33 50 / 8%);
+}
+
+.platform-onboarding__art {
+  display: block;
+  width: 100%;
+  max-width: 9rem;
+  max-height: 8rem;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.platform-onboarding__copy {
+  min-width: 0;
+}
+
+.platform-onboarding__option-title {
+  margin: 0;
+  color: var(--onboarding-ink);
+  font-size: 1.16rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.platform-onboarding__option-description {
+  margin: .55rem 0 1.1rem;
+  color: var(--onboarding-muted);
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+.platform-onboarding__action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .65rem 1.1rem;
+  border: 1px solid #00a6ed;
+  border-radius: .7rem;
+  background: #00a6ed;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.platform-onboarding__action:hover {
+  border-color: #008dcf;
+  background: #008dcf;
+}
+
+.platform-onboarding__action:focus-visible {
+  outline: 3px solid rgb(0 178 255 / 28%);
+  outline-offset: 3px;
+}
+
+.platform-onboarding__status {
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--onboarding-border);
+  border-radius: .9rem;
+  background: #fff;
+  color: var(--onboarding-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.platform-onboarding__status--error {
+  border-color: #f0c4c4;
+  color: #9b2828;
+}
+
+.platform-onboarding__footer {
+  margin: 1.8rem auto 0;
+  color: var(--onboarding-muted);
+  font-size: .88rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .platform-onboarding__grid {
+    grid-template-columns: 1fr;
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+
+  .platform-onboarding__option {
+    grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+    min-height: 11.5rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .platform-onboarding {
+    padding: 2rem .85rem 3rem;
+  }
+
+  .platform-onboarding__option {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: .9rem;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+
+  .platform-onboarding__art {
+    max-height: 6rem;
+  }
+
+  .platform-onboarding__option-title {
+    font-size: 1.02rem;
+  }
+
+  .platform-onboarding__option-description {
+    margin: .4rem 0 .8rem;
+    font-size: .84rem;
+  }
+
+  .platform-onboarding__action {
+    min-height: 2.55rem;
+    padding: .58rem .85rem;
+    font-size: .84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-onboarding__option,
+  .platform-onboarding__action {
+    transition: none;
+  }
+
+  .platform-onboarding__option:hover {
+    transform: none;
+  }
+}
