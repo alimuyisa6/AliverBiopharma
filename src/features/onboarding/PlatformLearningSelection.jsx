@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getPlatformLearningOptions } from '../../api/client';
 
 export default function PlatformLearningSelection() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [levelId, setLevelId] = useState('');
   const [groupId, setGroupId] = useState('');
@@ -98,7 +99,7 @@ export default function PlatformLearningSelection() {
       group_label: selectedGroup?.name || '',
       study_label: catalogue.studies.find((study) => study.id === studyId)?.name || ''
     });
-    navigate(`/register?${params.toString()}`);
+    navigate(`/register?${params.toString()}`, { state: location.state });
   }
 
   const selectedLevel = catalogue.levels.find((level) => level.id === levelId);
@@ -108,7 +109,7 @@ export default function PlatformLearningSelection() {
     <main className="platform-onboarding" aria-labelledby="platform-learning-title">
       <div className="platform-onboarding__inner platform-onboarding__learning-inner">
         <header className="platform-onboarding__intro">
-          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding')}>
+          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding', { state: location.state })}>
             <span aria-hidden="true">←</span>
             Back to ways to use Aliver
           </button>
