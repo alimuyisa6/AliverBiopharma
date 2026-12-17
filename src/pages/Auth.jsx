@@ -86,11 +86,26 @@ export default function Auth() {
   const [captchaLoading, setCaptchaLoading] = useState(false);
   const [captchaError, setCaptchaError] = useState('');
 
+  const onboardingParams = new URLSearchParams(location.search);
+  const journey = onboardingParams.get('journey') || '';
+  const isLearningJourney = journey === 'learn';
+  const learningSelection = {
+    levelId: onboardingParams.get('level_id') || '',
+    groupId: onboardingParams.get('group_id') || '',
+    unitId: onboardingParams.get('unit_id') || '',
+    studySlug: onboardingParams.get('study_slug') || '',
+    levelLabel: onboardingParams.get('level_label') || '',
+    groupLabel: onboardingParams.get('group_label') || '',
+    studyLabel: onboardingParams.get('study_label') || ''
+  };
+
   const redirectTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
-    : '/dashboard';
+    : isLearningJourney && learningSelection.groupId && learningSelection.studySlug
+      ? `/curriculum/${encodeURIComponent(learningSelection.groupId)}/${encodeURIComponent(learningSelection.studySlug)}`
+      : '/dashboard';
 
-  const referralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+  const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
@@ -417,6 +432,16 @@ export default function Auth() {
       return;
     }
 
+    if (isLearningJourney) {
+      if (!learningSelection.levelId || !learningSelection.groupId || !learningSelection.unitId || !learningSelection.studySlug) {
+        navigate('/onboarding/learn', { replace: true });
+        return;
+      }
+      setRole('student');
+      setOnboardingStep(2);
+      return;
+    }
+
     setOnboardingStep(1);
   }
 
@@ -442,6 +467,11 @@ export default function Auth() {
         full_name: fullName.trim(),
         role: selectedRole,
         level: selectedLevel,
+        ...(isLearningJourney ? {
+          level_id: learningSelection.levelId,
+          group_id: learningSelection.groupId,
+          unit_id: learningSelection.unitId
+        } : {}),
         referral_code: referralCode
       });
 
@@ -692,57 +722,82 @@ export default function Auth() {
               )}
 
               {onboardingStep === 2 && (
-                <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                  <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
-
-                  {levelsLoading && (
-                    <div className="auth-levels-loading">
-                      <Spinner context="data" size="sm" />
+                isLearningJourney ? (
+                  <div className="auth-onboarding-step">
+                    <h3 className="auth-step-title">Confirm your learning choices</h3>
+                    <p className="auth-step-description">Your account will be set up for the programme and study area you selected.</p>
+                    <div className="auth-learning-selection-summary">
+                      <strong>{learningSelection.levelLabel || learningSelection.levelId}</strong>
+                      <span>{learningSelection.groupLabel}</span>
+                      <span>{learningSelection.studyLabel}</span>
                     </div>
-                  )}
-
-                  {levelsError && (
-                    <p className="auth-form-error">{levelsError}</p>
-                  )}
-
-                  {!levelsLoading && !levelsError && (
-                    <>
-                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                      <div className="auth-options auth-level-options">
-                      {levels.map((lvl) => {
-                        const value = lvl.display_name;
-                        const rowKey = lvl.key || lvl.id || value;
-
-                        return (
-                          <Button
-                            key={rowKey}
-                            variant={track === value ? 'primary' : 'secondary'}
-                            onClick={() => {
-                              setTrack(value);
-                              handleOnboardingFinish(role, value);
-                            }}
-                            loading={submitting && track === value}
-                            loadingContext="conic"
-                            disabled={submitting}
-                          >
-                            <Icon
-                              name={
-                                lvl.icon === 'dna'
-                                  ? 'microscope'
-                                  : lvl.icon || 'graduation-cap'
-                              }
-                            />
-                            {lvl.display_name}
-                          </Button>
-                        );
-                      })}
-                      </div>
-                    </>
-                  )}
-                </div>
-              )}
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="auth-submit"
+                      loading={submitting}
+                      loadingContext="brand"
+                      disabled={submitting}
+                      onClick={() => handleOnboardingFinish('student', learningSelection.levelId)}
+                    >
+                      Create my account
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="auth-onboarding-step">
+                                    <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
+                                    <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
+                  
+                                    {levelsLoading && (
+                                      <div className="auth-levels-loading">
+                                        <Spinner context="data" size="sm" />
+                                      </div>
+                                    )}
+                  
+                                    {levelsError && (
+                                      <p className="auth-form-error">{levelsError}</p>
+                                    )}
+                  
+                                    {!levelsLoading && !levelsError && (
+                                      <>
+                                        <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                                        <div className="auth-options auth-level-options">
+                                        {levels.map((lvl) => {
+                                          const value = lvl.display_name;
+                                          const rowKey = lvl.key || lvl.id || value;
+                  
+                                          return (
+                                            <Button
+                                              key={rowKey}
+                                              variant={track === value ? 'primary' : 'secondary'}
+                                              onClick={() => {
+                                                setTrack(value);
+                                                handleOnboardingFinish(role, value);
+                                              }}
+                                              loading={submitting && track === value}
+                                              loadingContext="conic"
+                                              disabled={submitting}
+                                            >
+                                              <Icon
+                                                name={
+                                                  lvl.icon === 'dna'
+                                                    ? 'microscope'
+                                                    : lvl.icon || 'graduation-cap'
+                                                }
+                                              />
+                                              {lvl.display_name}
+                                            </Button>
+                                          );
+                                        })}
+                                        </div>
+                                      </>
+                                    )}
+                                  </div>
+                )
+              )}}
             </div>
               </div>
           ) : mode === 'login' ? (
