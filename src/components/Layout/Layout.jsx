@@ -54,7 +54,8 @@ export default function Layout({ children }) {
   const { logo, siteName, footer, theme, toggleTheme, isAuthenticated, refreshUser, uiMap } = useLayout();
   const { t } = useI18n();
   const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
-  const hideHeader = isAuthRoute;
+  const isOnboardingRoute = location.pathname.startsWith('/onboarding');
+  const hideHeader = isAuthRoute || isOnboardingRoute;
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10);
     handler();
@@ -97,7 +98,7 @@ export default function Layout({ children }) {
         <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen} type="button"><MenuGlyph isOpen={mobileOpen} /></button>
       </div>
     </div></header>}
-    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}<Suspense fallback={null}><AdminLauncher /></Suspense>
+    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}{!isOnboardingRoute && <Suspense fallback={null}><AdminLauncher /></Suspense>}
     {!hideHeader && <>
       <button className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} tabIndex={mobileOpen ? 0 : -1} type="button" />
       <section
@@ -131,7 +132,7 @@ export default function Layout({ children }) {
       </section>
     </>}
     <main id="main-content" tabIndex="-1" className={`min-h-[60vh] flex-1 ${location.pathname.startsWith('/profile') ? 'bg-primary-50/30' : ''}`}>{children}</main>
-    {!isAuthRoute && <footer className="relative isolate mt-0 overflow-hidden bg-gradient-to-l from-primary-900 via-primary-700 to-primary-500 text-white">
+    {!isAuthRoute && !isOnboardingRoute && <footer className="relative isolate mt-0 overflow-hidden bg-gradient-to-l from-primary-900 via-primary-700 to-primary-500 text-white">
       <div className="pointer-events-none relative z-0 block h-28 overflow-hidden sm:h-32 lg:h-36" aria-label="Keep learning. Keep growing. Keep advancing.">
         <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false" aria-hidden="true">
           <g transform="translate(0 42)">
