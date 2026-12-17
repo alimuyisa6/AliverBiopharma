@@ -395,7 +395,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setError(err.message || 'We couldn’t sign you in with your passkey. Please try again.');
       resetTurnstile();
@@ -463,7 +463,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setMfaError(err.message || 'We couldn’t verify your code. Please try again.');
       if (!passkeyMfaToken) resetTurnstile();
