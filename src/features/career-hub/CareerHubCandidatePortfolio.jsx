@@ -176,7 +176,7 @@ export default function CareerHubCandidatePortfolio() {
   if (loading) return <CareerHubFrame title="Professional portfolio"><p className="text-sm text-slate-500">Loading portfolio…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame title="Professional portfolio" description="Add the scientific disciplines, qualifications, professional credentials, experience, and skills that support your profile. Records and supporting documents are reviewed by the backend workflow.">
+    <CareerHubFrame title="Professional portfolio" description="Add the areas of science you work in, your qualifications, licences or other credentials, work history and skills. You can also upload documents to support the information you provide.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
 
