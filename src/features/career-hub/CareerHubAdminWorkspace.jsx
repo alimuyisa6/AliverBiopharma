@@ -471,7 +471,7 @@ export default function CareerHubAdminWorkspace() {
               <article key={policy.id} className="mt-4 border-b border-slate-200 pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p></div>
-                  {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubAdminPolicy(policy.id), policy.id, 'Terms version activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate version</button>}
+                  {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubAdminPolicy(policy.id), policy.id, 'Terms version activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate version</button>}
                 </div>
               </article>
             ))}
@@ -482,7 +482,7 @@ export default function CareerHubAdminWorkspace() {
             {(configuration.compensation_policies || []).map(policy => (
               <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div><h3 className="font-bold text-slate-800">{policy.policy_key} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.currency_code} {Number(policy.benchmark_amount).toLocaleString()} · {policy.status}</p><p className="mt-1 text-xs text-slate-500">{policy.benchmark_scope}</p></div>
-                {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubCompensationPolicy(policy.id), policy.id, 'Compensation policy activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate policy</button>}
+                {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubCompensationPolicy(policy.id), policy.id, 'Compensation policy activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate policy</button>}
               </article>
             ))}
           </div>
@@ -502,7 +502,7 @@ export default function CareerHubAdminWorkspace() {
             {(configuration.matching_policies || []).map(policy => (
               <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div><h3 className="font-bold text-slate-800">Matching policy v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status} · total weight {Object.values(policy.dimension_weights || {}).reduce((sum, value) => sum + Number(value), 0)}</p></div>
-                {policy.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubMatchingPolicy(policy.id), policy.id, 'Matching policy activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate weights</button>}
+                {policy.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubMatchingPolicy(policy.id), policy.id, 'Matching policy activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate weights</button>}
               </article>
             ))}
           </div>
@@ -519,7 +519,7 @@ export default function CareerHubAdminWorkspace() {
             {(configuration.exchange_rates || []).map(rate => (
               <article key={rate.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div><h3 className="font-bold text-slate-800">{rate.base_currency_code} → {rate.quote_currency_code}: {rate.rate}</h3><p className="mt-1 text-xs text-slate-500">{rate.rate_source} · {rate.status} · effective {new Date(rate.effective_from).toLocaleDateString()}</p></div>
-                {rate.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubExchangeRate(rate.id), rate.id, 'Exchange rate activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate rate</button>}
+                {rate.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubExchangeRate(rate.id), rate.id, 'Exchange rate activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate rate</button>}
               </article>
             ))}
             <p className="mt-3 text-xs leading-5 text-slate-500">Only administrator-approved, timestamped rates are used to normalize cross-currency salary comparisons. No exchange rate is inferred or invented.</p>
@@ -537,7 +537,7 @@ export default function CareerHubAdminWorkspace() {
             {(configuration.faq_versions || []).map(version => (
               <div key={version.id} className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                 <p className="text-sm font-bold text-slate-800">FAQ version {version.version} · {version.status}</p>
-                {version.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubFaqVersion(version.id), version.id, 'FAQ version activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Publish FAQs</button>}
+                {version.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubFaqVersion(version.id), version.id, 'FAQ version activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Publish FAQs</button>}
               </div>
             ))}
             <button type="button" onClick={createFaqVersion} className="mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900">Create FAQ draft version</button>

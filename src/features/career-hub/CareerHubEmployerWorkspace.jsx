@@ -95,7 +95,7 @@ export default function CareerHubEmployerWorkspace() {
   if (loading) return <CareerHubFrame audience="employer" title="Employer workspace"><p className="text-sm text-slate-500">Loading organizations…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame audience="employer" title="Employer workspace" description="Manage organization verification, supporting documents, and scientific opportunities. Publishing is restricted to verified organizations and moderated opportunities.">
+    <CareerHubFrame audience="employer" title="Employer workspace" description="Keep your organization details and verification documents up to date, then manage the roles you want to advertise. Opportunities can be published only after the organization has been verified and the role reviewed.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <div className="mb-7 flex flex-wrap gap-3">
@@ -103,7 +103,7 @@ export default function CareerHubEmployerWorkspace() {
         <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Create opportunity</Link>
         <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Introduction requests</Link>
       </div>
-      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No organization is connected to your account. Register an organization to begin employer verification.</p>}
+      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">There is no organization linked to your account yet. Register your organization to start the verification process.</p>}
       <div className="space-y-10">
         {workspace.employers.map(employer => (
           <section key={employer.id} className="border-t border-slate-200 pt-6">
@@ -138,7 +138,7 @@ export default function CareerHubEmployerWorkspace() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-xs leading-5 text-slate-500">Files remain private. An administrator must review the document and record a clean security-scan attestation before approving it.</p>
+                <p className="mt-3 text-xs leading-5 text-slate-500">Your documents are stored privately. The Career Hub team will review them before your organization can be verified.</p>
               </div>
             )}
           </section>

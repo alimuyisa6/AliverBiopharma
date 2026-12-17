@@ -40,7 +40,7 @@ export default function CareerHubOpportunities() {
   }
 
   return (
-    <CareerHubFrame title="Scientific opportunities" description="Browse published roles from verified organizations. Each opportunity is moderated before it becomes visible.">
+    <CareerHubFrame title="Scientific opportunities" description="Explore current openings from organizations that have completed verification. Each role is reviewed before it appears here.">
       <form onSubmit={event => { event.preventDefault(); load(); }} className="grid gap-4 border-b border-slate-200 pb-6 md:grid-cols-2 lg:grid-cols-4">
         <input aria-label="Search opportunities" placeholder="Search roles or organizations" value={filters.search} onChange={event => update('search', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900" />
         <select aria-label="Scientific discipline" value={filters.discipline_id} onChange={event => update('discipline_id', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
@@ -61,7 +61,7 @@ export default function CareerHubOpportunities() {
       </form>
       {error && <p className="mt-5 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {loading && <p className="mt-5 text-sm text-slate-500">Loading published opportunities…</p>}
-      {!loading && !error && opportunities.length === 0 && <p className="mt-6 border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No published opportunities match these filters.</p>}
+      {!loading && !error && opportunities.length === 0 && <p className="mt-6 border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">We couldn't find any current openings matching those filters. Try widening your search.</p>}
       <div className="divide-y divide-slate-200">
         {opportunities.map(item => (
           <article key={item.id} className="grid gap-3 py-6 sm:grid-cols-[1fr_auto]">

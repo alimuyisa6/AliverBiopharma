@@ -31,7 +31,7 @@ export default function CareerHubEmployerIntroductions() {
   }, [selectedEmployer]);
 
   return (
-    <CareerHubFrame audience="employer" title="Professional introductions" description="Candidate identity and professional details are revealed only after the candidate explicitly approves a specific introduction request.">
+    <CareerHubFrame audience="employer" title="Professional introductions" description="A candidate's identity and full professional details become available only after they agree to your introduction request.">
       {loading && <p className="text-sm text-slate-500">Loading organizations…</p>}
       {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {employers.length > 1 && (
