@@ -54,6 +54,7 @@ const MODULE_MAP = {
   'career-hub-admin': () => import('../lib/career-hub-admin.js'),
   'career-hub-documents': () => import('../lib/career-hub-documents.js'),
   'career-hub-employers': () => import('../lib/career-hub-employers.js'),
+  'career-hub-employer-documents': () => import('../lib/career-hub-employer-documents.js'),
   'career-hub-opportunities': () => import('../lib/career-hub-opportunities.js'),
   maintenance: () => import('../lib/maintenance.js')
 };
