@@ -24,13 +24,13 @@ export default function CareerHubCandidateMatches() {
   }, []);
 
   return (
-    <CareerHubFrame title="Opportunity compatibility" description="Compatibility is calculated by the backend using eligibility requirements, professional experience, skills, work preferences, availability, and normalized compensation ranges.">
+    <CareerHubFrame title="Opportunity compatibility" description="These results take account of the role's essential requirements, your experience and skills, work preferences, availability and salary expectations.">
       {loading && <p className="text-sm text-slate-500">Evaluating compatible opportunities…</p>}
       {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {!loading && !error && matches.length === 0 && (
         <div className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4">
           <h2 className="text-lg font-bold text-primary-950">No compatible opportunities yet</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">Keep your qualifications, credentials, skills, availability, and compensation expectations current. New opportunities are evaluated as they are published.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Make sure your qualifications, experience, skills and preferences are up to date. New roles are checked as they are published.</p>
         </div>
       )}
       <div className="divide-y divide-slate-200">
