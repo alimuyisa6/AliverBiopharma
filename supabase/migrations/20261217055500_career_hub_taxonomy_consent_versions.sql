@@ -80,7 +80,7 @@ AS $function$
       select jsonb_agg(to_jsonb(p) order by p.policy_key)
       from public.career_hub_consent_policies p
       where p.is_active=true and p.effective_from<=now()
-        and (p.effective_until is null or p.effective_until>now())
+         
     ), '[]'::jsonb)
   );
 $function$;
