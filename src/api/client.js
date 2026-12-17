@@ -4022,3 +4022,7 @@ export async function getPlatformEntryOptions() {
 export async function getPlatformServiceOptions() {
   return getRequest('onboarding', 'service_options');
 }
+
+export async function getPlatformLearningOptions(level_id = null, group_id = null) {
+  return getRequest('onboarding', 'learning_options', { level_id, group_id });
+}
