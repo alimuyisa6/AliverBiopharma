@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getPlatformLearningOptions, selectPlatformLearningPath } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
+import { Icon } from '../../design-system';
 
 export default function PlatformLearningSelection() {
   const navigate = useNavigate();
@@ -134,7 +135,7 @@ export default function PlatformLearningSelection() {
       <div className="platform-onboarding__inner platform-onboarding__learning-inner">
         <header className="platform-onboarding__intro">
           <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding', { state: location.state })}>
-            <span aria-hidden="true">←</span>
+            <Icon name="arrow-left" size="sm" />
             Back to ways to use Aliver
           </button>
           <img className="platform-onboarding__learning-art" src="/images/onboarding/learning-path.svg" alt="" aria-hidden="true" width="240" height="180" />
@@ -182,7 +183,7 @@ export default function PlatformLearningSelection() {
 
             <div className="platform-onboarding__learning-actions">
               <button className="platform-onboarding__action" type="button" disabled={!levelId || !groupId || !studyId || loading || authLoading || submitting} onClick={continueToRegistration}>
-                {authLoading ? 'Checking your account…' : isAuthenticated ? 'Continue to selected study' : 'Continue to create account'} <span aria-hidden="true">→</span>
+                {authLoading ? 'Checking your account…' : isAuthenticated ? 'Continue to selected study' : 'Continue to create account'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
           </section>
