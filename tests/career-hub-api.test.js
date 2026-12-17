@@ -281,7 +281,6 @@ test('candidate review queue is restricted to the authenticated administrator', 
 });
 
 test('administrator document review rejects malformed identifiers before storage access', async () => {
-  const originalFrom = supabase.from;
   const originalCheck = rateLimiter.check;
   let databaseCalled = false;
 
@@ -319,7 +318,6 @@ test('administrator document review rejects malformed identifiers before storage
 
     assert.equal(databaseCalled, false);
   } finally {
-    supabase.from = originalFrom;
     rateLimiter.check = originalCheck;
   }
 });
@@ -335,7 +333,6 @@ test('candidate document review forwards the administrator scan attestation to t
     rpcArgs = args;
     return { data: { success: true, status: 'approved', scan_status: 'clean' }, error: null };
   };
-  supabase.from = () => ({ insert: async () => ({ error: null }) });
   rateLimiter.check = async () => true;
 
   try {
@@ -348,7 +345,7 @@ test('candidate document review forwards the administrator scan attestation to t
     req.method = 'POST';
     req.headers = { 'content-type': 'application/json', 'user-agent': 'CareerHubTest/1.0' };
     req.query = {};
-    req.socket = { remoteAddress: '127.0.0.2' };
+    req.socket = { remoteAddress: '198.51.100.42' };
     const res = createResponse();
 
     await adminHandler(req, res, 'review_document', {
