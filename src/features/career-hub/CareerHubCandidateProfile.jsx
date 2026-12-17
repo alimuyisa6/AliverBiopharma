@@ -211,7 +211,7 @@ export default function CareerHubCandidateProfile() {
           </div>
         </section>
 
-        <section className="border-t border-slate-200 pt-7">
+        <section className="career-hub-form-section border-t border-slate-200 pt-7">
           <h2 className="text-xl font-extrabold text-primary-950">Work preferences</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <div>
