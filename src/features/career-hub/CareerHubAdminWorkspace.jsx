@@ -459,7 +459,7 @@ export default function CareerHubAdminWorkspace() {
       )}
 
       {tab === 'configuration' && (
-        <section className="space-y-9">
+        <section className="career-hub-admin-section space-y-9">
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Career Hub terms</h2>
             <form onSubmit={savePolicyDraft} className="mt-4 space-y-3 border-b border-slate-200 pb-5">
@@ -495,7 +495,7 @@ export default function CareerHubAdminWorkspace() {
               <select aria-label="Compensation period" value={compensationForm.compensation_period_id} onChange={event => setCompensationForm(value => ({ ...value, compensation_period_id: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select period</option>{(catalogue.compensation_periods || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
               <textarea aria-label="Benchmark scope" rows="2" value={compensationForm.benchmark_scope} onChange={event => setCompensationForm(value => ({ ...value, benchmark_scope: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
               <textarea aria-label="Policy statement" rows="2" value={compensationForm.policy_statement} onChange={event => setCompensationForm(value => ({ ...value, policy_statement: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save compensation policy draft</button>
+              <button type="submit" className="career-hub-action-primary w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save compensation policy draft</button>
             </form>
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Matching weights</h2>
@@ -540,7 +540,7 @@ export default function CareerHubAdminWorkspace() {
                 {version.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubFaqVersion(version.id), version.id, 'FAQ version activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Publish FAQs</button>}
               </div>
             ))}
-            <button type="button" onClick={createFaqVersion} className="mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900">Create FAQ draft version</button>
+            <button type="button" onClick={createFaqVersion} className="career-hub-action-primary mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900">Create FAQ draft version</button>
             <form onSubmit={addFaqItem} className="mt-5 grid gap-3 border-b border-slate-200 pb-5">
               <select aria-label="Draft FAQ version" value={faqDraftId} onChange={event => setFaqDraftId(event.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select draft version</option>{(configuration.faq_versions || []).filter(item => item.status === 'draft').map(item => <option key={item.id} value={item.id}>Version {item.version}</option>)}</select>
               <input aria-label="FAQ category" value={faqForm.category} onChange={event => setFaqForm(value => ({ ...value, category: event.target.value }))} placeholder="Category" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
@@ -566,7 +566,7 @@ export default function CareerHubAdminWorkspace() {
             </label>
             <textarea aria-label="Catalogue entry JSON" rows="7" value={catalogueJson} onChange={event => setCatalogueJson(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-mono text-xs leading-5" />
             <p className="mt-2 text-xs leading-5 text-slate-500">Enter the fields for the selected database catalogue. The backend validates allowed columns, references, constraints, and duplicate values. Existing entries should be deactivated rather than deleted.</p>
-            <button type="submit" disabled={working === 'catalogue-create'} className="mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Add entry</button>
+            <button type="submit" disabled={working === 'catalogue-create'} className="career-hub-action-primary mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Add entry</button>
           </form>
           <div className="mt-5 grid gap-8 md:grid-cols-2">
             {Object.entries(catalogue).map(([key, items]) => (

@@ -99,14 +99,14 @@ export default function CareerHubEmployerWorkspace() {
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <div className="mb-7 flex flex-wrap gap-3">
-        <Link to="/career-hub/employer/register" className="rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organization</Link>
+        <Link to="/career-hub/employer/register" className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organization</Link>
         <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Create opportunity</Link>
         <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Introduction requests</Link>
       </div>
       {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">There is no organization linked to your account yet. Register your organization to start the verification process.</p>}
       <div className="space-y-10">
         {workspace.employers.map(employer => (
-          <section key={employer.id} className="border-t border-slate-200 pt-6">
+          <section key={employer.id} className="career-hub-employer-card border-t border-slate-200 pt-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{employer.organization_type?.replaceAll('_', ' ')}</p>
@@ -167,7 +167,7 @@ function DocumentUpload({ employerId, working, onUpload }) {
   const [type, setType] = useState('registration_certificate');
   const [file, setFile] = useState(null);
   return (
-    <form onSubmit={event => { event.preventDefault(); onUpload(employerId, file, type); }} className="flex w-full flex-wrap items-center gap-3">
+    <form className="career-hub-form" onSubmit={event => { event.preventDefault(); onUpload(employerId, file, type); }} className="flex w-full flex-wrap items-center gap-3">
       <select aria-label="Verification document type" value={type} onChange={event => setType(event.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800">
         <option value="registration_certificate">Registration certificate</option>
         <option value="operating_license">Operating licence</option>
@@ -176,7 +176,7 @@ function DocumentUpload({ employerId, working, onUpload }) {
         <option value="other">Other supporting document</option>
       </select>
       <input aria-label="Verification file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={event => setFile(event.target.files?.[0] || null)} className="min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700" />
-      <button type="submit" disabled={!file || working} className="rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-40">{working ? 'Uploading…' : 'Upload document'}</button>
+      <button type="submit" disabled={!file || working} className="career-hub-action-primary rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-40">{working ? 'Uploading…' : 'Upload document'}</button>
     </form>
   );
 }

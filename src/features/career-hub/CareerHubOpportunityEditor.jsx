@@ -214,7 +214,7 @@ export default function CareerHubOpportunityEditor() {
         <div className="self-end text-xs leading-5 text-slate-500">Organization verification: {employer?.verification_status || 'not registered'}. Publishing requires verified status.</div>
       </div>
 
-      <section className="border-t border-slate-200 py-6">
+      <section className="career-hub-form-section border-t border-slate-200 py-6">
         <h2 className="text-xl font-extrabold text-primary-950">Role details</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="Scientific discipline"><select required value={opportunity.discipline_id} onChange={event => { updateOpportunity('discipline_id', event.target.value); updateOpportunity('specialisation_id', ''); }} className={inputClass}><option value="">Select discipline</option>{(taxonomy.disciplines || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
@@ -292,13 +292,13 @@ export default function CareerHubOpportunityEditor() {
         <section className="border-t border-slate-200 py-6">
           <h2 className="text-sm font-extrabold text-primary-950">Current service terms · version {information.terms.version}</h2>
           <p className="mt-2 text-sm text-slate-600">{termsAccepted ? 'Terms acceptance is recorded for this organization.' : 'Accept the current terms for this organization before submitting the opportunity.'}</p>
-          {!termsAccepted && <button type="button" disabled={saving} onClick={acceptTerms} className="mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Accept current terms</button>}
+          {!termsAccepted && <button type="button" disabled={saving} onClick={acceptTerms} className="career-hub-action-primary mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Accept current terms</button>}
         </section>
       )}
 
       <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6">
-        <button type="button" disabled={saving || !employerId || !compensation.policy_id || !compensation.policy_acknowledged} onClick={saveDraft} className="rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save draft'}</button>
-        <button type="button" disabled={saving || !opportunityId || !termsAccepted || employer?.verification_status !== 'verified'} onClick={submitForReview} className="rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-40">Submit for moderation</button>
+        <button type="button" disabled={saving || !employerId || !compensation.policy_id || !compensation.policy_acknowledged} onClick={saveDraft} className="career-hub-action-primary rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save draft'}</button>
+        <button type="button" disabled={saving || !opportunityId || !termsAccepted || employer?.verification_status !== 'verified'} onClick={submitForReview} className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-40">Submit for moderation</button>
         {!policies.length && <p className="self-center text-xs text-amber-700">An administrator must activate a compensation policy before an opportunity can be submitted.</p>}
       </div>
     </CareerHubFrame>

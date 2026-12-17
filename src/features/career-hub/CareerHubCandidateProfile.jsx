@@ -174,7 +174,7 @@ export default function CareerHubCandidateProfile() {
 
   return (
     <CareerHubFrame title="Professional profile" description="Keep your professional details up to date and choose how your information can be used. Your salary expectations are kept private." audience="candidate">
-      <form onSubmit={handleSave} className="space-y-9">
+      <form onSubmit={handleSave} className="career-hub-form space-y-9">
         <section className="grid gap-5 md:grid-cols-2">
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700" htmlFor="professional-title">Professional title</label>
@@ -211,7 +211,7 @@ export default function CareerHubCandidateProfile() {
           </div>
         </section>
 
-        <section className="border-t border-slate-200 pt-7">
+        <section className="career-hub-form-section border-t border-slate-200 pt-7">
           <h2 className="text-xl font-extrabold text-primary-950">Work preferences</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <div>
@@ -355,8 +355,8 @@ export default function CareerHubCandidateProfile() {
         {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
         {message && <p className="text-sm font-semibold text-emerald-700" role="status">{message}</p>}
         <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6">
-          <button type="submit" disabled={saving} className="rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save profile'}</button>
-          <button type="button" disabled={saving || !termsAccepted} onClick={handleSubmit} className="rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-50">Submit for review</button>
+          <button type="submit" disabled={saving} className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save profile'}</button>
+          <button type="button" disabled={saving || !termsAccepted} onClick={handleSubmit} className="career-hub-action-primary rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-50">Submit for review</button>
           <span className="self-center text-xs text-slate-500">Profile completeness: {completeness}%</span>
         </div>
       </form>

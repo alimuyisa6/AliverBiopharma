@@ -37,7 +37,7 @@ export default function CareerHubHome() {
             Set out your training, experience and work preferences, then explore opportunities that fit your professional background. Organizations can share vacancies and review suitable matches. Your personal details remain private until you agree to an introduction.
           </p>
           <div className="career-hub-hero-actions">
-            <Link to="/career-hub/candidate/profile" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white no-underline">Create my profile</Link>
+            <Link to="/career-hub/candidate/profile" className="career-hub-action-primary inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white no-underline">Create my profile</Link>
             <Link to="/career-hub/candidate/opportunities" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 no-underline">View opportunities</Link>
             <Link to="/career-hub/employer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 no-underline">I represent an organization</Link>
           </div>

@@ -23,18 +23,13 @@ export default function CareerHubFrame({ title, description, audience = 'candida
   const links = NAVIGATION[audience] || [];
 
   return (
-    <main className="career-hub mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <header className="mb-7 border-b border-slate-200 pb-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-700">
-          <Link to="/career-hub" className="text-primary-700 no-underline hover:text-primary-900">Career Hub</Link>
-          <span aria-hidden="true">/</span>
-          <span>{audience === 'candidate' ? 'Professional' : audience === 'employer' ? 'Employer' : 'Administration'}</span>
-        </div>
+    <main className="career-hub">
+      <header className="career-hub-page-header mb-7 border-b border-slate-200 pb-6">
         <h1 className="text-3xl font-extrabold tracking-tight text-primary-950 sm:text-4xl">{title}</h1>
         {description && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">{description}</p>}
       </header>
       {links.length > 0 && (
-        <nav className="mb-7 flex flex-wrap gap-x-6 gap-y-3 border-b border-slate-200 pb-4" aria-label="Career Hub navigation">
+        <nav className="career-hub-navigation mb-7 flex flex-wrap gap-x-6 gap-y-3 border-b border-slate-200 pb-4" aria-label="Career Hub navigation">
           {links.map(link => {
             const active = location.pathname === link.to || (link.to !== '/career-hub/employer' && location.pathname.startsWith(link.to));
             return (

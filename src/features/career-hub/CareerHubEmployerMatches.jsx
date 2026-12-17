@@ -61,7 +61,7 @@ export default function CareerHubEmployerMatches() {
       {matches.length === 0 && opportunity && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No compatible, discoverable professionals are available for this opportunity at present.</p>}
       <div className="divide-y divide-slate-200">
         {matches.map(match => (
-          <article key={match.match_id} className="py-6">
+          <article key={match.match_id} className="career-hub-record-card py-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold text-primary-950">{match.candidate?.professional_title || 'Scientific professional'}</h2>
@@ -83,7 +83,7 @@ export default function CareerHubEmployerMatches() {
             ) : match.introduction_status === 'awaiting_candidate_consent' ? (
               <p className="mt-4 text-xs font-bold text-amber-700">Awaiting candidate consent.</p>
             ) : (
-              <button type="button" disabled={working === match.match_id} onClick={() => requestIntroduction(match)} className="mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 hover:bg-primary-50 disabled:opacity-50">
+              <button type="button" disabled={working === match.match_id} onClick={() => requestIntroduction(match)} className="career-hub-action-primary mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 hover:bg-primary-50 disabled:opacity-50">
                 {working === match.match_id ? 'Sending…' : 'Request introduction'}
               </button>
             )}

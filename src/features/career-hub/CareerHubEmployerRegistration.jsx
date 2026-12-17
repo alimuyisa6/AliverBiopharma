@@ -57,7 +57,7 @@ export default function CareerHubEmployerRegistration() {
 
   return (
     <CareerHubFrame audience="employer" title="Register an organization" description="Provide verifiable organization details. An organization must complete verification before publishing opportunities or requesting professional introductions.">
-      <form onSubmit={submit} className="max-w-4xl space-y-5">
+      <form onSubmit={submit} className="career-hub-form max-w-4xl space-y-5">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Legal organization name"><input required maxLength="200" value={form.legal_name} onChange={event => update('legal_name', event.target.value)} className={inputClass} /></Field>
           <Field label="Public display name"><input required maxLength="160" value={form.display_name} onChange={event => update('display_name', event.target.value)} className={inputClass} /></Field>
@@ -81,7 +81,7 @@ export default function CareerHubEmployerRegistration() {
         </div>
         <Field label="Organization description"><textarea rows="5" maxLength="4000" value={form.description} onChange={event => update('description', event.target.value)} className={inputClass} /></Field>
         {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
-        <button type="submit" disabled={saving || !taxonomy.organization_types?.length} className="rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">{saving ? 'Registering…' : 'Register organization'}</button>
+        <button type="submit" disabled={saving || !taxonomy.organization_types?.length} className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">{saving ? 'Registering…' : 'Register organization'}</button>
       </form>
     </CareerHubFrame>
   );
