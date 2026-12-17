@@ -90,7 +90,7 @@ export default function Auth() {
   const journey = onboardingParams.get('journey') || '';
   const isLearningJourney = journey === 'learn';
   const isTeacherJourney = journey === 'teach';
-  const isIndependentServiceJourney = ['candidate', 'employer', 'advertiser'].includes(journey);
+  const isIndependentServiceJourney = ['candidate', 'employer', 'advertiser', 'tutor'].includes(journey);
   const learningSelection = {
     levelId: onboardingParams.get('level_id') || '',
     groupId: onboardingParams.get('group_id') || '',
@@ -111,7 +111,9 @@ export default function Auth() {
           ? '/career-hub/employer/register'
           : journey === 'advertiser'
             ? '/advertise/create'
-            : '/dashboard';
+            : journey === 'tutor'
+              ? '/tutor/apply'
+              : '/dashboard';
 
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
