@@ -322,3 +322,30 @@ test('administrator document review rejects malformed identifiers before storage
     rateLimiter.check = originalCheck;
   }
 });
+
+test('candidate matches are refreshed and returned by the backend for the authenticated user', async () => {
+  const originalRpc = supabase.rpc;
+  const originalCheck = rateLimiter.check;
+  let rpcArgs;
+  supabase.rpc = async (name, args) => {
+    assert.equal(name, 'get_career_hub_candidate_matches');
+    rpcArgs = args;
+    return { data: { matches: [{ match_id: 'match-1', compatibility_status: 'strong' }] }, error: null };
+  };
+  rateLimiter.check = async () => true;
+  try {
+    const req = createRequest();
+    req.query.path = 'matches';
+    const res = createResponse();
+    await handler(req, res, 'matches', {
+      authenticated: true,
+      userId: 'session-owner-uuid',
+      fingerprint: 'fingerprint-match'
+    });
+    assert.deepEqual(rpcArgs, { p_user_id: 'session-owner-uuid' });
+    assert.equal(res.body.matches[0].compatibility_status, 'strong');
+  } finally {
+    supabase.rpc = originalRpc;
+    rateLimiter.check = originalCheck;
+  }
+});
