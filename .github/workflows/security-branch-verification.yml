@@ -38,5 +38,6 @@ jobs:
           node --check lib/security-middleware.js
           node --check lib/profile.js
           node --check lib/career-hub.js
+          node --check lib/career-hub-admin.js
           node --check lib/subscriptions.js
           node --check tests/career-hub-api.test.js
