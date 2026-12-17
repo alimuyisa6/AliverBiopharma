@@ -1,7 +1,7 @@
 begin;
 
 alter table public.career_hub_candidate_disciplines
-  drop constraint career_hub_candidate_disciplines_candidate_user_id_discipline_id_specialisation_id_key;
+  drop constraint career_hub_candidate_discipli_candidate_user_id_discipline__key;
 
 create unique index career_hub_candidate_disciplines_unique_idx
   on public.career_hub_candidate_disciplines(candidate_user_id, discipline_id, specialisation_id) nulls not distinct;
