@@ -2313,3 +2313,103 @@ html {
     max-height: 7rem;
   }
 }
+
+
+.platform-onboarding__learning-inner {
+  width: min(100%, 58rem);
+}
+
+.platform-onboarding__learning-panel {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--onboarding-border);
+  border-radius: 1.2rem;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
+}
+
+.platform-onboarding__field {
+  display: grid;
+  gap: .55rem;
+}
+
+.platform-onboarding__field label {
+  color: var(--onboarding-ink);
+  font-size: .94rem;
+  font-weight: 750;
+}
+
+.platform-onboarding__field select {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: .75rem 2.6rem .75rem 1rem;
+  border: 1px solid #C9CAD7;
+  border-radius: .7rem;
+  background: #FFFFFF;
+  color: var(--onboarding-ink);
+  font: inherit;
+}
+
+.platform-onboarding__field select:focus-visible {
+  border-color: #00A6ED;
+  outline: 3px solid rgb(0 178 255 / 20%);
+  outline-offset: 2px;
+}
+
+.platform-onboarding__field select:disabled {
+  background: #F3F4F8;
+  color: #858493;
+  cursor: not-allowed;
+}
+
+.platform-onboarding__selection-summary {
+  display: grid;
+  gap: .3rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid #00B2FF;
+  border-radius: .55rem;
+  background: #F0F9FD;
+}
+
+.platform-onboarding__selection-summary span {
+  color: var(--onboarding-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.platform-onboarding__selection-summary strong {
+  color: var(--onboarding-ink);
+  font-size: .96rem;
+  line-height: 1.5;
+}
+
+.platform-onboarding__learning-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: .25rem;
+}
+
+.platform-onboarding__action:disabled {
+  border-color: #C9CAD7;
+  background: #E7E8EF;
+  color: #858493;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .platform-onboarding__learning-panel {
+    padding: 1rem;
+    border-radius: .9rem;
+  }
+
+  .platform-onboarding__learning-actions {
+    justify-content: stretch;
+  }
+
+  .platform-onboarding__learning-actions .platform-onboarding__action {
+    width: 100%;
+  }
+}
