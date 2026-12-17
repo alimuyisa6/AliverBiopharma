@@ -4,6 +4,7 @@ import { startRequestTelemetry } from '../lib/observability.js';
 
 const MODULE_MAP = {
   auth: () => import('../lib/auth.js'),
+  onboarding: () => import('../lib/onboarding.js'),
   admin: () => import('../lib/admin.js'),
   security: () => import('../lib/security-center.js'),
   chat: () => import('../lib/chat.js'),
