@@ -305,6 +305,7 @@ test('administrator document review rejects malformed identifiers before storage
         adminData: {
           admin_id: 'admin-uuid',
           admin_role: 'career_hub_admin',
+          mfa_enabled: true,
           permissions: { can_manage_career_hub: true }
         },
         trustedDeviceVerified: true,
