@@ -201,7 +201,7 @@ export default function CareerHubCandidatePortfolio() {
         <RecordList items={portfolio.disciplines} render={item => (taxonomy.disciplines || []).find(value => value.id === item.discipline_id)?.name || item.discipline_id} onRemove={item => removeItem('discipline', 'disciplines', item, item.id)} />
       </section>
 
-      <section className="border-b border-slate-200 py-7">
+      <section className="career-hub-form-section border-b border-slate-200 py-7">
         <h2 className="text-xl font-extrabold text-primary-950">Academic and professional qualifications</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <select aria-label="Qualification" value={qualificationForm.qualification_id} onChange={event => updateForm(setQualificationForm, 'qualification_id', event.target.value)} className={inputClass}>
