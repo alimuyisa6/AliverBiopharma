@@ -119,10 +119,7 @@ export default function PlatformLearningSelection() {
 
     const params = new URLSearchParams({
       journey: 'learn',
-      ...selection,
-      level_label: selectedLevel?.display_name || '',
-      group_label: selectedGroup?.name || '',
-      study_label: selectedStudy?.name || ''
+      ...selection
     });
     navigate(`/register?${params.toString()}`, { state: location.state });
   }
