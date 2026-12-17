@@ -286,7 +286,7 @@ export default function AboutPage() {
               {page.call_to_action.content && <p className="max-w-3xl text-sm leading-7 text-blue-100"><RichText text={page.call_to_action.content} /></p>}
               {page.call_to_action.button_text && (
                 <Link
-                  to={page.call_to_action.button_url || '/register'}
+                  to={page.call_to_action.button_url === '/register' ? '/onboarding' : page.call_to_action.button_url || '/onboarding'}
                   className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-6 py-3 font-bold text-primary-900 transition hover:bg-primary-50"
                 >
                   {page.call_to_action.button_text}
