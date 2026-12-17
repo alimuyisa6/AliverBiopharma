@@ -28,6 +28,15 @@ export default function PlatformOnboarding() {
     };
   }, []);
 
+  function navigateToOption(option) {
+    const target = new URL(option.destination, window.location.origin);
+    const referralCode = new URLSearchParams(location.search).get('ref') || location.state?.referralCode;
+    if (referralCode && target.pathname === '/register') target.searchParams.set('ref', referralCode);
+    navigate(`${target.pathname}${target.search}${target.hash}`, {
+      state: { ...(location.state || {}), referralCode }
+    });
+  }
+
   return (
     <main className="platform-onboarding" aria-labelledby="platform-onboarding-title">
       <div className="platform-onboarding__inner">
@@ -76,7 +85,7 @@ export default function PlatformOnboarding() {
                   <button
                     className="platform-onboarding__action"
                     type="button"
-                    onClick={() => navigate(option.destination, { state: location.state })}
+                    onClick={() => navigateToOption(option)}
                   >
                     {option.action_label}
                     <span aria-hidden="true">→</span>
