@@ -524,7 +524,7 @@ export default function Auth() {
 
   function switchMode(nextMode) {
     navigate(
-      nextMode === 'register' ? '/register' : '/login',
+      (nextMode === 'register' ? '/register' : '/login') + location.search,
       {
         state: location.state,
         replace: true
