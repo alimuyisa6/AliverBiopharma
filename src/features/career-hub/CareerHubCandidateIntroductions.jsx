@@ -54,7 +54,7 @@ export default function CareerHubCandidateIntroductions() {
   }
 
   return (
-    <CareerHubFrame title="Introduction requests" description="An employer request never shares your identity automatically. Approve a specific request before your professional profile is introduced.">
+    <CareerHubFrame title="Introduction requests" description="An organization may ask to meet you about a role. Your details are not shared unless you choose to accept that particular request.">
       {loading && <p className="text-sm text-slate-500">Loading introduction requests…</p>}
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
