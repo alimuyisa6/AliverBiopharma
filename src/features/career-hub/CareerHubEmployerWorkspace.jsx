@@ -99,14 +99,14 @@ export default function CareerHubEmployerWorkspace() {
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <div className="mb-7 flex flex-wrap gap-3">
-        <Link to="/career-hub/employer/register" className="rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organization</Link>
+        <Link to="/career-hub/employer/register" className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organization</Link>
         <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Create opportunity</Link>
         <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Introduction requests</Link>
       </div>
       {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">There is no organization linked to your account yet. Register your organization to start the verification process.</p>}
       <div className="space-y-10">
         {workspace.employers.map(employer => (
-          <section key={employer.id} className="border-t border-slate-200 pt-6">
+          <section key={employer.id} className="career-hub-employer-card border-t border-slate-200 pt-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{employer.organization_type?.replaceAll('_', ' ')}</p>
