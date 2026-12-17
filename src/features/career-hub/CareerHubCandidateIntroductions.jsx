@@ -61,7 +61,7 @@ export default function CareerHubCandidateIntroductions() {
       {!loading && introductions.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">There are no introduction requests at the moment.</p>}
       <div className="divide-y divide-slate-200">
         {introductions.map(item => (
-          <article key={item.request_id} className="py-6">
+          <article key={item.request_id} className="career-hub-record-card py-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{item.employer_name}</p>
@@ -72,12 +72,12 @@ export default function CareerHubCandidateIntroductions() {
             {item.employer_message && <p className="mt-3 text-sm leading-6 text-slate-700">{item.employer_message}</p>}
             {item.status === 'awaiting_candidate_consent' && (
               <div className="mt-4 flex flex-wrap gap-3">
-                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, true)} className="rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">Approve introduction</button>
-                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, false)} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Decline</button>
+                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, true)} className="career-hub-action-success rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">Approve introduction</button>
+                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, false)} className="career-hub-action-danger rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Decline</button>
               </div>
             )}
             {item.status === 'approved' && (
-              <button type="button" disabled={working === item.request_id} onClick={() => withdraw(item.request_id)} className="mt-4 rounded-xl border border-red-300 px-4 py-3 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50">Withdraw introduction consent</button>
+              <button type="button" disabled={working === item.request_id} onClick={() => withdraw(item.request_id)} className="career-hub-action-danger mt-4 rounded-xl border border-red-300 px-4 py-3 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50">Withdraw introduction consent</button>
             )}
             <p className="mt-3 text-xs text-slate-500">Requested {new Date(item.requested_at).toLocaleDateString()}</p>
           </article>
