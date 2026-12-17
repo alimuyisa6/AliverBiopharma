@@ -217,9 +217,12 @@ test('candidate review administration rejects administrators without its permiss
         adminData: {
           admin_id: 'admin-uuid',
           admin_role: 'content_admin',
+          mfa_enabled: true,
           permissions: { can_manage_career_hub: false }
         },
-        trustedDeviceVerified: true
+        trustedDeviceVerified: true,
+        mfaVerifiedSession: true,
+        adminSessionReferenceValid: true
       }),
       error => error.statusCode === 403
     );
@@ -253,6 +256,7 @@ test('candidate review queue is restricted to the authenticated administrator', 
       adminData: {
         admin_id: 'admin-uuid',
         admin_role: 'career_hub_admin',
+        mfa_enabled: true,
         permissions: { can_manage_career_hub: true }
       },
       trustedDeviceVerified: true,
