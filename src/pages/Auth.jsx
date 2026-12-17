@@ -299,6 +299,11 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
+
     const token = getTurnstileToken();
 
     if (!token) {
@@ -498,7 +503,7 @@ export default function Auth() {
     }
 
     if (isIndependentServiceJourney) {
-      setRole('student');
+      setRole(registrationContext.default_role);
       setOnboardingStep(2);
       return;
     }
