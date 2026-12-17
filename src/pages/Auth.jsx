@@ -90,6 +90,7 @@ export default function Auth() {
   const journey = onboardingParams.get('journey') || '';
   const isLearningJourney = journey === 'learn';
   const isTeacherJourney = journey === 'teach';
+  const isIndependentServiceJourney = ['candidate', 'employer', 'advertiser'].includes(journey);
   const learningSelection = {
     levelId: onboardingParams.get('level_id') || '',
     groupId: onboardingParams.get('group_id') || '',
@@ -104,7 +105,13 @@ export default function Auth() {
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : isLearningJourney && learningSelection.groupId && learningSelection.studySlug
       ? `/curriculum/${encodeURIComponent(learningSelection.groupId)}/${encodeURIComponent(learningSelection.studySlug)}`
-      : '/dashboard';
+      : journey === 'candidate'
+        ? '/career-hub/candidate/profile'
+        : journey === 'employer'
+          ? '/career-hub/employer/register'
+          : journey === 'advertiser'
+            ? '/advertise/create'
+            : '/dashboard';
 
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
@@ -142,7 +149,7 @@ export default function Auth() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (isLearningJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
+    if (isLearningJourney || isIndependentServiceJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
 
     setLevelsLoading(true);
     setLevelsError('');
@@ -151,7 +158,7 @@ export default function Auth() {
       .then((data) => setLevels(data || []))
       .catch(() => setLevelsError("We couldn't load the available study levels. Please try again."))
       .finally(() => setLevelsLoading(false));
-  }, [isLearningJourney, onboardingStep, levels.length, levelsLoading]);
+  }, [isLearningJourney, isIndependentServiceJourney, onboardingStep, levels.length, levelsLoading]);
 
   const renderWidget = useCallback((container, turnstileApi) => {
     if (!turnstileApi?.render || !container || widgetIdRef.current) return;
@@ -449,13 +456,19 @@ export default function Auth() {
       return;
     }
 
+    if (isIndependentServiceJourney) {
+      setRole('student');
+      setOnboardingStep(2);
+      return;
+    }
+
     setOnboardingStep(1);
   }
 
   async function handleOnboardingFinish(selectedRole, selectedLevel) {
     setError('');
 
-    if (!selectedRole || !selectedLevel) {
+    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney)) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -473,7 +486,7 @@ export default function Auth() {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
         role: selectedRole,
-        level: selectedLevel,
+        level: selectedLevel || null,
         journey,
         ...(isLearningJourney ? {
           level_id: learningSelection.levelId,
@@ -749,6 +762,26 @@ export default function Auth() {
                       loadingContext="brand"
                       disabled={submitting}
                       onClick={() => handleOnboardingFinish('student', learningSelection.levelId)}
+                    >
+                      Create my account
+                    </Button>
+                  </div>
+                ) : isIndependentServiceJourney ? (
+                  <div className="auth-onboarding-step">
+                    <h3 className="auth-step-title">Create your Aliver account</h3>
+                    <p className="auth-step-description">
+                      Your account will be ready to continue with the service you selected. Service access and any required verification are managed separately.
+                    </p>
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="auth-submit"
+                      loading={submitting}
+                      loadingContext="brand"
+                      disabled={submitting}
+                      onClick={() => handleOnboardingFinish('student', null)}
                     >
                       Create my account
                     </Button>
