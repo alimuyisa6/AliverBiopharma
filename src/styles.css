@@ -1987,3 +1987,45 @@ html {
   background: #FFF1F2;
   color: #8C3039;
 }
+
+
+/* Form and administration layouts */
+.career-hub .career-hub-form {
+  width: 100%;
+  min-width: 0;
+}
+.career-hub .career-hub-form > label,
+.career-hub .career-hub-form label {
+  min-width: 0;
+}
+.career-hub .career-hub-admin-section {
+  display: grid;
+  gap: 1.5rem;
+}
+.career-hub .career-hub-admin-section > section {
+  padding: 1.35rem;
+  border: 1px solid var(--ch-border);
+  border-radius: .9rem;
+  background: var(--ch-surface);
+}
+.career-hub .career-hub-admin-section > section > h2,
+.career-hub .career-hub-admin-section > section > h3 {
+  margin-bottom: .8rem;
+}
+.career-hub .career-hub-page-header h1 {
+  max-width: 18ch;
+}
+.career-hub .career-hub-navigation {
+  align-items: center;
+}
+.career-hub .career-hub-navigation-link {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .career-hub .career-hub-admin-section > section { padding: 1rem; }
+  .career-hub .career-hub-navigation { gap: .5rem 1rem; }
+  .career-hub .career-hub-navigation-link { min-height: 2.75rem; }
+}
