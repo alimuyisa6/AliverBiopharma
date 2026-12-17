@@ -252,6 +252,7 @@ function AppRoutes() {
             <Route path="/career-hub/employer" element={<ProtectedRoute><CareerHubEmployerWorkspace /></ProtectedRoute>} />
             <Route path="/career-hub/employer/register" element={<ProtectedRoute><CareerHubEmployerRegistration /></ProtectedRoute>} />
             <Route path="/career-hub/employer/opportunities/new" element={<ProtectedRoute><CareerHubOpportunityEditor /></ProtectedRoute>} />
+            <Route path="/career-hub/employer/opportunities/:opportunityId" element={<ProtectedRoute><CareerHubOpportunityEditor /></ProtectedRoute>} />
             <Route path="/career-hub/employer/matches/:opportunityId" element={<ProtectedRoute><CareerHubEmployerMatches /></ProtectedRoute>} />
             <Route path="/career-hub/employer/introductions" element={<ProtectedRoute><CareerHubEmployerIntroductions /></ProtectedRoute>} />
             <Route path="/career-hub/admin" element={<ProtectedRoute><CareerHubAdminWorkspace /></ProtectedRoute>} />

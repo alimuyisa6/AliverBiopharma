@@ -92,11 +92,16 @@ export default function CareerHubOpportunityEditor() {
         if (draft) {
           setOpportunityId(routeOpportunityId);
           setEmployerId(draft.opportunity.employer_id);
-          setOpportunity({ ...INITIAL_OPPORTUNITY, ...draft.opportunity });
-          setCompensation({ ...INITIAL_COMPENSATION, ...(draft.compensation || {}) });
-          setQualifications(draft.qualifications || []);
-          setCredentials(draft.credentials || []);
-          setSkills(draft.skills || []);
+          setTermsAccepted(Boolean((current?.employers || []).find(item => item.id === draft.opportunity.employer_id)?.terms_accepted));
+          setOpportunity(Object.fromEntries(Object.keys(INITIAL_OPPORTUNITY).map(key => [key, draft.opportunity[key] ?? INITIAL_OPPORTUNITY[key]])));
+          setCompensation({
+            ...INITIAL_COMPENSATION,
+            ...Object.fromEntries(Object.keys(INITIAL_COMPENSATION).filter(key => key !== 'policy_acknowledged').map(key => [key, draft.compensation?.[key] ?? INITIAL_COMPENSATION[key]])),
+            policy_acknowledged: Boolean(draft.compensation?.policy_acknowledged_at)
+          });
+          setQualifications((draft.qualifications || []).map(item => ({ qualification_id: item.qualification_id, is_mandatory: item.is_mandatory, minimum_level_id: item.minimum_level_id })));
+          setCredentials((draft.credentials || []).map(item => ({ credential_id: item.credential_id, is_mandatory: item.is_mandatory })));
+          setSkills((draft.skills || []).map(item => ({ skill_id: item.skill_id, is_mandatory: item.is_mandatory, minimum_proficiency: item.minimum_proficiency })));
         }
         const policy = catalogue?.compensation_policies?.[0];
         if (policy) setCompensation(value => ({ ...value, policy_id: policy.id }));
