@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Icon } from '../../design-system';
 import { getPlatformServiceOptions } from '../../api/client';
 
 export default function PlatformServiceSelection() {
@@ -46,7 +47,7 @@ export default function PlatformServiceSelection() {
             type="button"
             onClick={() => navigate('/onboarding', { state: location.state })}
           >
-            <span aria-hidden="true">←</span>
+            <Icon name="arrow-left" size="sm" />
             Back to ways to use Aliver
           </button>
           <h1 className="platform-onboarding__title" id="platform-service-title">
@@ -96,7 +97,7 @@ export default function PlatformServiceSelection() {
                     onClick={() => navigateToOption(option)}
                   >
                     {option.action_label}
-                    <span aria-hidden="true">→</span>
+                    <Icon name="arrow-right" size="sm" />
                   </button>
                 </div>
               </article>
