@@ -214,7 +214,7 @@ export default function CareerHubOpportunityEditor() {
         <div className="self-end text-xs leading-5 text-slate-500">Organization verification: {employer?.verification_status || 'not registered'}. Publishing requires verified status.</div>
       </div>
 
-      <section className="border-t border-slate-200 py-6">
+      <section className="career-hub-form-section border-t border-slate-200 py-6">
         <h2 className="text-xl font-extrabold text-primary-950">Role details</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="Scientific discipline"><select required value={opportunity.discipline_id} onChange={event => { updateOpportunity('discipline_id', event.target.value); updateOpportunity('specialisation_id', ''); }} className={inputClass}><option value="">Select discipline</option>{(taxonomy.disciplines || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
