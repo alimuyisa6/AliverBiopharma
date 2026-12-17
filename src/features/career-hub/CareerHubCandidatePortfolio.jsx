@@ -289,7 +289,7 @@ export default function CareerHubCandidatePortfolio() {
       <section className="border-b border-slate-200 py-7">
         <h2 className="text-xl font-extrabold text-primary-950">Confidential documents</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">Documents are stored privately. Upload validation is performed by the backend; files remain pending until reviewed. Approval requires an administrator's explicit clean-scan attestation.</p>
-        <form onSubmit={uploadDocument} className="mt-4 grid gap-3 md:grid-cols-4">
+        <form onSubmit={uploadDocument} className="career-hub-form mt-4 grid gap-3 md:grid-cols-4">
           <select aria-label="Document type" value={documentForm.document_type} onChange={event => setDocumentForm(current => ({ ...current, document_type: event.target.value }))} className={inputClass}>
             <option value="cv">Curriculum vitae</option>
             <option value="qualification_evidence">Qualification evidence</option>
@@ -305,7 +305,7 @@ export default function CareerHubCandidatePortfolio() {
             {portfolio.credentials.map(item => <option key={item.id} value={item.id}>{(taxonomy.professional_credentials || []).find(value => value.id === item.credential_id)?.name || 'Credential'}</option>)}
           </select>
           <input aria-label="Choose document" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={event => setSelectedFile(event.target.files?.[0] || null)} className="min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700" />
-          <button type="submit" disabled={!selectedFile || uploading} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40 md:col-span-4 md:w-fit">{uploading ? 'Uploading…' : 'Upload private document'}</button>
+          <button type="submit" disabled={!selectedFile || uploading} className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40 md:col-span-4 md:w-fit">{uploading ? 'Uploading…' : 'Upload private document'}</button>
         </form>
         <div className="mt-5 divide-y divide-slate-100">
           {portfolio.documents.map(item => (
@@ -324,7 +324,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <div className="flex flex-wrap items-center gap-4 pt-6">
-        <button type="button" disabled={saving} onClick={savePortfolio} className="rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save professional portfolio'}</button>
+        <button type="button" disabled={saving} onClick={savePortfolio} className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save professional portfolio'}</button>
         <span className="text-xs text-slate-500">Existing verified records are preserved unless you remove them.</span>
       </div>
     </CareerHubFrame>
