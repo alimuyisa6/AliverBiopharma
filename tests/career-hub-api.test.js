@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Readable } from 'node:stream';
 
 process.env.SUPABASE_URL ||= 'https://career-hub-test.supabase.co';
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'career-hub-test-service-role-key';
@@ -318,6 +319,58 @@ test('administrator document review rejects malformed identifiers before storage
 
     assert.equal(databaseCalled, false);
   } finally {
+    supabase.from = originalFrom;
+    rateLimiter.check = originalCheck;
+  }
+});
+
+test('candidate document review forwards the administrator scan attestation to the database', async () => {
+  const originalRpc = supabase.rpc;
+  const originalFrom = supabase.from;
+  const originalCheck = rateLimiter.check;
+  let rpcArgs;
+
+  supabase.rpc = async (name, args) => {
+    assert.equal(name, 'review_career_hub_candidate_document');
+    rpcArgs = args;
+    return { data: { success: true, status: 'approved', scan_status: 'clean' }, error: null };
+  };
+  supabase.from = () => ({ insert: async () => ({ error: null }) });
+  rateLimiter.check = async () => true;
+
+  try {
+    const body = {
+      document_id: '11111111-1111-4111-8111-111111111111',
+      next_status: 'approved',
+      scan_status: 'clean'
+    };
+    const req = Readable.from([JSON.stringify(body)]);
+    req.method = 'POST';
+    req.headers = { 'content-type': 'application/json' };
+    req.query = { module: 'career-hub-admin', path: 'review_document' };
+    req.socket = { remoteAddress: '127.0.0.1' };
+    const res = createResponse();
+
+    await adminHandler(req, res, 'review_document', {
+      authenticated: true,
+      userId: 'admin-uuid',
+      adminData: {
+        admin_id: 'admin-uuid',
+        admin_role: 'career_hub_admin',
+        mfa_enabled: true,
+        permissions: { can_manage_career_hub: true }
+      },
+      trustedDeviceVerified: true,
+      mfaVerifiedSession: true,
+      adminSessionReferenceValid: true,
+      fingerprint: 'admin-fingerprint'
+    });
+
+    assert.equal(rpcArgs.p_scan_status, 'clean');
+    assert.equal(rpcArgs.p_actor_id, 'admin-uuid');
+    assert.equal(res.body.success, true);
+  } finally {
+    supabase.rpc = originalRpc;
     supabase.from = originalFrom;
     rateLimiter.check = originalCheck;
   }
