@@ -1,0 +1,90 @@
+begin;
+
+create or replace function public.save_career_hub_candidate_profile_v2(
+  p_user_id uuid,
+  p_profile jsonb,
+  p_preferences jsonb default null,
+  p_compensation jsonb default null,
+  p_consent_versions jsonb default '{}'::jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $function$
+declare
+  v_profile public.career_hub_candidate_profiles%rowtype;
+  v_policy record;
+  v_consent_key text;
+  v_allowed text[] := array[
+    'candidate_match_processing',
+    'candidate_employer_discovery',
+    'candidate_introduction_requests'
+  ];
+  v_consent_keys text[];
+begin
+  if p_user_id is null
+    or jsonb_typeof(coalesce(p_profile, '{}'::jsonb)) <> 'object'
+    or jsonb_typeof(coalesce(p_consent_versions, '{}'::jsonb)) <> 'object' then
+    raise exception 'Invalid profile submission' using errcode = '22023';
+  end if;
+
+  select array_agg(k)
+  into v_consent_keys
+  from jsonb_object_keys(coalesce(p_consent_versions, '{}'::jsonb)) k;
+
+  if exists (
+    select 1
+    from unnest(coalesce(v_consent_keys, '{}'::text[])) k
+    where not (k = any(v_allowed))
+  ) then
+    raise exception 'Invalid consent acknowledgement' using errcode = '22023';
+  end if;
+
+  perform public.save_career_hub_candidate_profile(
+    p_user_id,
+    p_profile,
+    p_preferences,
+    p_compensation
+  );
+
+  select *
+  into strict v_profile
+  from public.career_hub_candidate_profiles
+  where user_id = p_user_id;
+
+  for v_consent_key in
+    select unnest(v_allowed)
+  loop
+    if case v_consent_key
+      when 'candidate_match_processing' then v_profile.allow_match_processing
+      when 'candidate_employer_discovery' then v_profile.allow_employer_discovery
+      when 'candidate_introduction_requests' then v_profile.allow_introduction_requests
+      else false
+    end then
+      select policy_key, version
+      into v_policy
+      from public.career_hub_consent_policies
+      where policy_key = v_consent_key
+        and is_active
+        and effective_from <= now();
+
+      if not found
+        or jsonb_typeof(p_consent_versions->v_consent_key) <> 'number'
+        or (p_consent_versions->>v_consent_key)::integer <> v_policy.version then
+        raise exception 'Current consent acknowledgement is required' using errcode = '22023';
+      end if;
+    end if;
+  end loop;
+
+  return jsonb_build_object('success', true, 'user_id', p_user_id);
+end;
+$function$;
+
+revoke all on function public.save_career_hub_candidate_profile_v2(uuid,jsonb,jsonb,jsonb,jsonb)
+from public, anon, authenticated, authenticator;
+
+grant execute on function public.save_career_hub_candidate_profile_v2(uuid,jsonb,jsonb,jsonb,jsonb)
+to service_role;
+
+commit;
