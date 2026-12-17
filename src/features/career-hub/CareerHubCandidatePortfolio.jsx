@@ -32,10 +32,10 @@ export default function CareerHubCandidatePortfolio() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [disciplineForm, setDisciplineForm] = useState({ discipline_id: '', specialisation_id: '', is_primary: false, years_experience: 0 });
-  const [qualificationForm, setQualificationForm] = useState({ qualification_id: '', institution_name: '', award_title: '', country_code: 'UG', start_date: '', completion_date: '', is_in_progress: false, result_or_grade: '' });
-  const [credentialForm, setCredentialForm] = useState({ credential_id: '', registration_number: '', issuing_country_code: 'UG', issued_at: '', expires_at: '' });
-  const [experienceForm, setExperienceForm] = useState({ position_title: '', employer_name: '', discipline_id: '', employment_type_id: '', country_code: 'UG', region: '', start_date: '', end_date: '', is_current: false, responsibilities: '', achievements: '' });
-  const [skillForm, setSkillForm] = useState({ skill_id: '', proficiency_level: 'intermediate', years_experience: 0 });
+  const [qualificationForm, setQualificationForm] = useState({ qualification_id: '', institution_name: '', award_title: '', country_code: '', start_date: '', completion_date: '', is_in_progress: false, result_or_grade: '' });
+  const [credentialForm, setCredentialForm] = useState({ credential_id: '', registration_number: '', issuing_country_code: '', issued_at: '', expires_at: '' });
+  const [experienceForm, setExperienceForm] = useState({ position_title: '', employer_name: '', discipline_id: '', employment_type_id: '', country_code: taxonomy.countries?.[0]?.code || '', region: '', start_date: '', end_date: '', is_current: false, responsibilities: '', achievements: '' });
+  const [skillForm, setSkillForm] = useState({ skill_id: '', proficiency_level: '', years_experience: 0 });
   const [documentForm, setDocumentForm] = useState({ document_type: 'cv', qualification_id: '', credential_id: '' });
   const [selectedFile, setSelectedFile] = useState(null);
 
@@ -45,6 +45,12 @@ export default function CareerHubCandidatePortfolio() {
       .then(([catalogue, current]) => {
         if (!active) return;
         setTaxonomy(catalogue || {});
+        const defaultCountry = catalogue?.countries?.[0]?.code || '';
+        const defaultProficiency = catalogue?.skill_proficiency_levels?.[0]?.code || '';
+        setQualificationForm(current => ({ ...current, country_code: defaultCountry }));
+        setCredentialForm(current => ({ ...current, issuing_country_code: defaultCountry }));
+        setExperienceForm(current => ({ ...current, country_code: defaultCountry }));
+        setSkillForm(current => ({ ...current, proficiency_level: defaultProficiency }));
         setPortfolio({
           disciplines: current?.disciplines || [],
           qualifications: current?.qualifications || [],
@@ -214,7 +220,7 @@ export default function CareerHubCandidatePortfolio() {
             <input type="checkbox" checked={qualificationForm.is_in_progress} onChange={event => updateForm(setQualificationForm, 'is_in_progress', event.target.checked)} className="h-4 w-4 rounded border-slate-300 text-primary-700" />
             Currently studying
           </label>
-          <button type="button" disabled={!qualificationForm.qualification_id || !qualificationForm.institution_name.trim()} onClick={() => addItem('qualifications', qualificationForm, setQualificationForm, { qualification_id: '', institution_name: '', award_title: '', country_code: 'UG', start_date: '', completion_date: '', is_in_progress: false, result_or_grade: '' })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add qualification</button>
+          <button type="button" disabled={!qualificationForm.qualification_id || !qualificationForm.institution_name.trim()} onClick={() => addItem('qualifications', qualificationForm, setQualificationForm, { qualification_id: '', institution_name: '', award_title: '', country_code: taxonomy.countries?.[0]?.code || '', start_date: '', completion_date: '', is_in_progress: false, result_or_grade: '' })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add qualification</button>
         </div>
         <RecordList items={portfolio.qualifications} render={item => `${(taxonomy.qualifications || []).find(value => value.id === item.qualification_id)?.name || item.award_title || 'Qualification'} · ${item.institution_name}`} onRemove={item => removeItem('qualification', 'qualifications', item, item.id)} />
       </section>
@@ -232,7 +238,7 @@ export default function CareerHubCandidatePortfolio() {
           </select>
           <input aria-label="Issue date" type="date" value={credentialForm.issued_at} onChange={event => updateForm(setCredentialForm, 'issued_at', event.target.value)} className={inputClass} />
           <input aria-label="Expiry date" type="date" value={credentialForm.expires_at} onChange={event => updateForm(setCredentialForm, 'expires_at', event.target.value)} className={inputClass} />
-          <button type="button" disabled={!credentialForm.credential_id} onClick={() => addItem('credentials', credentialForm, setCredentialForm, { credential_id: '', registration_number: '', issuing_country_code: 'UG', issued_at: '', expires_at: '' })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add credential</button>
+          <button type="button" disabled={!credentialForm.credential_id} onClick={() => addItem('credentials', credentialForm, setCredentialForm, { credential_id: '', registration_number: '', issuing_country_code: taxonomy.countries?.[0]?.code || '', issued_at: '', expires_at: '' })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add credential</button>
         </div>
         <RecordList items={portfolio.credentials} render={item => (taxonomy.professional_credentials || []).find(value => value.id === item.credential_id)?.name || item.credential_id} onRemove={item => removeItem('credential', 'credentials', item, item.id)} />
       </section>
@@ -275,7 +281,7 @@ export default function CareerHubCandidatePortfolio() {
             {(taxonomy.skill_proficiency_levels || []).map(level => <option key={level.code} value={level.code}>{level.name}</option>)}
           </select>
           <input aria-label="Years using skill" type="number" min="0" max="60" step="0.5" value={skillForm.years_experience} onChange={event => updateForm(setSkillForm, 'years_experience', Number(event.target.value))} className={inputClass} />
-          <button type="button" disabled={!skillForm.skill_id || portfolio.skills.some(item => item.skill_id === skillForm.skill_id)} onClick={() => addItem('skills', skillForm, setSkillForm, { skill_id: '', proficiency_level: 'intermediate', years_experience: 0 })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add skill</button>
+          <button type="button" disabled={!skillForm.skill_id || portfolio.skills.some(item => item.skill_id === skillForm.skill_id)} onClick={() => addItem('skills', skillForm, setSkillForm, { skill_id: '', proficiency_level: taxonomy.skill_proficiency_levels?.[0]?.code || '', years_experience: 0 })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add skill</button>
         </div>
         <RecordList items={portfolio.skills} render={item => `${(taxonomy.skills || []).find(value => value.id === item.skill_id)?.name || item.skill_id} · ${item.proficiency_level}`} onRemove={item => removeItem('skill', 'skills', item, item.skill_id)} />
       </section>

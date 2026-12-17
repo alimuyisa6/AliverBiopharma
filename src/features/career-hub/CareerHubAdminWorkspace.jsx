@@ -54,8 +54,8 @@ export default function CareerHubAdminWorkspace() {
   const [policyForm, setPolicyForm] = useState({ policy_id: null, title: 'Career Hub Terms and Conditions', policy_text: '' });
   const [faqDraftId, setFaqDraftId] = useState('');
   const [faqForm, setFaqForm] = useState({ category: 'General', question: '', answer: '', display_order: 0, is_active: true });
-  const [compensationForm, setCompensationForm] = useState({ policy_key: 'full_time_certificate_baseline', employment_type_id: '', qualification_level_id: '', benchmark_amount: '500000', currency_code: 'UGX', compensation_period_id: '', benchmark_scope: 'Full-time monthly starting benchmark for certificate-level employment.', policy_statement: 'This is a platform starting benchmark, not a universal salary or statutory minimum. Actual pay must reflect experience, credentials, competence, responsibilities, specialisation, and skills.' });
-  const [exchangeForm, setExchangeForm] = useState({ base_currency_code: 'UGX', quote_currency_code: 'USD', rate: '', rate_source: '', effective_from: new Date().toISOString().slice(0, 16) });
+  const [compensationForm, setCompensationForm] = useState({ policy_key: '', employment_type_id: '', qualification_level_id: '', benchmark_amount: '', currency_code: '', compensation_period_id: '', benchmark_scope: '', policy_statement: '' });
+  const [exchangeForm, setExchangeForm] = useState({ base_currency_code: '', quote_currency_code: '', rate: '', rate_source: '', effective_from: new Date().toISOString().slice(0, 16) });
   const [matchingWeights, setMatchingWeights] = useState({});
   const [catalogueKey, setCatalogueKey] = useState('disciplines');
   const [catalogueJson, setCatalogueJson] = useState('{\n  "slug": "new-discipline",\n  "name": "New discipline",\n  "description": "",\n  "display_order": 1,\n  "is_active": true\n}');
@@ -82,6 +82,8 @@ export default function CareerHubAdminWorkspace() {
     if (draftFaq) setFaqDraftId(draftFaq.id);
     const activeCompensation = (config?.compensation_policies || []).find(item => item.status === 'active') || (config?.compensation_policies || []).find(item => item.status === 'draft');
     if (activeCompensation) setCompensationForm(current => ({ ...current, policy_key: activeCompensation.policy_key, employment_type_id: activeCompensation.employment_type_id, qualification_level_id: activeCompensation.qualification_level_id, benchmark_amount: String(activeCompensation.benchmark_amount), currency_code: activeCompensation.currency_code, compensation_period_id: activeCompensation.compensation_period_id, benchmark_scope: activeCompensation.benchmark_scope, policy_statement: activeCompensation.policy_statement }));
+    const currencyCodes = (catalogues?.currencies || []).map(item => item.code);
+    if (currencyCodes.length) setExchangeForm(current => ({ ...current, base_currency_code: currencyCodes[0], quote_currency_code: currencyCodes[1] || currencyCodes[0] }));
   }, []);
 
   useEffect(() => {

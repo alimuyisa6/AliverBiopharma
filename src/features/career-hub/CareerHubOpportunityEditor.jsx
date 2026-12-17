@@ -18,7 +18,7 @@ const INITIAL_OPPORTUNITY = {
   responsibilities: '',
   employment_type_id: '',
   work_arrangement_id: '',
-  country_code: 'UG',
+  country_code: '',
   region: '',
   city: '',
   remote_country_codes: [],
@@ -31,10 +31,10 @@ const INITIAL_OPPORTUNITY = {
 const INITIAL_COMPENSATION = {
   minimum_amount: '',
   maximum_amount: '',
-  currency_code: 'UGX',
+  currency_code: '',
   compensation_period_id: '',
-  pay_basis: 'gross',
-  amount_basis: 'salary',
+  pay_basis: '',
+  amount_basis: '',
   is_negotiable: false,
   benefits_summary: '',
   policy_id: '',
@@ -70,6 +70,13 @@ export default function CareerHubOpportunityEditor() {
       .then(([catalogue, current, publicInfo]) => {
         if (!active) return;
         setTaxonomy(catalogue || {});
+        const defaultCountry = catalogue?.countries?.[0]?.code || '';
+        const defaultCurrency = catalogue?.currencies?.[0]?.code || '';
+        const defaultPayBasis = catalogue?.pay_bases?.[0]?.code || '';
+        const defaultAmountBasis = catalogue?.compensation_bases?.[0]?.code || '';
+        setOpportunity(current => ({ ...current, country_code: defaultCountry }));
+        setCompensation(current => ({ ...current, currency_code: defaultCurrency, pay_basis: defaultPayBasis, amount_basis: defaultAmountBasis }));
+        setExchangeForm(current => ({ ...current, base_currency_code: defaultCurrency, quote_currency_code: catalogue?.currencies?.[1]?.code || defaultCurrency }));
         setWorkspace(current || { employers: [] });
         setInformation(publicInfo || { terms: null });
         const employer = (current?.employers || [])[0];

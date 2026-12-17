@@ -8,7 +8,7 @@ const INITIAL = {
   display_name: '',
   registration_number: '',
   organization_type: '',
-  country_code: 'UG',
+  country_code: '',
   region: '',
   city: '',
   website_url: '',
@@ -29,7 +29,7 @@ export default function CareerHubEmployerRegistration() {
 
   useEffect(() => {
     let active = true;
-    getCareerHubTaxonomy().then(data => { if (active) setTaxonomy(data || {}); })
+    getCareerHubTaxonomy().then(data => { if (active) { setTaxonomy(data || {}); setForm(current => ({ ...current, country_code: data?.countries?.[0]?.code || '' })); } })
       .catch(() => { if (active) setError('Organization classifications could not be loaded.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };

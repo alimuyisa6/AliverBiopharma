@@ -13,7 +13,7 @@ const INITIAL_PROFILE = {
   professional_title: '',
   professional_summary: '',
   years_experience: 0,
-  country_code: 'UG',
+  country_code: '',
   region: '',
   city: '',
   location_visibility: 'employers_after_consent',
@@ -24,7 +24,7 @@ const INITIAL_PROFILE = {
 };
 
 const INITIAL_PREFERENCES = {
-  preferred_country_codes: ['UG'],
+  preferred_country_codes: [],
   preferred_regions: [],
   willing_to_relocate: false,
   available_from: '',
@@ -39,9 +39,9 @@ const INITIAL_COMPENSATION = {
   minimum_acceptable: '',
   preferred_amount: '',
   maximum_expected: '',
-  currency_code: 'UGX',
+  currency_code: '',
   compensation_period_id: '',
-  pay_basis: 'gross',
+  pay_basis: '',
   is_negotiable: false,
   benefits_flexible: true
 };
@@ -68,15 +68,19 @@ export default function CareerHubCandidateProfile() {
     ]).then(([catalogue, current, publicInfo]) => {
       if (!active) return;
       setTaxonomy(catalogue || {});
+      const defaultCountry = catalogue?.countries?.[0]?.code || '';
+      const defaultCurrency = catalogue?.currencies?.[0]?.code || '';
+      const defaultPayBasis = catalogue?.pay_bases?.[0]?.code || '';
       setInformation(publicInfo || { terms: null });
-      setProfile({ ...INITIAL_PROFILE, ...(current?.profile || {}) });
+      setProfile({ ...INITIAL_PROFILE, country_code: defaultCountry, ...(current?.profile || {}) });
       setPreferences({
         ...INITIAL_PREFERENCES,
+        preferred_country_codes: current?.preferences?.preferred_country_codes || (defaultCountry ? [defaultCountry] : []),
         ...(current?.preferences || {}),
         employment_type_ids: (current?.employment_types || []).map(item => item.id),
         work_arrangement_ids: (current?.work_arrangements || []).map(item => item.id)
       });
-      setCompensation({ ...INITIAL_COMPENSATION, ...(current?.compensation || {}) });
+      setCompensation({ ...INITIAL_COMPENSATION, currency_code: defaultCurrency, pay_basis: defaultPayBasis, ...(current?.compensation || {}) });
       const versions = Object.fromEntries((catalogue?.consent_policies || []).map(policy => [policy.policy_key, policy.version]));
       setConsentVersions(versions);
       setTermsAccepted(Boolean(publicInfo?.terms && current?.terms_accepted));
