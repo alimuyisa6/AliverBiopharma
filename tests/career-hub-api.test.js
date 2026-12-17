@@ -347,7 +347,7 @@ test('candidate document review forwards the administrator scan attestation to t
     const req = Readable.from([JSON.stringify(body)]);
     req.method = 'POST';
     req.headers = { 'content-type': 'application/json' };
-    req.query = { module: 'career-hub-admin', path: 'review_document' };
+    req.query = {};
     req.socket = { remoteAddress: '127.0.0.1' };
     const res = createResponse();
 
