@@ -3992,3 +3992,20 @@ export async function getCareerHubAdminEmployerDocument(document_id) {
 export async function getCareerHubAdminCandidateDocument(document_id) {
   return getRequest('career-hub-admin', 'review_document', { document_id });
 }
+
+
+export async function getCareerHubCandidateReviewQueue(status = 'submitted') {
+  return getRequest('career-hub-admin', 'review_queue', { status });
+}
+
+export async function getCareerHubCandidateReviewDetail(user_id) {
+  return getRequest('career-hub-admin', 'review_detail', { user_id });
+}
+
+export async function reviewCareerHubCandidateProfile(payload) {
+  return apiCall('career-hub-admin', 'review_profile', payload);
+}
+
+export async function verifyCareerHubCandidatePortfolioRecord(payload) {
+  return apiCall('career-hub-admin', 'verify_portfolio_record', payload);
+}
