@@ -3983,3 +3983,12 @@ export async function activateCareerHubMatchingPolicy(policy_id) {
 export async function saveCareerHubCatalogueItem(catalogue_key, item_id, data) {
   return apiCall('career-hub-admin', 'save_catalogue_item', { catalogue_key, item_id, data });
 }
+
+
+export async function getCareerHubAdminEmployerDocument(document_id) {
+  return getRequest('career-hub-admin', 'review_employer_document', { document_id });
+}
+
+export async function getCareerHubAdminCandidateDocument(document_id) {
+  return getRequest('career-hub-admin', 'review_document', { document_id });
+}
