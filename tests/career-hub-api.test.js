@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 process.env.SUPABASE_URL ||= 'https://career-hub-test.supabase.co';
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'career-hub-test-service-role-key';
+process.env.SUPABASE_ANON_KEY ||= 'career-hub-test-anon-key';
 
 const [{ handler }, { supabase }, { rateLimiter }] = await Promise.all([
   import('../lib/career-hub.js'),
