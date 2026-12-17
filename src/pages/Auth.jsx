@@ -141,7 +141,7 @@ export default function Auth() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (onboardingStep !== 2 || levels.length || levelsLoading) return;
+    if (isLearningJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
 
     setLevelsLoading(true);
     setLevelsError('');
@@ -150,7 +150,7 @@ export default function Auth() {
       .then((data) => setLevels(data || []))
       .catch(() => setLevelsError("We couldn't load the available study levels. Please try again."))
       .finally(() => setLevelsLoading(false));
-  }, [onboardingStep, levels.length, levelsLoading]);
+  }, [isLearningJourney, onboardingStep, levels.length, levelsLoading]);
 
   const renderWidget = useCallback((container, turnstileApi) => {
     if (!turnstileApi?.render || !container || widgetIdRef.current) return;
