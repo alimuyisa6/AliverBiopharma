@@ -112,6 +112,7 @@ export default function PlatformLearningSelection() {
             <span aria-hidden="true">←</span>
             Back to ways to use Aliver
           </button>
+          <img className="platform-onboarding__learning-art" src="/images/onboarding/learning-path.svg" alt="" aria-hidden="true" width="240" height="180" />
           <h1 className="platform-onboarding__title" id="platform-learning-title">Choose what you want to study</h1>
           <p className="platform-onboarding__description">
             Select your learning programme, class or qualification, then the subject or course unit you want to begin with. You will create your account after making these choices.
