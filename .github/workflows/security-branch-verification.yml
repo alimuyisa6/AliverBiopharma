@@ -31,7 +31,11 @@ jobs:
         run: npm run build
       - name: Check backend JavaScript syntax
         run: |
+          node --check api/server.js
           node --check lib/auth.js
+          node --check lib/onboarding.js
+          node --check lib/classroom.js
+          node --check lib/tutor-marketplace.js
           node --check lib/admin.js
           node --check lib/admin-trusted-devices.js
           node --check lib/admin-session-reference.js

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformLearningPath } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -85,12 +85,84 @@ export default function Auth() {
   const [captchaSlot, setCaptchaSlot] = useState(null);
   const [captchaLoading, setCaptchaLoading] = useState(false);
   const [captchaError, setCaptchaError] = useState('');
+  const [registrationContext, setRegistrationContext] = useState(null);
+  const [registrationContextLoading, setRegistrationContextLoading] = useState(false);
+  const [registrationContextError, setRegistrationContextError] = useState('');
 
-  const redirectTo = location.state?.from
+  const onboardingParams = new URLSearchParams(location.search);
+  const journey = onboardingParams.get('journey') || '';
+  const isLearningJourney = registrationContext?.mode === 'learning';
+  const isTeacherJourney = registrationContext?.mode === 'teacher';
+  const isIndependentServiceJourney = registrationContext?.mode === 'service';
+  const learningSelection = {
+    levelId: registrationContext?.learning_selection?.level_id || '',
+    groupId: registrationContext?.learning_selection?.group_id || '',
+    unitId: registrationContext?.learning_selection?.unit_id || '',
+    studySlug: registrationContext?.learning_selection?.study_slug || '',
+    levelLabel: registrationContext?.learning_selection?.level_label || '',
+    groupLabel: registrationContext?.learning_selection?.group_label || '',
+    studyLabel: registrationContext?.learning_selection?.study_label || ''
+  };
+
+  const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
-    : '/dashboard';
+    : null;
 
-  const referralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+  const redirectTo = isLearningJourney && returnTo
+    ? returnTo
+    : registrationContext?.destination || returnTo || '/dashboard';
+  const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
+
+  async function resolvePostLoginDestination() {
+    if (!isLearningJourney) return redirectTo;
+
+    const result = await selectPlatformLearningPath({
+      level_id: learningSelection.levelId,
+      group_id: learningSelection.groupId,
+      unit_id: learningSelection.unitId,
+      study_slug: learningSelection.studySlug
+    });
+
+    return returnTo || result.destination;
+  }
+
+  useEffect(() => {
+    if (!journey) {
+      setRegistrationContext({ mode: 'standard', default_role: null, destination: '/dashboard' });
+      setRegistrationContextLoading(false);
+      setRegistrationContextError('');
+      return undefined;
+    }
+
+    let active = true;
+    setRegistrationContextLoading(true);
+    setRegistrationContextError('');
+    setRegistrationContext(null);
+
+    getPlatformRegistrationContext(journey, {
+      level_id: onboardingParams.get('level_id') || '',
+      group_id: onboardingParams.get('group_id') || '',
+      unit_id: onboardingParams.get('unit_id') || '',
+      study_slug: onboardingParams.get('study_slug') || ''
+    })
+      .then((context) => {
+        if (active) setRegistrationContext(context);
+      })
+      .catch((contextError) => {
+        if (active) {
+          const message = contextError?.message || 'The selected registration pathway could not be loaded.';
+          setRegistrationContextError(message);
+          setError(message);
+        }
+      })
+      .finally(() => {
+        if (active) setRegistrationContextLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [journey, location.search]);
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
@@ -126,7 +198,7 @@ export default function Auth() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (onboardingStep !== 2 || levels.length || levelsLoading) return;
+    if (isLearningJourney || isIndependentServiceJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
 
     setLevelsLoading(true);
     setLevelsError('');
@@ -135,7 +207,7 @@ export default function Auth() {
       .then((data) => setLevels(data || []))
       .catch(() => setLevelsError("We couldn't load the available study levels. Please try again."))
       .finally(() => setLevelsLoading(false));
-  }, [onboardingStep, levels.length, levelsLoading]);
+  }, [isLearningJourney, isIndependentServiceJourney, onboardingStep, levels.length, levelsLoading]);
 
   const renderWidget = useCallback((container, turnstileApi) => {
     if (!turnstileApi?.render || !container || widgetIdRef.current) return;
@@ -240,6 +312,11 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
+
     const token = getTurnstileToken();
 
     if (!token) {
@@ -274,7 +351,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setError(err.message || 'We couldn’t sign you in. Check your details and try again.');
       resetTurnstile();
@@ -285,6 +362,11 @@ export default function Auth() {
 
   async function handlePasskeyLogin() {
     setError('');
+
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
 
     if (typeof window === 'undefined' || !window.isSecureContext || !window.PublicKeyCredential) {
       setError('Passkey sign-in isn’t available in this browser.');
@@ -313,7 +395,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setError(err.message || 'We couldn’t sign you in with your passkey. Please try again.');
       resetTurnstile();
@@ -381,7 +463,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setMfaError(err.message || 'We couldn’t verify your code. Please try again.');
       if (!passkeyMfaToken) resetTurnstile();
@@ -417,13 +499,40 @@ export default function Auth() {
       return;
     }
 
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
+
+    if (isLearningJourney) {
+      if (!learningSelection.levelId || !learningSelection.groupId || !learningSelection.unitId || !learningSelection.studySlug) {
+        navigate('/onboarding/learn', { replace: true, state: location.state });
+        return;
+      }
+      setRole(registrationContext.default_role);
+      setOnboardingStep(2);
+      return;
+    }
+
+    if (isTeacherJourney) {
+      setRole(registrationContext.default_role);
+      setOnboardingStep(2);
+      return;
+    }
+
+    if (isIndependentServiceJourney) {
+      setRole(registrationContext.default_role);
+      setOnboardingStep(2);
+      return;
+    }
+
     setOnboardingStep(1);
   }
 
   async function handleOnboardingFinish(selectedRole, selectedLevel) {
     setError('');
 
-    if (!selectedRole || !selectedLevel) {
+    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney)) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -440,17 +549,25 @@ export default function Auth() {
     try {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
-        role: selectedRole,
-        level: selectedLevel,
+        role: selectedRole || registrationContext?.default_role,
+        level: selectedLevel || null,
+        journey,
+        ...(isLearningJourney ? {
+          level_id: learningSelection.levelId,
+          group_id: learningSelection.groupId,
+          unit_id: learningSelection.unitId,
+          study_slug: learningSelection.studySlug
+        } : {}),
         referral_code: referralCode
       });
 
       if (result?.user) {
         await refresh();
         setSuccess(true);
+        const postSignupDestination = isLearningJourney && returnTo ? returnTo : result.next_path || redirectTo;
 
         setTimeout(() => {
-          navigate(redirectTo, { replace: true });
+          navigate(postSignupDestination, { replace: true });
         }, 1500);
       } else {
         throw new Error('Account creation did not establish a signed-in session. Please sign in or try again.');
@@ -471,7 +588,7 @@ export default function Auth() {
 
   function switchMode(nextMode) {
     navigate(
-      nextMode === 'register' ? '/register' : '/login',
+      (nextMode === 'register' ? '/register' : '/login') + location.search,
       {
         state: location.state,
         replace: true
@@ -531,7 +648,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-muted">
-                Your account is ready. You’ve been assigned to the first class or programme in your selected pathway. You can change your selection whenever you need to.
+                {isIndependentServiceJourney ? 'Your Aliver account is ready. Continue to complete the service setup.' : isLearningJourney ? 'Your account is ready. Your selected learning pathway is active.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
@@ -692,56 +809,101 @@ export default function Auth() {
               )}
 
               {onboardingStep === 2 && (
-                <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                  <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
-
-                  {levelsLoading && (
-                    <div className="auth-levels-loading">
-                      <Spinner context="data" size="sm" />
+                isLearningJourney ? (
+                  <div className="auth-onboarding-step">
+                    <h3 className="auth-step-title">Confirm your learning choices</h3>
+                    <p className="auth-step-description">Your account will be set up for the programme and study area you selected.</p>
+                    <div className="auth-learning-selection-summary">
+                      <strong>{learningSelection.levelLabel || learningSelection.levelId}</strong>
+                      <span>{learningSelection.groupLabel}</span>
+                      <span>{learningSelection.studyLabel}</span>
                     </div>
-                  )}
-
-                  {levelsError && (
-                    <p className="auth-form-error">{levelsError}</p>
-                  )}
-
-                  {!levelsLoading && !levelsError && (
-                    <>
-                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                      <div className="auth-options auth-level-options">
-                      {levels.map((lvl) => {
-                        const value = lvl.display_name;
-                        const rowKey = lvl.key || lvl.id || value;
-
-                        return (
-                          <Button
-                            key={rowKey}
-                            variant={track === value ? 'primary' : 'secondary'}
-                            onClick={() => {
-                              setTrack(value);
-                              handleOnboardingFinish(role, value);
-                            }}
-                            loading={submitting && track === value}
-                            loadingContext="conic"
-                            disabled={submitting}
-                          >
-                            <Icon
-                              name={
-                                lvl.icon === 'dna'
-                                  ? 'microscope'
-                                  : lvl.icon || 'graduation-cap'
-                              }
-                            />
-                            {lvl.display_name}
-                          </Button>
-                        );
-                      })}
-                      </div>
-                    </>
-                  )}
-                </div>
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="auth-submit"
+                      loading={submitting}
+                      loadingContext="brand"
+                      disabled={submitting}
+                      onClick={() => handleOnboardingFinish(registrationContext.default_role, learningSelection.levelId)}
+                    >
+                      Create my account
+                    </Button>
+                  </div>
+                ) : isIndependentServiceJourney ? (
+                  <div className="auth-onboarding-step">
+                    <h3 className="auth-step-title">Create your Aliver account</h3>
+                    <p className="auth-step-description">
+                      Your account will be ready to continue with the service you selected. Service access and any required verification are managed separately.
+                    </p>
+                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="auth-submit"
+                      loading={submitting}
+                      loadingContext="brand"
+                      disabled={submitting}
+                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
+                    >
+                      Create my account
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="auth-onboarding-step">
+                                    <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
+                                    <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
+                  
+                                    {levelsLoading && (
+                                      <div className="auth-levels-loading">
+                                        <Spinner context="data" size="sm" />
+                                      </div>
+                                    )}
+                  
+                                    {levelsError && (
+                                      <p className="auth-form-error">{levelsError}</p>
+                                    )}
+                  
+                                    {!levelsLoading && !levelsError && (
+                                      <>
+                                        <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                                        <div className="auth-options auth-level-options">
+                                        {levels.map((lvl) => {
+                                          const value = lvl.display_name;
+                                          const rowKey = lvl.key || lvl.id || value;
+                  
+                                          return (
+                                            <Button
+                                              key={rowKey}
+                                              variant={track === value ? 'primary' : 'secondary'}
+                                              onClick={() => {
+                                                setTrack(value);
+                                                handleOnboardingFinish(role, value);
+                                              }}
+                                              loading={submitting && track === value}
+                                              loadingContext="conic"
+                                              disabled={submitting}
+                                            >
+                                              <Icon
+                                                name={
+                                                  lvl.icon === 'dna'
+                                                    ? 'microscope'
+                                                    : lvl.icon || 'graduation-cap'
+                                                }
+                                              />
+                                              {lvl.display_name}
+                                            </Button>
+                                          );
+                                        })}
+                                        </div>
+                                      </>
+                                    )}
+                                  </div>
+                )
               )}
             </div>
               </div>

@@ -39,6 +39,9 @@ const CareerHubEmployerMatches = lazyLoad(() => import('./features/career-hub/Ca
 const CareerHubEmployerIntroductions = lazyLoad(() => import('./features/career-hub/CareerHubEmployerIntroductions'));
 const CareerHubAdminWorkspace = lazyLoad(() => import('./features/career-hub/CareerHubAdminWorkspace'));
 
+const PlatformOnboarding = lazyLoad(() => import('./features/onboarding/PlatformOnboarding'));
+const PlatformServiceSelection = lazyLoad(() => import('./features/onboarding/PlatformServiceSelection'));
+const PlatformLearningSelection = lazyLoad(() => import('./features/onboarding/PlatformLearningSelection'));
 const Home = lazyLoad(() => import('./pages/Home'));
 const ReferralHowItWorks = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralHowItWorks })));
 const ReferralActivity = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralActivity })));
@@ -214,6 +217,9 @@ function AppRoutes() {
             >
           <Routes location={renderedLocation}>
             <Route path="/" element={<Home />} />
+            <Route path="/onboarding" element={<PlatformOnboarding />} />
+            <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
+            <Route path="/onboarding/learn" element={<PlatformLearningSelection />} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
             <Route path="/c/:token" element={<ProtectedRoute><SecureNavigationResolver /></ProtectedRoute>} />

@@ -23,7 +23,7 @@ export default function ReferralProgramme({ user }) {
         <div className="ab-referral-intro">
           <h2>Good things grow when you share them.</h2>
           <p>Invite friends to learn with AliverBiopharm. Follow your referrals and see eligible rewards from your dashboard.</p>
-          <Link to={user ? '/dashboard?section=referrals' : '/register'} className="ab-btn-primary ab-home-action inline-flex items-center gap-2">
+          <Link to={user ? '/dashboard?section=referrals' : '/onboarding'} className="ab-btn-primary ab-home-action inline-flex items-center gap-2">
             Invite friends <ArrowIcon />
           </Link>
         </div>

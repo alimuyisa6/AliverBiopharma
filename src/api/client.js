@@ -4013,3 +4013,24 @@ export async function verifyCareerHubCandidatePortfolioRecord(payload) {
 export async function getCareerHubEmployerOpportunityDraft(opportunity_id) {
   return getRequest('career-hub-opportunities', 'employer_detail', { opportunity_id });
 }
+
+
+export async function getPlatformEntryOptions() {
+  return getRequest('onboarding', 'entry_options');
+}
+
+export async function getPlatformServiceOptions() {
+  return getRequest('onboarding', 'service_options');
+}
+
+export async function getPlatformLearningOptions(level_id = null, group_id = null) {
+  return getRequest('onboarding', 'learning_options', { level_id, group_id });
+}
+
+export async function selectPlatformLearningPath(payload) {
+  return apiCall('onboarding', 'select_learning_path', payload, 'POST');
+}
+
+export async function getPlatformRegistrationContext(journey, params = {}) {
+  return getRequest('onboarding', 'registration_context', { journey, ...params });
+}

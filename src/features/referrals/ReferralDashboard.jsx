@@ -77,7 +77,7 @@ export default function ReferralDashboard() {
   const totalEarnings = Number(earnings.total) || 0;
   const todayEarnings = Number(earnings.today) || 0;
 
-  const inviteLink = referral?.referral_code ? `${window.location.origin}/register?ref=${encodeURIComponent(referral.referral_code)}` : '';
+  const inviteLink = referral?.referral_code ? `${window.location.origin}/onboarding?ref=${encodeURIComponent(referral.referral_code)}` : '';
   const copy = async (value, message) => {
     if (!value) return;
     try {
