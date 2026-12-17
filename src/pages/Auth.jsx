@@ -101,19 +101,23 @@ export default function Auth() {
     studyLabel: onboardingParams.get('study_label') || ''
   };
 
-  const redirectTo = location.state?.from
+  const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
-    : isLearningJourney && learningSelection.groupId && learningSelection.studySlug
-      ? `/curriculum/${encodeURIComponent(learningSelection.groupId)}/${encodeURIComponent(learningSelection.studySlug)}`
-      : journey === 'candidate'
-        ? '/career-hub/candidate/profile'
-        : journey === 'employer'
-          ? '/career-hub/employer/register'
-          : journey === 'advertiser'
-            ? '/advertise/create'
-            : journey === 'tutor'
-              ? '/tutor/apply'
-              : '/dashboard';
+    : null;
+
+  const redirectTo = journey === 'candidate'
+    ? '/career-hub/candidate/profile'
+    : journey === 'employer'
+      ? '/career-hub/employer/register'
+      : journey === 'advertiser'
+        ? '/advertise/create'
+        : journey === 'tutor'
+          ? '/tutor/apply'
+          : isLearningJourney
+            ? returnTo || (learningSelection.groupId && learningSelection.studySlug
+              ? `/curriculum/${encodeURIComponent(learningSelection.groupId)}/${encodeURIComponent(learningSelection.studySlug)}`
+              : '/dashboard')
+            : returnTo || '/dashboard';
 
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
