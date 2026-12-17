@@ -5,6 +5,7 @@ import {
   getCareerHubEmployerWorkspace,
   getCareerHubPublicInformation,
   getCareerHubTaxonomy,
+  acceptCareerHubEmployerTerms,
   saveCareerHubOpportunityDraft,
   submitCareerHubOpportunity
 } from '../../api/client';
@@ -101,6 +102,21 @@ export default function CareerHubOpportunityEditor() {
       : [...opportunity.remote_country_codes, code]);
   }
 
+  async function acceptTerms() {
+    if (!employerId || !information.terms?.id) return;
+    setSaving(true);
+    setError('');
+    try {
+      await acceptCareerHubEmployerTerms(information.terms.id, employerId);
+      setTermsAccepted(true);
+      setMessage('Current terms accepted for this organization.');
+    } catch (acceptError) {
+      setError(acceptError?.message || 'Terms acceptance could not be recorded.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function saveDraft() {
     if (!employerId) {
       setError('Register or select an organization before creating an opportunity.');
@@ -114,10 +130,14 @@ export default function CareerHubOpportunityEditor() {
         employer_id: employerId,
         opportunity_id: opportunityId || null,
         opportunity,
-        compensation,
-        qualifications,
+        compensation: {
+          ...compensation,
+          minimum_amount: Number(compensation.minimum_amount),
+          maximum_amount: Number(compensation.maximum_amount)
+        },
+        qualifications: qualifications.map(item => ({ ...item, minimum_level_id: item.minimum_level_id || null })),
         credentials,
-        skills
+        skills: skills.map(item => ({ ...item, minimum_proficiency: item.minimum_proficiency || null }))
       });
       setOpportunityId(result.opportunity_id);
       setMessage('Opportunity draft saved.');
@@ -242,15 +262,14 @@ export default function CareerHubOpportunityEditor() {
 
       {information.terms && (
         <section className="border-t border-slate-200 py-6">
-          <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-            <input type="checkbox" checked={termsAccepted} onChange={event => setTermsAccepted(event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 text-primary-700" />
-            I have accepted the current Career Hub terms for this organization. The acceptance must be recorded in the employer workspace before submission.
-          </label>
+          <h2 className="text-sm font-extrabold text-primary-950">Current service terms · version {information.terms.version}</h2>
+          <p className="mt-2 text-sm text-slate-600">{termsAccepted ? 'Terms acceptance is recorded for this organization.' : 'Accept the current terms for this organization before submitting the opportunity.'}</p>
+          {!termsAccepted && <button type="button" disabled={saving} onClick={acceptTerms} className="mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Accept current terms</button>}
         </section>
       )}
 
       <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6">
-        <button type="button" disabled={saving || !employerId} onClick={saveDraft} className="rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save draft'}</button>
+        <button type="button" disabled={saving || !employerId || !compensation.policy_id || !compensation.policy_acknowledged} onClick={saveDraft} className="rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save draft'}</button>
         <button type="button" disabled={saving || !opportunityId || !termsAccepted || employer?.verification_status !== 'verified'} onClick={submitForReview} className="rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-40">Submit for moderation</button>
         {!policies.length && <p className="self-center text-xs text-amber-700">An administrator must activate a compensation policy before an opportunity can be submitted.</p>}
       </div>
