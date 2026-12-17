@@ -497,7 +497,8 @@ export default function Auth() {
         ...(isLearningJourney ? {
           level_id: learningSelection.levelId,
           group_id: learningSelection.groupId,
-          unit_id: learningSelection.unitId
+          unit_id: learningSelection.unitId,
+          study_slug: learningSelection.studySlug
         } : {}),
         referral_code: referralCode
       });
