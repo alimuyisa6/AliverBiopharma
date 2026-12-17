@@ -123,3 +123,79 @@ test('unknown operations do not invoke database functions', async () => {
     supabase.rpc = originalRpc;
   }
 });
+
+test('profile reads include backend-computed completeness and review history', async () => {
+  const originalRpc = supabase.rpc;
+  const originalCheck = rateLimiter.check;
+  const profile = {
+    profile: { user_id: 'session-owner-uuid', profile_status: 'draft' },
+    completeness: { score: 42, is_complete: false, missing_required: ['Academic qualification'] },
+    status_history: []
+  };
+  let rpcName;
+
+  supabase.rpc = async name => {
+    rpcName = name;
+    return { data: profile, error: null };
+  };
+  rateLimiter.check = async () => true;
+
+  try {
+    const res = createResponse();
+    await handler(createRequest(), res, 'profile', {
+      authenticated: true,
+      userId: 'session-owner-uuid',
+      fingerprint: 'fingerprint-3'
+    });
+
+    assert.equal(rpcName, 'get_career_hub_candidate_profile_v2');
+    assert.deepEqual(res.body.completeness, profile.completeness);
+    assert.deepEqual(res.body.status_history, []);
+  } finally {
+    supabase.rpc = originalRpc;
+    rateLimiter.check = originalCheck;
+  }
+});
+
+test('profile submission delegates completeness and consent decisions to the database', async () => {
+  const originalRpc = supabase.rpc;
+  const originalCheck = rateLimiter.check;
+  let rpcName;
+  let rpcArgs;
+
+  supabase.rpc = async (name, args) => {
+    rpcName = name;
+    rpcArgs = args;
+    return {
+      data: {
+        success: false,
+        status: 'draft',
+        reason: 'current_match_processing_consent_required',
+        completeness: { score: 86, is_complete: true, missing_required: [] }
+      },
+      error: null
+    };
+  };
+  rateLimiter.check = async () => true;
+
+  try {
+    const req = createRequest('POST');
+    req.query.path = 'submit_profile';
+    req.headers['content-type'] = 'multipart/form-data';
+    const res = createResponse();
+
+    await handler(req, res, 'submit_profile', {
+      authenticated: true,
+      userId: 'session-owner-uuid',
+      fingerprint: 'fingerprint-4'
+    });
+
+    assert.equal(rpcName, 'submit_career_hub_candidate_profile');
+    assert.deepEqual(rpcArgs, { p_user_id: 'session-owner-uuid' });
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.reason, 'current_match_processing_consent_required');
+  } finally {
+    supabase.rpc = originalRpc;
+    rateLimiter.check = originalCheck;
+  }
+});
