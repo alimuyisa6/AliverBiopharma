@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformLearningPath } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -112,6 +112,19 @@ export default function Auth() {
     ? returnTo
     : registrationContext?.destination || returnTo || '/dashboard';
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
+
+  async function resolvePostLoginDestination() {
+    if (!isLearningJourney) return redirectTo;
+
+    const result = await selectPlatformLearningPath({
+      level_id: learningSelection.levelId,
+      group_id: learningSelection.groupId,
+      unit_id: learningSelection.unitId,
+      study_slug: learningSelection.studySlug
+    });
+
+    return returnTo || result.destination;
+  }
 
   useEffect(() => {
     if (!journey) {
@@ -338,7 +351,7 @@ export default function Auth() {
         return;
       }
 
-      navigate(redirectTo, { replace: true });
+      navigate(await resolvePostLoginDestination(), { replace: true });
     } catch (err) {
       setError(err.message || 'We couldn’t sign you in. Check your details and try again.');
       resetTurnstile();
