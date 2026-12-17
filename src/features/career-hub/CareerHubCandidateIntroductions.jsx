@@ -67,7 +67,7 @@ export default function CareerHubCandidateIntroductions() {
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{item.employer_name}</p>
                 <h2 className="mt-1 text-lg font-extrabold text-primary-950">{item.opportunity_title}</h2>
               </div>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700">{item.status.replaceAll('_', ' ')}</span>
+              <span className={`career-hub-status-badge status-${item.status} rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700`}>{item.status.replaceAll('_', ' ')}</span>
             </div>
             {item.employer_message && <p className="mt-3 text-sm leading-6 text-slate-700">{item.employer_message}</p>}
             {item.status === 'awaiting_candidate_consent' && (
