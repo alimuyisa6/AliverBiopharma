@@ -14,7 +14,7 @@ export default function PlatformServiceSelection() {
 
     getPlatformServiceOptions()
       .then((result) => {
-        if (active) setOptions(Array.isArray(result) ? result : []);
+        if (active) setOptions(Array.isArray(result?.options) ? result.options : []);
       })
       .catch(() => {
         if (active) setError(true);
