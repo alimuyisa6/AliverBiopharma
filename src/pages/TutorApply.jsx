@@ -100,16 +100,10 @@ export default function TutorApply() {
   }
 
   async function handleSubmit() {
-    const storedTrack = user?.profile?.track;
-    const levelToSubmit = storedTrack || selectedLevel?.key;
+    const levelToSubmit = selectedLevel?.key;
 
     if (!levelToSubmit || !selectedClass || selectedTopics.length === 0) {
       addToast('Please complete all required fields before submitting.', 'error');
-      return;
-    }
-
-    if (storedTrack && selectedLevel && selectedLevel.key !== storedTrack) {
-      addToast('The selected teaching level doesn’t match your account level.', 'error');
       return;
     }
 
