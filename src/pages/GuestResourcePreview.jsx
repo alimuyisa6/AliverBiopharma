@@ -113,7 +113,7 @@ export default function GuestResourcePreview() {
             <p className="mt-2 text-sm leading-6 text-slate-700">Create an account or sign in to access your assigned curriculum, complete activities and track your progress.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/register" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white no-underline hover:bg-primary-800">Create account</Link>
+            <Link to="/onboarding" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white no-underline hover:bg-primary-800">Create account</Link>
             <Link to="/login" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary-700 bg-white px-5 py-3 text-sm font-bold text-primary-800 no-underline hover:bg-primary-50">Sign in</Link>
           </div>
         </section>
