@@ -26,6 +26,19 @@ function lazyLoad(factory) {
   });
 }
 
+const CareerHubHome = lazyLoad(() => import('./features/career-hub/CareerHubHome'));
+const CareerHubCandidateProfile = lazyLoad(() => import('./features/career-hub/CareerHubCandidateProfile'));
+const CareerHubCandidatePortfolio = lazyLoad(() => import('./features/career-hub/CareerHubCandidatePortfolio'));
+const CareerHubCandidateMatches = lazyLoad(() => import('./features/career-hub/CareerHubCandidateMatches'));
+const CareerHubCandidateIntroductions = lazyLoad(() => import('./features/career-hub/CareerHubCandidateIntroductions'));
+const CareerHubOpportunities = lazyLoad(() => import('./features/career-hub/CareerHubOpportunities'));
+const CareerHubEmployerWorkspace = lazyLoad(() => import('./features/career-hub/CareerHubEmployerWorkspace'));
+const CareerHubEmployerRegistration = lazyLoad(() => import('./features/career-hub/CareerHubEmployerRegistration'));
+const CareerHubOpportunityEditor = lazyLoad(() => import('./features/career-hub/CareerHubOpportunityEditor'));
+const CareerHubEmployerMatches = lazyLoad(() => import('./features/career-hub/CareerHubEmployerMatches'));
+const CareerHubEmployerIntroductions = lazyLoad(() => import('./features/career-hub/CareerHubEmployerIntroductions'));
+const CareerHubAdminWorkspace = lazyLoad(() => import('./features/career-hub/CareerHubAdminWorkspace'));
+
 const Home = lazyLoad(() => import('./pages/Home'));
 const ReferralHowItWorks = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralHowItWorks })));
 const ReferralActivity = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralActivity })));
@@ -230,6 +243,18 @@ function AppRoutes() {
               }
             />
 
+            <Route path="/career-hub" element={<ProtectedRoute><CareerHubHome /></ProtectedRoute>} />
+            <Route path="/career-hub/candidate/profile" element={<ProtectedRoute><CareerHubCandidateProfile /></ProtectedRoute>} />
+            <Route path="/career-hub/candidate/portfolio" element={<ProtectedRoute><CareerHubCandidatePortfolio /></ProtectedRoute>} />
+            <Route path="/career-hub/candidate/opportunities" element={<ProtectedRoute><CareerHubOpportunities /></ProtectedRoute>} />
+            <Route path="/career-hub/candidate/matches" element={<ProtectedRoute><CareerHubCandidateMatches /></ProtectedRoute>} />
+            <Route path="/career-hub/candidate/introductions" element={<ProtectedRoute><CareerHubCandidateIntroductions /></ProtectedRoute>} />
+            <Route path="/career-hub/employer" element={<ProtectedRoute><CareerHubEmployerWorkspace /></ProtectedRoute>} />
+            <Route path="/career-hub/employer/register" element={<ProtectedRoute><CareerHubEmployerRegistration /></ProtectedRoute>} />
+            <Route path="/career-hub/employer/opportunities/new" element={<ProtectedRoute><CareerHubOpportunityEditor /></ProtectedRoute>} />
+            <Route path="/career-hub/employer/matches/:opportunityId" element={<ProtectedRoute><CareerHubEmployerMatches /></ProtectedRoute>} />
+            <Route path="/career-hub/employer/introductions" element={<ProtectedRoute><CareerHubEmployerIntroductions /></ProtectedRoute>} />
+            <Route path="/career-hub/admin" element={<ProtectedRoute><CareerHubAdminWorkspace /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/resources" element={<Resources />} />
