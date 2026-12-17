@@ -35,7 +35,7 @@ export default function CareerHubCandidateMatches() {
       )}
       <div className="divide-y divide-slate-200">
         {matches.map(match => (
-          <article key={match.match_id} className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-start">
+          <article key={match.match_id} className="career-hub-record-card grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-start">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{match.employer_name}</p>
               <h2 className="mt-1 text-xl font-extrabold text-primary-950">{match.title}</h2>
@@ -43,7 +43,7 @@ export default function CareerHubCandidateMatches() {
               <p className="mt-3 text-xs text-slate-500">{[match.region, match.country_code].filter(Boolean).join(', ')}</p>
             </div>
             <div className="min-w-40 sm:text-right">
-              <p className="text-2xl font-extrabold text-primary-800">{Math.round(match.match_score)}%</p>
+              <p className="career-hub-match-score text-2xl font-extrabold text-primary-800">{Math.round(match.match_score)}%</p>
               <p className="mt-1 text-xs font-bold text-slate-700">{STATUS_LABELS[match.compatibility_status] || 'Compatibility assessed'}</p>
               <p className="mt-1 text-xs text-slate-500">Salary: {STATUS_LABELS[match.salary_match_status] || match.salary_match_status}</p>
             </div>
