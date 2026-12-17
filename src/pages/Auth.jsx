@@ -564,9 +564,10 @@ export default function Auth() {
       if (result?.user) {
         await refresh();
         setSuccess(true);
+        const postSignupDestination = isLearningJourney && returnTo ? returnTo : result.next_path || redirectTo;
 
         setTimeout(() => {
-          navigate(redirectTo, { replace: true });
+          navigate(postSignupDestination, { replace: true });
         }, 1500);
       } else {
         throw new Error('Account creation did not establish a signed-in session. Please sign in or try again.');
