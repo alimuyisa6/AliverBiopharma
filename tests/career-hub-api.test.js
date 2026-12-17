@@ -260,6 +260,8 @@ test('candidate review queue is restricted to the authenticated administrator', 
         permissions: { can_manage_career_hub: true }
       },
       trustedDeviceVerified: true,
+      mfaVerifiedSession: true,
+      adminSessionReferenceValid: true,
       fingerprint: 'admin-fingerprint'
     });
 
@@ -306,6 +308,8 @@ test('administrator document review rejects malformed identifiers before storage
           permissions: { can_manage_career_hub: true }
         },
         trustedDeviceVerified: true,
+        mfaVerifiedSession: true,
+        adminSessionReferenceValid: true,
         fingerprint: 'admin-fingerprint'
       }),
       error => error.statusCode === 400
