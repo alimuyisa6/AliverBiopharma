@@ -324,7 +324,6 @@ test('administrator document review rejects malformed identifiers before storage
 
 test('candidate document review forwards the administrator scan attestation to the database', async () => {
   const originalRpc = supabase.rpc;
-  const originalFrom = supabase.from;
   const originalCheck = rateLimiter.check;
   let rpcArgs;
 
@@ -343,7 +342,7 @@ test('candidate document review forwards the administrator scan attestation to t
     };
     const req = Readable.from([JSON.stringify(body)]);
     req.method = 'POST';
-    req.headers = { 'content-type': 'application/json', 'user-agent': 'CareerHubTest/1.0' };
+    req.headers = { 'content-type': 'application/json', 'user-agent': 'CareerHubTest/1.0', 'x-forwarded-for': 'unknown' };
     req.query = {};
     req.socket = { remoteAddress: '198.51.100.42' };
     const res = createResponse();
@@ -368,7 +367,6 @@ test('candidate document review forwards the administrator scan attestation to t
     assert.equal(res.body.success, true);
   } finally {
     supabase.rpc = originalRpc;
-    supabase.from = originalFrom;
     rateLimiter.check = originalCheck;
   }
 });
