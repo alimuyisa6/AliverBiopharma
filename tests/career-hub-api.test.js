@@ -84,7 +84,7 @@ test('profile reads derive ownership from the authenticated session', async () =
   let rpcArgs;
 
   supabase.rpc = async (name, args) => {
-    assert.equal(name, 'get_career_hub_candidate_profile');
+    assert.equal(name, 'get_career_hub_candidate_profile_v2');
     rpcArgs = args;
     return { data: { profile: { user_id: args.p_user_id } }, error: null };
   };
