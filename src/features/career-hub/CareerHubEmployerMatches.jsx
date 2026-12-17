@@ -52,7 +52,7 @@ export default function CareerHubEmployerMatches() {
   const opportunity = workspace.opportunities.find(item => item.id === opportunityId);
 
   return (
-    <CareerHubFrame audience="employer" title="Compatible professionals" description="Candidate information is anonymized during discovery. An introduction request does not disclose identity or confidential documents.">
+    <CareerHubFrame audience="employer" title="Compatible professionals" description="You can review relevant professional backgrounds without seeing candidates' identities or private documents. Those details are shared only after a candidate agrees to an introduction.">
       {loading && <p className="text-sm text-slate-500">Loading opportunity…</p>}
       {opportunity && <p className="mb-5 text-sm font-bold text-primary-800">{opportunity.title}</p>}
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
