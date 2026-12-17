@@ -375,8 +375,7 @@ begin
 
   return jsonb_build_object('success',true,'upserted',v_upserted);
 end;
-$function$
-
+$function$;
 
 revoke all on function public.save_career_hub_candidate_portfolio(uuid,jsonb,jsonb,jsonb,jsonb,jsonb)
 from public, anon, authenticated, authenticator;
