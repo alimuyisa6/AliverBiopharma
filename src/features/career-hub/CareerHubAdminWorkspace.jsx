@@ -10,6 +10,12 @@ import {
   getCareerHubAdminCatalogue,
   getCareerHubAdminConfiguration,
   getCareerHubAdminEmployerDocument,
+  getCareerHubAdminCandidateDocument,
+  getCareerHubCandidateReviewQueue,
+  getCareerHubCandidateReviewDetail,
+  reviewCareerHubCandidateDocument,
+  reviewCareerHubCandidateProfile,
+  verifyCareerHubCandidatePortfolioRecord,
   getCareerHubEmployerReviewQueue,
   getCareerHubOpportunityReviewQueue,
   reviewCareerHubEmployer,
@@ -19,6 +25,7 @@ import {
 } from '../../api/client';
 
 const TABS = [
+  ['candidates', 'Candidate review'],
   ['employers', 'Employer verification'],
   ['opportunities', 'Opportunity moderation'],
   ['configuration', 'Policies and controls'],
@@ -27,6 +34,9 @@ const TABS = [
 
 export default function CareerHubAdminWorkspace() {
   const [tab, setTab] = useState('employers');
+  const [candidateQueue, setCandidateQueue] = useState([]);
+  const [candidateDetail, setCandidateDetail] = useState(null);
+  const [selectedCandidate, setSelectedCandidate] = useState('');
   const [employers, setEmployers] = useState([]);
   const [opportunities, setOpportunities] = useState([]);
   const [configuration, setConfiguration] = useState({});
@@ -38,12 +48,15 @@ export default function CareerHubAdminWorkspace() {
   const [reasons, setReasons] = useState({});
 
   const load = useCallback(async () => {
-    const [employerQueue, opportunityQueue, config, catalogues] = await Promise.all([
+    const [submittedCandidates, reviewCandidates, employerQueue, opportunityQueue, config, catalogues] = await Promise.all([
+      getCareerHubCandidateReviewQueue('submitted'),
+      getCareerHubCandidateReviewQueue('under_review'),
       getCareerHubEmployerReviewQueue(),
       getCareerHubOpportunityReviewQueue(),
       getCareerHubAdminConfiguration(),
       getCareerHubAdminCatalogue()
     ]);
+    setCandidateQueue([...(submittedCandidates?.candidates || []), ...(reviewCandidates?.candidates || [])]);
     setEmployers(employerQueue?.employers || []);
     setOpportunities(opportunityQueue?.opportunities || []);
     setConfiguration(config || {});
@@ -70,6 +83,84 @@ export default function CareerHubAdminWorkspace() {
     } finally {
       setWorking('');
     }
+  }
+
+  async function openCandidate(userId) {
+    setSelectedCandidate(userId);
+    setCandidateDetail(null);
+    setError('');
+    try {
+      const detail = await getCareerHubCandidateReviewDetail(userId);
+      setCandidateDetail(detail);
+    } catch (detailError) {
+      setError(detailError?.message || 'Candidate review details could not be loaded.');
+    }
+  }
+
+  async function openCandidateDocument(documentId) {
+    try {
+      const result = await getCareerHubAdminCandidateDocument(documentId);
+      window.open(result.review_url, '_blank', 'noopener,noreferrer');
+    } catch (actionError) {
+      setError(actionError?.message || 'The private candidate document could not be opened.');
+    }
+  }
+
+  async function reviewCandidateDocument(documentId, approved) {
+    const reason = reasons[documentId] || '';
+    if (!approved && !reason.trim()) {
+      setError('A rejection reason is required.');
+      return;
+    }
+    await run(
+      () => reviewCareerHubCandidateDocument({
+        document_id: documentId,
+        next_status: approved ? 'approved' : 'rejected',
+        scan_status: approved ? 'clean' : 'not_scanned',
+        reason: reason || null
+      }),
+      documentId,
+      approved ? 'Candidate document approved after security review.' : 'Candidate document rejected.'
+    );
+    if (selectedCandidate) await openCandidate(selectedCandidate);
+  }
+
+  async function reviewCandidateRecord(candidateId, recordType, recordId, verified) {
+    const reason = reasons[recordId] || '';
+    if (!verified && !reason.trim()) {
+      setError('A rejection reason is required.');
+      return;
+    }
+    await run(
+      () => verifyCareerHubCandidatePortfolioRecord({
+        candidate_user_id: candidateId,
+        record_type: recordType,
+        record_id: recordId,
+        next_status: verified ? 'verified' : 'rejected',
+        reason: reason || null
+      }),
+      recordId,
+      `${recordType} review updated.`
+    );
+    await openCandidate(candidateId);
+  }
+
+  async function moderateCandidate(candidateId, nextStatus) {
+    const reason = reasons[candidateId] || '';
+    if (['needs_changes', 'suspended'].includes(nextStatus) && !reason.trim()) {
+      setError('A reason is required for this candidate status change.');
+      return;
+    }
+    await run(
+      () => reviewCareerHubCandidateProfile({
+        candidate_user_id: candidateId,
+        next_status: nextStatus,
+        reason: reason || null
+      }),
+      candidateId,
+      `Candidate profile moved to ${nextStatus.replaceAll('_', ' ')}.`
+    );
+    await openCandidate(candidateId);
   }
 
   async function openEmployerDocument(documentId) {
@@ -149,6 +240,75 @@ export default function CareerHubAdminWorkspace() {
       <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Administration sections">
         {TABS.map(([key, label]) => <button key={key} type="button" onClick={() => setTab(key)} className={`rounded-xl px-4 py-2.5 text-xs font-bold transition ${tab === key ? 'bg-primary-800 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-50'}`}>{label}</button>)}
       </nav>
+
+      {tab === 'candidates' && (
+        <section>
+          <h2 className="text-xl font-extrabold text-primary-950">Candidate profile review</h2>
+          <div className="mt-4 grid gap-7 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="divide-y divide-slate-200">
+              {candidateQueue.map(candidate => (
+                <button key={candidate.user_id} type="button" onClick={() => openCandidate(candidate.user_id)} className={`block w-full py-4 text-left ${selectedCandidate === candidate.user_id ? 'border-l-4 border-primary-700 pl-3' : ''}`}>
+                  <span className="block text-sm font-bold text-slate-800">{candidate.professional_title || 'Scientific professional'}</span>
+                  <span className="mt-1 block text-xs text-slate-500">{candidate.country_code} · {candidate.profile_status} · submitted {candidate.submitted_at ? new Date(candidate.submitted_at).toLocaleDateString() : '—'}</span>
+                </button>
+              ))}
+              {candidateQueue.length === 0 && <p className="py-4 text-sm text-slate-500">No candidate profiles are awaiting review.</p>}
+            </div>
+            <div>
+              {!candidateDetail && <p className="text-sm text-slate-500">Select a candidate to review their submitted profile and supporting records.</p>}
+              {candidateDetail && (
+                <div className="space-y-7">
+                  <section>
+                    <p className="text-xs font-bold uppercase tracking-wide text-primary-700">Candidate profile</p>
+                    <h3 className="mt-1 text-xl font-extrabold text-primary-950">{candidateDetail.profile?.professional_title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">{candidateDetail.profile?.professional_summary}</p>
+                    <p className="mt-2 text-xs text-slate-500">{candidateDetail.profile?.years_experience} years · {[candidateDetail.profile?.region, candidateDetail.profile?.country_code].filter(Boolean).join(', ')}</p>
+                  </section>
+                  <section>
+                    <h4 className="text-sm font-extrabold text-slate-800">Qualifications</h4>
+                    {(candidateDetail.qualifications || []).map(item => (
+                      <div key={item.id} className="mt-3 border-b border-slate-100 pb-3">
+                        <p className="text-sm font-semibold text-slate-800">{item.award_title || item.qualification_name || item.qualification_id}</p>
+                        <p className="mt-1 text-xs text-slate-500">{item.institution_name} · {item.verification_status}</p>
+                        {item.verification_status !== 'verified' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'qualification', item.id, true)} className="text-xs font-bold text-emerald-700 underline">Verify</button><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'qualification', item.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
+                      </div>
+                    ))}
+                  </section>
+                  <section>
+                    <h4 className="text-sm font-extrabold text-slate-800">Professional credentials</h4>
+                    {(candidateDetail.credentials || []).map(item => (
+                      <div key={item.id} className="mt-3 border-b border-slate-100 pb-3">
+                        <p className="text-sm font-semibold text-slate-800">{item.credential_name || item.credential_id}</p>
+                        <p className="mt-1 text-xs text-slate-500">{item.registration_number} · {item.verification_status}</p>
+                        {item.verification_status !== 'verified' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'credential', item.id, true)} className="text-xs font-bold text-emerald-700 underline">Verify</button><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'credential', item.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
+                      </div>
+                    ))}
+                  </section>
+                  <section>
+                    <h4 className="text-sm font-extrabold text-slate-800">Private supporting documents</h4>
+                    {(candidateDetail.documents || []).map(document => (
+                      <div key={document.id} className="mt-3 border-b border-slate-100 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div><p className="text-sm font-semibold text-slate-800">{document.original_filename}</p><p className="mt-1 text-xs text-slate-500">{document.document_type} · {document.status} · {document.scan_status}</p></div>
+                          <button type="button" onClick={() => openCandidateDocument(document.id)} className="text-xs font-bold text-primary-800 underline">Open file</button>
+                        </div>
+                        {document.status === 'uploaded' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateDocument(document.id, true)} className="text-xs font-bold text-emerald-700 underline">Approve · attest clean</button><button type="button" onClick={() => reviewCandidateDocument(document.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
+                      </div>
+                    ))}
+                  </section>
+                  <ReasonField value={reasons[selectedCandidate] || ''} onChange={value => setReasons(current => ({ ...current, [selectedCandidate]: value }))} />
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={() => moderateCandidate(selectedCandidate, 'verified')} className="rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white">Verify profile</button>
+                    <button type="button" onClick={() => moderateCandidate(selectedCandidate, 'needs_changes')} className="rounded-xl border border-amber-400 px-4 py-2.5 text-xs font-bold text-amber-800">Request changes</button>
+                    <button type="button" onClick={() => moderateCandidate(selectedCandidate, 'suspended')} className="rounded-xl border border-red-300 px-4 py-2.5 text-xs font-bold text-red-700">Suspend profile</button>
+                  </div>
+                  <p className="text-xs leading-5 text-slate-500">Exact candidate compensation expectations are intentionally excluded from the administrator review detail response.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {tab === 'employers' && (
         <section>
