@@ -448,7 +448,7 @@ export default function Auth() {
 
     if (isLearningJourney) {
       if (!learningSelection.levelId || !learningSelection.groupId || !learningSelection.unitId || !learningSelection.studySlug) {
-        navigate('/onboarding/learn', { replace: true });
+        navigate('/onboarding/learn', { replace: true, state: location.state });
         return;
       }
       setRole('student');
