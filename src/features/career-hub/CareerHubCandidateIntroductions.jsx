@@ -76,7 +76,7 @@ export default function CareerHubCandidateIntroductions() {
                 <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, false)} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Decline</button>
               </div>
             )}
-            {['approved', 'completed'].includes(item.status) && (
+            {item.status === 'approved' && (
               <button type="button" disabled={working === item.request_id} onClick={() => withdraw(item.request_id)} className="mt-4 rounded-xl border border-red-300 px-4 py-3 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50">Withdraw introduction consent</button>
             )}
             <p className="mt-3 text-xs text-slate-500">Requested {new Date(item.requested_at).toLocaleDateString()}</p>

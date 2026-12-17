@@ -228,7 +228,7 @@ export default function CareerHubAdminWorkspace() {
             {(configuration.terms || []).map(policy => (
               <article key={policy.id} className="mt-4 border-b border-slate-200 pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p></div>
+                  <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p><details className="mt-2"><summary className="cursor-pointer text-xs font-bold text-primary-800">Review policy text</summary><pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-6 text-slate-600">{policy.policy_text}</pre></details></div>
                   {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubAdminPolicy(policy.id), policy.id, 'Terms version activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate version</button>}
                 </div>
               </article>
