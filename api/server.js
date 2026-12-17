@@ -51,6 +51,7 @@ const MODULE_MAP = {
   'dynamic-actions-admin': () => import('../lib/dynamic-actions-admin.js'),
   'cookie-consent': () => import('../lib/cookie-consent.js'),
   'career-hub': () => import('../lib/career-hub.js'),
+  'career-hub-admin': () => import('../lib/career-hub-admin.js'),
   maintenance: () => import('../lib/maintenance.js')
 };
 
