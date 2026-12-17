@@ -2413,3 +2413,27 @@ html {
     width: 100%;
   }
 }
+
+
+.auth-learning-selection-summary {
+  display: grid;
+  gap: .55rem;
+  margin: 1.2rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid #D8EAF2;
+  border-left: 4px solid #00B2FF;
+  border-radius: .75rem;
+  background: #F2FAFD;
+  color: #222132;
+}
+
+.auth-learning-selection-summary strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.auth-learning-selection-summary span {
+  color: #5C5B6C;
+  font-size: .92rem;
+  line-height: 1.5;
+}
