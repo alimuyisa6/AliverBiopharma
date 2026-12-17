@@ -391,7 +391,7 @@ export function ProtectedRoute({ children }) {
               Sign in
             </Link>
             <Link
-              to="/register"
+              to="/onboarding"
               state={{ from: returnTo }}
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
             >
