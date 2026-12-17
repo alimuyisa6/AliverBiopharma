@@ -584,7 +584,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-muted">
-                {isLearningJourney ? 'Your account is ready. Your selected learning pathway is active.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
+                {isIndependentServiceJourney ? 'Your Aliver account is ready. Continue to complete the service setup.' : isLearningJourney ? 'Your account is ready. Your selected learning pathway is active.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
