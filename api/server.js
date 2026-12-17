@@ -52,6 +52,7 @@ const MODULE_MAP = {
   'cookie-consent': () => import('../lib/cookie-consent.js'),
   'career-hub': () => import('../lib/career-hub.js'),
   'career-hub-admin': () => import('../lib/career-hub-admin.js'),
+  'career-hub-documents': () => import('../lib/career-hub-documents.js'),
   maintenance: () => import('../lib/maintenance.js')
 };
 
