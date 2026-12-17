@@ -31,7 +31,7 @@ export default function PlatformServiceSelection() {
   function navigateToOption(option) {
     const target = new URL(option.destination, window.location.origin);
     const referralCode = new URLSearchParams(location.search).get('ref') || location.state?.referralCode;
-    if (referralCode && target.pathname === '/register') target.searchParams.set('ref', referralCode);
+    if (referralCode && (target.pathname === '/register' || target.pathname.startsWith('/onboarding'))) target.searchParams.set('ref', referralCode);
     navigate(`${target.pathname}${target.search}${target.hash}`, {
       state: { ...(location.state || {}), referralCode }
     });
