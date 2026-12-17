@@ -93,7 +93,10 @@ export default function PlatformLearningSelection() {
       level_id: levelId,
       group_id: groupId,
       unit_id: studyId,
-      study_slug: catalogue.studies.find((study) => study.id === studyId)?.slug || ''
+      study_slug: catalogue.studies.find((study) => study.id === studyId)?.slug || '',
+      level_label: selectedLevel?.display_name || '',
+      group_label: selectedGroup?.name || '',
+      study_label: catalogue.studies.find((study) => study.id === studyId)?.name || ''
     });
     navigate(`/register?${params.toString()}`);
   }
