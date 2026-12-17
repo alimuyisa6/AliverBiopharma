@@ -350,6 +350,11 @@ export default function Auth() {
   async function handlePasskeyLogin() {
     setError('');
 
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
+
     if (typeof window === 'undefined' || !window.isSecureContext || !window.PublicKeyCredential) {
       setError('Passkey sign-in isn’t available in this browser.');
       return;
