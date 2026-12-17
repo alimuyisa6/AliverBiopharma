@@ -340,7 +340,7 @@ test('candidate document review forwards the administrator scan attestation to t
       next_status: 'approved',
       scan_status: 'clean'
     };
-    const req = Readable.from([JSON.stringify(body)]);
+    const req = Readable.from([Buffer.from(JSON.stringify(body))]);
     req.method = 'POST';
     req.headers = { 'content-type': 'application/json', 'user-agent': 'CareerHubTest/1.0', 'x-forwarded-for': 'unknown' };
     req.query = {};
