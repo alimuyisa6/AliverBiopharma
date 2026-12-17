@@ -107,7 +107,7 @@ export default function CareerHubAdminWorkspace() {
   }
 
   async function reviewCandidateDocument(documentId, approved) {
-    const reason = reasons[documentId] || '';
+    const reason = reasons[documentId] || reasons[selectedCandidate] || '';
     if (!approved && !reason.trim()) {
       setError('A rejection reason is required.');
       return;
@@ -126,7 +126,7 @@ export default function CareerHubAdminWorkspace() {
   }
 
   async function reviewCandidateRecord(candidateId, recordType, recordId, verified) {
-    const reason = reasons[recordId] || '';
+    const reason = reasons[recordId] || reasons[candidateId] || '';
     if (!verified && !reason.trim()) {
       setError('A rejection reason is required.');
       return;
@@ -172,8 +172,8 @@ export default function CareerHubAdminWorkspace() {
     }
   }
 
-  async function reviewEmployerDocument(documentId, approved) {
-    const reason = reasons[documentId] || '';
+  async function reviewEmployerDocument(documentId, approved, employerId) {
+    const reason = reasons[documentId] || reasons[employerId] || '';
     if (!approved && !reason.trim()) {
       setError('A rejection reason is required.');
       return;
@@ -338,8 +338,8 @@ export default function CareerHubAdminWorkspace() {
                       </div>
                       {document.status === 'uploaded' && (
                         <div className="mt-3 flex flex-wrap gap-2">
-                          <button type="button" disabled={working === document.id} onClick={() => reviewEmployerDocument(document.id, true)} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Approve · attest clean</button>
-                          <button type="button" disabled={working === document.id} onClick={() => reviewEmployerDocument(document.id, false)} className="rounded-lg border border-red-300 px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-50">Reject document</button>
+                          <button type="button" disabled={working === document.id} onClick={() => reviewEmployerDocument(document.id, true, employer.id)} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Approve · attest clean</button>
+                          <button type="button" disabled={working === document.id} onClick={() => reviewEmployerDocument(document.id, false, employer.id)} className="rounded-lg border border-red-300 px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-50">Reject document</button>
                         </div>
                       )}
                     </div>
