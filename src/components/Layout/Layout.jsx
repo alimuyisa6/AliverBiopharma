@@ -82,7 +82,7 @@ export default function Layout({ children }) {
         { href: '/', label: 'Home', icon: 'home' },
         { href: '/career-hub', label: 'Career Hub', icon: 'work' },
         { href: '/login', label: loginButton.label, icon: 'signin' },
-        { href: '/register', label: signupButton.label, icon: 'register' },
+        { href: '/onboarding', label: signupButton.label, icon: 'register' },
       ];
   return <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
     <Suspense fallback={null}><NetworkStatus /></Suspense>
