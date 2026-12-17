@@ -1915,3 +1915,75 @@ html {
   .career-hub table { display: block; overflow-x: auto; white-space: nowrap; }
   .career-hub .career-hub-hero-actions > a { flex: 1 1 12rem; }
 }
+
+
+/* Semantic states used by Career Hub workflows */
+.career-hub .career-hub-navigation-link.is-active {
+  color: var(--ch-primary-strong);
+  border-color: var(--ch-primary);
+}
+.career-hub .career-hub-record-card {
+  display: grid;
+  gap: 1rem;
+  border-color: var(--ch-border);
+  box-shadow: 0 1px 2px rgb(28 48 58 / 4%);
+}
+.career-hub .career-hub-match-score {
+  color: var(--ch-primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+.career-hub .career-hub-action-primary {
+  border: 1px solid var(--ch-primary-strong);
+  background: var(--ch-primary-strong);
+  color: #FFFFFF;
+}
+.career-hub .career-hub-action-success {
+  border: 1px solid #287A50;
+  background: #287A50;
+  color: #FFFFFF;
+}
+.career-hub .career-hub-action-danger {
+  border: 1px solid #B94B55;
+  background: #FFFFFF;
+  color: #963640;
+}
+.career-hub .career-hub-action-danger:hover:not(:disabled) {
+  background: #FFF3F3;
+}
+.career-hub .career-hub-consented-candidate {
+  border-color: #5A9B70;
+  border-radius: .75rem;
+  background: #F0F7F1;
+}
+.career-hub .career-hub-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #D9E1E5;
+  background: #F1F4F5;
+  color: #535B62;
+  line-height: 1.35;
+}
+.career-hub .career-hub-status-badge.status-approved,
+.career-hub .career-hub-status-badge.status-completed,
+.career-hub .career-hub-status-badge.status-introduced,
+.career-hub .career-hub-status-badge.status-verified {
+  border-color: #B8D9C3;
+  background: #EDF7F0;
+  color: #285D40;
+}
+.career-hub .career-hub-status-badge.status-awaiting_candidate_consent,
+.career-hub .career-hub-status-badge.status-pending,
+.career-hub .career-hub-status-badge.status-under_review {
+  border-color: #E7C58F;
+  background: #FFF7E9;
+  color: #79511D;
+}
+.career-hub .career-hub-status-badge.status-declined,
+.career-hub .career-hub-status-badge.status-rejected,
+.career-hub .career-hub-status-badge.status-withdrawn,
+.career-hub .career-hub-status-badge.status-expired {
+  border-color: #E8BEC2;
+  background: #FFF1F2;
+  color: #8C3039;
+}
