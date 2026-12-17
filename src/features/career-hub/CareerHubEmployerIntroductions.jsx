@@ -48,7 +48,7 @@ export default function CareerHubEmployerIntroductions() {
                 <h2 className="text-lg font-extrabold text-primary-950">{item.opportunity_title}</h2>
                 <p className="mt-1 text-xs text-slate-500">Compatibility: {item.compatibility_status}</p>
               </div>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700">{item.status.replaceAll('_', ' ')}</span>
+              <span className={`career-hub-status-badge status-${item.status} rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700`}>{item.status.replaceAll('_', ' ')}</span>
             </div>
             {item.candidate ? (
               <div className="career-hub-consented-candidate mt-4 border-l-4 border-emerald-600 bg-emerald-50 px-4 py-4">
