@@ -89,6 +89,7 @@ export default function Auth() {
   const onboardingParams = new URLSearchParams(location.search);
   const journey = onboardingParams.get('journey') || '';
   const isLearningJourney = journey === 'learn';
+  const isTeacherJourney = journey === 'teach';
   const learningSelection = {
     levelId: onboardingParams.get('level_id') || '',
     groupId: onboardingParams.get('group_id') || '',
@@ -442,6 +443,12 @@ export default function Auth() {
       return;
     }
 
+    if (isTeacherJourney) {
+      setRole('teacher');
+      setOnboardingStep(2);
+      return;
+    }
+
     setOnboardingStep(1);
   }
 
@@ -467,6 +474,7 @@ export default function Auth() {
         full_name: fullName.trim(),
         role: selectedRole,
         level: selectedLevel,
+        journey,
         ...(isLearningJourney ? {
           level_id: learningSelection.levelId,
           group_id: learningSelection.groupId,
@@ -561,7 +569,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-muted">
-                Your account is ready. You’ve been assigned to the first class or programme in your selected pathway. You can change your selection whenever you need to.
+                {isLearningJourney ? 'Your account is ready. Your selected learning pathway is active.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
