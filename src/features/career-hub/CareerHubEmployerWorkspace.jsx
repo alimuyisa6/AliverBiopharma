@@ -167,7 +167,7 @@ function DocumentUpload({ employerId, working, onUpload }) {
   const [type, setType] = useState('registration_certificate');
   const [file, setFile] = useState(null);
   return (
-    <form className="career-hub-form" onSubmit={event => { event.preventDefault(); onUpload(employerId, file, type); }} className="flex w-full flex-wrap items-center gap-3">
+    <form onSubmit={event => { event.preventDefault(); onUpload(employerId, file, type); }} className="career-hub-form flex w-full flex-wrap items-center gap-3">
       <select aria-label="Verification document type" value={type} onChange={event => setType(event.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800">
         <option value="registration_certificate">Registration certificate</option>
         <option value="operating_license">Operating licence</option>
