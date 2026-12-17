@@ -6,8 +6,9 @@ process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'career-hub-test-service-role-key';
 process.env.SUPABASE_ANON_KEY ||= 'career-hub-test-anon-key';
 process.env.SESSION_FINGERPRINT_SALT ||= 'career-hub-test-fingerprint-salt';
 
-const [{ handler }, { supabase }, { rateLimiter }] = await Promise.all([
+const [{ handler }, { handler: adminHandler }, { supabase }, { rateLimiter }] = await Promise.all([
   import('../lib/career-hub.js'),
+  import('../lib/career-hub-admin.js'),
   import('../lib/core.js'),
   import('../lib/security-middleware.js')
 ]);
@@ -194,6 +195,78 @@ test('profile submission delegates completeness and consent decisions to the dat
     assert.deepEqual(rpcArgs, { p_user_id: 'session-owner-uuid' });
     assert.equal(res.body.success, false);
     assert.equal(res.body.reason, 'current_match_processing_consent_required');
+  } finally {
+    supabase.rpc = originalRpc;
+    rateLimiter.check = originalCheck;
+  }
+});
+
+test('candidate review administration rejects administrators without its permission', async () => {
+  const originalRpc = supabase.rpc;
+  let databaseCalled = false;
+  supabase.rpc = async () => {
+    databaseCalled = true;
+    return { data: {}, error: null };
+  };
+
+  try {
+    await assert.rejects(
+      adminHandler(createRequest(), createResponse(), 'review_queue', {
+        authenticated: true,
+        userId: 'admin-uuid',
+        adminData: {
+          admin_id: 'admin-uuid',
+          admin_role: 'content_admin',
+          permissions: { can_manage_career_hub: false }
+        },
+        trustedDeviceVerified: true
+      }),
+      error => error.statusCode === 403
+    );
+    assert.equal(databaseCalled, false);
+  } finally {
+    supabase.rpc = originalRpc;
+  }
+});
+
+test('candidate review queue is restricted to the authenticated administrator', async () => {
+  const originalRpc = supabase.rpc;
+  const originalCheck = rateLimiter.check;
+  let rpcName;
+  let rpcArgs;
+
+  supabase.rpc = async (name, args) => {
+    rpcName = name;
+    rpcArgs = args;
+    return { data: { status: 'submitted', candidates: [], count: 0 }, error: null };
+  };
+  rateLimiter.check = async () => true;
+
+  try {
+    const req = createRequest();
+    req.query = { module: 'career-hub-admin', path: 'review_queue', status: 'submitted' };
+    const res = createResponse();
+
+    await adminHandler(req, res, 'review_queue', {
+      authenticated: true,
+      userId: 'admin-uuid',
+      adminData: {
+        admin_id: 'admin-uuid',
+        admin_role: 'career_hub_admin',
+        permissions: { can_manage_career_hub: true }
+      },
+      trustedDeviceVerified: true,
+      fingerprint: 'admin-fingerprint'
+    });
+
+    assert.equal(rpcName, 'get_career_hub_candidate_review_queue');
+    assert.deepEqual(rpcArgs, {
+      p_actor_id: 'admin-uuid',
+      p_status: 'submitted',
+      p_limit: 50
+    });
+    assert.equal(res.headers['Cache-Control'], 'private, no-store');
+    assert.equal(res.body.count, 0);
   } finally {
     supabase.rpc = originalRpc;
     rateLimiter.check = originalCheck;
