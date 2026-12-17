@@ -4013,3 +4013,8 @@ export async function verifyCareerHubCandidatePortfolioRecord(payload) {
 export async function getCareerHubEmployerOpportunityDraft(opportunity_id) {
   return getRequest('career-hub-opportunities', 'employer_detail', { opportunity_id });
 }
+
+
+export async function getPlatformEntryOptions() {
+  return getRequest('onboarding', 'entry_options');
+}
