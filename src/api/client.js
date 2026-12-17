@@ -4018,3 +4018,7 @@ export async function getCareerHubEmployerOpportunityDraft(opportunity_id) {
 export async function getPlatformEntryOptions() {
   return getRequest('onboarding', 'entry_options');
 }
+
+export async function getPlatformServiceOptions() {
+  return getRequest('onboarding', 'service_options');
+}
