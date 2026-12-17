@@ -16,6 +16,7 @@ declare
   v_profile public.career_hub_candidate_profiles%rowtype;
   v_policy record;
   v_consent_key text;
+  v_consent_granted boolean;
   v_allowed text[] := array[
     'candidate_match_processing',
     'candidate_employer_discovery',
@@ -56,12 +57,14 @@ begin
   for v_consent_key in
     select unnest(v_allowed)
   loop
-    if case v_consent_key
+    v_consent_granted := case v_consent_key
       when 'candidate_match_processing' then v_profile.allow_match_processing
       when 'candidate_employer_discovery' then v_profile.allow_employer_discovery
       when 'candidate_introduction_requests' then v_profile.allow_introduction_requests
       else false
-    end then
+    end;
+
+    if v_consent_granted then
       select policy_key, version
       into v_policy
       from public.career_hub_consent_policies
