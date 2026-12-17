@@ -57,6 +57,8 @@ export default function CareerHubAdminWorkspace() {
   const [compensationForm, setCompensationForm] = useState({ policy_key: 'full_time_certificate_baseline', employment_type_id: '', qualification_level_id: '', benchmark_amount: '500000', currency_code: 'UGX', compensation_period_id: '', benchmark_scope: 'Full-time monthly starting benchmark for certificate-level employment.', policy_statement: 'This is a platform starting benchmark, not a universal salary or statutory minimum. Actual pay must reflect experience, credentials, competence, responsibilities, specialisation, and skills.' });
   const [exchangeForm, setExchangeForm] = useState({ base_currency_code: 'UGX', quote_currency_code: 'USD', rate: '', rate_source: '', effective_from: new Date().toISOString().slice(0, 16) });
   const [matchingWeights, setMatchingWeights] = useState({});
+  const [catalogueKey, setCatalogueKey] = useState('disciplines');
+  const [catalogueJson, setCatalogueJson] = useState('{\n  "slug": "new-discipline",\n  "name": "New discipline",\n  "description": "",\n  "display_order": 1,\n  "is_active": true\n}');
 
   const load = useCallback(async () => {
     const [submittedCandidates, reviewCandidates, employerQueue, opportunityQueue, config, catalogues] = await Promise.all([
@@ -285,6 +287,18 @@ export default function CareerHubAdminWorkspace() {
   async function createExchangeRate(event) {
     event.preventDefault();
     await run(() => createCareerHubExchangeRate({ ...exchangeForm, rate: Number(exchangeForm.rate), effective_from: new Date(exchangeForm.effective_from).toISOString() }), 'exchange-rate', 'Exchange rate saved as a draft for approval.');
+  }
+
+  async function addCatalogueEntry(event) {
+    event.preventDefault();
+    let data;
+    try {
+      data = JSON.parse(catalogueJson);
+    } catch {
+      setError('Catalogue data must be valid JSON.');
+      return;
+    }
+    await run(() => saveCareerHubCatalogueItem(catalogueKey, null, data), 'catalogue-create', 'New catalogue entry saved.');
   }
 
   async function createMatchingPolicy(event) {
@@ -542,6 +556,16 @@ export default function CareerHubAdminWorkspace() {
         <section>
           <h2 className="text-xl font-extrabold text-primary-950">Database-managed classifications</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">Career options remain in the database. Deactivate outdated entries rather than deleting them so historical profiles and opportunities retain their references.</p>
+          <form onSubmit={addCatalogueEntry} className="mt-5 border-b border-slate-200 pb-6">
+            <label className="block text-sm font-bold text-slate-700">Add catalogue entry
+              <select value={catalogueKey} onChange={event => setCatalogueKey(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                {Object.keys(catalogue).map(key => <option key={key} value={key}>{key.replaceAll('_', ' ')}</option>)}
+              </select>
+            </label>
+            <textarea aria-label="Catalogue entry JSON" rows="7" value={catalogueJson} onChange={event => setCatalogueJson(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-mono text-xs leading-5" />
+            <p className="mt-2 text-xs leading-5 text-slate-500">Enter the fields for the selected database catalogue. The backend validates allowed columns, references, constraints, and duplicate values. Existing entries should be deactivated rather than deleted.</p>
+            <button type="submit" disabled={working === 'catalogue-create'} className="mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Add entry</button>
+          </form>
           <div className="mt-5 grid gap-8 md:grid-cols-2">
             {Object.entries(catalogue).map(([key, items]) => (
               <div key={key}>
