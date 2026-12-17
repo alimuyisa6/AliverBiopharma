@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { getPlatformLearningOptions } from '../../api/client';
+import { getPlatformLearningOptions, selectPlatformLearningPath } from '../../api/client';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function PlatformLearningSelection() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [levelId, setLevelId] = useState('');
   const [groupId, setGroupId] = useState('');
   const [studyId, setStudyId] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -88,20 +91,38 @@ export default function PlatformLearningSelection() {
     };
   }, [levelId, groupId]);
 
-  function continueToRegistration() {
-    const params = new URLSearchParams({
-      journey: 'learn',
+  async function continueToRegistration() {
+    const selectedStudy = catalogue.studies.find((study) => study.id === studyId);
+    const selection = {
       level_id: levelId,
       group_id: groupId,
       unit_id: studyId,
-      study_slug: catalogue.studies.find((study) => study.id === studyId)?.slug || '',
+      study_slug: selectedStudy?.slug || ''
+    };
+
+    if (isAuthenticated) {
+      setSubmitting(true);
+      setError('');
+      try {
+        const result = await selectPlatformLearningPath(selection);
+        navigate(result.destination, { replace: true });
+      } catch (selectionError) {
+        setError(selectionError?.message || 'Your learning selection could not be saved. Please try again.');
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    const params = new URLSearchParams({
+      journey: 'learn',
+      ...selection,
       level_label: selectedLevel?.display_name || '',
       group_label: selectedGroup?.name || '',
-      study_label: catalogue.studies.find((study) => study.id === studyId)?.name || ''
+      study_label: selectedStudy?.name || ''
     });
     navigate(`/register?${params.toString()}`, { state: location.state });
   }
-
   const selectedLevel = catalogue.levels.find((level) => level.id === levelId);
   const selectedGroup = catalogue.groups.find((group) => group.id === groupId);
 
@@ -157,8 +178,8 @@ export default function PlatformLearningSelection() {
             )}
 
             <div className="platform-onboarding__learning-actions">
-              <button className="platform-onboarding__action" type="button" disabled={!levelId || !groupId || !studyId || loading} onClick={continueToRegistration}>
-                Continue to create account <span aria-hidden="true">→</span>
+              <button className="platform-onboarding__action" type="button" disabled={!levelId || !groupId || !studyId || loading || authLoading || submitting} onClick={continueToRegistration}>
+                {authLoading ? 'Checking your account…' : isAuthenticated ? 'Continue to selected study' : 'Continue to create account'} <span aria-hidden="true">→</span>
               </button>
             </div>
           </section>
