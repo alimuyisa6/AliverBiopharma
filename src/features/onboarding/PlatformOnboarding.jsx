@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Icon } from '../../design-system';
 import { getPlatformEntryOptions } from '../../api/client';
 
 export default function PlatformOnboarding() {
@@ -88,7 +89,7 @@ export default function PlatformOnboarding() {
                     onClick={() => navigateToOption(option)}
                   >
                     {option.action_label}
-                    <span aria-hidden="true">→</span>
+                    <Icon name="arrow-right" size="sm" />
                   </button>
                 </div>
               </article>
