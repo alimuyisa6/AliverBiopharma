@@ -272,3 +272,44 @@ test('candidate review queue is restricted to the authenticated administrator', 
     rateLimiter.check = originalCheck;
   }
 });
+
+test('administrator document review rejects malformed identifiers before storage access', async () => {
+  const originalFrom = supabase.from;
+  const originalCheck = rateLimiter.check;
+  let databaseCalled = false;
+
+  supabase.from = () => {
+    databaseCalled = true;
+    throw new Error('Document lookup should not occur');
+  };
+  rateLimiter.check = async () => true;
+
+  try {
+    const req = createRequest();
+    req.query = {
+      module: 'career-hub-admin',
+      path: 'review_document',
+      document_id: 'invalid-reference'
+    };
+
+    await assert.rejects(
+      adminHandler(req, createResponse(), 'review_document', {
+        authenticated: true,
+        userId: 'admin-uuid',
+        adminData: {
+          admin_id: 'admin-uuid',
+          admin_role: 'career_hub_admin',
+          permissions: { can_manage_career_hub: true }
+        },
+        trustedDeviceVerified: true,
+        fingerprint: 'admin-fingerprint'
+      }),
+      error => error.statusCode === 400
+    );
+
+    assert.equal(databaseCalled, false);
+  } finally {
+    supabase.from = originalFrom;
+    rateLimiter.check = originalCheck;
+  }
+});
