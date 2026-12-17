@@ -3782,3 +3782,204 @@ export async function getPdfPreviewUrl(pdfId) {
 export async function getGuestResourcePreview(type) {
   return getRequest('guest-previews', 'list', { type });
 }
+
+
+export async function getCareerHubPublicInformation() {
+  return getRequest('career-hub', 'public_information');
+}
+
+export async function getCareerHubTaxonomy() {
+  return getRequest('career-hub', 'taxonomy');
+}
+
+export async function getCareerHubCandidateProfile() {
+  return getRequest('career-hub', 'profile');
+}
+
+export async function saveCareerHubCandidateProfile(payload) {
+  return apiCall('career-hub', 'save_profile', payload);
+}
+
+export async function saveCareerHubCandidatePortfolio(payload) {
+  return apiCall('career-hub', 'save_portfolio', payload);
+}
+
+export async function deleteCareerHubCandidatePortfolioItem(item_type, item_id) {
+  return apiCall('career-hub', 'delete_portfolio_item', { item_type, item_id });
+}
+
+export async function submitCareerHubCandidateProfile() {
+  return apiCall('career-hub', 'submit_profile', {});
+}
+
+export async function acceptCareerHubTerms(policy_id) {
+  return apiCall('career-hub', 'accept_terms', { policy_id });
+}
+
+export async function getCareerHubCandidateMatches() {
+  return getRequest('career-hub', 'matches');
+}
+
+export async function getCareerHubCandidateIntroductions() {
+  return getRequest('career-hub', 'introductions');
+}
+
+export async function respondCareerHubIntroduction(request_id, granted, response = null) {
+  return apiCall('career-hub', 'respond_introduction', { request_id, granted, response });
+}
+
+export async function withdrawCareerHubIntroduction(request_id, reason = null) {
+  return apiCall('career-hub', 'withdraw_introduction', { request_id, reason });
+}
+
+export async function getCareerHubOpportunities(filters = {}) {
+  return getRequest('career-hub-opportunities', 'list', filters);
+}
+
+export async function getCareerHubOpportunity(opportunity_id) {
+  return getRequest('career-hub-opportunities', 'detail', { opportunity_id });
+}
+
+export async function getCareerHubEmployerWorkspace() {
+  return getRequest('career-hub-employers', 'workspace');
+}
+
+export async function registerCareerHubEmployer(payload) {
+  return apiCall('career-hub-employers', 'register', payload);
+}
+
+export async function acceptCareerHubEmployerTerms(policy_id, employer_id) {
+  return apiCall('career-hub-employers', 'accept_terms', { policy_id, employer_id });
+}
+
+export async function getCareerHubEmployerMatches(employer_id, opportunity_id) {
+  return getRequest('career-hub-employers', 'matches', { employer_id, opportunity_id });
+}
+
+export async function getCareerHubEmployerIntroductions(employer_id) {
+  return getRequest('career-hub-employers', 'introductions', { employer_id });
+}
+
+export async function requestCareerHubIntroduction(match_id, employer_message = null) {
+  return apiCall('career-hub-employers', 'request_introduction', { match_id, employer_message });
+}
+
+export async function saveCareerHubOpportunityDraft(payload) {
+  return apiCall('career-hub-opportunities', 'save_draft', payload);
+}
+
+export async function submitCareerHubOpportunity(opportunity_id) {
+  return apiCall('career-hub-opportunities', 'submit', { opportunity_id });
+}
+
+export async function requestCareerHubCandidateDocumentUpload(payload) {
+  return apiCall('career-hub-documents', 'request_upload', payload);
+}
+
+export async function finalizeCareerHubCandidateDocumentUpload(document_id) {
+  return apiCall('career-hub-documents', 'finalize_upload', { document_id });
+}
+
+export async function getCareerHubCandidateDocumentDownload(document_id) {
+  return getRequest('career-hub-documents', 'download_document', { document_id });
+}
+
+export async function deleteCareerHubCandidateDocument(document_id) {
+  return apiCall('career-hub-documents', 'delete_document', { document_id });
+}
+
+export async function requestCareerHubEmployerDocumentUpload(payload) {
+  return apiCall('career-hub-employer-documents', 'request_upload', payload);
+}
+
+export async function finalizeCareerHubEmployerDocumentUpload(document_id) {
+  return apiCall('career-hub-employer-documents', 'finalize_upload', { document_id });
+}
+
+export async function getCareerHubEmployerDocumentDownload(document_id) {
+  return getRequest('career-hub-employer-documents', 'download_document', { document_id });
+}
+
+export async function deleteCareerHubEmployerDocument(document_id) {
+  return apiCall('career-hub-employer-documents', 'delete_document', { document_id });
+}
+
+export async function getCareerHubAdminConfiguration() {
+  return getRequest('career-hub-admin', 'configuration');
+}
+
+export async function getCareerHubAdminCatalogue() {
+  return getRequest('career-hub-admin', 'catalogue');
+}
+
+export async function getCareerHubEmployerReviewQueue(status = 'pending_review') {
+  return getRequest('career-hub-admin', 'employer_review_queue', { status });
+}
+
+export async function getCareerHubOpportunityReviewQueue() {
+  return getRequest('career-hub-admin', 'opportunity_review_queue');
+}
+
+export async function reviewCareerHubEmployer(payload) {
+  return apiCall('career-hub-admin', 'review_employer', payload);
+}
+
+export async function reviewCareerHubEmployerDocument(payload) {
+  return apiCall('career-hub-admin', 'review_employer_document', payload);
+}
+
+export async function reviewCareerHubOpportunity(payload) {
+  return apiCall('career-hub-admin', 'review_opportunity', payload);
+}
+
+export async function reviewCareerHubCandidateDocument(payload) {
+  return apiCall('career-hub-admin', 'review_document', payload);
+}
+
+export async function saveCareerHubAdminPolicy(payload) {
+  return apiCall('career-hub-admin', 'save_policy', payload);
+}
+
+export async function activateCareerHubAdminPolicy(policy_id) {
+  return apiCall('career-hub-admin', 'activate_policy', { policy_id });
+}
+
+export async function createCareerHubFaqVersion() {
+  return apiCall('career-hub-admin', 'create_faq_version', {});
+}
+
+export async function saveCareerHubFaqItem(payload) {
+  return apiCall('career-hub-admin', 'save_faq_item', payload);
+}
+
+export async function activateCareerHubFaqVersion(faq_version_id) {
+  return apiCall('career-hub-admin', 'activate_faq_version', { faq_version_id });
+}
+
+export async function saveCareerHubCompensationPolicy(policy) {
+  return apiCall('career-hub-admin', 'save_compensation_policy', { policy });
+}
+
+export async function activateCareerHubCompensationPolicy(policy_id) {
+  return apiCall('career-hub-admin', 'activate_compensation_policy', { policy_id });
+}
+
+export async function createCareerHubExchangeRate(payload) {
+  return apiCall('career-hub-admin', 'create_exchange_rate', payload);
+}
+
+export async function activateCareerHubExchangeRate(exchange_rate_id) {
+  return apiCall('career-hub-admin', 'activate_exchange_rate', { exchange_rate_id });
+}
+
+export async function saveCareerHubMatchingPolicy(weights) {
+  return apiCall('career-hub-admin', 'save_matching_policy', { weights });
+}
+
+export async function activateCareerHubMatchingPolicy(policy_id) {
+  return apiCall('career-hub-admin', 'activate_matching_policy', { policy_id });
+}
+
+export async function saveCareerHubCatalogueItem(catalogue_key, item_id, data) {
+  return apiCall('career-hub-admin', 'save_catalogue_item', { catalogue_key, item_id, data });
+}
