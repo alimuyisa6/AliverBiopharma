@@ -1922,3 +1922,16 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .career-hub * { transition-duration: .01ms !important; }
 }
+
+.career-hub :is(button,a)[class*="border-primary-"] {
+  border-color: #83C7DE !important;
+  color: var(--ch-primary) !important;
+}
+.career-hub :is(button,a)[class*="border-primary-"]:hover:not(:disabled) {
+  border-color: var(--ch-primary) !important;
+  background: #EAF5F9 !important;
+}
+.career-hub :is(button,a)[class*="text-primary-"] { color: var(--ch-primary) !important; }
+.career-hub :is(button,a)[class*="border-slate-"]:hover:not(:disabled) {
+  border-color: #AEBBC4 !important;
+}
