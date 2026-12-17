@@ -36,14 +36,14 @@ export default function PlatformLearningSelection() {
 
   useEffect(() => {
     if (!levelId) {
-      setCatalogue((current) => ({ ...current, groups: [], studies: [] }));
+      setCatalogue((current) => ({ ...current, groups: [], studies: [], study_label: undefined, selected_level: undefined, selected_group: undefined }));
       return undefined;
     }
 
     let active = true;
     setGroupId('');
     setStudyId('');
-    setCatalogue((current) => ({ ...current, groups: [], studies: [] }));
+    setCatalogue((current) => ({ ...current, groups: [], studies: [], study_label: undefined, selected_level: undefined, selected_group: undefined }));
     setLoading(true);
     setError('');
 
