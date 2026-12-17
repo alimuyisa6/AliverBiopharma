@@ -42,7 +42,7 @@ export default function CareerHubEmployerIntroductions() {
       {introductions.length === 0 && !loading && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm text-slate-700">There are no introduction requests for this organization.</p>}
       <div className="divide-y divide-slate-200">
         {introductions.map(item => (
-          <article key={item.request_id} className="py-6">
+          <article key={item.request_id} className="career-hub-record-card py-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold text-primary-950">{item.opportunity_title}</h2>
@@ -51,7 +51,7 @@ export default function CareerHubEmployerIntroductions() {
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700">{item.status.replaceAll('_', ' ')}</span>
             </div>
             {item.candidate ? (
-              <div className="mt-4 border-l-4 border-emerald-600 bg-emerald-50 px-4 py-4">
+              <div className="career-hub-consented-candidate mt-4 border-l-4 border-emerald-600 bg-emerald-50 px-4 py-4">
                 <h3 className="font-bold text-emerald-950">{item.candidate.professional_title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-700">{item.candidate.professional_summary}</p>
                 <p className="mt-3 text-xs text-slate-600">{item.candidate.years_experience} years · {[item.candidate.region, item.candidate.city, item.candidate.country_code].filter(Boolean).join(', ')}</p>
