@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - security/level-approval-workflow
+      - feature/career-hub-foundation
   workflow_dispatch:
 
 permissions:
@@ -36,4 +37,6 @@ jobs:
           node --check lib/admin-session-reference.js
           node --check lib/security-middleware.js
           node --check lib/profile.js
+          node --check lib/career-hub.js
           node --check lib/subscriptions.js
+          node --check tests/career-hub-api.test.js
