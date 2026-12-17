@@ -76,9 +76,11 @@ export default function Layout({ children }) {
         { href: '/', label: 'Home', icon: 'home' },
         { href: '/dashboard', label: t('common.dashboard'), icon: 'dashboard' },
         { href: '/profile', label: t('common.profile'), icon: 'profile' },
+        { href: '/career-hub', label: 'Career Hub', icon: 'work' },
       ]
     : [
         { href: '/', label: 'Home', icon: 'home' },
+        { href: '/career-hub', label: 'Career Hub', icon: 'work' },
         { href: '/login', label: loginButton.label, icon: 'signin' },
         { href: '/register', label: signupButton.label, icon: 'register' },
       ];
