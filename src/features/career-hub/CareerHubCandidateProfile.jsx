@@ -298,8 +298,7 @@ export default function CareerHubCandidateProfile() {
             <div>
               <label className="mb-2 block text-sm font-bold text-slate-700" htmlFor="pay-basis">Amount basis</label>
               <select id="pay-basis" value={compensation.pay_basis} onChange={event => updateCompensation('pay_basis', event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
-                <option value="gross">Gross</option>
-                <option value="net">Net</option>
+                {(taxonomy.pay_bases || []).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
               </select>
             </div>
           </div>

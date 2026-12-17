@@ -272,7 +272,7 @@ export default function CareerHubCandidatePortfolio() {
             {(taxonomy.skills || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
           <select aria-label="Proficiency" value={skillForm.proficiency_level} onChange={event => updateForm(setSkillForm, 'proficiency_level', event.target.value)} className={inputClass}>
-            {['beginner','intermediate','advanced','expert'].map(level => <option key={level} value={level}>{level}</option>)}
+            {(taxonomy.skill_proficiency_levels || []).map(level => <option key={level.code} value={level.code}>{level.name}</option>)}
           </select>
           <input aria-label="Years using skill" type="number" min="0" max="60" step="0.5" value={skillForm.years_experience} onChange={event => updateForm(setSkillForm, 'years_experience', Number(event.target.value))} className={inputClass} />
           <button type="button" disabled={!skillForm.skill_id || portfolio.skills.some(item => item.skill_id === skillForm.skill_id)} onClick={() => addItem('skills', skillForm, setSkillForm, { skill_id: '', proficiency_level: 'intermediate', years_experience: 0 })} className="rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Add skill</button>
