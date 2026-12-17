@@ -4030,3 +4030,7 @@ export async function getPlatformLearningOptions(level_id = null, group_id = nul
 export async function selectPlatformLearningPath(payload) {
   return apiCall('onboarding', 'select_learning_path', payload, 'POST');
 }
+
+export async function getPlatformRegistrationContext(journey, params = {}) {
+  return getRequest('onboarding', 'registration_context', { journey, ...params });
+}
