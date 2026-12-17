@@ -4009,3 +4009,7 @@ export async function reviewCareerHubCandidateProfile(payload) {
 export async function verifyCareerHubCandidatePortfolioRecord(payload) {
   return apiCall('career-hub-admin', 'verify_portfolio_record', payload);
 }
+
+export async function getCareerHubEmployerOpportunityDraft(opportunity_id) {
+  return getRequest('career-hub-opportunities', 'employer_detail', { opportunity_id });
+}

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import CareerHubFrame from './CareerHubFrame';
 import {
   getCareerHubEmployerWorkspace,
+  getCareerHubEmployerOpportunityDraft,
   getCareerHubPublicInformation,
   getCareerHubTaxonomy,
   acceptCareerHubEmployerTerms,
@@ -45,6 +46,7 @@ const inputClass = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2
 
 export default function CareerHubOpportunityEditor() {
   const navigate = useNavigate();
+  const { opportunityId: routeOpportunityId } = useParams();
   const [taxonomy, setTaxonomy] = useState({});
   const [workspace, setWorkspace] = useState({ employers: [] });
   const [information, setInformation] = useState({ terms: null });
@@ -66,8 +68,13 @@ export default function CareerHubOpportunityEditor() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getCareerHubTaxonomy(), getCareerHubEmployerWorkspace(), getCareerHubPublicInformation()])
-      .then(([catalogue, current, publicInfo]) => {
+    Promise.all([
+      getCareerHubTaxonomy(),
+      getCareerHubEmployerWorkspace(),
+      getCareerHubPublicInformation(),
+      routeOpportunityId ? getCareerHubEmployerOpportunityDraft(routeOpportunityId) : Promise.resolve(null)
+    ])
+      .then(([catalogue, current, publicInfo, draft]) => {
         if (!active) return;
         setTaxonomy(catalogue || {});
         const defaultCountry = catalogue?.countries?.[0]?.code || '';
@@ -82,6 +89,15 @@ export default function CareerHubOpportunityEditor() {
         const employer = (current?.employers || [])[0];
         setEmployerId(employer?.id || '');
         setTermsAccepted(Boolean(employer?.terms_accepted));
+        if (draft) {
+          setOpportunityId(routeOpportunityId);
+          setEmployerId(draft.opportunity.employer_id);
+          setOpportunity({ ...INITIAL_OPPORTUNITY, ...draft.opportunity });
+          setCompensation({ ...INITIAL_COMPENSATION, ...(draft.compensation || {}) });
+          setQualifications(draft.qualifications || []);
+          setCredentials(draft.credentials || []);
+          setSkills(draft.skills || []);
+        }
         const policy = catalogue?.compensation_policies?.[0];
         if (policy) setCompensation(value => ({ ...value, policy_id: policy.id }));
       })

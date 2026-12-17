@@ -153,7 +153,7 @@ export default function CareerHubEmployerWorkspace() {
                 <p className="text-sm font-bold text-slate-800">{opportunity.title}</p>
                 <p className="mt-1 text-xs text-slate-500">{opportunity.country_code} · {opportunity.status.replaceAll('_', ' ')}</p>
               </div>
-              <Link to={`/career-hub/employer/matches/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Review compatibility</Link>
+              <div className="flex gap-3">{['draft','rejected'].includes(opportunity.status) && <Link to={`/career-hub/employer/opportunities/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Edit draft</Link>}<Link to={`/career-hub/employer/matches/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Review compatibility</Link></div>
             </div>
           ))}
           {workspace.opportunities.length === 0 && <p className="py-4 text-sm text-slate-500">No opportunities have been created.</p>}
