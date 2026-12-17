@@ -4026,3 +4026,7 @@ export async function getPlatformServiceOptions() {
 export async function getPlatformLearningOptions(level_id = null, group_id = null) {
   return getRequest('onboarding', 'learning_options', { level_id, group_id });
 }
+
+export async function selectPlatformLearningPath(payload) {
+  return apiCall('onboarding', 'select_learning_path', payload, 'POST');
+}
