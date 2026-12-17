@@ -127,7 +127,7 @@ export default function CareerHubCandidateProfile() {
         compensation: compensation.minimum_acceptable ? compensation : null,
         consent_versions: consentVersions
       });
-      setMessage('Profile details saved securely.');
+      setMessage('Your profile has been saved.');
     } catch (saveError) {
       setError(saveError?.message || 'Your profile could not be saved.');
     } finally {
@@ -161,7 +161,7 @@ export default function CareerHubCandidateProfile() {
           ? 'Accept the current Career Hub terms before submitting your profile.'
           : 'Complete the required profile information and consent acknowledgements before submitting.');
       } else {
-        setMessage('Your profile has been submitted for review.');
+        setMessage('Your profile is now with the Career Hub team for review.');
       }
     } catch (submitError) {
       setError(submitError?.message || 'Profile submission could not be completed.');
@@ -173,7 +173,7 @@ export default function CareerHubCandidateProfile() {
   if (loading) return <CareerHubFrame title="Professional profile"><p className="text-sm text-slate-500">Loading profile…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame title="Professional profile" description="Maintain accurate professional information and choose how your information may be used. Salary expectations remain private." audience="candidate">
+    <CareerHubFrame title="Professional profile" description="Keep your professional details up to date and choose how your information can be used. Your salary expectations are kept private." audience="candidate">
       <form onSubmit={handleSave} className="space-y-9">
         <section className="grid gap-5 md:grid-cols-2">
           <div>
