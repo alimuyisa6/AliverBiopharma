@@ -105,7 +105,10 @@ export default function PlatformLearningSelection() {
       setError('');
       try {
         const result = await selectPlatformLearningPath(selection);
-        navigate(result.destination, { replace: true });
+        const returnTo = location.state?.from
+          ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
+          : result.destination;
+        navigate(returnTo, { replace: true });
       } catch (selectionError) {
         setError(selectionError?.message || 'Your learning selection could not be saved. Please try again.');
       } finally {
