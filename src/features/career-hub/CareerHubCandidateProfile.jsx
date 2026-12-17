@@ -187,7 +187,7 @@ export default function CareerHubCandidateProfile() {
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700" htmlFor="country-code">Country</label>
             <select id="country-code" value={profile.country_code || 'UG'} onChange={event => updateProfile('country_code', event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
-              {['UG','KE','TZ','RW','SS','BI','CD','ET','ZA','NG','GH','US','GB'].map(code => <option key={code} value={code}>{code}</option>)}
+              {(taxonomy.countries || []).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
             </select>
           </div>
           <div>
@@ -227,6 +227,17 @@ export default function CareerHubCandidateProfile() {
               Willing to relocate
             </label>
           </div>
+          <fieldset className="mt-6">
+            <legend className="mb-3 text-sm font-bold text-slate-700">Preferred work locations</legend>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {(taxonomy.countries || []).map(item => (
+                <label key={item.code} className="flex items-center gap-3 text-sm text-slate-700">
+                  <input type="checkbox" checked={preferences.preferred_country_codes.includes(item.code)} onChange={() => toggleArrayValue('preferred_country_codes', item.code)} className="h-4 w-4 rounded border-slate-300 text-primary-700" />
+                  {item.name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <fieldset>
               <legend className="mb-3 text-sm font-bold text-slate-700">Employment types</legend>
