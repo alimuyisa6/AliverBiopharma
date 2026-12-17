@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -85,41 +85,71 @@ export default function Auth() {
   const [captchaSlot, setCaptchaSlot] = useState(null);
   const [captchaLoading, setCaptchaLoading] = useState(false);
   const [captchaError, setCaptchaError] = useState('');
+  const [registrationContext, setRegistrationContext] = useState(null);
+  const [registrationContextLoading, setRegistrationContextLoading] = useState(false);
+  const [registrationContextError, setRegistrationContextError] = useState('');
 
   const onboardingParams = new URLSearchParams(location.search);
   const journey = onboardingParams.get('journey') || '';
-  const isLearningJourney = journey === 'learn';
-  const isTeacherJourney = journey === 'teach';
-  const isIndependentServiceJourney = ['candidate', 'employer', 'advertiser', 'tutor'].includes(journey);
+  const isLearningJourney = registrationContext?.mode === 'learning';
+  const isTeacherJourney = registrationContext?.mode === 'teacher';
+  const isIndependentServiceJourney = registrationContext?.mode === 'service';
   const learningSelection = {
-    levelId: onboardingParams.get('level_id') || '',
-    groupId: onboardingParams.get('group_id') || '',
-    unitId: onboardingParams.get('unit_id') || '',
-    studySlug: onboardingParams.get('study_slug') || '',
-    levelLabel: onboardingParams.get('level_label') || '',
-    groupLabel: onboardingParams.get('group_label') || '',
-    studyLabel: onboardingParams.get('study_label') || ''
+    levelId: registrationContext?.learning_selection?.level_id || '',
+    groupId: registrationContext?.learning_selection?.group_id || '',
+    unitId: registrationContext?.learning_selection?.unit_id || '',
+    studySlug: registrationContext?.learning_selection?.study_slug || '',
+    levelLabel: registrationContext?.learning_selection?.level_label || '',
+    groupLabel: registrationContext?.learning_selection?.group_label || '',
+    studyLabel: registrationContext?.learning_selection?.study_label || ''
   };
 
   const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : null;
 
-  const redirectTo = journey === 'candidate'
-    ? '/career-hub/candidate/profile'
-    : journey === 'employer'
-      ? '/career-hub/employer/register'
-      : journey === 'advertiser'
-        ? '/advertise/create'
-        : journey === 'tutor'
-          ? '/tutor/apply'
-          : isLearningJourney
-            ? returnTo || (learningSelection.groupId && learningSelection.studySlug
-              ? `/curriculum/${encodeURIComponent(learningSelection.groupId)}/${encodeURIComponent(learningSelection.studySlug)}`
-              : '/dashboard')
-            : returnTo || '/dashboard';
-
+  const redirectTo = isLearningJourney && returnTo
+    ? returnTo
+    : registrationContext?.destination || returnTo || '/dashboard';
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
+
+  useEffect(() => {
+    if (!journey) {
+      setRegistrationContext({ mode: 'standard', default_role: null, destination: '/dashboard' });
+      setRegistrationContextLoading(false);
+      setRegistrationContextError('');
+      return undefined;
+    }
+
+    let active = true;
+    setRegistrationContextLoading(true);
+    setRegistrationContextError('');
+    setRegistrationContext(null);
+
+    getPlatformRegistrationContext(journey, {
+      level_id: onboardingParams.get('level_id') || '',
+      group_id: onboardingParams.get('group_id') || '',
+      unit_id: onboardingParams.get('unit_id') || '',
+      study_slug: onboardingParams.get('study_slug') || ''
+    })
+      .then((context) => {
+        if (active) setRegistrationContext(context);
+      })
+      .catch((contextError) => {
+        if (active) {
+          const message = contextError?.message || 'The selected registration pathway could not be loaded.';
+          setRegistrationContextError(message);
+          setError(message);
+        }
+      })
+      .finally(() => {
+        if (active) setRegistrationContextLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [journey, location.search]);
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
@@ -446,18 +476,23 @@ export default function Auth() {
       return;
     }
 
+    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+      setError(registrationContextError || 'Loading your selected pathway. Please wait.');
+      return;
+    }
+
     if (isLearningJourney) {
       if (!learningSelection.levelId || !learningSelection.groupId || !learningSelection.unitId || !learningSelection.studySlug) {
         navigate('/onboarding/learn', { replace: true, state: location.state });
         return;
       }
-      setRole('student');
+      setRole(registrationContext.default_role);
       setOnboardingStep(2);
       return;
     }
 
     if (isTeacherJourney) {
-      setRole('teacher');
+      setRole(registrationContext.default_role);
       setOnboardingStep(2);
       return;
     }
@@ -491,7 +526,7 @@ export default function Auth() {
     try {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
-        role: selectedRole,
+        role: selectedRole || registrationContext?.default_role,
         level: selectedLevel || null,
         journey,
         ...(isLearningJourney ? {
@@ -768,7 +803,7 @@ export default function Auth() {
                       loading={submitting}
                       loadingContext="brand"
                       disabled={submitting}
-                      onClick={() => handleOnboardingFinish('student', learningSelection.levelId)}
+                      onClick={() => handleOnboardingFinish(registrationContext.default_role, learningSelection.levelId)}
                     >
                       Create my account
                     </Button>
@@ -788,7 +823,7 @@ export default function Auth() {
                       loading={submitting}
                       loadingContext="brand"
                       disabled={submitting}
-                      onClick={() => handleOnboardingFinish('student', null)}
+                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
                     >
                       Create my account
                     </Button>
