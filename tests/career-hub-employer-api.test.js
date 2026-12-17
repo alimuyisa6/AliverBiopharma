@@ -34,12 +34,18 @@ function response() {
 }
 
 function request(method, body) {
+  const payload = Buffer.from(JSON.stringify(body ?? {}));
   return {
     method,
-    body,
-    headers: {},
+    headers: { 'content-type': 'application/json' },
     query: {},
-    socket: { remoteAddress: '127.0.0.1' }
+    socket: { remoteAddress: '127.0.0.1' },
+    on(event, callback) {
+      if (event === 'data') queueMicrotask(() => callback(payload));
+      if (event === 'end') queueMicrotask(() => callback());
+      return this;
+    },
+    destroy() {}
   };
 }
 
