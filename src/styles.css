@@ -2437,3 +2437,12 @@ html {
   font-size: .92rem;
   line-height: 1.5;
 }
+
+
+.platform-onboarding__learning-art {
+  display: block;
+  width: 9.5rem;
+  height: auto;
+  margin: 0 auto 1.25rem;
+  object-fit: contain;
+}
