@@ -1852,3 +1852,66 @@ html {
   .career-hub button { transition: none; }
 }
 
+
+
+/* Shared component presentation across every Career Hub workspace */
+.career-hub > form,
+.career-hub > section:not(.career-hub-hero):not(.career-hub-principles):not(.career-hub-section-heading):not(.career-hub-faq) {
+  margin-bottom: 1.5rem;
+}
+.career-hub .divide-y > article {
+  margin: .85rem 0;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--ch-border);
+  border-radius: .85rem;
+  background: var(--ch-surface);
+}
+.career-hub .divide-y > article:first-child { margin-top: .35rem; }
+.career-hub .divide-y > article:last-child { margin-bottom: .35rem; }
+.career-hub .divide-y > div,
+.career-hub .divide-y > li {
+  min-width: 0;
+}
+.career-hub form > div,
+.career-hub form .grid > div { min-width: 0; }
+.career-hub form button[type="submit"],
+.career-hub form button[type="button"] { min-height: 2.75rem; }
+.career-hub button,
+.career-hub a[role="button"] { border-radius: .65rem; }
+.career-hub button:not(:disabled):hover { filter: brightness(.96); }
+.career-hub button:active:not(:disabled) { transform: translateY(1px); }
+.career-hub table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--ch-border);
+  border-radius: .75rem;
+  background: #FFFFFF;
+  font-size: .875rem;
+}
+.career-hub th {
+  padding: .8rem 1rem;
+  background: #EDF3F5;
+  color: #3D4850;
+  font-size: .75rem;
+  font-weight: 750;
+  text-align: left;
+}
+.career-hub td {
+  padding: .8rem 1rem;
+  border-top: 1px solid #E8EDF0;
+  color: #4F5362;
+  vertical-align: top;
+}
+.career-hub pre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.career-hub img,
+.career-hub video { max-width: 100%; }
+@media (max-width: 760px) {
+  .career-hub .divide-y > article { padding: 1rem; }
+  .career-hub table { display: block; overflow-x: auto; white-space: nowrap; }
+  .career-hub .career-hub-hero-actions > a { flex: 1 1 12rem; }
+}
