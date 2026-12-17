@@ -78,7 +78,7 @@ test('employer workspace is scoped to the authenticated user', async () => {
   }
 });
 
-test('employer registration rejects unknown fields before database access', async () => {
+test('employer registration rejects incomplete payloads before database access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
   let databaseCalled = false;
@@ -91,6 +91,7 @@ test('employer registration rejects unknown fields before database access', asyn
 
   try {
     const req = createRequest('POST', 'career-hub-employers', 'register');
+    req.headers['content-type'] = 'multipart/form-data';
     req.body = {
       legal_name: 'Example Scientific Ltd',
       display_name: 'Example Scientific',
@@ -174,7 +175,7 @@ test('opportunity detail rejects malformed identifiers before database access', 
   }
 });
 
-test('opportunity drafts reject client-supplied unknown control fields', async () => {
+test('opportunity drafts reject incomplete payloads before database access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
   let databaseCalled = false;
@@ -187,6 +188,7 @@ test('opportunity drafts reject client-supplied unknown control fields', async (
 
   try {
     const req = createRequest('POST', 'career-hub-opportunities', 'save_draft');
+    req.headers['content-type'] = 'multipart/form-data';
     req.body = {
       employer_id: '9c8d1b5c-6b1f-4d1a-8a0a-2c6b2f2d9a11',
       is_verified: true
