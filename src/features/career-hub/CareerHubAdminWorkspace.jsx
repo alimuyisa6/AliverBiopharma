@@ -7,6 +7,11 @@ import {
   activateCareerHubFaqVersion,
   activateCareerHubMatchingPolicy,
   createCareerHubFaqVersion,
+  saveCareerHubFaqItem,
+  saveCareerHubAdminPolicy,
+  saveCareerHubCompensationPolicy,
+  createCareerHubExchangeRate,
+  saveCareerHubMatchingPolicy,
   getCareerHubAdminCatalogue,
   getCareerHubAdminConfiguration,
   getCareerHubAdminEmployerDocument,
@@ -46,6 +51,12 @@ export default function CareerHubAdminWorkspace() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [reasons, setReasons] = useState({});
+  const [policyForm, setPolicyForm] = useState({ policy_id: null, title: 'Career Hub Terms and Conditions', policy_text: '' });
+  const [faqDraftId, setFaqDraftId] = useState('');
+  const [faqForm, setFaqForm] = useState({ category: 'General', question: '', answer: '', display_order: 0, is_active: true });
+  const [compensationForm, setCompensationForm] = useState({ policy_key: 'full_time_certificate_baseline', employment_type_id: '', qualification_level_id: '', benchmark_amount: '500000', currency_code: 'UGX', compensation_period_id: '', benchmark_scope: 'Full-time monthly starting benchmark for certificate-level employment.', policy_statement: 'This is a platform starting benchmark, not a universal salary or statutory minimum. Actual pay must reflect experience, credentials, competence, responsibilities, specialisation, and skills.' });
+  const [exchangeForm, setExchangeForm] = useState({ base_currency_code: 'UGX', quote_currency_code: 'USD', rate: '', rate_source: '', effective_from: new Date().toISOString().slice(0, 16) });
+  const [matchingWeights, setMatchingWeights] = useState({});
 
   const load = useCallback(async () => {
     const [submittedCandidates, reviewCandidates, employerQueue, opportunityQueue, config, catalogues] = await Promise.all([
@@ -61,6 +72,14 @@ export default function CareerHubAdminWorkspace() {
     setOpportunities(opportunityQueue?.opportunities || []);
     setConfiguration(config || {});
     setCatalogue(catalogues || {});
+    const draftPolicy = (config?.terms || []).find(item => item.status === 'draft');
+    if (draftPolicy) setPolicyForm({ policy_id: draftPolicy.id, title: draftPolicy.title, policy_text: draftPolicy.policy_text });
+    const activeMatching = (config?.matching_policies || []).find(item => item.status === 'active');
+    if (activeMatching) setMatchingWeights(activeMatching.dimension_weights || {});
+    const draftFaq = (config?.faq_versions || []).find(item => item.status === 'draft');
+    if (draftFaq) setFaqDraftId(draftFaq.id);
+    const activeCompensation = (config?.compensation_policies || []).find(item => item.status === 'active') || (config?.compensation_policies || []).find(item => item.status === 'draft');
+    if (activeCompensation) setCompensationForm(current => ({ ...current, policy_key: activeCompensation.policy_key, employment_type_id: activeCompensation.employment_type_id, qualification_level_id: activeCompensation.qualification_level_id, benchmark_amount: String(activeCompensation.benchmark_amount), currency_code: activeCompensation.currency_code, compensation_period_id: activeCompensation.compensation_period_id, benchmark_scope: activeCompensation.benchmark_scope, policy_statement: activeCompensation.policy_statement }));
   }, []);
 
   useEffect(() => {
@@ -227,8 +246,50 @@ export default function CareerHubAdminWorkspace() {
     );
   }
 
+  async function savePolicyDraft(event) {
+    event.preventDefault();
+    await run(() => saveCareerHubAdminPolicy(policyForm), 'policy-draft', 'Terms draft saved.');
+  }
+
   async function createFaqVersion() {
-    await run(createCareerHubFaqVersion, 'faq-version', 'A new draft FAQ version has been created.');
+    setWorking('faq-version');
+    setError('');
+    try {
+      const result = await createCareerHubFaqVersion();
+      setFaqDraftId(result.faq_version_id);
+      await load();
+      setMessage('A new draft FAQ version has been created.');
+    } catch (actionError) {
+      setError(actionError?.message || 'A draft FAQ version could not be created.');
+    } finally {
+      setWorking('');
+    }
+  }
+
+  async function addFaqItem(event) {
+    event.preventDefault();
+    if (!faqDraftId) {
+      setError('Create or select a draft FAQ version first.');
+      return;
+    }
+    await run(() => saveCareerHubFaqItem({ faq_version_id: faqDraftId, item_id: null, ...faqForm }), 'faq-item', 'FAQ item saved to the draft version.');
+    setFaqForm({ category: 'General', question: '', answer: '', display_order: 0, is_active: true });
+  }
+
+  async function createCompensationPolicy(event) {
+    event.preventDefault();
+    const policy = { ...compensationForm, benchmark_amount: Number(compensationForm.benchmark_amount) };
+    await run(() => saveCareerHubCompensationPolicy(policy), 'compensation-policy', 'Compensation policy draft saved.');
+  }
+
+  async function createExchangeRate(event) {
+    event.preventDefault();
+    await run(() => createCareerHubExchangeRate({ ...exchangeForm, rate: Number(exchangeForm.rate), effective_from: new Date(exchangeForm.effective_from).toISOString() }), 'exchange-rate', 'Exchange rate saved as a draft for approval.');
+  }
+
+  async function createMatchingPolicy(event) {
+    event.preventDefault();
+    await run(() => saveCareerHubMatchingPolicy(matchingWeights), 'matching-policy', 'Matching policy saved as a draft.');
   }
 
   if (loading) return <CareerHubFrame audience="admin" title="Career Hub administration"><p className="text-sm text-slate-500">Loading administrative queues…</p></CareerHubFrame>;
@@ -385,10 +446,15 @@ export default function CareerHubAdminWorkspace() {
         <section className="space-y-9">
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Career Hub terms</h2>
+            <form onSubmit={savePolicyDraft} className="mt-4 space-y-3 border-b border-slate-200 pb-5">
+              <input aria-label="Policy title" value={policyForm.title} onChange={event => setPolicyForm(value => ({ ...value, title: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+              <textarea aria-label="Policy text" rows="12" value={policyForm.policy_text} onChange={event => setPolicyForm(value => ({ ...value, policy_text: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-xs leading-6" />
+              <button type="submit" disabled={working === 'policy-draft'} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save terms draft</button>
+            </form>
             {(configuration.terms || []).map(policy => (
               <article key={policy.id} className="mt-4 border-b border-slate-200 pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p><details className="mt-2"><summary className="cursor-pointer text-xs font-bold text-primary-800">Review policy text</summary><pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-6 text-slate-600">{policy.policy_text}</pre></details></div>
+                  <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p></div>
                   {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubAdminPolicy(policy.id), policy.id, 'Terms version activated.')} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Activate version</button>}
                 </div>
               </article>
@@ -404,6 +470,17 @@ export default function CareerHubAdminWorkspace() {
               </article>
             ))}
           </div>
+            <form onSubmit={createCompensationPolicy} className="mt-5 grid gap-3 border-b border-slate-200 pb-5 md:grid-cols-2">
+              <input aria-label="Policy key" value={compensationForm.policy_key} onChange={event => setCompensationForm(value => ({ ...value, policy_key: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <input aria-label="Benchmark amount" type="number" min="1" step="0.01" value={compensationForm.benchmark_amount} onChange={event => setCompensationForm(value => ({ ...value, benchmark_amount: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <select aria-label="Employment type" value={compensationForm.employment_type_id} onChange={event => setCompensationForm(value => ({ ...value, employment_type_id: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select employment type</option>{(catalogue.employment_types || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+              <select aria-label="Qualification level" value={compensationForm.qualification_level_id} onChange={event => setCompensationForm(value => ({ ...value, qualification_level_id: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select qualification level</option>{(catalogue.qualification_levels || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+              <select aria-label="Currency" value={compensationForm.currency_code} onChange={event => setCompensationForm(value => ({ ...value, currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
+              <select aria-label="Compensation period" value={compensationForm.compensation_period_id} onChange={event => setCompensationForm(value => ({ ...value, compensation_period_id: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select period</option>{(catalogue.compensation_periods || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+              <textarea aria-label="Benchmark scope" rows="2" value={compensationForm.benchmark_scope} onChange={event => setCompensationForm(value => ({ ...value, benchmark_scope: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <textarea aria-label="Policy statement" rows="2" value={compensationForm.policy_statement} onChange={event => setCompensationForm(value => ({ ...value, policy_statement: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save compensation policy draft</button>
+            </form>
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Matching weights</h2>
             {(configuration.matching_policies || []).map(policy => (
@@ -413,6 +490,14 @@ export default function CareerHubAdminWorkspace() {
               </article>
             ))}
           </div>
+            <form onSubmit={createMatchingPolicy} className="mt-4 grid gap-3 border-b border-slate-200 pb-5 sm:grid-cols-2">
+              {Object.entries(matchingWeights).map(([key, value]) => (
+                <label key={key} className="block text-xs font-bold capitalize text-slate-600">{key.replaceAll('_', ' ')} weight
+                  <input type="number" min="0" step="0.1" value={value} onChange={event => setMatchingWeights(current => ({ ...current, [key]: Number(event.target.value) }))} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+                </label>
+              ))}
+              <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save matching weights draft</button>
+            </form>
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Exchange rates</h2>
             {(configuration.exchange_rates || []).map(rate => (
@@ -423,6 +508,14 @@ export default function CareerHubAdminWorkspace() {
             ))}
             <p className="mt-3 text-xs leading-5 text-slate-500">Only administrator-approved, timestamped rates are used to normalize cross-currency salary comparisons. No exchange rate is inferred or invented.</p>
           </div>
+            <form onSubmit={createExchangeRate} className="mt-4 grid gap-3 border-b border-slate-200 pb-5 sm:grid-cols-2">
+              <select aria-label="Base currency" value={exchangeForm.base_currency_code} onChange={event => setExchangeForm(value => ({ ...value, base_currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
+              <select aria-label="Quote currency" value={exchangeForm.quote_currency_code} onChange={event => setExchangeForm(value => ({ ...value, quote_currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
+              <input aria-label="Exchange rate" type="number" min="0.00000001" step="any" value={exchangeForm.rate} onChange={event => setExchangeForm(value => ({ ...value, rate: event.target.value }))} placeholder="Rate" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <input aria-label="Exchange rate source" value={exchangeForm.rate_source} onChange={event => setExchangeForm(value => ({ ...value, rate_source: event.target.value }))} placeholder="Source / reference" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <input aria-label="Effective from" type="datetime-local" value={exchangeForm.effective_from} onChange={event => setExchangeForm(value => ({ ...value, effective_from: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save exchange rate draft</button>
+            </form>
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Frequently asked questions</h2>
             {(configuration.faq_versions || []).map(version => (
@@ -432,6 +525,15 @@ export default function CareerHubAdminWorkspace() {
               </div>
             ))}
             <button type="button" onClick={createFaqVersion} className="mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900">Create FAQ draft version</button>
+            <form onSubmit={addFaqItem} className="mt-5 grid gap-3 border-b border-slate-200 pb-5">
+              <select aria-label="Draft FAQ version" value={faqDraftId} onChange={event => setFaqDraftId(event.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select draft version</option>{(configuration.faq_versions || []).filter(item => item.status === 'draft').map(item => <option key={item.id} value={item.id}>Version {item.version}</option>)}</select>
+              <input aria-label="FAQ category" value={faqForm.category} onChange={event => setFaqForm(value => ({ ...value, category: event.target.value }))} placeholder="Category" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <input aria-label="FAQ question" value={faqForm.question} onChange={event => setFaqForm(value => ({ ...value, question: event.target.value }))} placeholder="Question" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <textarea aria-label="FAQ answer" rows="3" value={faqForm.answer} onChange={event => setFaqForm(value => ({ ...value, answer: event.target.value }))} placeholder="Answer" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <input aria-label="Display order" type="number" min="0" value={faqForm.display_order} onChange={event => setFaqForm(value => ({ ...value, display_order: Number(event.target.value) }))} className="w-32 rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Add FAQ item to draft</button>
+            </form>
+            {(configuration.faq_items || []).filter(item => item.faq_version_id === faqDraftId).map(item => <p key={item.id} className="mt-2 text-xs text-slate-600">{item.display_order}. {item.question}</p>)}
           </div>
         </section>
       )}
