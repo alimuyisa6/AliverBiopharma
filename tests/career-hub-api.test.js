@@ -84,7 +84,7 @@ test('profile reads derive ownership from the authenticated session', async () =
   let rpcArgs;
 
   supabase.rpc = async (name, args) => {
-    assert.equal(name, 'get_career_hub_candidate_profile_v2');
+    assert.equal(name, 'get_career_hub_candidate_profile_v3');
     rpcArgs = args;
     return { data: { profile: { user_id: args.p_user_id } }, error: null };
   };
@@ -149,7 +149,7 @@ test('profile reads include backend-computed completeness and review history', a
       fingerprint: 'fingerprint-3'
     });
 
-    assert.equal(rpcName, 'get_career_hub_candidate_profile_v2');
+    assert.equal(rpcName, 'get_career_hub_candidate_profile_v3');
     assert.deepEqual(res.body.completeness, profile.completeness);
     assert.deepEqual(res.body.status_history, []);
   } finally {

@@ -42,3 +42,4 @@ jobs:
           node --check lib/career-hub-documents.js
           node --check lib/subscriptions.js
           node --check tests/career-hub-api.test.js
+          node --check tests/career-hub-documents.test.js
