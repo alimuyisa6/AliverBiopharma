@@ -39,7 +39,7 @@ export default function CareerHubHome() {
           <div className="career-hub-hero-actions">
             <Link to="/career-hub/candidate/profile" className="career-hub-action-primary inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white no-underline">Build my profile</Link>
             <Link to="/career-hub/candidate/opportunities" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 no-underline">Find jobs</Link>
-            <Link to="/career-hub/employer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 no-underline">I'm an employer</Link>
+            <Link to="/career-hub/employer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-foreground no-underline">I'm an employer</Link>
           </div>
           {!loading && !information.terms && (
             <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950" role="status">
@@ -80,7 +80,7 @@ export default function CareerHubHome() {
       <section className="career-hub-faq">
         <h2>Questions?</h2>
         {loading ? (
-          <p className="mt-4 text-sm text-slate-500">Loading answers…</p>
+          <p className="mt-4 text-sm text-muted">Loading answers…</p>
         ) : (
           <div className="mt-4">
             {(information.faqs?.items || []).map(item => (
@@ -89,19 +89,19 @@ export default function CareerHubHome() {
                 <p className="mt-3">{item.answer}</p>
               </details>
             ))}
-            {!information.faqs?.items?.length && <p className="mt-3 text-sm text-slate-600">No questions have been added yet.</p>}
+            {!information.faqs?.items?.length && <p className="mt-3 text-sm text-muted">No questions have been added yet.</p>}
           </div>
         )}
         {error && <p className="mt-4 text-sm font-medium text-red-700" role="alert">{error}</p>}
       </section>
 
       {information.terms && (
-        <section className="mt-8 border-t border-slate-200 pt-7">
+        <section className="mt-8 border-t border-border pt-7">
           <h2 className="text-xl font-extrabold text-primary-950">{information.terms.title}</h2>
-          <p className="mt-2 text-xs text-slate-500">Version {information.terms.version}</p>
+          <p className="mt-2 text-xs text-muted">Version {information.terms.version}</p>
           <details className="mt-4">
             <summary>Read the terms and conditions</summary>
-            <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-7 text-slate-700">{information.terms.policy_text}</pre>
+            <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-7 text-foreground">{information.terms.policy_text}</pre>
           </details>
         </section>
       )}
