@@ -2,15 +2,15 @@ import { Link, useLocation } from 'react-router-dom';
 
 const NAVIGATION = {
   candidate: [
-    { to: '/career-hub/candidate/profile', label: 'Profile' },
-    { to: '/career-hub/candidate/portfolio', label: 'Professional portfolio' },
-    { to: '/career-hub/candidate/opportunities', label: 'Opportunities' },
-    { to: '/career-hub/candidate/matches', label: 'Compatibility' },
+    { to: '/career-hub/candidate/profile', label: 'Professional profile' },
+    { to: '/career-hub/candidate/portfolio', label: 'Qualifications and experience' },
+    { to: '/career-hub/candidate/opportunities', label: 'Find opportunities' },
+    { to: '/career-hub/candidate/matches', label: 'Your matches' },
     { to: '/career-hub/candidate/introductions', label: 'Introductions' }
   ],
   employer: [
-    { to: '/career-hub/employer', label: 'Organization' },
-    { to: '/career-hub/employer/opportunities/new', label: 'Create opportunity' },
+    { to: '/career-hub/employer', label: 'Organisation profile' },
+    { to: '/career-hub/employer/opportunities/new', label: 'Post a vacancy' },
     { to: '/career-hub/employer/introductions', label: 'Introductions' }
   ],
   admin: [
