@@ -580,7 +580,7 @@ export default function PastPapers() {
             )}
 
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Search past exams by subject, year, or exam board. Save papers and practise at your own pace.
+              Find past papers by subject, year or exam board. Save them and practise at your own pace.
             </p>
 
             <img
