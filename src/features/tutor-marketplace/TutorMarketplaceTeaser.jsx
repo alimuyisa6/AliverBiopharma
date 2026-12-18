@@ -14,7 +14,7 @@ export default function TutorMarketplaceTeaser({ activeLevelName = "", activeGro
   return (
     <SectionTeaser
       title={displayName || className ? `Find ${aLevel ? "an A-Level Biology" : pharmacy ? "a Pharmacy" : "an O-Level Biology"} tutor` : "Find a tutor"}
-      intro={`Connect with tutors who understand your ${pharmacy ? "Pharmacy programme and course units" : displayName ? "Biology level and topics" : "learning needs"}${className ? ` (${className})` : ""} and can support your learning goals.`}
+      intro={`Find a tutor who knows your ${pharmacy ? "Pharmacy course" : displayName ? "Biology level" : "subject"}${className ? ` (${className})` : ""}.`}
       illustrationType="tutor"
       ctaLabel="Find your tutor"
       onCtaClick={() => navigate('/tutors')}
