@@ -271,7 +271,7 @@ Advertising
                 {paymentState === 'paid'
                   ? 'Payment verified'
                   : paymentState === 'rejected'
-                    ? 'Campaign requires attention'
+                    ? 'Campaign needs attention'
                     : paymentState === 'submitted'
                       ? 'Payment reference received'
                       : 'Payment awaiting submission'}
@@ -281,9 +281,9 @@ Advertising
                 {paymentState === 'paid'
                   ? 'Your payment is verified. The campaign now moves into the standard review process.'
                   : paymentState === 'rejected'
-                    ? "This campaign wasn't approved. Contact the advertising team or review its status."
+                    ? "This campaign wasn't approved. Contact our advertising team for help."
                     : paymentState === 'submitted'
-                      ? 'Your transaction reference is recorded and awaiting administrator verification.'
+                      ? 'We've received your payment reference. Our team will verify it.'
                       : 'Submit the transaction reference shown on your payment confirmation.'}
               </p>
             </div>
@@ -421,7 +421,7 @@ Advertising
 
       
       <h2>
-        Payment isn't approval.
+        Payment is just step one.
       </h2>
 
       <p>
