@@ -46,7 +46,7 @@ export default function CareerHubEmployerIntroductions() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold text-primary-950">{item.opportunity_title}</h2>
-                <p className="mt-1 text-xs text-slate-500">Compatibility: {item.compatibility_status}</p>
+                <p className="mt-1 text-xs text-slate-500">Match: {item.compatibility_status}</p>
               </div>
               <span className={`career-hub-status-badge status-${item.status} rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700`}>{item.status.replaceAll('_', ' ')}</span>
             </div>
@@ -64,7 +64,7 @@ export default function CareerHubEmployerIntroductions() {
                 <p className="mt-3 text-xs text-slate-600">{item.candidate.credentials?.length || 0} verified credentials · {item.candidate.skills?.length || 0} listed skills</p>
               </div>
             ) : (
-              <p className="mt-3 text-sm text-slate-600">Candidate details remain private until consent is granted.</p>
+              <p className="mt-3 text-sm text-slate-600">You'll see the candidate's details after they agree.</p>
             )}
             <p className="mt-3 text-xs text-slate-500">Requested {new Date(item.requested_at).toLocaleDateString()}</p>
           </article>
