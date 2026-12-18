@@ -102,7 +102,7 @@ export default function CareerHubCandidatePortfolio() {
         experience: portfolio.experience,
         skills: portfolio.skills
       });
-      setMessage('Professional portfolio saved.');
+      setMessage('Qualifications and experience saved.');
       const current = await getCareerHubCandidateProfile();
       setPortfolio(value => ({
         ...value,
@@ -173,15 +173,15 @@ export default function CareerHubCandidatePortfolio() {
     }
   }
 
-  if (loading) return <CareerHubFrame title="Professional portfolio"><p className="text-sm text-slate-500">Loading portfolio…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame title="Qualifications and experience"><p className="text-sm text-slate-500">Loading portfolio…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame title="Professional portfolio" description="Add the areas of science you work in, your qualifications, licences or other credentials, work history and skills. You can also upload documents to support the information you provide.">
+    <CareerHubFrame title="Qualifications and experience" description="Add your field, qualifications, licences, work history and skills. You can also upload supporting documents.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
 
       <section className="border-b border-slate-200 pb-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Scientific disciplines</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Your field</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-4">
           <select aria-label="Discipline" value={disciplineForm.discipline_id} onChange={event => setDisciplineForm(current => ({ ...current, discipline_id: event.target.value, specialisation_id: '' }))} className={inputClass}>
             <option value="">Select discipline</option>
@@ -202,7 +202,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <section className="career-hub-form-section border-b border-slate-200 py-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Academic and professional qualifications</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Your qualifications</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <select aria-label="Qualification" value={qualificationForm.qualification_id} onChange={event => updateForm(setQualificationForm, 'qualification_id', event.target.value)} className={inputClass}>
             <option value="">Select qualification</option>
@@ -226,7 +226,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <section className="border-b border-slate-200 py-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Professional licences and credentials</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Licences and certificates</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <select aria-label="Professional credential" value={credentialForm.credential_id} onChange={event => updateForm(setCredentialForm, 'credential_id', event.target.value)} className={inputClass}>
             <option value="">Select credential</option>
@@ -244,7 +244,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <section className="border-b border-slate-200 py-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Work experience</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Work history</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <input aria-label="Position title" placeholder="Position title" value={experienceForm.position_title} onChange={event => updateForm(setExperienceForm, 'position_title', event.target.value)} className={inputClass} />
           <input aria-label="Employer name" placeholder="Organization / employer" value={experienceForm.employer_name} onChange={event => updateForm(setExperienceForm, 'employer_name', event.target.value)} className={inputClass} />
@@ -271,7 +271,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <section className="border-b border-slate-200 py-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Skills and competencies</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Your skills</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-4">
           <select aria-label="Skill" value={skillForm.skill_id} onChange={event => updateForm(setSkillForm, 'skill_id', event.target.value)} className={inputClass}>
             <option value="">Select skill</option>
@@ -287,7 +287,7 @@ export default function CareerHubCandidatePortfolio() {
       </section>
 
       <section className="border-b border-slate-200 py-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Confidential documents</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Supporting documents</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">Documents are stored privately. Upload validation is performed by the backend; files remain pending until reviewed. Approval requires an administrator's explicit clean-scan attestation.</p>
         <form onSubmit={uploadDocument} className="career-hub-form mt-4 grid gap-3 md:grid-cols-4">
           <select aria-label="Document type" value={documentForm.document_type} onChange={event => setDocumentForm(current => ({ ...current, document_type: event.target.value }))} className={inputClass}>
@@ -332,7 +332,7 @@ export default function CareerHubCandidatePortfolio() {
 }
 
 function RecordList({ items, render, onRemove }) {
-  if (!items.length) return <p className="mt-4 text-xs text-slate-500">No records added yet.</p>;
+  if (!items.length) return <p className="mt-4 text-xs text-slate-500">Nothing added yet.</p>;
   return (
     <ul className="mt-4 divide-y divide-slate-100">
       {items.map((item, index) => (
