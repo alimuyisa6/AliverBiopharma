@@ -60,14 +60,14 @@ export default function TutorMarketplaceSection() {
       {tutors.length > 0 && <div className="absolute inset-0 -z-0 bg-primary-900/80" aria-hidden="true" />}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8">
         <header className="flex flex-wrap items-center justify-between gap-6">
-          <div className="min-w-0 max-w-3xl"><h2 className={`text-3xl font-extrabold leading-tight sm:text-4xl ${tutors.length > 0 ? 'text-white' : 'text-primary-900'}`}>Learn From Someone<br />Who Gets It</h2><p className={`mt-4 text-base leading-7 ${tutors.length > 0 ? 'text-primary-100' : 'text-muted'}`}>Browse verified specialists in biology and pharmacy, matched to how you learn best.</p></div>
+          <div className="min-w-0 max-w-3xl"><h2 className={`text-3xl font-extrabold leading-tight sm:text-4xl ${tutors.length > 0 ? 'text-white' : 'text-primary-900'}`}>Learn with a real tutor</h2><p className={`mt-4 text-base leading-7 ${tutors.length > 0 ? 'text-primary-100' : 'text-muted'}`}>Browse verified specialists in biology and pharmacy, matched to how you learn best.</p></div>
           <StorysetIllustration name="teaching" alt="Tutor guiding a learner" className="hidden w-36 shrink-0 object-contain sm:block" />
         </header>
 
         {tutors.length > 0 ? (
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tutors.map((tutor) => <SplitCard key={tutor.id} image={tutor.avatar_url} fallbackImage={getUiImage('default_tutor_avatar') || '/images/default-tutor.jpg'} title={tutor.display_name} subtitle={tutor.headline || 'Qualified Tutor'} badge={tutor.specialty || 'Tutor'} badgeVariant="success" link={`/tutor/${tutor.id}`} buttonText="View" onButtonClick={() => handleContact(tutor)} contactLoading={contactingId === tutor.user_id} />)}
+              {tutors.map((tutor) => <SplitCard key={tutor.id} image={tutor.avatar_url} fallbackImage={getUiImage('default_tutor_avatar') || '/images/default-tutor.jpg'} title={tutor.display_name} subtitle={tutor.headline || 'Qualifiedd Tutor'} badge={tutor.specialty || 'Tutor'} badgeVariant="success" link={`/tutor/${tutor.id}`} buttonText="View" onButtonClick={() => handleContact(tutor)} contactLoading={contactingId === tutor.user_id} />)}
             </div>
             <div className="flex flex-wrap gap-3"><Link to="/tutors" className={UI.primaryButton}>Browse All Tutors <Icon name="arrow-right" /></Link></div>
           </>
