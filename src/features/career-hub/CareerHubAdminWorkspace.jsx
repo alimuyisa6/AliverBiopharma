@@ -21,7 +21,10 @@ import {
   reviewCareerHubCandidateDocument,
   reviewCareerHubCandidateProfile,
   verifyCareerHubCandidatePortfolioRecord,
-  getCareerHubEmployerReviewQueue,
+  getCareerHubRegistryCatalogue,
+  getCareerHubRegistryReviewQueue,
+  runCareerHubEmployerRegistryCheck,
+  recordCareerHubManualRegistryCheck,
   getCareerHubOpportunityReviewQueue,
   reviewCareerHubEmployer,
   reviewCareerHubEmployerDocument,
@@ -32,6 +35,7 @@ import {
 const TABS = [
   ['candidates', 'Candidate review'],
   ['employers', 'Employer verification'],
+  ['registries', 'Country registries'],
   ['opportunities', 'Opportunity moderation'],
   ['configuration', 'Policies and controls'],
   ['catalogue', 'Career classifications']
@@ -43,6 +47,8 @@ export default function CareerHubAdminWorkspace() {
   const [candidateDetail, setCandidateDetail] = useState(null);
   const [selectedCandidate, setSelectedCandidate] = useState('');
   const [employers, setEmployers] = useState([]);
+  const [registryCatalogue, setRegistryCatalogue] = useState({ authorities: [], requirements: [] });
+  const [registryForms, setRegistryForms] = useState({});
   const [opportunities, setOpportunities] = useState([]);
   const [configuration, setConfiguration] = useState({});
   const [catalogue, setCatalogue] = useState({});
@@ -61,16 +67,18 @@ export default function CareerHubAdminWorkspace() {
   const [catalogueJson, setCatalogueJson] = useState('{\n  "slug": "new-discipline",\n  "name": "New discipline",\n  "description": "",\n  "display_order": 1,\n  "is_active": true\n}');
 
   const load = useCallback(async () => {
-    const [submittedCandidates, reviewCandidates, employerQueue, opportunityQueue, config, catalogues] = await Promise.all([
+    const [submittedCandidates, reviewCandidates, employerQueue, registrySources, opportunityQueue, config, catalogues] = await Promise.all([
       getCareerHubCandidateReviewQueue('submitted'),
       getCareerHubCandidateReviewQueue('under_review'),
-      getCareerHubEmployerReviewQueue(),
+      getCareerHubRegistryReviewQueue(),
+      getCareerHubRegistryCatalogue(),
       getCareerHubOpportunityReviewQueue(),
       getCareerHubAdminConfiguration(),
       getCareerHubAdminCatalogue()
     ]);
     setCandidateQueue([...(submittedCandidates?.candidates || []), ...(reviewCandidates?.candidates || [])]);
     setEmployers(employerQueue?.employers || []);
+    setRegistryCatalogue(registrySources || { authorities: [], requirements: [] });
     setOpportunities(opportunityQueue?.opportunities || []);
     setConfiguration(config || {});
     setCatalogue(catalogues || {});
@@ -210,6 +218,48 @@ export default function CareerHubAdminWorkspace() {
       }),
       documentId,
       approved ? 'Document approved after security review.' : 'Document rejected.'
+    );
+  }
+
+  async function runEmployerRegistryCheck(employerId) {
+    await run(
+      () => runCareerHubEmployerRegistryCheck(employerId),
+      `registry:${employerId}`,
+      'Registry check completed or referred for documented manual verification.'
+    );
+  }
+
+  function updateRegistryForm(employerId, field, value) {
+    setRegistryForms(current => ({
+      ...current,
+      [employerId]: { ...(current[employerId] || {}), [field]: value }
+    }));
+  }
+
+  async function saveManualRegistryCheck(employer) {
+    const form = registryForms[employer.id] || {};
+    if (!form.registry_reference?.trim() || !form.source_url?.trim()) {
+      setError('Enter the official registry reference and the direct official source URL.');
+      return;
+    }
+    if (form.result_status === 'matched' &&
+      (!form.checked_name?.trim() || !form.checked_registration_number?.trim() || !form.evidence_document_id)) {
+      setError('A successful manual check requires the exact registry name, registration number and an approved registration document.');
+      return;
+    }
+    await run(
+      () => recordCareerHubManualRegistryCheck({
+        employer_id: employer.id,
+        result_status: form.result_status || 'matched',
+        registry_reference: form.registry_reference.trim(),
+        checked_name: form.checked_name?.trim() || null,
+        checked_registration_number: form.checked_registration_number?.trim() || null,
+        source_url: form.source_url.trim(),
+        evidence_document_id: form.evidence_document_id || null,
+        notes: form.notes?.trim() || null
+      }),
+      `registry-manual:${employer.id}`,
+      'Manual registry result saved to the verification history.'
     );
   }
 
@@ -402,6 +452,68 @@ export default function CareerHubAdminWorkspace() {
                   </div>
                   <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">{employer.verification_status}</span>
                 </div>
+                <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h4 className="text-sm font-extrabold text-slate-800">Official registry verification</h4>
+                      <p className="mt-1 text-xs text-slate-600">{registryCatalogue.authorities?.find(item => item.country_code === employer.country_code)?.authority_name || 'Registry authority not configured'}</p>
+                    </div>
+                    <button type="button" disabled={working === `registry:${employer.id}`} onClick={() => runEmployerRegistryCheck(employer.id)} className="rounded-lg bg-primary-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Run registry check</button>
+                  </div>
+                  {(() => {
+                    const authority = registryCatalogue.authorities?.find(item => item.country_code === employer.country_code);
+                    const latest = employer.latest_registry_check;
+                    const form = registryForms[employer.id] || {};
+                    const requirements = (registryCatalogue.requirements || []).filter(item => item.country_code === employer.country_code && item.organization_type === employer.organization_type);
+                    return (
+                      <>
+                        {authority && <div className="mt-3 text-xs leading-5 text-slate-600">
+                          <p><span className="font-semibold">Access method:</span> {authority.access_mode.replaceAll('_', ' ')}</p>
+                          <p>{authority.access_notes}</p>
+                          <a href={authority.registry_url} target="_blank" rel="noreferrer" className="mt-1 inline-block font-bold text-primary-800 underline">Open official registry</a>
+                        </div>}
+                        <div className="mt-3 rounded-xl bg-white p-3">
+                          <p className="text-xs font-bold text-slate-700">Latest result</p>
+                          <p className="mt-1 text-sm font-semibold text-slate-900">{latest ? latest.result_status.replaceAll('_', ' ') : 'Not checked'}</p>
+                          {latest && <p className="mt-1 text-xs leading-5 text-slate-500">{latest.notes || 'No additional notes'} · {new Date(latest.checked_at).toLocaleString()}</p>}
+                          {latest?.source_url && <a href={latest.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-primary-800 underline">View recorded registry source</a>}
+                        </div>
+                        {requirements.length > 0 && <div className="mt-3">
+                          <p className="text-xs font-bold text-slate-700">Country and organisation requirements</p>
+                          <div className="mt-2 space-y-2">
+                            {requirements.map(item => <div key={item.id} className="rounded-lg bg-white p-2.5">
+                              <p className="text-xs font-semibold text-slate-800">{item.requirement_name}{item.is_mandatory ? ' · Required' : ' · Conditional'}</p>
+                              <p className="mt-1 text-xs leading-5 text-slate-500">{item.condition_text || item.guidance}</p>
+                            </div>)}
+                          </div>
+                        </div>}
+                        <div className="mt-4 border-t border-slate-200 pt-4">
+                          <p className="text-xs font-bold text-slate-700">Record an official manual search</p>
+                          <p className="mt-1 text-xs leading-5 text-slate-500">Use this only after checking the authority’s official registry. A successful result requires an approved registration document.</p>
+                          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                            <select aria-label="Registry result" value={form.result_status || 'matched'} onChange={event => updateRegistryForm(employer.id, 'result_status', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
+                              <option value="matched">Legal name and number match</option>
+                              <option value="mismatch">Details do not match</option>
+                              <option value="inactive">Entity is inactive</option>
+                              <option value="not_found">No record found</option>
+                              <option value="inconclusive">Inconclusive result</option>
+                            </select>
+                            <input aria-label="Registry search reference" placeholder="Registry search / report reference" value={form.registry_reference || ''} onChange={event => updateRegistryForm(employer.id, 'registry_reference', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs" />
+                            <input aria-label="Registry legal name" placeholder="Exact legal name returned" value={form.checked_name || ''} onChange={event => updateRegistryForm(employer.id, 'checked_name', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs" />
+                            <input aria-label="Registry registration number" placeholder="Registration number returned" value={form.checked_registration_number || ''} onChange={event => updateRegistryForm(employer.id, 'checked_registration_number', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs" />
+                            <input aria-label="Official registry source URL" placeholder="Direct official result URL (https://…)" value={form.source_url || authority?.registry_url || ''} onChange={event => updateRegistryForm(employer.id, 'source_url', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:col-span-2" />
+                            <select aria-label="Approved registration evidence" value={form.evidence_document_id || ''} onChange={event => updateRegistryForm(employer.id, 'evidence_document_id', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:col-span-2">
+                              <option value="">Select approved registration evidence</option>
+                              {(employer.documents || []).filter(item => item.status === 'approved' && item.scan_status === 'clean' && (item.document_type === 'registration_certificate' || (employer.organization_type === 'government' && item.document_type === 'other'))).map(item => <option key={item.id} value={item.id}>{item.original_filename}</option>)}
+                            </select>
+                            <textarea aria-label="Manual registry notes" placeholder="What did the official registry confirm?" rows="2" value={form.notes || ''} onChange={event => updateRegistryForm(employer.id, 'notes', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:col-span-2" />
+                          </div>
+                          <button type="button" disabled={working === `registry-manual:${employer.id}`} onClick={() => saveManualRegistryCheck(employer)} className="mt-3 rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-800 disabled:opacity-50">Save manual verification result</button>
+                        </div>
+                      </>
+                    );
+                  })()}
+                </div>
                 <div className="mt-4">
                   <h4 className="text-xs font-extrabold uppercase tracking-wide text-slate-700">Supporting documents</h4>
                   {(employer.documents || []).map(document => (
@@ -429,6 +541,29 @@ export default function CareerHubAdminWorkspace() {
                   <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'rejected')} className="rounded-xl border border-red-300 px-4 py-2.5 text-xs font-bold text-red-700 disabled:opacity-50">Reject organization</button>
                   <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'under_review')} className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-50">Keep under review</button>
                 </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {tab === 'registries' && (
+        <section>
+          <h2 className="text-xl font-extrabold text-primary-950">Official registries across supported countries</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">These are the configured legal-entity authorities for the countries currently enabled in Career Hub. Automated checks are used only where an authorised API is configured; other countries use documented official-source review.</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {(registryCatalogue.authorities || []).map(authority => (
+              <article key={authority.country_code} className="rounded-2xl border border-slate-200 bg-white p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-primary-700">{authority.country_code}</p>
+                    <h3 className="mt-1 text-sm font-extrabold text-primary-950">{authority.authority_name}</h3>
+                  </div>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase text-slate-700">{authority.access_mode.replaceAll('_', ' ')}</span>
+                </div>
+                <p className="mt-2 text-xs leading-5 text-slate-600">{authority.access_notes}</p>
+                <a href={authority.registry_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs font-bold text-primary-800 underline">Open official source</a>
+                <p className="mt-2 text-[11px] text-slate-400">Requirements configured: {(registryCatalogue.requirements || []).filter(item => item.country_code === authority.country_code).length}</p>
               </article>
             ))}
           </div>
