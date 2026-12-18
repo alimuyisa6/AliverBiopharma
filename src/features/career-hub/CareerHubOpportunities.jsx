@@ -40,15 +40,15 @@ export default function CareerHubOpportunities() {
   }
 
   return (
-    <CareerHubFrame title="Scientific opportunities" description="Explore current openings from organizations that have completed verification. Each role is reviewed before it appears here.">
+    <CareerHubFrame title="Find science jobs" description="Browse jobs from verified organisations. Every vacancy is reviewed before it appears.">
       <form onSubmit={event => { event.preventDefault(); load(); }} className="grid gap-4 border-b border-slate-200 pb-6 md:grid-cols-2 lg:grid-cols-4">
         <input aria-label="Search opportunities" placeholder="Search roles or organizations" value={filters.search} onChange={event => update('search', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900" />
         <select aria-label="Scientific discipline" value={filters.discipline_id} onChange={event => update('discipline_id', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
-          <option value="">All scientific disciplines</option>
+          <option value="">All fields</option>
           {(taxonomy.disciplines || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
         <select aria-label="Employment type" value={filters.employment_type_id} onChange={event => update('employment_type_id', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
-          <option value="">All employment types</option>
+          <option value="">Any job type</option>
           {(taxonomy.employment_types || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
         <select aria-label="Country" value={filters.country_code} onChange={event => update('country_code', event.target.value)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
@@ -56,12 +56,12 @@ export default function CareerHubOpportunities() {
           {(taxonomy.countries || []).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
         </select>
         <div className="md:col-span-2 lg:col-span-4">
-          <button type="submit" className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900">Apply filters</button>
+          <button type="submit" className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white hover:bg-primary-900">Search jobs</button>
         </div>
       </form>
       {error && <p className="mt-5 text-sm font-semibold text-red-700" role="alert">{error}</p>}
-      {loading && <p className="mt-5 text-sm text-slate-500">Loading published opportunities…</p>}
-      {!loading && !error && opportunities.length === 0 && <p className="mt-6 border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">We couldn't find any current openings matching those filters. Try widening your search.</p>}
+      {loading && <p className="mt-5 text-sm text-slate-500">Loading jobs…</p>}
+      {!loading && !error && opportunities.length === 0 && <p className="mt-6 border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No jobs found. Try changing your filters.</p>}
       <div className="divide-y divide-slate-200">
         {opportunities.map(item => (
           <article key={item.id} className="career-hub-record-card grid gap-3 py-6 sm:grid-cols-[1fr_auto]">
