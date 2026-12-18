@@ -95,7 +95,7 @@ export default function InfoPage() {
         <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-primary-900 no-underline" aria-label="AliverBiopharm Home">
           <img src="/images/logo.svg" alt="AliverBiopharm" className="h-14 w-auto object-contain" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-slate-700 no-underline transition hover:text-primary-800" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-slate-700 no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
+        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
         <div className="flex items-center gap-2">
           <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50" onClick={() => { const dark = document.body.classList.toggle('dark-mode'); localStorage.setItem('theme', dark ? 'dark' : 'light'); setTheme(dark ? 'dark' : 'light'); }} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
           <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
@@ -221,7 +221,7 @@ function ContentBlocks({ blocks }) {
         return (
           <div key={i} className="grid gap-2 border-b border-border pb-5 last:border-0">
             {block.heading && <h3 className="text-lg font-bold text-primary-900">{escapeHtml(block.heading)}</h3>}
-            <p className="text-sm leading-7 text-slate-700">{escapeHtml(block.body || '')}</p>
+            <p className="text-sm leading-7 text-foreground">{escapeHtml(block.body || '')}</p>
           </div>
         );
 
@@ -251,7 +251,7 @@ function ContentBlocks({ blocks }) {
         return (
           <ul key={i} className="grid gap-3">
             {(block.items || []).map((item, j) => (
-              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-slate-700"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-secondary-600" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
+              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-secondary-600" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
             ))}
           </ul>
         );
@@ -271,7 +271,7 @@ function ContentBlocks({ blocks }) {
                 {block.rows.map((row, ri) => (
                   <tr key={ri}>
                     {(Array.isArray(row) ? row : []).map((cell, ci) => (
-                      <td key={ci} className="border-b border-border px-4 py-3 text-slate-700 last:border-0">{escapeHtml(String(cell))}</td>
+                      <td key={ci} className="border-b border-border px-4 py-3 text-foreground last:border-0">{escapeHtml(String(cell))}</td>
                     ))}
                   </tr>
                 ))}
