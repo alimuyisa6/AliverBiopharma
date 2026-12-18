@@ -697,7 +697,7 @@ export default function PastPapers() {
         {showPresets && activeTab === 'all' && user && (
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm">
             {presets.length === 0 ? (
-              <p className="text-sm text-muted">No saved filters yet. Save a filter to reuse it later.</p>
+              <p className="text-sm text-muted">No saved filters yet. Save one to use it again.</p>
             ) : (
               presets.map((preset) => (
                 <div key={preset.id} className="flex items-center gap-2 border-b border-border py-2 last:border-0">
@@ -722,7 +722,7 @@ export default function PastPapers() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
                 type="text"
-                placeholder="Name this filter…"
+                placeholder="Give this filter a name…"
                 value={presetName}
                 onChange={(event) => setPresetName(event.target.value)}
                 className={`${UI.inputBase} border-border`}
@@ -1046,7 +1046,7 @@ export default function PastPapers() {
                 </div>
                 <textarea
                   className={`${UI.inputBase} min-h-32 resize-y border-border`}
-                  placeholder="Share your thoughts on this paper (optional)…"
+                  placeholder="What did you think of this paper? (Optional)"
                   value={reviewComment}
                   onChange={(event) => setReviewComment(event.target.value)}
                   rows={3}
@@ -1066,7 +1066,7 @@ export default function PastPapers() {
                   <Spinner size="sm" />
                 </div>
               ) : reviews.length === 0 ? (
-                <p className="rounded-xl bg-primary-50 p-4 text-sm text-muted">No reviews yet. Leave a review to help other learners choose useful papers.</p>
+                <p className="rounded-xl bg-primary-50 p-4 text-sm text-muted">No reviews yet. Share a quick review to help other learners.</p>
               ) : (
                 <div className="grid divide-y divide-border">
                   {reviews.map((review) => (
