@@ -1653,14 +1653,14 @@ html {
 
 /* Career Hub — global, feature-scoped design system */
 .career-hub {
-  --ch-primary: #087FA6;
-  --ch-primary-strong: #066887;
-  --ch-ink: #222132;
-  --ch-muted: #626477;
-  --ch-border: #D9E1E5;
+  --ch-primary: #548EAD;
+  --ch-primary-strong: #426D87;
+  --ch-ink: #4B4A54;
+  --ch-muted: #74737D;
+  --ch-border: #D6D8DE;
   --ch-surface: #FFFFFF;
-  --ch-page: #F3F6F7;
-  --ch-soft-blue: #EAF4F7;
+  --ch-page: #F1F1F4;
+  --ch-soft-blue: #EAF0F4;
   --ch-success: #287A50;
   --ch-success-soft: #EAF5EE;
   --ch-warning: #95611C;
@@ -1754,7 +1754,7 @@ html {
   background: var(--ch-surface);
   box-shadow: 0 2px 8px rgb(30 45 55 / 4%);
 }
-.career-hub label { display: block; margin-bottom: .4rem; color: #424456; font-size: .875rem; font-weight: 650; }
+.career-hub label { display: block; margin-bottom: .4rem; color: #666570; font-size: .875rem; font-weight: 650; }
 .career-hub input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 .career-hub select,
 .career-hub textarea {
@@ -2032,11 +2032,11 @@ html {
 
 
 .platform-onboarding {
-  --onboarding-ink: #222132;
-  --onboarding-muted: #5c5b6c;
-  --onboarding-border: #dedee8;
+  --onboarding-ink: #4B4A54;
+  --onboarding-muted: #777680;
+  --onboarding-border: #D6D6DE;
   --onboarding-surface: #ffffff;
-  --onboarding-wash: #f5f7fb;
+  --onboarding-wash: #F1F1F4;
   width: 100%;
   min-height: calc(100vh - 5rem);
   padding: clamp(2.25rem, 6vw, 5.5rem) 1rem;
@@ -2137,7 +2137,7 @@ html {
   padding: .65rem 1.1rem;
   border: 1px solid #00a6ed;
   border-radius: .7rem;
-  background: #00a6ed;
+  background: #548EAD;
   color: #fff;
   font-size: .9rem;
   font-weight: 750;
@@ -2148,8 +2148,8 @@ html {
 }
 
 .platform-onboarding__action:hover {
-  border-color: #008dcf;
-  background: #008dcf;
+  border-color: #426D87;
+  background: #426D87;
 }
 
 .platform-onboarding__action:focus-visible {
@@ -2247,14 +2247,14 @@ html {
   padding: .45rem 0;
   border: 0;
   background: transparent;
-  color: #087eae;
+  color: #426D87;
   font-size: .92rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .platform-onboarding__back:hover {
-  color: #005f89;
+  color: #365D76;
 }
 
 .platform-onboarding__back:focus-visible {
@@ -2359,7 +2359,7 @@ html {
 
 .platform-onboarding__field select:disabled {
   background: #F3F4F8;
-  color: #858493;
+  color: #85848D;
   cursor: not-allowed;
 }
 
@@ -2367,9 +2367,9 @@ html {
   display: grid;
   gap: .3rem;
   padding: 1rem 1.1rem;
-  border-left: 4px solid #00B2FF;
+  border-left: 4px solid #548EAD;
   border-radius: .55rem;
-  background: #F0F9FD;
+  background: #EDF2F5;
 }
 
 .platform-onboarding__selection-summary span {
@@ -2394,8 +2394,8 @@ html {
 
 .platform-onboarding__action:disabled {
   border-color: #C9CAD7;
-  background: #E7E8EF;
-  color: #858493;
+  background: #E9E9EE;
+  color: #85848D;
   cursor: not-allowed;
 }
 
@@ -2421,10 +2421,10 @@ html {
   margin: 1.2rem 0;
   padding: 1rem 1.15rem;
   border: 1px solid #D8EAF2;
-  border-left: 4px solid #00B2FF;
+  border-left: 4px solid #548EAD;
   border-radius: .75rem;
   background: #F2FAFD;
-  color: #222132;
+  color: #4B4A54;
 }
 
 .auth-learning-selection-summary strong {
