@@ -73,7 +73,7 @@ function PublicPathways() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
-            Find a programme that moves you forward.
+            What are you studying?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
             Choose your programme and get started.
@@ -169,7 +169,7 @@ const learningStages = [
   {
     number: '01',
     title: 'Learn',
-    description: 'Build understanding with structured notes and supporting documents.',
+    description: 'Read your notes.',
     destination: '/notes',
     action: 'Open study notes',
     image: '/images/illustrations/knowledge-structure.svg',
@@ -178,7 +178,7 @@ const learningStages = [
   {
     number: '02',
     title: 'Practise',
-    description: 'Test your understanding with curriculum questions and custom assessments.',
+    description: 'Try a few questions.',
     destination: '/question-bank',
     action: 'Explore question bank',
     image: '/images/illustrations/practice-process.svg',
@@ -187,7 +187,7 @@ const learningStages = [
   {
     number: '03',
     title: 'Apply',
-    description: 'Work with examination questions and apply knowledge under exam conditions.',
+    description: 'Try past exam questions.',
     destination: '/past-papers',
     action: 'View past papers',
     image: '/images/illustrations/achievement-journey.svg',
@@ -196,7 +196,7 @@ const learningStages = [
   {
     number: '04',
     title: 'Review',
-    description: 'Use your learning history and feedback to decide what to strengthen next.',
+    description: 'Check your progress.',
     destination: '/dashboard',
     action: 'View learning progress',
     image: '/images/illustrations/performance-insight.svg',
@@ -210,20 +210,20 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
   const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
   const hasScope = Boolean(activeLevelName || activeGroupName);
   const copy = isPharmacy
-    ? ["Study pharmaceutical concepts and course-unit materials.", "Practise with questions relevant to your Pharmacy programme.", "Apply pharmaceutical knowledge to medicines and patient-care scenarios.", "Review your progress across your Pharmacy course units."]
+    ? ["Study your Pharmacy course units.", "Try Pharmacy questions.", "Apply what you know to patient care.", "Check your course progress."]
     : isALevel
-      ? ["Study advanced Biology topics and explanations.", "Practise with questions aligned to your A-Level topics.", "Apply knowledge to structured examination questions.", "Review your performance across A-Level topics."]
+      ? ["Study A-Level Biology topics.", "Try A-Level questions.", "Try exam-style questions.", "Check your progress."]
       : hasScope
-        ? ["Study Biology topics and explanations for your class.", "Practise with questions aligned to your O-Level topics.", "Apply knowledge to class-appropriate examination questions.", "Review your progress across your class topics."]
-        : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
+        ? ["Study your Biology topics.", "Try O-Level questions.", "Try questions from your class.", "Check your progress."]
+        : ["Choose what to study.", "Try some questions.", "Put your knowledge to work.", "See how you're doing."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
     <section className="w-full bg-[#EBEBF5] py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
-          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn, practise, apply and review</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
+          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Get better.</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class guide each step." : "Choose a programme, then explore the tools."}</p>
         </div>
         <ol className="ab-learning-stage-grid" aria-label="Learning stages">
           {stages.map((stage) => (
