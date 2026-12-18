@@ -21,8 +21,8 @@ export default function ReferralProgramme({ user }) {
     <section id="referral-programme" className="ab-referral-section">
       <div className="ab-referral-inner">
         <div className="ab-referral-intro">
-          <h2>Good things grow when you share them.</h2>
-          <p>Invite friends to learn with AliverBiopharm. Follow your referrals and see eligible rewards from your dashboard.</p>
+          <h2>Know a friend who'd enjoy learning here?</h2>
+          <p>Share your link, invite friends and track your rewards.</p>
           <Link to={user ? '/dashboard?section=referrals' : '/onboarding'} className="ab-btn-primary ab-home-action inline-flex items-center gap-2">
             Invite friends <ArrowIcon />
           </Link>
@@ -42,7 +42,7 @@ export default function ReferralProgramme({ user }) {
           </article>
           <article className="ab-referral-tile ab-referral-tile--rewards">
             <SampleImage src={sampleImages.rewards} alt="A learner working through study notes" className="ab-referral-sample-image ab-referral-art--rewards" />
-            <div className="ab-referral-tile-copy"><h3>Rewards that follow</h3><p>Eligible referrals can earn rewards and XP. Track everything in your dashboard.</p></div>
+            <div className="ab-referral-tile-copy"><h3>Your rewards</h3><p>Earn eligible rewards and XP. Check your dashboard.</p></div>
           </article>
         </div>
       </div>
@@ -52,14 +52,14 @@ export default function ReferralProgramme({ user }) {
 
 export function ReferralHowItWorks() {
   const steps = [
-    { number: '01', title: 'Share your link', description: 'Invite friends, classmates and fellow learners using your personal referral code.', src: sampleImages.share, alt: 'Learners sharing ideas' },
-    { number: '02', title: 'Your friend joins', description: 'When someone follows your invitation and creates an account, your referral can be tracked.', src: sampleImages.join, alt: 'Learners joining a study group' },
-    { number: '03', title: 'Follow your rewards', description: 'Eligible referrals and recorded rewards appear in your referral dashboard.', src: sampleImages.rewards, alt: 'A learner reviewing study notes' }
+    { number: '01', title: 'Share your link', description: 'Share your link with friends and classmates.', src: sampleImages.share, alt: 'Learners sharing ideas' },
+    { number: '02', title: 'Your friend joins', description: 'Your referral is tracked when they sign up.', src: sampleImages.join, alt: 'Learners joining a study group' },
+    { number: '03', title: 'Follow your rewards', description: 'See eligible referrals and rewards on your dashboard.', src: sampleImages.rewards, alt: 'A learner reviewing study notes' }
   ];
   return (
     <main className="ab-referral-steps-page">
       <div className="ab-referral-steps-inner">
-        <div className="ab-referral-steps-heading"><h1>How referrals work</h1><p>Three simple steps connect your invitation to your referral activity.</p></div>
+        <div className="ab-referral-steps-heading"><h1>How referrals work</h1><p>Here’s how it works.</p></div>
         <div className="ab-referral-steps-grid">
           {steps.map(step => <article key={step.number} className="ab-referral-step"><SampleImage src={step.src} alt={step.alt} className="ab-referral-step-art ab-referral-sample-image" /><span className="ab-referral-step-number">{step.number}</span><h2>{step.title}</h2><p>{step.description}</p></article>)}
         </div>
@@ -74,7 +74,7 @@ export function ReferralActivity() {
     <main className="ab-referral-activity-page">
       <div className="ab-referral-activity-inner">
         <SampleImage src={sampleImages.activity} alt="Learners collaborating on a shared academic project" className="ab-referral-activity-art ab-referral-sample-image" />
-        <div><h1>See your invitations make a difference.</h1><p>Your referral dashboard brings your referral code, invited learners, referral status and recorded XP together. Reward eligibility and status are shown there, so you can see what has actually been earned.</p><Link to="/dashboard?section=referrals" className="ab-btn-primary ab-home-action inline-flex items-center gap-2">Open referral dashboard <ArrowIcon /></Link></div>
+        <div><h1>See your invitations make a difference.</h1><p>Check your invited friends, referral status and rewards in one place.</p><Link to="/dashboard?section=referrals" className="ab-btn-primary ab-home-action inline-flex items-center gap-2">Open referral dashboard <ArrowIcon /></Link></div>
       </div>
     </main>
   );
