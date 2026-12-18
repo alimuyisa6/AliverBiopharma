@@ -117,7 +117,7 @@ export default function AdCampaignSuccess({
 
 
         <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl">
-          Your advert is in review.
+          Your advert has been submitted.
         </h1>
 
         <p className="mt-2 text-sm leading-6 text-slate-600">
