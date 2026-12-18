@@ -8,11 +8,11 @@ export default function AdsHomeSection() {
         <div className="min-w-0">
           
           <h2 id="ads-home-title" className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
-            Advertising that reaches <span className="text-secondary-700">the right learners.</span>
+            Reach the <span className="text-secondary-700">right learners.</span>
           </h2>
           <div className="mt-5 grid max-w-3xl gap-3 text-sm leading-7 text-slate-600 sm:text-base">
-            <p>Aliver Biopharma connects advertisers with learners studying Biology and Pharmacy. Campaigns can be targeted by learning level, class or programme.</p>
-            <p>From scholarships and training opportunities to healthcare initiatives and educational resources, your message reaches an audience that's already engaged in learning.</p>
+            <p>Advertise to learners studying Biology and Pharmacy. Choose the level, class or programme you want to reach.</p>
+            <p>Promote courses, scholarships, events and relevant services to an interested audience.</p>
           </div>
         </div>
         <div className="flex w-full min-w-0 flex-col items-start gap-3 lg:w-auto lg:items-end">
@@ -22,7 +22,7 @@ export default function AdsHomeSection() {
           <Link to="/advertise" className="ab-home-action inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border px-6 py-3 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
             <span>Place your ad</span><Icon name="arrow-right" className="h-5 w-5" />
           </Link>
-          <span className="mt-8 block text-xs text-slate-500">Reach learners with relevant opportunities.</span>
+          <span className="mt-8 block text-xs text-slate-500">Put your message where it matters.</span>
         </div>
       </div>
     </section>
