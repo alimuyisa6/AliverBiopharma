@@ -133,7 +133,7 @@ function PublicPathways() {
               ))}
             </ul>
           </div>
-          <Link to="/onboarding" className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to="/onboarding" className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Get started
           </Link>
         </div>
@@ -156,7 +156,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
         </div>
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
-          <Link to={destination} className="ab-home-action inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to={destination} className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Explore your curriculum
           </Link>
         </div>
