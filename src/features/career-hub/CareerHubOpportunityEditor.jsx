@@ -195,43 +195,43 @@ export default function CareerHubOpportunityEditor() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Create an opportunity"><p className="text-sm text-slate-500">Loading classifications…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Post a vacancy"><p className="text-sm text-slate-500">Loading classifications…</p></CareerHubFrame>;
 
   const employer = workspace.employers.find(item => item.id === employerId);
   const policies = taxonomy.compensation_policies || [];
 
   return (
-    <CareerHubFrame audience="employer" title="Create a scientific opportunity" description="Define the actual scientific work, mandatory qualifications and credentials, skills, location, employment conditions, and compensation range.">
+    <CareerHubFrame audience="employer" title="Post a science vacancy" description="Describe the job, required qualifications, skills, location and pay.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
-      {!workspace.employers.length && <p className="mb-5 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-950">Register an organization before creating an opportunity.</p>}
+      {!workspace.employers.length && <p className="mb-5 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-950">Register and verify your organisation before posting a vacancy.</p>}
       <div className="mb-6 grid gap-3 md:grid-cols-2">
         <label className="block text-sm font-bold text-slate-700">Organization
           <select value={employerId} onChange={event => { setEmployerId(event.target.value); setTermsAccepted(Boolean(workspace.employers.find(item => item.id === event.target.value)?.terms_accepted)); }} className={`${inputClass} mt-2`}>
             {(workspace.employers || []).map(item => <option key={item.id} value={item.id}>{item.display_name} · {item.verification_status}</option>)}
           </select>
         </label>
-        <div className="self-end text-xs leading-5 text-slate-500">Organization verification: {employer?.verification_status || 'not registered'}. Publishing requires verified status.</div>
+        <div className="self-end text-xs leading-5 text-slate-500">Verification: {employer?.verification_status || 'not registered'}. Your organisation must be verified before the vacancy can go live.</div>
       </div>
 
       <section className="career-hub-form-section border-t border-slate-200 py-6">
-        <h2 className="text-xl font-extrabold text-primary-950">Role details</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Job details</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="Scientific discipline"><select required value={opportunity.discipline_id} onChange={event => { updateOpportunity('discipline_id', event.target.value); updateOpportunity('specialisation_id', ''); }} className={inputClass}><option value="">Select discipline</option>{(taxonomy.disciplines || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
           <Field label="Specialisation"><select value={opportunity.specialisation_id} onChange={event => updateOpportunity('specialisation_id', event.target.value)} className={inputClass}><option value="">Select specialisation</option>{specialisations.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
-          <Field label="Opportunity title"><input required maxLength="180" value={opportunity.title} onChange={event => updateOpportunity('title', event.target.value)} className={inputClass} /></Field>
+          <Field label="Job title"><input required maxLength="180" value={opportunity.title} onChange={event => updateOpportunity('title', event.target.value)} className={inputClass} /></Field>
           <Field label="Employment type"><select required value={opportunity.employment_type_id} onChange={event => updateOpportunity('employment_type_id', event.target.value)} className={inputClass}><option value="">Select employment type</option>{(taxonomy.employment_types || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
           <Field label="Work arrangement"><select required value={opportunity.work_arrangement_id} onChange={event => updateOpportunity('work_arrangement_id', event.target.value)} className={inputClass}><option value="">Select arrangement</option>{(taxonomy.work_arrangements || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
-          <Field label="Minimum relevant experience (years)"><input type="number" min="0" max="60" step="0.5" value={opportunity.minimum_experience_years} onChange={event => updateOpportunity('minimum_experience_years', Number(event.target.value))} className={inputClass} /></Field>
-          <Field label="Minimum qualification level"><select value={opportunity.minimum_qualification_level_id} onChange={event => updateOpportunity('minimum_qualification_level_id', event.target.value)} className={inputClass}><option value="">No overall level gate</option>{(taxonomy.qualification_levels || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
-          <Field label="Number of positions"><input type="number" min="1" max="500" value={opportunity.positions_available} onChange={event => updateOpportunity('positions_available', Number(event.target.value))} className={inputClass} /></Field>
+          <Field label="Experience needed (years)"><input type="number" min="0" max="60" step="0.5" value={opportunity.minimum_experience_years} onChange={event => updateOpportunity('minimum_experience_years', Number(event.target.value))} className={inputClass} /></Field>
+          <Field label="Minimum qualification"><select value={opportunity.minimum_qualification_level_id} onChange={event => updateOpportunity('minimum_qualification_level_id', event.target.value)} className={inputClass}><option value="">No overall level gate</option>{(taxonomy.qualification_levels || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
+          <Field label="Number of openings"><input type="number" min="1" max="500" value={opportunity.positions_available} onChange={event => updateOpportunity('positions_available', Number(event.target.value))} className={inputClass} /></Field>
           <Field label="Country"><select value={opportunity.country_code} onChange={event => updateOpportunity('country_code', event.target.value)} className={inputClass}>{(taxonomy.countries || []).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></Field>
           <Field label="Region / district"><input maxLength="120" value={opportunity.region} onChange={event => updateOpportunity('region', event.target.value)} className={inputClass} /></Field>
           <Field label="City / town"><input maxLength="120" value={opportunity.city} onChange={event => updateOpportunity('city', event.target.value)} className={inputClass} /></Field>
           <Field label="Application deadline"><input type="date" value={opportunity.application_deadline} onChange={event => updateOpportunity('application_deadline', event.target.value)} className={inputClass} /></Field>
         </div>
         <div className="mt-4 grid gap-4">
-          <Field label="Role summary"><textarea required rows="3" maxLength="4000" value={opportunity.summary} onChange={event => updateOpportunity('summary', event.target.value)} className={inputClass} /></Field>
+          <Field label="Job summary"><textarea required rows="3" maxLength="4000" value={opportunity.summary} onChange={event => updateOpportunity('summary', event.target.value)} className={inputClass} /></Field>
           <Field label="Responsibilities"><textarea required rows="5" maxLength="8000" value={opportunity.responsibilities} onChange={event => updateOpportunity('responsibilities', event.target.value)} className={inputClass} /></Field>
         </div>
         <fieldset className="mt-5">
@@ -243,7 +243,7 @@ export default function CareerHubOpportunityEditor() {
       </section>
 
       <section className="border-t border-slate-200 py-6">
-        <h2 className="text-xl font-extrabold text-primary-950">Mandatory and preferred requirements</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">What candidates need</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <select aria-label="Qualification requirement" value={qualificationChoice.qualification_id} onChange={event => setQualificationChoice(value => ({ ...value, qualification_id: event.target.value }))} className={inputClass}><option value="">Select qualification</option>{(taxonomy.qualifications || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
           <select aria-label="Minimum level" value={qualificationChoice.minimum_level_id} onChange={event => setQualificationChoice(value => ({ ...value, minimum_level_id: event.target.value }))} className={inputClass}><option value="">Use catalogue level</option>{(taxonomy.qualification_levels || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
@@ -269,8 +269,8 @@ export default function CareerHubOpportunityEditor() {
       </section>
 
       <section className="border-t border-slate-200 py-6">
-        <h2 className="text-xl font-extrabold text-primary-950">Compensation range</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Enter the actual budget range and select the correct payment period and gross/net basis. The backend normalizes comparable ranges before matching.</p>
+        <h2 className="text-xl font-extrabold text-primary-950">Salary range</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">Enter the salary range, payment period and whether the amount is before or after tax.</p>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <Field label="Minimum budget"><input required type="number" min="1" step="0.01" value={compensation.minimum_amount} onChange={event => updateCompensation('minimum_amount', event.target.value)} className={inputClass} /></Field>
           <Field label="Maximum budget"><input required type="number" min="1" step="0.01" value={compensation.maximum_amount} onChange={event => updateCompensation('maximum_amount', event.target.value)} className={inputClass} /></Field>
