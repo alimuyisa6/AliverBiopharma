@@ -218,7 +218,7 @@ export default function PdfLibraryPage() {
           <div className="mt-8 grid items-center gap-5 border-b border-border pb-6 sm:grid-cols-[minmax(0,1fr)_minmax(220px,34%)]">
             <PageHeader
               title="PDF library"
-              subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its available PDF documents.'}
+              subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its PDFs.'}
               className="bg-background px-0 py-3"
             />
             <img
@@ -239,9 +239,9 @@ export default function PdfLibraryPage() {
             <section className="mt-8 bg-primary-50 px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="pdf-curriculum-heading">
               <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="font-editorial text-2xl italic leading-none text-secondary-800">Find the right reference</p>
+                  <p className="font-editorial text-2xl italic leading-none text-secondary-800">Find a PDF</p>
                   <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Browse by topic or course unit</h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose an area of your curriculum to explore the reference documents available for it.</p>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose a topic or course unit to find its PDFs.</p>
                 </div>
                 <span className="w-fit rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-900 shadow-sm">{totalAvailablePdfs} available PDFs</span>
               </div>
@@ -278,7 +278,7 @@ export default function PdfLibraryPage() {
                   })}
                 </div>
               ) : (
-                <EmptyState image={getEmptyStateImage('pdfs')} title="No PDF resources are available yet" description="PDF collections will appear here when documents are published for your curriculum." />
+                <EmptyState image={getEmptyStateImage('pdfs')} title="No PDF resources are available yet" description="PDFs will appear here when they're published for your programme." />
               )}
             </section>
           ) : (
@@ -290,7 +290,7 @@ export default function PdfLibraryPage() {
               <section className="mt-5 flex flex-wrap items-center justify-between gap-4 bg-secondary-50 px-5 py-4 sm:px-6" aria-labelledby="pdf-library-controls-title">
                 <div className="max-w-xl">
                   <h2 id="pdf-library-controls-title" className="text-xl font-bold text-primary-900">Find a document</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted">Sort by title, author, or file size.</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">Sort by title, author or size.</p>
                 </div>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   <div className="inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-primary-900 shadow-sm" aria-live="polite">
@@ -311,7 +311,7 @@ export default function PdfLibraryPage() {
                   <div className="grid grid-cols-1 gap-5 py-6 sm:grid-cols-2 xl:grid-cols-3"><Skeleton height={160} /><Skeleton height={160} /><Skeleton height={160} /></div>
                 ) : error ? (
                   typeof navigator !== 'undefined' && !navigator.onLine ? (
-                    <EmptyComponent title="No internet connection" description="We couldn’t load your PDFs. Check your internet connection and try again." onRetry={() => loadPdfs(() => true, true)} />
+                    <EmptyComponent title="No internet connection" description="We couldn’t load your PDFs. Check your connection and try again." onRetry={() => loadPdfs(() => true, true)} />
                   ) : (
                     <EmptyState image={getEmptyStateImage('error')} title="We couldn’t load your PDFs" description={error} action={<Button onClick={() => loadPdfs(() => true, true)}>Try again</Button>} />
                   )
