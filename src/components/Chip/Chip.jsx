@@ -9,7 +9,7 @@ export default function Chip({ children, icon, onRemove, className = '' }) {
       {onRemove && (
         <button
           type="button"
-          className="ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+          className="ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full text-muted transition hover:bg-slate-200 hover:text-primary-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
           onClick={onRemove}
           aria-label="Remove"
         >
