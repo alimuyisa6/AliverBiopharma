@@ -655,8 +655,8 @@ export default function NoteDetail() {
           <section className="mt-8 overflow-hidden rounded-2xl border border-secondary-200 bg-secondary-50 p-5 sm:p-7 lg:p-8" aria-labelledby="note-understanding-title">
             <div className="max-w-3xl">
               <p className="font-editorial text-xl italic leading-none text-secondary-800">Pause and reflect</p>
-              <h2 id="note-understanding-title" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">How well did you understand this note?</h2>
-              <p className="mt-3 text-sm leading-7 text-foreground sm:text-base">Choose what would help you next. This practice is separate from formal quizzes and does not award quiz XP or BioRecall XP.</p>
+              <h2 id="note-understanding-title" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">How well did it make sense?</h2>
+              <p className="mt-3 text-sm leading-7 text-foreground sm:text-base">Choose what would help you remember this topic. This quick check does not affect your quiz or BioRecall scores.</p>
               <Link to="/learning/explanation" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:text-primary-950">View saved explanations <span aria-hidden="true">→</span></Link>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -691,8 +691,8 @@ export default function NoteDetail() {
             {understanding === 'yes' && (
               <div className="mt-6 rounded-2xl bg-white p-5 sm:p-6">
                 <h3 className="text-xl font-extrabold text-primary-950">Quick practice</h3>
-                {trialLoading ? <p>Finding practice questions for this learning area…</p> : trialQuestions.length === 0 ? (
-                  <p>No practice questions are available for this learning area yet. Your progress is saved. Try another note later.</p>
+                {trialLoading ? <p>Finding questions…</p> : trialQuestions.length === 0 ? (
+                  <p>No practice questions are available here yet. Your progress is saved. Try another note.</p>
                 ) : trialQuestions.map((question, index) => {
                   const feedback = trialFeedback[question.id];
                   return (
