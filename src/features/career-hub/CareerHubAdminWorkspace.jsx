@@ -361,7 +361,7 @@ export default function CareerHubAdminWorkspace() {
   if (loading) return <CareerHubFrame audience="admin" title="Career Hub admin"><p className="text-sm text-slate-500">Loading reviews…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame audience="admin" title="Career Hub admin" description="Manage verification, opportunity moderation, service policies, compensation benchmarks, matching controls, exchange rates, and database-backed classifications.">
+    <CareerHubFrame audience="admin" title="Career Hub admin" description="Review employers and job posts. Manage Career Hub rules, salary policies and matching settings.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Administration sections">
