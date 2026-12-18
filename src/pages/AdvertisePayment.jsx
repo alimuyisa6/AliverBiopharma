@@ -283,7 +283,7 @@ Advertising
                   : paymentState === 'rejected'
                     ? "This campaign wasn't approved. Contact our advertising team for help."
                     : paymentState === 'submitted'
-                      ? 'We've received your payment reference. Our team will verify it.'
+                      ? "We’ve received your payment reference. Our team will verify it."
                       : 'Submit the transaction reference shown on your payment confirmation.'}
               </p>
             </div>
