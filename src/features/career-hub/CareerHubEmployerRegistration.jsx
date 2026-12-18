@@ -17,7 +17,7 @@ const INITIAL = {
   contact_phone: ''
 };
 
-const inputClass = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900';
+const inputClass = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-primary-950';
 
 export default function CareerHubEmployerRegistration() {
   const navigate = useNavigate();
@@ -67,7 +67,7 @@ export default function CareerHubEmployerRegistration() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Organisation registration"><p className="text-sm text-slate-500">Loading organisation types…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Organisation registration"><p className="text-sm text-muted">Loading organisation types…</p></CareerHubFrame>;
 
   return (
     <CareerHubFrame audience="employer" title="Register your organisation" description="Enter your organisation's official details. You must be verified before posting jobs or contacting candidates.">
@@ -95,21 +95,21 @@ export default function CareerHubEmployerRegistration() {
         </div>
 
         {verificationRequirements && (
-          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <section className="rounded-2xl border border-border bg-background p-5">
             <h2 className="text-base font-extrabold text-primary-950">What we need to verify</h2>
-            <p className="mt-1 text-sm font-semibold text-slate-700">{verificationRequirements.authority?.authority_name}</p>
-            <p className="mt-2 text-xs leading-5 text-slate-600">{verificationRequirements.authority?.access_notes}</p>
+            <p className="mt-1 text-sm font-semibold text-foreground">{verificationRequirements.authority?.authority_name}</p>
+            <p className="mt-2 text-xs leading-5 text-muted">{verificationRequirements.authority?.access_notes}</p>
             <a href={verificationRequirements.authority?.registry_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-primary-800 underline">Open official registry</a>
             {(verificationRequirements.sector_regulators || []).length === 0 && (
               <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">We may need to confirm your organisation's status directly with the relevant authority.</p>
             )}
             {(verificationRequirements.sector_regulators || []).length > 0 && (
               <div className="mt-4 space-y-2">
-                <h3 className="text-sm font-extrabold text-slate-800">Relevant regulators</h3>
+                <h3 className="text-sm font-extrabold text-foreground">Relevant regulators</h3>
                 {verificationRequirements.sector_regulators.map(item => (
-                  <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-3">
-                    <p className="text-sm font-bold text-slate-800">{item.authority_name}</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-600">{item.verification_notes}</p>
+                  <div key={item.id} className="rounded-xl border border-border bg-white p-3">
+                    <p className="text-sm font-bold text-foreground">{item.authority_name}</p>
+                    <p className="mt-1 text-xs leading-5 text-muted">{item.verification_notes}</p>
                     <a href={item.registry_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-primary-800 underline">Visit regulator website</a>
                   </div>
                 ))}
@@ -118,13 +118,13 @@ export default function CareerHubEmployerRegistration() {
             <div className="mt-4 space-y-3">
               {(verificationRequirements.requirements || []).map(item => (
                 <div key={item.id} className="rounded-xl bg-white p-3">
-                  <p className="text-sm font-bold text-slate-800">{item.requirement_name}{item.is_mandatory ? ' · Required' : ' · Conditional'}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">{item.condition_text || item.guidance}</p>
-                  <p className="mt-1 text-[11px] font-semibold text-slate-500">Document: {item.evidence_document_type.replaceAll('_', ' ')}</p>
+                  <p className="text-sm font-bold text-foreground">{item.requirement_name}{item.is_mandatory ? ' · Required' : ' · Conditional'}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted">{item.condition_text || item.guidance}</p>
+                  <p className="mt-1 text-[11px] font-semibold text-muted">Document: {item.evidence_document_type.replaceAll('_', ' ')}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs leading-5 text-slate-500">After registering, upload the requested documents. We will check the official register where possible. If not, our team will review the documents.</p>
+            <p className="mt-3 text-xs leading-5 text-muted">After registering, upload the requested documents. We will check the official register where possible. If not, our team will review the documents.</p>
           </section>
         )}
         <Field label="About your organisation"><textarea rows="5" maxLength="4000" value={form.description} onChange={event => update('description', event.target.value)} className={inputClass} /></Field>
@@ -136,5 +136,5 @@ export default function CareerHubEmployerRegistration() {
 }
 
 function Field({ label, children }) {
-  return <label className="block"><span className="mb-2 block text-sm font-bold text-slate-700">{label}</span>{children}</label>;
+  return <label className="block"><span className="mb-2 block text-sm font-bold text-foreground">{label}</span>{children}</label>;
 }
