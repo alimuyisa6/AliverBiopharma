@@ -55,10 +55,10 @@ export default function CareerHubCandidateIntroductions() {
 
   return (
     <CareerHubFrame title="Employer requests" description="An employer may ask to contact you about a job. Your details stay private until you accept.">
-      {loading && <p className="text-sm text-slate-500">Loading requests…</p>}
+      {loading && <p className="text-sm text-muted">Loading requests…</p>}
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
-      {!loading && introductions.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No employer requests yet.</p>}
+      {!loading && introductions.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-foreground">No employer requests yet.</p>}
       <div className="divide-y divide-slate-200">
         {introductions.map(item => (
           <article key={item.request_id} className="career-hub-record-card py-6">
@@ -67,19 +67,19 @@ export default function CareerHubCandidateIntroductions() {
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{item.employer_name}</p>
                 <h2 className="mt-1 text-lg font-extrabold text-primary-950">{item.opportunity_title}</h2>
               </div>
-              <span className={`career-hub-status-badge status-${item.status} rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700`}>{item.status.replaceAll('_', ' ')}</span>
+              <span className={`career-hub-status-badge status-${item.status} rounded-full bg-background px-3 py-1 text-xs font-bold capitalize text-foreground`}>{item.status.replaceAll('_', ' ')}</span>
             </div>
-            {item.employer_message && <p className="mt-3 text-sm leading-6 text-slate-700">{item.employer_message}</p>}
+            {item.employer_message && <p className="mt-3 text-sm leading-6 text-foreground">{item.employer_message}</p>}
             {item.status === 'awaiting_candidate_consent' && (
               <div className="mt-4 flex flex-wrap gap-3">
                 <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, true)} className="career-hub-action-success rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white hover:bg-primary-900 disabled:opacity-50">Accept request</button>
-                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, false)} className="career-hub-action-danger rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Decline</button>
+                <button type="button" disabled={working === item.request_id} onClick={() => respond(item.request_id, false)} className="career-hub-action-danger rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-foreground hover:bg-background disabled:opacity-50">Decline</button>
               </div>
             )}
             {item.status === 'approved' && (
               <button type="button" disabled={working === item.request_id} onClick={() => withdraw(item.request_id)} className="career-hub-action-danger mt-4 rounded-xl border border-red-300 px-4 py-3 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50">Withdraw consent</button>
             )}
-            <p className="mt-3 text-xs text-slate-500">Requested {new Date(item.requested_at).toLocaleDateString()}</p>
+            <p className="mt-3 text-xs text-muted">Requested {new Date(item.requested_at).toLocaleDateString()}</p>
           </article>
         ))}
       </div>
