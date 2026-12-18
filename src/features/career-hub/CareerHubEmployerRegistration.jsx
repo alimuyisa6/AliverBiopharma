@@ -100,6 +100,18 @@ export default function CareerHubEmployerRegistration() {
             <p className="mt-1 text-sm font-semibold text-slate-700">{verificationRequirements.authority?.authority_name}</p>
             <p className="mt-2 text-xs leading-5 text-slate-600">{verificationRequirements.authority?.access_notes}</p>
             <a href={verificationRequirements.authority?.registry_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-primary-800 underline">Open official registry</a>
+            {(verificationRequirements.sector_regulators || []).length > 0 && (
+              <div className="mt-4 space-y-2">
+                <h3 className="text-sm font-extrabold text-slate-800">Relevant sector regulators</h3>
+                {verificationRequirements.sector_regulators.map(item => (
+                  <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-3">
+                    <p className="text-sm font-bold text-slate-800">{item.authority_name}</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-600">{item.verification_notes}</p>
+                    <a href={item.registry_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-primary-800 underline">Open regulator source</a>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="mt-4 space-y-3">
               {(verificationRequirements.requirements || []).map(item => (
                 <div key={item.id} className="rounded-xl bg-white p-3">
