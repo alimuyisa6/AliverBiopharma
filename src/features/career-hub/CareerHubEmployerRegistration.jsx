@@ -100,6 +100,9 @@ export default function CareerHubEmployerRegistration() {
             <p className="mt-1 text-sm font-semibold text-slate-700">{verificationRequirements.authority?.authority_name}</p>
             <p className="mt-2 text-xs leading-5 text-slate-600">{verificationRequirements.authority?.access_notes}</p>
             <a href={verificationRequirements.authority?.registry_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-primary-800 underline">Open official registry</a>
+            {(verificationRequirements.sector_regulators || []).length === 0 && (
+              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">A searchable sector-regulator source is not configured for this organisation type in this country. Aliver will require documented manual confirmation from the competent authority.</p>
+            )}
             {(verificationRequirements.sector_regulators || []).length > 0 && (
               <div className="mt-4 space-y-2">
                 <h3 className="text-sm font-extrabold text-slate-800">Relevant sector regulators</h3>
