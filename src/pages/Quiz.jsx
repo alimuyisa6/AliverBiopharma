@@ -904,8 +904,8 @@ export default function Quiz() {
                 <div className={UI.quizPendingNotice} role="status">
                   <Icon name="clock" />
                   <div>
-                    <strong>Awaiting teacher marking</strong>
-                    <p>Your written response has been received. Your final score and pass status will appear after all essay questions are marked.</p>
+                    <strong>Waiting for marking</strong>
+                    <p>We've received your written answer. Your final result will appear after marking.</p>
                     {resultData.attempt_id && <Link className={UI.secondaryButton} to={`/quiz/attempt/${resultData.attempt_id}`}>View submission status</Link>}
                   </div>
                 </div>
@@ -915,7 +915,7 @@ export default function Quiz() {
                     <strong>{resultData.percentage}%</strong>
                     <span>{resultData.has_essays ? `${resultData.score}/${resultData.max_marks || resultData.total} marks awarded` : `${resultData.score}/${resultData.total} correct`}</span>
                   </div>
-                  <p className="quiz-result-guidance">{resultData.passed ? "Excellent work. Keep building on this understanding." : "You are making progress. Review the explanations and try again when you are ready."}</p>
+                  <p className="quiz-result-guidance">{resultData.passed ? "Excellent work. Keep building on this understanding." : "Not quite yet. Review the explanations and give it another try."}</p>
                 </>
               )}
               {resultData.recommendation && (
@@ -931,7 +931,7 @@ export default function Quiz() {
             </section>
 
             <section className="quiz-result-review">
-              <div className="quiz-result-review-heading"><QuizResultArtwork type="review" /><div><span>LEARN FROM EVERY ATTEMPT</span><h3>Review question set {currentBlock + 1} · {currentTopic}</h3><p>Check your answers, understand corrections and strengthen your knowledge.</p></div></div>
+              <div className="quiz-result-review-heading"><QuizResultArtwork type="review" /><div><h3>Review question set {currentBlock + 1} · {currentTopic}</h3><p>Check your answers and read the explanations.</p></div></div>
 
               {(resultData.answers || []).map((answer, idx) => (
                 <article key={idx} className="quiz-result-question">
@@ -946,7 +946,7 @@ export default function Quiz() {
                   <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-emerald-200 bg-emerald-50 text-emerald-900' : 'border border-red-200 bg-red-50 text-red-900'}`}>
                     Your answer: {answer.userAnswerText}
                   </p>
-                  {answer.review_status === 'pending_review' && <p className={UI.quizReviewExplanation}>This written response will be marked by an approved reviewer.</p>}
+                  {answer.review_status === 'pending_review' && <p className={UI.quizReviewExplanation}>A reviewer will mark this answer.</p>}
                   {answer.question_type === 'essay' && answer.max_marks && <p className={UI.quizReviewExplanation}>Marks: {answer.marks_awarded ?? 0}/{answer.max_marks}</p>}
                   {answer.question_type === 'essay' && answer.teacher_feedback && <p className={UI.quizReviewExplanation}><strong>Teacher feedback:</strong> {answer.teacher_feedback}</p>}
                   {answer.question_type !== 'essay' && !answer.isCorrect && <p className={UI.quizReviewCorrectAnswer}>Correct: {answer.correctAnswerText}</p>}
