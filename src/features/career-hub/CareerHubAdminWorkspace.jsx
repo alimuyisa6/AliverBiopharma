@@ -358,14 +358,14 @@ export default function CareerHubAdminWorkspace() {
     await run(() => saveCareerHubMatchingPolicy(matchingWeights), 'matching-policy', 'Matching policy saved as a draft.');
   }
 
-  if (loading) return <CareerHubFrame audience="admin" title="Career Hub admin"><p className="text-sm text-slate-500">Loading reviews…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="admin" title="Career Hub admin"><p className="text-sm text-muted">Loading reviews…</p></CareerHubFrame>;
 
   return (
     <CareerHubFrame audience="admin" title="Career Hub admin" description="Review employers and job posts. Manage Career Hub rules, salary policies and matching settings.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
-      <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Administration sections">
-        {TABS.map(([key, label]) => <button key={key} type="button" onClick={() => setTab(key)} className={`rounded-xl px-4 py-2.5 text-xs font-bold transition ${tab === key ? 'bg-primary-800 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-50'}`}>{label}</button>)}
+      <nav className="mb-6 flex flex-wrap gap-2 border-b border-border pb-4" aria-label="Administration sections">
+        {TABS.map(([key, label]) => <button key={key} type="button" onClick={() => setTab(key)} className={`rounded-xl px-4 py-2.5 text-xs font-bold transition ${tab === key ? 'bg-primary-800 text-white' : 'border border-slate-300 text-foreground hover:bg-background'}`}>{label}</button>)}
       </nav>
 
       {tab === 'candidates' && (
@@ -375,48 +375,48 @@ export default function CareerHubAdminWorkspace() {
             <div className="divide-y divide-slate-200">
               {candidateQueue.map(candidate => (
                 <button key={candidate.user_id} type="button" onClick={() => openCandidate(candidate.user_id)} className={`block w-full py-4 text-left ${selectedCandidate === candidate.user_id ? 'border-l-4 border-primary-700 pl-3' : ''}`}>
-                  <span className="block text-sm font-bold text-slate-800">{candidate.professional_title || 'Scientific professional'}</span>
-                  <span className="mt-1 block text-xs text-slate-500">{candidate.country_code} · {candidate.profile_status} · submitted {candidate.submitted_at ? new Date(candidate.submitted_at).toLocaleDateString() : '—'}</span>
+                  <span className="block text-sm font-bold text-foreground">{candidate.professional_title || 'Scientific professional'}</span>
+                  <span className="mt-1 block text-xs text-muted">{candidate.country_code} · {candidate.profile_status} · submitted {candidate.submitted_at ? new Date(candidate.submitted_at).toLocaleDateString() : '—'}</span>
                 </button>
               ))}
-              {candidateQueue.length === 0 && <p className="py-4 text-sm text-slate-500">No candidate profiles need review.</p>}
+              {candidateQueue.length === 0 && <p className="py-4 text-sm text-muted">No candidate profiles need review.</p>}
             </div>
             <div>
-              {!candidateDetail && <p className="text-sm text-slate-500">Choose a candidate to review their profile and documents.</p>}
+              {!candidateDetail && <p className="text-sm text-muted">Choose a candidate to review their profile and documents.</p>}
               {candidateDetail && (
                 <div className="space-y-7">
                   <section>
                     <p className="text-xs font-bold uppercase tracking-wide text-primary-700">Candidate profile</p>
                     <h3 className="mt-1 text-xl font-extrabold text-primary-950">{candidateDetail.profile?.professional_title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-700">{candidateDetail.profile?.professional_summary}</p>
-                    <p className="mt-2 text-xs text-slate-500">{candidateDetail.profile?.years_experience} years · {[candidateDetail.profile?.region, candidateDetail.profile?.country_code].filter(Boolean).join(', ')}</p>
+                    <p className="mt-2 text-sm leading-6 text-foreground">{candidateDetail.profile?.professional_summary}</p>
+                    <p className="mt-2 text-xs text-muted">{candidateDetail.profile?.years_experience} years · {[candidateDetail.profile?.region, candidateDetail.profile?.country_code].filter(Boolean).join(', ')}</p>
                   </section>
                   <section>
-                    <h4 className="text-sm font-extrabold text-slate-800">Qualifications</h4>
+                    <h4 className="text-sm font-extrabold text-foreground">Qualifications</h4>
                     {(candidateDetail.qualifications || []).map(item => (
                       <div key={item.id} className="mt-3 border-b border-slate-100 pb-3">
-                        <p className="text-sm font-semibold text-slate-800">{item.award_title || item.qualification_name || item.qualification_id}</p>
-                        <p className="mt-1 text-xs text-slate-500">{item.institution_name} · {item.verification_status}</p>
+                        <p className="text-sm font-semibold text-foreground">{item.award_title || item.qualification_name || item.qualification_id}</p>
+                        <p className="mt-1 text-xs text-muted">{item.institution_name} · {item.verification_status}</p>
                         {item.verification_status !== 'verified' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'qualification', item.id, true)} className="text-xs font-bold text-emerald-700 underline">Verify</button><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'qualification', item.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
                       </div>
                     ))}
                   </section>
                   <section>
-                    <h4 className="text-sm font-extrabold text-slate-800">Professional credentials</h4>
+                    <h4 className="text-sm font-extrabold text-foreground">Professional credentials</h4>
                     {(candidateDetail.credentials || []).map(item => (
                       <div key={item.id} className="mt-3 border-b border-slate-100 pb-3">
-                        <p className="text-sm font-semibold text-slate-800">{item.credential_name || item.credential_id}</p>
-                        <p className="mt-1 text-xs text-slate-500">{item.registration_number} · {item.verification_status}</p>
+                        <p className="text-sm font-semibold text-foreground">{item.credential_name || item.credential_id}</p>
+                        <p className="mt-1 text-xs text-muted">{item.registration_number} · {item.verification_status}</p>
                         {item.verification_status !== 'verified' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'credential', item.id, true)} className="text-xs font-bold text-emerald-700 underline">Verify</button><button type="button" onClick={() => reviewCandidateRecord(selectedCandidate, 'credential', item.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
                       </div>
                     ))}
                   </section>
                   <section>
-                    <h4 className="text-sm font-extrabold text-slate-800">Private supporting documents</h4>
+                    <h4 className="text-sm font-extrabold text-foreground">Private supporting documents</h4>
                     {(candidateDetail.documents || []).map(document => (
                       <div key={document.id} className="mt-3 border-b border-slate-100 pb-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div><p className="text-sm font-semibold text-slate-800">{document.original_filename}</p><p className="mt-1 text-xs text-slate-500">{document.document_type} · {document.status} · {document.scan_status}</p></div>
+                          <div><p className="text-sm font-semibold text-foreground">{document.original_filename}</p><p className="mt-1 text-xs text-muted">{document.document_type} · {document.status} · {document.scan_status}</p></div>
                           <button type="button" onClick={() => openCandidateDocument(document.id)} className="text-xs font-bold text-primary-800 underline">Open file</button>
                         </div>
                         {document.status === 'uploaded' && <div className="mt-2 flex gap-2"><button type="button" onClick={() => reviewCandidateDocument(document.id, true)} className="text-xs font-bold text-emerald-700 underline">Approve · attest clean</button><button type="button" onClick={() => reviewCandidateDocument(document.id, false)} className="text-xs font-bold text-red-700 underline">Reject</button></div>}
@@ -429,7 +429,7 @@ export default function CareerHubAdminWorkspace() {
                     <button type="button" onClick={() => moderateCandidate(selectedCandidate, 'needs_changes')} className="rounded-xl border border-amber-400 px-4 py-2.5 text-xs font-bold text-amber-800">Request changes</button>
                     <button type="button" onClick={() => moderateCandidate(selectedCandidate, 'suspended')} className="rounded-xl border border-red-300 px-4 py-2.5 text-xs font-bold text-red-700">Suspend profile</button>
                   </div>
-                  <p className="text-xs leading-5 text-slate-500">Exact candidate compensation expectations are intentionally excluded from the administrator review detail response.</p>
+                  <p className="text-xs leading-5 text-muted">Exact candidate compensation expectations are intentionally excluded from the administrator review detail response.</p>
                 </div>
               )}
             </div>
@@ -440,23 +440,23 @@ export default function CareerHubAdminWorkspace() {
       {tab === 'employers' && (
         <section>
           <h2 className="text-xl font-extrabold text-primary-950">Employers to verify</h2>
-          {employers.length === 0 && <p className="mt-4 text-sm text-slate-500">No organisations need verification.</p>}
+          {employers.length === 0 && <p className="mt-4 text-sm text-muted">No organisations need verification.</p>}
           <div className="divide-y divide-slate-200">
             {employers.map(employer => (
               <article key={employer.id} className="py-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-lg font-extrabold text-primary-950">{employer.display_name}</h3>
-                    <p className="mt-1 text-sm text-slate-600">{employer.legal_name} · {employer.organization_type} · {employer.country_code}</p>
-                    <p className="mt-1 text-xs text-slate-500">{employer.registration_number || 'No registration number supplied'} · {employer.contact_email}</p>
+                    <p className="mt-1 text-sm text-muted">{employer.legal_name} · {employer.organization_type} · {employer.country_code}</p>
+                    <p className="mt-1 text-xs text-muted">{employer.registration_number || 'No registration number supplied'} · {employer.contact_email}</p>
                   </div>
                   <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">{employer.verification_status}</span>
                 </div>
-                <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div className="mt-4 rounded-2xl border border-border bg-background p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-sm font-extrabold text-slate-800">Check official registration</h4>
-                      <p className="mt-1 text-xs text-slate-600">{registryCatalogue.authorities?.find(item => item.country_code === employer.country_code)?.authority_name || 'No registry source available'}</p>
+                      <h4 className="text-sm font-extrabold text-foreground">Check official registration</h4>
+                      <p className="mt-1 text-xs text-muted">{registryCatalogue.authorities?.find(item => item.country_code === employer.country_code)?.authority_name || 'No registry source available'}</p>
                     </div>
                     <button type="button" disabled={working === `registry:${employer.id}`} onClick={() => runEmployerRegistryCheck(employer.id)} className="rounded-lg bg-primary-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Run registry check</button>
                   </div>
@@ -467,23 +467,23 @@ export default function CareerHubAdminWorkspace() {
                     const requirements = (registryCatalogue.requirements || []).filter(item => item.country_code === employer.country_code && item.organization_type === employer.organization_type);
                     return (
                       <>
-                        {authority && <div className="mt-3 text-xs leading-5 text-slate-600">
+                        {authority && <div className="mt-3 text-xs leading-5 text-muted">
                           <p><span className="font-semibold">Access method:</span> {authority.access_mode.replaceAll('_', ' ')}</p>
                           <p>{authority.access_notes}</p>
                           <a href={authority.registry_url} target="_blank" rel="noreferrer" className="mt-1 inline-block font-bold text-primary-800 underline">Open official registry</a>
                         </div>}
                         <div className="mt-3 rounded-xl bg-white p-3">
-                          <p className="text-xs font-bold text-slate-700">Latest result</p>
-                          <p className="mt-1 text-sm font-semibold text-slate-900">{latest ? latest.result_status.replaceAll('_', ' ') : 'Not checked'}</p>
-                          {latest && <p className="mt-1 text-xs leading-5 text-slate-500">{latest.notes || 'No additional notes'} · {new Date(latest.checked_at).toLocaleString()}</p>}
+                          <p className="text-xs font-bold text-foreground">Latest result</p>
+                          <p className="mt-1 text-sm font-semibold text-primary-950">{latest ? latest.result_status.replaceAll('_', ' ') : 'Not checked'}</p>
+                          {latest && <p className="mt-1 text-xs leading-5 text-muted">{latest.notes || 'No additional notes'} · {new Date(latest.checked_at).toLocaleString()}</p>}
                           {latest?.source_url && <a href={latest.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-primary-800 underline">View recorded registry source</a>}
                         </div>
                         {requirements.length > 0 && <div className="mt-3">
-                          <p className="text-xs font-bold text-slate-700">Country and organisation requirements</p>
+                          <p className="text-xs font-bold text-foreground">Country and organisation requirements</p>
                           <div className="mt-2 space-y-2">
                             {requirements.map(item => <div key={item.id} className="rounded-lg bg-white p-2.5">
-                              <p className="text-xs font-semibold text-slate-800">{item.requirement_name}{item.is_mandatory ? ' · Required' : ' · Conditional'}</p>
-                              <p className="mt-1 text-xs leading-5 text-slate-500">{item.condition_text || item.guidance}</p>
+                              <p className="text-xs font-semibold text-foreground">{item.requirement_name}{item.is_mandatory ? ' · Required' : ' · Conditional'}</p>
+                              <p className="mt-1 text-xs leading-5 text-muted">{item.condition_text || item.guidance}</p>
                             </div>)}
                           </div>
                         </div>}
@@ -492,21 +492,21 @@ export default function CareerHubAdminWorkspace() {
                         )}
                         {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).length > 0 && (
                           <div className="mt-3">
-                            <p className="text-xs font-bold text-slate-700">Sector regulator sources</p>
+                            <p className="text-xs font-bold text-foreground">Sector regulator sources</p>
                             <div className="mt-2 space-y-2">
                               {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).map(item => (
                                 <div key={item.id} className="rounded-lg bg-white p-3">
-                                  <p className="text-xs font-semibold text-slate-800">{item.authority_name}</p>
-                                  <p className="mt-1 text-xs leading-5 text-slate-500">{item.verification_notes}</p>
+                                  <p className="text-xs font-semibold text-foreground">{item.authority_name}</p>
+                                  <p className="mt-1 text-xs leading-5 text-muted">{item.verification_notes}</p>
                                   <a href={item.registry_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-bold text-primary-800 underline">Open regulator source</a>
                                 </div>
                               ))}
                             </div>
                           </div>
                         )}
-                        <div className="mt-4 border-t border-slate-200 pt-4">
-                          <p className="text-xs font-bold text-slate-700">Record a manual registry check</p>
-                          <p className="mt-1 text-xs leading-5 text-slate-500">Check the official registry first. Record the result and attach approved registration evidence.</p>
+                        <div className="mt-4 border-t border-border pt-4">
+                          <p className="text-xs font-bold text-foreground">Record a manual registry check</p>
+                          <p className="mt-1 text-xs leading-5 text-muted">Check the official registry first. Record the result and attach approved registration evidence.</p>
                           <div className="mt-3 grid gap-2 sm:grid-cols-2">
                             <select aria-label="Registry result" value={form.result_status || 'matched'} onChange={event => updateRegistryForm(employer.id, 'result_status', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
                               <option value="matched">Legal name and number match</option>
@@ -532,13 +532,13 @@ export default function CareerHubAdminWorkspace() {
                   })()}
                 </div>
                 <div className="mt-4">
-                  <h4 className="text-xs font-extrabold uppercase tracking-wide text-slate-700">Supporting documents</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wide text-foreground">Supporting documents</h4>
                   {(employer.documents || []).map(document => (
-                    <div key={document.id} className="mt-3 border-l-2 border-slate-200 pl-3">
+                    <div key={document.id} className="mt-3 border-l-2 border-border pl-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-slate-800">{document.original_filename}</p>
-                          <p className="mt-1 text-xs text-slate-500">{document.document_type} · {document.status} · security scan: {document.scan_status}</p>
+                          <p className="text-sm font-semibold text-foreground">{document.original_filename}</p>
+                          <p className="mt-1 text-xs text-muted">{document.document_type} · {document.status} · security scan: {document.scan_status}</p>
                         </div>
                         <button type="button" onClick={() => openEmployerDocument(document.id)} className="text-xs font-bold text-primary-800 underline">Open private file</button>
                       </div>
@@ -550,13 +550,13 @@ export default function CareerHubAdminWorkspace() {
                       )}
                     </div>
                   ))}
-                  {(!employer.documents || employer.documents.length === 0) && <p className="mt-2 text-xs text-slate-500">No verification documents uploaded.</p>}
+                  {(!employer.documents || employer.documents.length === 0) && <p className="mt-2 text-xs text-muted">No verification documents uploaded.</p>}
                 </div>
                 <ReasonField value={reasons[employer.id] || ''} onChange={value => setReasons(current => ({ ...current, [employer.id]: value }))} />
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'verified')} className="rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">Verify organization</button>
                   <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'rejected')} className="rounded-xl border border-red-300 px-4 py-2.5 text-xs font-bold text-red-700 disabled:opacity-50">Reject organization</button>
-                  <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'under_review')} className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-50">Keep under review</button>
+                  <button type="button" disabled={working === employer.id} onClick={() => moderateEmployer(employer.id, 'under_review')} className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-foreground disabled:opacity-50">Keep under review</button>
                 </div>
               </article>
             ))}
@@ -567,18 +567,18 @@ export default function CareerHubAdminWorkspace() {
       {tab === 'registries' && (
         <section>
           <h2 className="text-xl font-extrabold text-primary-950">Official registration sources</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">These are the configured legal-entity authorities for the countries currently enabled in Career Hub. Automated checks are used only where an authorised API is configured; other countries use documented official-source review.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">These are the configured legal-entity authorities for the countries currently enabled in Career Hub. Automated checks are used only where an authorised API is configured; other countries use documented official-source review.</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {(registryCatalogue.authorities || []).map(authority => (
-              <article key={authority.country_code} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <article key={authority.country_code} className="rounded-2xl border border-border bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-primary-700">{authority.country_code}</p>
                     <h3 className="mt-1 text-sm font-extrabold text-primary-950">{authority.authority_name}</h3>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase text-slate-700">{authority.access_mode.replaceAll('_', ' ')}</span>
+                  <span className="rounded-full bg-background px-2.5 py-1 text-[10px] font-bold uppercase text-foreground">{authority.access_mode.replaceAll('_', ' ')}</span>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-slate-600">{authority.access_notes}</p>
+                <p className="mt-2 text-xs leading-5 text-muted">{authority.access_notes}</p>
                 <a href={authority.registry_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs font-bold text-primary-800 underline">Open official source</a>
                 <p className="mt-2 text-[11px] text-slate-400">Evidence requirements: {(registryCatalogue.requirements || []).filter(item => item.country_code === authority.country_code).length} · Sector regulators: {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === authority.country_code).length}</p>
               </article>
@@ -590,15 +590,15 @@ export default function CareerHubAdminWorkspace() {
       {tab === 'opportunities' && (
         <section>
           <h2 className="text-xl font-extrabold text-primary-950">Jobs awaiting review</h2>
-          {opportunities.length === 0 && <p className="mt-4 text-sm text-slate-500">No job posts need review.</p>}
+          {opportunities.length === 0 && <p className="mt-4 text-sm text-muted">No job posts need review.</p>}
           <div className="divide-y divide-slate-200">
             {opportunities.map(opportunity => (
               <article key={opportunity.id} className="py-6">
                 <p className="text-xs font-bold uppercase tracking-wide text-primary-700">{opportunity.employer_name}</p>
                 <h3 className="mt-1 text-lg font-extrabold text-primary-950">{opportunity.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-700">{opportunity.summary}</p>
-                <p className="mt-2 text-xs text-slate-500">{opportunity.country_code} · {opportunity.minimum_experience_years} years minimum · {opportunity.positions_available} positions</p>
-                {opportunity.compensation && <p className="mt-2 text-sm font-bold text-slate-800">{opportunity.compensation.currency_code} {Number(opportunity.compensation.minimum_amount).toLocaleString()}–{Number(opportunity.compensation.maximum_amount).toLocaleString()} · {opportunity.compensation.pay_basis}</p>}
+                <p className="mt-2 text-sm leading-6 text-foreground">{opportunity.summary}</p>
+                <p className="mt-2 text-xs text-muted">{opportunity.country_code} · {opportunity.minimum_experience_years} years minimum · {opportunity.positions_available} positions</p>
+                {opportunity.compensation && <p className="mt-2 text-sm font-bold text-foreground">{opportunity.compensation.currency_code} {Number(opportunity.compensation.minimum_amount).toLocaleString()}–{Number(opportunity.compensation.maximum_amount).toLocaleString()} · {opportunity.compensation.pay_basis}</p>}
                 <ReasonField value={reasons[opportunity.id] || ''} onChange={value => setReasons(current => ({ ...current, [opportunity.id]: value }))} />
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" disabled={working === opportunity.id} onClick={() => moderateOpportunity(opportunity.id, 'published')} className="rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">Approve and publish</button>
@@ -614,15 +614,15 @@ export default function CareerHubAdminWorkspace() {
         <section className="career-hub-admin-section space-y-9">
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Career Hub terms</h2>
-            <form onSubmit={savePolicyDraft} className="mt-4 space-y-3 border-b border-slate-200 pb-5">
+            <form onSubmit={savePolicyDraft} className="mt-4 space-y-3 border-b border-border pb-5">
               <input aria-label="Policy title" value={policyForm.title} onChange={event => setPolicyForm(value => ({ ...value, title: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
               <textarea aria-label="Policy text" rows="12" value={policyForm.policy_text} onChange={event => setPolicyForm(value => ({ ...value, policy_text: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-xs leading-6" />
               <button type="submit" disabled={working === 'policy-draft'} className="rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save terms draft</button>
             </form>
             {(configuration.terms || []).map(policy => (
-              <article key={policy.id} className="mt-4 border-b border-slate-200 pb-4">
+              <article key={policy.id} className="mt-4 border-b border-border pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div><h3 className="font-bold text-slate-800">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status}</p></div>
+                  <div><h3 className="font-bold text-foreground">{policy.title} · v{policy.version}</h3><p className="mt-1 text-xs text-muted">{policy.status}</p></div>
                   {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubAdminPolicy(policy.id), policy.id, 'Terms version activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate version</button>}
                 </div>
               </article>
@@ -632,13 +632,13 @@ export default function CareerHubAdminWorkspace() {
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Salary policy versions</h2>
             {(configuration.compensation_policies || []).map(policy => (
-              <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                <div><h3 className="font-bold text-slate-800">{policy.policy_key} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.currency_code} {Number(policy.benchmark_amount).toLocaleString()} · {policy.status}</p><p className="mt-1 text-xs text-slate-500">{policy.benchmark_scope}</p></div>
+              <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+                <div><h3 className="font-bold text-foreground">{policy.policy_key} · v{policy.version}</h3><p className="mt-1 text-xs text-muted">{policy.currency_code} {Number(policy.benchmark_amount).toLocaleString()} · {policy.status}</p><p className="mt-1 text-xs text-muted">{policy.benchmark_scope}</p></div>
                 {policy.status === 'draft' && <button type="button" disabled={working === policy.id} onClick={() => run(() => activateCareerHubCompensationPolicy(policy.id), policy.id, 'Compensation policy activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate policy</button>}
               </article>
             ))}
           </div>
-            <form onSubmit={createCompensationPolicy} className="mt-5 grid gap-3 border-b border-slate-200 pb-5 md:grid-cols-2">
+            <form onSubmit={createCompensationPolicy} className="mt-5 grid gap-3 border-b border-border pb-5 md:grid-cols-2">
               <input aria-label="Policy key" value={compensationForm.policy_key} onChange={event => setCompensationForm(value => ({ ...value, policy_key: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
               <input aria-label="Benchmark amount" type="number" min="1" step="0.01" value={compensationForm.benchmark_amount} onChange={event => setCompensationForm(value => ({ ...value, benchmark_amount: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
               <select aria-label="Employment type" value={compensationForm.employment_type_id} onChange={event => setCompensationForm(value => ({ ...value, employment_type_id: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select employment type</option>{(catalogue.employment_types || []).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
@@ -652,15 +652,15 @@ export default function CareerHubAdminWorkspace() {
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Matching settings</h2>
             {(configuration.matching_policies || []).map(policy => (
-              <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                <div><h3 className="font-bold text-slate-800">Matching policy v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status} · total weight {Object.values(policy.dimension_weights || {}).reduce((sum, value) => sum + Number(value), 0)}</p></div>
+              <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+                <div><h3 className="font-bold text-foreground">Matching policy v{policy.version}</h3><p className="mt-1 text-xs text-muted">{policy.status} · total weight {Object.values(policy.dimension_weights || {}).reduce((sum, value) => sum + Number(value), 0)}</p></div>
                 {policy.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubMatchingPolicy(policy.id), policy.id, 'Matching policy activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate weights</button>}
               </article>
             ))}
           </div>
-            <form onSubmit={createMatchingPolicy} className="mt-4 grid gap-3 border-b border-slate-200 pb-5 sm:grid-cols-2">
+            <form onSubmit={createMatchingPolicy} className="mt-4 grid gap-3 border-b border-border pb-5 sm:grid-cols-2">
               {Object.entries(matchingWeights).map(([key, value]) => (
-                <label key={key} className="block text-xs font-bold capitalize text-slate-600">{key.replaceAll('_', ' ')} weight
+                <label key={key} className="block text-xs font-bold capitalize text-muted">{key.replaceAll('_', ' ')} weight
                   <input type="number" min="0" step="0.1" value={value} onChange={event => setMatchingWeights(current => ({ ...current, [key]: Number(event.target.value) }))} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
                 </label>
               ))}
@@ -669,14 +669,14 @@ export default function CareerHubAdminWorkspace() {
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Exchange rates</h2>
             {(configuration.exchange_rates || []).map(rate => (
-              <article key={rate.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                <div><h3 className="font-bold text-slate-800">{rate.base_currency_code} → {rate.quote_currency_code}: {rate.rate}</h3><p className="mt-1 text-xs text-slate-500">{rate.rate_source} · {rate.status} · effective {new Date(rate.effective_from).toLocaleDateString()}</p></div>
+              <article key={rate.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+                <div><h3 className="font-bold text-foreground">{rate.base_currency_code} → {rate.quote_currency_code}: {rate.rate}</h3><p className="mt-1 text-xs text-muted">{rate.rate_source} · {rate.status} · effective {new Date(rate.effective_from).toLocaleDateString()}</p></div>
                 {rate.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubExchangeRate(rate.id), rate.id, 'Exchange rate activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate rate</button>}
               </article>
             ))}
-            <p className="mt-3 text-xs leading-5 text-slate-500">Only approved, dated exchange rates are used to compare salaries in different currencies.</p>
+            <p className="mt-3 text-xs leading-5 text-muted">Only approved, dated exchange rates are used to compare salaries in different currencies.</p>
           </div>
-            <form onSubmit={createExchangeRate} className="mt-4 grid gap-3 border-b border-slate-200 pb-5 sm:grid-cols-2">
+            <form onSubmit={createExchangeRate} className="mt-4 grid gap-3 border-b border-border pb-5 sm:grid-cols-2">
               <select aria-label="Base currency" value={exchangeForm.base_currency_code} onChange={event => setExchangeForm(value => ({ ...value, base_currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
               <select aria-label="Quote currency" value={exchangeForm.quote_currency_code} onChange={event => setExchangeForm(value => ({ ...value, quote_currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
               <input aria-label="Exchange rate" type="number" min="0.00000001" step="any" value={exchangeForm.rate} onChange={event => setExchangeForm(value => ({ ...value, rate: event.target.value }))} placeholder="Rate" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
@@ -687,13 +687,13 @@ export default function CareerHubAdminWorkspace() {
           <div>
             <h2 className="text-xl font-extrabold text-primary-950">Frequently asked questions</h2>
             {(configuration.faq_versions || []).map(version => (
-              <div key={version.id} className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                <p className="text-sm font-bold text-slate-800">FAQ version {version.version} · {version.status}</p>
+              <div key={version.id} className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+                <p className="text-sm font-bold text-foreground">FAQ version {version.version} · {version.status}</p>
                 {version.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubFaqVersion(version.id), version.id, 'FAQ version activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Publish FAQs</button>}
               </div>
             ))}
             <button type="button" onClick={createFaqVersion} className="career-hub-action-primary mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900">Create FAQ draft version</button>
-            <form onSubmit={addFaqItem} className="mt-5 grid gap-3 border-b border-slate-200 pb-5">
+            <form onSubmit={addFaqItem} className="mt-5 grid gap-3 border-b border-border pb-5">
               <select aria-label="Draft FAQ version" value={faqDraftId} onChange={event => setFaqDraftId(event.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="">Select draft version</option>{(configuration.faq_versions || []).filter(item => item.status === 'draft').map(item => <option key={item.id} value={item.id}>Version {item.version}</option>)}</select>
               <input aria-label="FAQ category" value={faqForm.category} onChange={event => setFaqForm(value => ({ ...value, category: event.target.value }))} placeholder="Category" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
               <input aria-label="FAQ question" value={faqForm.question} onChange={event => setFaqForm(value => ({ ...value, question: event.target.value }))} placeholder="Question" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
@@ -701,7 +701,7 @@ export default function CareerHubAdminWorkspace() {
               <input aria-label="Display order" type="number" min="0" value={faqForm.display_order} onChange={event => setFaqForm(value => ({ ...value, display_order: Number(event.target.value) }))} className="w-32 rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
               <button type="submit" className="w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Add FAQ item to draft</button>
             </form>
-            {(configuration.faq_items || []).filter(item => item.faq_version_id === faqDraftId).map(item => <p key={item.id} className="mt-2 text-xs text-slate-600">{item.display_order}. {item.question}</p>)}
+            {(configuration.faq_items || []).filter(item => item.faq_version_id === faqDraftId).map(item => <p key={item.id} className="mt-2 text-xs text-muted">{item.display_order}. {item.question}</p>)}
           </div>
         </section>
       )}
@@ -709,15 +709,15 @@ export default function CareerHubAdminWorkspace() {
       {tab === 'catalogue' && (
         <section>
           <h2 className="text-xl font-extrabold text-primary-950">Database-managed classifications</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Career options remain in the database. Deactivate outdated entries rather than deleting them so historical profiles and opportunities retain their references.</p>
-          <form onSubmit={addCatalogueEntry} className="mt-5 border-b border-slate-200 pb-6">
-            <label className="block text-sm font-bold text-slate-700">Add catalogue entry
+          <p className="mt-2 text-sm leading-6 text-muted">Career options remain in the database. Deactivate outdated entries rather than deleting them so historical profiles and opportunities retain their references.</p>
+          <form onSubmit={addCatalogueEntry} className="mt-5 border-b border-border pb-6">
+            <label className="block text-sm font-bold text-foreground">Add catalogue entry
               <select value={catalogueKey} onChange={event => setCatalogueKey(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
                 {Object.keys(catalogue).map(key => <option key={key} value={key}>{key.replaceAll('_', ' ')}</option>)}
               </select>
             </label>
             <textarea aria-label="Catalogue entry JSON" rows="7" value={catalogueJson} onChange={event => setCatalogueJson(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-mono text-xs leading-5" />
-            <p className="mt-2 text-xs leading-5 text-slate-500">Enter the fields for the selected database catalogue. The backend validates allowed columns, references, constraints, and duplicate values. Existing entries should be deactivated rather than deleted.</p>
+            <p className="mt-2 text-xs leading-5 text-muted">Enter the fields for the selected database catalogue. The backend validates allowed columns, references, constraints, and duplicate values. Existing entries should be deactivated rather than deleted.</p>
             <button type="submit" disabled={working === 'catalogue-create'} className="career-hub-action-primary mt-3 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-50">Add entry</button>
           </form>
           <div className="mt-5 grid gap-8 md:grid-cols-2">
@@ -730,8 +730,8 @@ export default function CareerHubAdminWorkspace() {
                     const label = item.name || item.title || item.code || item.slug;
                     return (
                       <div key={itemId} className="flex items-center justify-between gap-3 py-2">
-                        <div><p className="text-xs font-semibold text-slate-800">{label}</p><p className="text-[11px] text-slate-500">{item.code || item.slug || itemId}</p></div>
-                        <button type="button" disabled={working === `${key}:${itemId}`} onClick={() => toggleCatalogueItem(key, item)} className={`rounded-lg px-3 py-1.5 text-[11px] font-bold ${item.is_active ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>{item.is_active ? 'Active' : 'Inactive'}</button>
+                        <div><p className="text-xs font-semibold text-foreground">{label}</p><p className="text-[11px] text-muted">{item.code || item.slug || itemId}</p></div>
+                        <button type="button" disabled={working === `${key}:${itemId}`} onClick={() => toggleCatalogueItem(key, item)} className={`rounded-lg px-3 py-1.5 text-[11px] font-bold ${item.is_active ? 'bg-emerald-50 text-emerald-800' : 'bg-background text-muted'}`}>{item.is_active ? 'Active' : 'Inactive'}</button>
                       </div>
                     );
                   })}
@@ -746,5 +746,5 @@ export default function CareerHubAdminWorkspace() {
 }
 
 function ReasonField({ value, onChange }) {
-  return <label className="mt-4 block"><span className="mb-2 block text-xs font-bold text-slate-600">Review reason / notes</span><textarea rows="2" maxLength="2000" value={value} onChange={event => onChange(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900" /></label>;
+  return <label className="mt-4 block"><span className="mb-2 block text-xs font-bold text-muted">Review reason / notes</span><textarea rows="2" maxLength="2000" value={value} onChange={event => onChange(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-primary-950" /></label>;
 }
