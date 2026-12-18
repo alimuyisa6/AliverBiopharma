@@ -97,7 +97,7 @@ function EmptyState({ onScope, signedIn = true }) {
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
                 {signedIn
-                  ? 'We couldn't find a challenge for this programme yet. Check your study level and topic, then try again.'
+                  ? 'We could not find a challenge for this programme yet. Check your study level and topic, then try again.'
                   : 'Sign in to see your daily challenge.'}
               </p>
               {signedIn && (
