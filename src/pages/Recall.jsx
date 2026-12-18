@@ -975,7 +975,7 @@ export default function BioRecall() {
                                     analyzing ||
                                     locked
                                   }
-                                  placeholder="..."
+                                  placeholder="Enter the missing word"
                                   aria-label="Fill in the blank"
                                 />
                               )}
@@ -994,7 +994,7 @@ export default function BioRecall() {
 
                     <Input
                       ref={answerInputRef}
-                      placeholder="Type your answer..."
+                      placeholder="Your answer..."
                       disabled={
                         analyzing || locked
                       }
