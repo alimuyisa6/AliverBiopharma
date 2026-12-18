@@ -43,28 +43,28 @@ export default function PlatformOnboarding() {
       <div className="platform-onboarding__inner">
         <header className="platform-onboarding__intro">
           <h1 className="platform-onboarding__title" id="platform-onboarding-title">
-            How would you like to use our platform?
+            How can Aliver help you today?
           </h1>
           <p className="platform-onboarding__description">
-            Choose what brings you to Aliver. We will take you to the right place, with the steps and account access that apply to you.
+            Choose what you came to do. You can explore, study, find scientific work, connect with employers or offer a service.
           </p>
         </header>
 
         {loading && (
           <div className="platform-onboarding__status" role="status">
-            Loading available ways to use Aliver…
+            Getting things ready…
           </div>
         )}
 
         {!loading && error && (
           <div className="platform-onboarding__status platform-onboarding__status--error" role="alert">
-            We could not load the available options. Please try again.
+            We could not load these options. Please try again in a moment.
           </div>
         )}
 
         {!loading && !error && options.length === 0 && (
           <div className="platform-onboarding__status" role="status">
-            There are no onboarding options available at the moment.
+            There is nothing to choose from right now. Please check back shortly.
           </div>
         )}
 
@@ -98,7 +98,7 @@ export default function PlatformOnboarding() {
         )}
 
         <p className="platform-onboarding__footer">
-          You can add other Aliver services to your account later.
+          You can add another Aliver service to the same account later.
         </p>
       </div>
     </main>
