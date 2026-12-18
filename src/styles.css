@@ -1,42 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #EFF3F5;
-  --color-primary-100: #E2EAF0;
-  --color-primary-200: #C8D8E2;
-  --color-primary-300: #A8C2D2;
-  --color-primary-400: #79A9C2;
-  --color-primary-500: #548EAD;
-  --color-primary-600: #4B7F9B;
-  --color-primary-700: #426D87;
-  --color-primary-800: #405B73;
-  --color-primary-900: #3F526B;
-  --color-primary-950: #343F52;
+  --color-primary-50: #EAF6FC;
+  --color-primary-100: #D5EDF8;
+  --color-primary-200: #B4DFF2;
+  --color-primary-300: #8ACBEA;
+  --color-primary-400: #55B8E5;
+  --color-primary-500: #00B2FF;
+  --color-primary-600: #168FC2;
+  --color-primary-700: #28749A;
+  --color-primary-800: #315D76;
+  --color-primary-900: #354C5D;
+  --color-primary-950: #293B49;
 
-  --color-secondary-50: #F0F3F1;
-  --color-secondary-100: #E2EBE8;
-  --color-secondary-200: #C9DCD6;
-  --color-secondary-300: #AFCFC6;
-  --color-secondary-400: #83B6AE;
-  --color-secondary-500: #668F89;
-  --color-secondary-600: #5B817B;
-  --color-secondary-700: #526F6B;
-  --color-secondary-800: #475E5B;
-  --color-secondary-900: #3D504B;
-  --color-secondary-950: #303E3A;
+  --color-secondary-50: #EAF2F2;
+  --color-secondary-100: #D5E5E4;
+  --color-secondary-200: #B6D1CF;
+  --color-secondary-300: #94BDBA;
+  --color-secondary-400: #6FA7A4;
+  --color-secondary-500: #4F918F;
+  --color-secondary-600: #477F7D;
+  --color-secondary-700: #406C6B;
+  --color-secondary-800: #395B5A;
+  --color-secondary-900: #334C4B;
+  --color-secondary-950: #293D3C;
 
-  --color-accent-orange: #C18B68;
-  --color-accent-olive: #858D68;
-  --color-surface: #F7F7F8;
-  --color-background: #F1F1F4;
+  --color-accent-orange: #D49A73;
+  --color-accent-olive: #929B59;
+  --color-surface: #FFFFFF;
+  --color-background: #F4F4F7;
   --color-foreground: #4B4A54;
   --color-muted: #777680;
-  --color-border: #D4D4DC;
-  --color-section-ivory: #F0F0F3;
-  --color-section-cyan: #EAF0F2;
-  --color-section-blue: #E9EDF2;
-  --color-section-orange: #F2ECE7;
-  --color-section-deep: #3F526B;
+  --color-border: #D6D6DE;
+  --color-section-ivory: #F2F1EF;
+  --color-section-cyan: #EAF2F3;
+  --color-section-blue: #EAF0F6;
+  --color-section-orange: #F4EDE7;
+  --color-section-deep: #354C5D;
   --color-success: #71866F;
   --color-warning: #A88968;
   --color-danger: #A87978;
@@ -61,10 +61,10 @@
 }
 
 :root {
-  --ab-focus-color: #426D87;
-  --ab-text-on-secondary: #F7F7F8;
-  --ab-link-color: #426D87;
-  --ab-secondary-ink: #475E5B;
+  --ab-focus-color: var(--color-primary-700);
+  --ab-text-on-secondary: #FFFFFF;
+  --ab-link-color: var(--color-primary-700);
+  --ab-secondary-ink: var(--color-secondary-800);
   color-scheme: light;
   font-family: var(--font-sans);
   background: var(--color-background);
@@ -362,7 +362,7 @@ html {
   
   .ab-reading-content {
     @apply min-w-0 break-words text-base leading-7;
-    color: #73727C;
+    color: var(--color-muted);
   }
   .ab-reading-content h2 {
     @apply mt-10 text-2xl font-bold leading-tight text-primary-800;
@@ -1654,28 +1654,14 @@ html {
 
 /* Career Hub — global, feature-scoped design system */
 .career-hub {
-  --ch-primary: #548EAD;
-  --ch-primary-strong: #426D87;
-  --ch-ink: #4B4A54;
-  --ch-muted: #74737D;
-  --ch-border: #D6D8DE;
-  --ch-surface: #FFFFFF;
-  --ch-page: #F1F1F4;
-  --ch-soft-blue: #EAF0F4;
-  --ch-success: #287A50;
-  --ch-success-soft: #EAF5EE;
-  --ch-warning: #95611C;
-  --ch-warning-soft: #FFF5E7;
-  --ch-danger: #B33B45;
-  --ch-danger-soft: #FBEDEF;
   box-sizing: border-box;
   width: 100%;
   max-width: none;
   min-height: 70vh;
   margin: 0;
   padding: 2.25rem clamp(1rem, 4vw, 3.5rem) 4.5rem;
-  background: var(--ch-page);
-  color: var(--ch-ink);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: inherit;
   line-height: 1.6;
 }
@@ -1693,20 +1679,20 @@ html {
 .career-hub > header {
   margin-bottom: 1.5rem;
   padding: 0 0 1.5rem;
-  border-bottom: 1px solid var(--ch-border);
+  border-bottom: 1px solid var(--color-border);
 }
 .career-hub h1,
 .career-hub h2,
 .career-hub h3,
 .career-hub h4 {
-  color: var(--ch-ink);
+  color: var(--color-foreground);
   font-family: inherit;
   letter-spacing: -.025em;
 }
 .career-hub h1 { margin: 0; font-size: clamp(1.85rem, 3.5vw, 2.65rem); font-weight: 800; line-height: 1.15; }
 .career-hub h2 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 750; line-height: 1.25; }
 .career-hub h3 { font-size: 1.08rem; font-weight: 750; line-height: 1.35; }
-.career-hub p { color: var(--ch-muted); }
+.career-hub p { color: var(--color-muted); }
 .career-hub a { text-underline-offset: .2em; }
 .career-hub a:focus-visible,
 .career-hub button:focus-visible,
@@ -1723,9 +1709,9 @@ html {
   gap: .45rem;
   margin-bottom: 2rem;
   padding: .45rem;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .85rem;
-  background: var(--ch-surface);
+  background: var(--color-surface);
 }
 .career-hub > nav[aria-label] a {
   display: inline-flex;
@@ -1734,25 +1720,25 @@ html {
   padding: .55rem .9rem;
   border: 1px solid transparent;
   border-radius: .6rem;
-  color: var(--ch-muted);
+  color: var(--color-muted);
   font-size: .875rem;
   font-weight: 650;
   text-decoration: none;
 }
 .career-hub > nav[aria-label] a[aria-current="page"] {
   border-color: #B9DCE8;
-  background: var(--ch-soft-blue);
-  color: var(--ch-primary-strong);
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
 }
-.career-hub > nav[aria-label] a:hover { background: #F2F7F9; color: var(--ch-primary-strong); }
+.career-hub > nav[aria-label] a:hover { background: #F2F7F9; color: var(--color-primary-700); }
 .career-hub section { min-width: 0; }
 .career-hub article,
 .career-hub .career-hub-panel {
   min-width: 0;
   padding: 1.25rem;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .9rem;
-  background: var(--ch-surface);
+  background: var(--color-surface);
   box-shadow: 0 2px 8px rgb(30 45 55 / 4%);
 }
 .career-hub label { display: block; margin-bottom: .4rem; color: #666570; font-size: .875rem; font-weight: 650; }
@@ -1766,28 +1752,28 @@ html {
   border: 1px solid #C9D2D9;
   border-radius: .65rem;
   background: #FFFFFF;
-  color: var(--ch-ink);
+  color: var(--color-foreground);
   font: inherit;
   font-size: .92rem;
   box-shadow: none;
 }
 .career-hub textarea { min-height: 7rem; resize: vertical; }
 .career-hub input[type="checkbox"],
-.career-hub input[type="radio"] { accent-color: var(--ch-primary); }
+.career-hub input[type="radio"] { accent-color: var(--color-primary-500); }
 .career-hub input[type="file"] {
   max-width: 100%;
   padding: .55rem;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .65rem;
   background: #F8FAFB;
-  color: var(--ch-muted);
+  color: var(--color-muted);
 }
 .career-hub button { font: inherit; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .career-hub button:disabled { cursor: not-allowed; opacity: .55; }
-.career-hub [role="alert"] { color: var(--ch-danger); }
-.career-hub [role="status"] { color: var(--ch-success); }
-.career-hub details { padding: .95rem 0; border-bottom: 1px solid var(--ch-border); }
-.career-hub summary { color: var(--ch-ink); cursor: pointer; font-weight: 700; line-height: 1.5; }
+.career-hub [role="alert"] { color: var(--color-danger); }
+.career-hub [role="status"] { color: var(--color-success); }
+.career-hub details { padding: .95rem 0; border-bottom: 1px solid var(--color-border); }
+.career-hub summary { color: var(--color-foreground); cursor: pointer; font-weight: 700; line-height: 1.5; }
 .career-hub .career-hub-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(16rem, .7fr);
@@ -1808,7 +1794,7 @@ html {
 }
 .career-hub .career-hub-hero-copy > p:first-child {
   margin: 0;
-  color: var(--ch-primary-strong);
+  color: var(--color-primary-700);
   font-size: .78rem;
   font-weight: 750;
   letter-spacing: .04em;
@@ -1816,11 +1802,11 @@ html {
 .career-hub .career-hub-hero-copy h2 { max-width: 40rem; margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; }
 .career-hub .career-hub-hero-copy > p:not(:first-child) { max-width: 44rem; margin: 0; font-size: 1rem; line-height: 1.8; }
 .career-hub .career-hub-hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .5rem; }
-.career-hub .career-hub-hero-aside { padding: 1.5rem; border: 1px solid var(--ch-border); border-radius: 1rem; background: #FFFFFF; }
+.career-hub .career-hub-hero-aside { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: #FFFFFF; }
 .career-hub .career-hub-hero-aside h3 { margin: 0 0 1.1rem; }
 .career-hub .career-hub-hero-aside ol { display: grid; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
-.career-hub .career-hub-hero-aside li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .75rem; color: var(--ch-muted); font-size: .9rem; line-height: 1.65; }
-.career-hub .career-hub-hero-aside li strong { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .6rem; background: var(--ch-soft-blue); color: var(--ch-primary-strong); }
+.career-hub .career-hub-hero-aside li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .75rem; color: var(--color-muted); font-size: .9rem; line-height: 1.65; }
+.career-hub .career-hub-hero-aside li strong { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .6rem; background: var(--color-primary-50); color: var(--color-primary-700); }
 .career-hub .career-hub-section-heading { max-width: 48rem; margin: 0 auto 1.25rem; }
 .career-hub .career-hub-section-heading h2 { margin: 0 0 .6rem; }
 .career-hub .career-hub-section-heading p { margin: 0; line-height: 1.75; }
@@ -1828,20 +1814,20 @@ html {
 .career-hub .career-hub-principle { padding: 1.35rem; }
 .career-hub .career-hub-principle h3 { margin: 0 0 .55rem; }
 .career-hub .career-hub-principle p { margin: 0; font-size: .9rem; line-height: 1.7; }
-.career-hub .career-hub-faq { padding-top: 1.8rem; border-top: 1px solid var(--ch-border); }
+.career-hub .career-hub-faq { padding-top: 1.8rem; border-top: 1px solid var(--color-border); }
 .career-hub .career-hub-faq h2 { margin: 0 0 .5rem; }
-.career-hub .career-hub-faq details:first-of-type { border-top: 1px solid var(--ch-border); }
+.career-hub .career-hub-faq details:first-of-type { border-top: 1px solid var(--color-border); }
 .career-hub .career-hub-faq p { line-height: 1.7; }
-.career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--ch-border); border-radius: .9rem; background: #FFFFFF; }
+.career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .9rem; background: #FFFFFF; }
 .career-hub .career-hub-form-section > h2 { margin: 0 0 1.1rem; }
-.career-hub .career-hub-action-primary { border: 1px solid var(--ch-primary); border-radius: .7rem; background: var(--ch-primary); color: #FFFFFF; }
-.career-hub .career-hub-action-primary:hover:not(:disabled) { border-color: var(--ch-primary-strong); background: var(--ch-primary-strong); }
-.career-hub .career-hub-action-success { border: 1px solid var(--ch-success); border-radius: .7rem; background: var(--ch-success); color: #FFFFFF; }
-.career-hub .career-hub-action-danger { border: 1px solid var(--ch-danger); border-radius: .7rem; background: var(--ch-danger); color: #FFFFFF; }
-.career-hub .career-hub-notice-info { border: 1px solid #B9DCE8; border-radius: .75rem; background: var(--ch-soft-blue); color: #315665; }
-.career-hub .career-hub-notice-success { border: 1px solid #B8D9C3; border-radius: .75rem; background: var(--ch-success-soft); color: #285D40; }
-.career-hub .career-hub-notice-warning { border: 1px solid #E7C58F; border-radius: .75rem; background: var(--ch-warning-soft); color: #79511D; }
-.career-hub .career-hub-notice-danger { border: 1px solid #E8BEC2; border-radius: .75rem; background: var(--ch-danger-soft); color: #8C3039; }
+.career-hub .career-hub-action-primary { border: 1px solid var(--color-primary-500); border-radius: .7rem; background: var(--color-primary-500); color: #FFFFFF; }
+.career-hub .career-hub-action-primary:hover:not(:disabled) { border-color: var(--color-primary-700); background: var(--color-primary-700); }
+.career-hub .career-hub-action-success { border: 1px solid var(--color-success); border-radius: .7rem; background: var(--color-success); color: #FFFFFF; }
+.career-hub .career-hub-action-danger { border: 1px solid var(--color-danger); border-radius: .7rem; background: var(--color-danger); color: #FFFFFF; }
+.career-hub .career-hub-notice-info { border: 1px solid #B9DCE8; border-radius: .75rem; background: var(--color-primary-50); color: #315665; }
+.career-hub .career-hub-notice-success { border: 1px solid #B8D9C3; border-radius: .75rem; background: var(--color-secondary-50); color: #285D40; }
+.career-hub .career-hub-notice-warning { border: 1px solid #E7C58F; border-radius: .75rem; background: var(--color-section-orange); color: #79511D; }
+.career-hub .career-hub-notice-danger { border: 1px solid #E8BEC2; border-radius: .75rem; background: var(--color-section-orange); color: #8C3039; }
 @media (max-width: 760px) {
   .career-hub { padding: 1.35rem 1rem 2.75rem; }
   .career-hub .career-hub-hero { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-bottom: 2.25rem; }
@@ -1863,9 +1849,9 @@ html {
 .career-hub .divide-y > article {
   margin: .85rem 0;
   padding: 1.2rem 1.35rem;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .85rem;
-  background: var(--ch-surface);
+  background: var(--color-surface);
 }
 .career-hub .divide-y > article:first-child { margin-top: .35rem; }
 .career-hub .divide-y > article:last-child { margin-bottom: .35rem; }
@@ -1886,7 +1872,7 @@ html {
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .75rem;
   background: #FFFFFF;
   font-size: .875rem;
@@ -1920,22 +1906,22 @@ html {
 
 /* Semantic states used by Career Hub workflows */
 .career-hub .career-hub-navigation-link.is-active {
-  color: var(--ch-primary-strong);
-  border-color: var(--ch-primary);
+  color: var(--color-primary-700);
+  border-color: var(--color-primary-500);
 }
 .career-hub .career-hub-record-card {
   display: grid;
   gap: 1rem;
-  border-color: var(--ch-border);
+  border-color: var(--color-border);
   box-shadow: 0 1px 2px rgb(28 48 58 / 4%);
 }
 .career-hub .career-hub-match-score {
-  color: var(--ch-primary-strong);
+  color: var(--color-primary-700);
   font-variant-numeric: tabular-nums;
 }
 .career-hub .career-hub-action-primary {
-  border: 1px solid var(--ch-primary-strong);
-  background: var(--ch-primary-strong);
+  border: 1px solid var(--color-primary-700);
+  background: var(--color-primary-700);
   color: #FFFFFF;
 }
 .career-hub .career-hub-action-success {
@@ -2005,9 +1991,9 @@ html {
 }
 .career-hub .career-hub-admin-section > section {
   padding: 1.35rem;
-  border: 1px solid var(--ch-border);
+  border: 1px solid var(--color-border);
   border-radius: .9rem;
-  background: var(--ch-surface);
+  background: var(--color-surface);
 }
 .career-hub .career-hub-admin-section > section > h2,
 .career-hub .career-hub-admin-section > section > h3 {
@@ -2033,16 +2019,11 @@ html {
 
 
 .platform-onboarding {
-  --onboarding-ink: #4B4A54;
-  --onboarding-muted: #777680;
-  --onboarding-border: #D6D6DE;
-  --onboarding-surface: #ffffff;
-  --onboarding-wash: #F1F1F4;
   width: 100%;
   min-height: calc(100vh - 5rem);
   padding: clamp(2.25rem, 6vw, 5.5rem) 1rem;
-  color: var(--onboarding-ink);
-  background: var(--onboarding-wash);
+  color: var(--color-foreground);
+  background: var(--color-background);
 }
 
 .platform-onboarding__inner {
@@ -2058,7 +2039,7 @@ html {
 
 .platform-onboarding__title {
   margin: 0;
-  color: var(--onboarding-ink);
+  color: var(--color-foreground);
   font-family: 'Maven Pro', sans-serif;
   font-size: clamp(2rem, 4.2vw, 3.15rem);
   font-weight: 800;
@@ -2069,7 +2050,7 @@ html {
 .platform-onboarding__description {
   max-width: 40rem;
   margin: 1rem auto 0;
-  color: var(--onboarding-muted);
+  color: var(--color-muted);
   font-size: clamp(.98rem, 1.5vw, 1.08rem);
   line-height: 1.75;
 }
@@ -2088,16 +2069,16 @@ html {
   min-width: 0;
   min-height: 13.5rem;
   padding: clamp(1.15rem, 2.4vw, 1.75rem);
-  border: 1px solid var(--onboarding-border);
+  border: 1px solid var(--color-border);
   border-radius: 1.25rem;
-  background: var(--onboarding-surface);
+  background: var(--color-surface);
   box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 .platform-onboarding__option:hover {
   transform: translateY(-2px);
-  border-color: #8bd7f7;
+  border-color: var(--color-primary-300);
   box-shadow: 0 14px 34px rgb(34 33 50 / 8%);
 }
 
@@ -2116,7 +2097,7 @@ html {
 
 .platform-onboarding__option-title {
   margin: 0;
-  color: var(--onboarding-ink);
+  color: var(--color-foreground);
   font-size: 1.16rem;
   font-weight: 800;
   line-height: 1.3;
@@ -2124,7 +2105,7 @@ html {
 
 .platform-onboarding__option-description {
   margin: .55rem 0 1.1rem;
-  color: var(--onboarding-muted);
+  color: var(--color-muted);
   font-size: .91rem;
   line-height: 1.65;
 }
@@ -2136,9 +2117,9 @@ html {
   justify-content: center;
   gap: .55rem;
   padding: .65rem 1.1rem;
-  border: 1px solid #00a6ed;
+  border: 1px solid var(--color-primary-500);
   border-radius: .7rem;
-  background: #548EAD;
+  background: var(--color-primary-500);
   color: #fff;
   font-size: .9rem;
   font-weight: 750;
@@ -2149,8 +2130,8 @@ html {
 }
 
 .platform-onboarding__action:hover {
-  border-color: #426D87;
-  background: #426D87;
+  border-color: var(--color-primary-700);
+  background: var(--color-primary-700);
 }
 
 .platform-onboarding__action:focus-visible {
@@ -2162,10 +2143,10 @@ html {
   width: min(100%, 34rem);
   margin: 0 auto;
   padding: 1.1rem 1.25rem;
-  border: 1px solid var(--onboarding-border);
+  border: 1px solid var(--color-border);
   border-radius: .9rem;
   background: #fff;
-  color: var(--onboarding-muted);
+  color: var(--color-muted);
   text-align: center;
   line-height: 1.6;
 }
@@ -2177,7 +2158,7 @@ html {
 
 .platform-onboarding__footer {
   margin: 1.8rem auto 0;
-  color: var(--onboarding-muted);
+  color: var(--color-muted);
   font-size: .88rem;
   line-height: 1.6;
   text-align: center;
@@ -2248,14 +2229,14 @@ html {
   padding: .45rem 0;
   border: 0;
   background: transparent;
-  color: #426D87;
+  color: var(--color-primary-700);
   font-size: .92rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .platform-onboarding__back:hover {
-  color: #365D76;
+  color: var(--color-primary-800);
 }
 
 .platform-onboarding__back:focus-visible {
@@ -2324,7 +2305,7 @@ html {
   display: grid;
   gap: 1.25rem;
   padding: clamp(1.2rem, 3vw, 2rem);
-  border: 1px solid var(--onboarding-border);
+  border: 1px solid var(--color-border);
   border-radius: 1.2rem;
   background: #FFFFFF;
   box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
@@ -2336,7 +2317,7 @@ html {
 }
 
 .platform-onboarding__field label {
-  color: var(--onboarding-ink);
+  color: var(--color-foreground);
   font-size: .94rem;
   font-weight: 750;
 }
@@ -2348,12 +2329,12 @@ html {
   border: 1px solid #C9CAD7;
   border-radius: .7rem;
   background: #FFFFFF;
-  color: var(--onboarding-ink);
+  color: var(--color-foreground);
   font: inherit;
 }
 
 .platform-onboarding__field select:focus-visible {
-  border-color: #00A6ED;
+  border-color: var(--color-primary-500);
   outline: 3px solid rgb(0 178 255 / 20%);
   outline-offset: 2px;
 }
@@ -2368,13 +2349,13 @@ html {
   display: grid;
   gap: .3rem;
   padding: 1rem 1.1rem;
-  border-left: 4px solid #548EAD;
+  border-left: 4px solid var(--color-primary-500);
   border-radius: .55rem;
   background: #EDF2F5;
 }
 
 .platform-onboarding__selection-summary span {
-  color: var(--onboarding-muted);
+  color: var(--color-muted);
   font-size: .78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -2382,7 +2363,7 @@ html {
 }
 
 .platform-onboarding__selection-summary strong {
-  color: var(--onboarding-ink);
+  color: var(--color-foreground);
   font-size: .96rem;
   line-height: 1.5;
 }
