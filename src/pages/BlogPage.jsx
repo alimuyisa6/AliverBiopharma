@@ -135,13 +135,13 @@ export default function BlogPage() {
           <div className="relative z-10 mx-auto w-full max-w-7xl">
             <div className="max-w-3xl">
               <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Ideas that make <span className="text-secondary-200">medicine clearer.</span>
+                Science and medicine, made clear.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg sm:leading-8">
-                Practical learning, pharmacy insights and science explained for curious minds.
+                Simple explanations and fresh ideas from science and Pharmacy.
               </p>
               <a href="#latest-articles" className="mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-primary-900 no-underline shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-50 focus-visible:outline-white">
-                Explore articles <Icon name="arrow-right" size="1.15rem" plain />
+                Read articles <Icon name="arrow-right" size="1.15rem" plain />
               </a>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function BlogPage() {
           <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800 sm:p-7">
             <div className="flex items-start gap-3">
               <Icon name="alert-circle" size="1.5rem" plain />
-              <div><h2 className="text-lg font-bold text-red-900">Articles unavailable</h2><p className="mt-1">{error}</p></div>
+              <div><h2 className="text-lg font-bold text-red-900">Articles aren't available right now</h2><p className="mt-1">{error}</p></div>
             </div>
           </div>
         </div>
@@ -169,8 +169,8 @@ export default function BlogPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
             <StorysetIllustration name="blogging" alt="Writing and publishing an article" className="mx-auto mb-5 w-full max-w-[240px] bg-white object-contain" />
             <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-primary-700"><Icon name="book-open" size="2rem" plain /></span>
-            <h2 className="mt-5 text-2xl font-extrabold text-primary-900">No articles yet</h2>
-            <p className="mt-2 text-slate-600">New articles and learning insights will appear here when published.</p>
+            <h2 className="mt-5 text-2xl font-extrabold text-primary-900">Nothing here yet</h2>
+            <p className="mt-2 text-slate-600">Check back soon for new articles.</p>
           </div>
         </div>
       ) : (
@@ -247,7 +247,7 @@ export default function BlogPage() {
               <div className="mx-auto w-full max-w-6xl">
                 <div className="mb-8 flex flex-col gap-2 text-center sm:mb-10">
                                     <h2 className="text-3xl font-black tracking-tight text-primary-900 sm:text-4xl">{blog?.latest_heading || 'Latest articles'}</h2>
-                  <p className="mx-auto max-w-2xl text-slate-600">Browse more ideas, practical guides and science-backed learning.</p>
+                  <p className="mx-auto max-w-2xl text-slate-600">More from Aliver.</p>
                 </div>
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                   {posts.slice(0, 3).map((post) => (
