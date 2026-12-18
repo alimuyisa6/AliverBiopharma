@@ -10,7 +10,7 @@ export default function Skeleton({
   const base = 'animate-pulse rounded-lg bg-slate-200';
   if (variant === 'card') {
     return (
-      <div className={`grid min-w-0 gap-3 rounded-2xl border border-slate-200 bg-white p-5 ${className}`.trim()} aria-hidden="true">
+      <div className={`grid min-w-0 gap-3 rounded-2xl border border-border bg-white p-5 ${className}`.trim()} aria-hidden="true">
         {avatar && <div className={`${base} h-12 w-12 rounded-full`} />}
         {Array.from({ length: lines }).map((_, i) => (
           <div key={i} className={`${base} h-4 ${i === lines - 1 ? 'w-4/5' : 'w-full'}`} />
