@@ -3848,6 +3848,10 @@ export async function registerCareerHubEmployer(payload) {
   return apiCall('career-hub-employers', 'register', payload);
 }
 
+export async function getCareerHubEmployerVerificationRequirements(country_code, organization_type) {
+  return getRequest('career-hub-employers', 'verification_requirements', { country_code, organization_type });
+}
+
 export async function acceptCareerHubEmployerTerms(policy_id, employer_id) {
   return apiCall('career-hub-employers', 'accept_terms', { policy_id, employer_id });
 }
@@ -3914,6 +3918,22 @@ export async function getCareerHubAdminCatalogue() {
 
 export async function getCareerHubEmployerReviewQueue(status = 'pending_review') {
   return getRequest('career-hub-admin', 'employer_review_queue', { status });
+}
+
+export async function getCareerHubRegistryCatalogue() {
+  return getRequest('career-hub-registry', 'catalogue');
+}
+
+export async function getCareerHubRegistryReviewQueue(status = 'pending_review') {
+  return getRequest('career-hub-registry', 'review_queue', { status });
+}
+
+export async function runCareerHubEmployerRegistryCheck(employer_id) {
+  return apiCall('career-hub-registry', 'run_check', { employer_id });
+}
+
+export async function recordCareerHubManualRegistryCheck(payload) {
+  return apiCall('career-hub-registry', 'record_manual_check', payload);
 }
 
 export async function getCareerHubOpportunityReviewQueue() {
