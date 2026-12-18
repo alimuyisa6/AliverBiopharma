@@ -77,8 +77,8 @@ const Card = forwardRef(function Card(
       {image && <img src={image} alt={title || ''} className={imageClassName} loading="lazy" />}
       {(title || description) && (
         <div className="space-y-2">
-          {title && <h3 className="text-lg font-bold leading-7 text-slate-900">{title}</h3>}
-          {description && <p className="text-sm leading-6 text-slate-600">{description}</p>}
+          {title && <h3 className="text-lg font-bold leading-7 text-primary-950">{title}</h3>}
+          {description && <p className="text-sm leading-6 text-muted">{description}</p>}
         </div>
       )}
       {children}
