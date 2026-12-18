@@ -487,6 +487,9 @@ export default function CareerHubAdminWorkspace() {
                             </div>)}
                           </div>
                         </div>}
+                        {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).length === 0 && (
+                          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">No public sector-regulator source is configured for this organisation type. Record a documented manual check with the competent authority before approving the organisation.</p>
+                        )}
                         {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).length > 0 && (
                           <div className="mt-3">
                             <p className="text-xs font-bold text-slate-700">Sector regulator sources</p>
