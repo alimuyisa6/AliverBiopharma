@@ -52,13 +52,13 @@ export default function CareerHubEmployerMatches() {
   const opportunity = workspace.opportunities.find(item => item.id === opportunityId);
 
   return (
-    <CareerHubFrame audience="employer" title="Compatible professionals" description="You can review relevant professional backgrounds without seeing candidates' identities or private documents. Those details are shared only after a candidate agrees to an introduction.">
-      {loading && <p className="text-sm text-slate-500">Loading opportunity…</p>}
+    <CareerHubFrame audience="employer" title="Your candidate matches" description="Review suitable candidates without seeing their names or private documents. You’ll get their full details only after they accept your request.">
+      {loading && <p className="text-sm text-slate-500">Loading vacancy…</p>}
       {opportunity && <p className="mb-5 text-sm font-bold text-primary-800">{opportunity.title}</p>}
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
-      {!loading && !opportunity && <p className="text-sm text-slate-600">This opportunity is not available in your organization workspace.</p>}
-      {matches.length === 0 && opportunity && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No compatible, discoverable professionals are available for this opportunity at present.</p>}
+      {!loading && !opportunity && <p className="text-sm text-slate-600">This vacancy isn't available in your organisation dashboard.</p>}
+      {matches.length === 0 && opportunity && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No suitable candidates are available for this vacancy yet.</p>}
       <div className="divide-y divide-slate-200">
         {matches.map(match => (
           <article key={match.match_id} className="career-hub-record-card py-6">
@@ -79,12 +79,12 @@ export default function CareerHubEmployerMatches() {
               <span>{match.candidate?.verified_credential_count ?? 0} verified credentials</span>
             </div>
             {match.introduction_status === 'approved' ? (
-              <p className="mt-4 text-xs font-bold text-emerald-700">Introduction approved. View the introduction workspace.</p>
+              <p className="mt-4 text-xs font-bold text-emerald-700">The candidate accepted. You can now view their details.</p>
             ) : match.introduction_status === 'awaiting_candidate_consent' ? (
-              <p className="mt-4 text-xs font-bold text-amber-700">Awaiting candidate consent.</p>
+              <p className="mt-4 text-xs font-bold text-amber-700">Waiting for the candidate to respond.</p>
             ) : (
               <button type="button" disabled={working === match.match_id} onClick={() => requestIntroduction(match)} className="career-hub-action-primary mt-4 rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 hover:bg-primary-50 disabled:opacity-50">
-                {working === match.match_id ? 'Sending…' : 'Request introduction'}
+                {working === match.match_id ? 'Sending…' : 'Ask to meet'}
               </button>
             )}
           </article>
