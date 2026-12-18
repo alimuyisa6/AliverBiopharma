@@ -87,7 +87,7 @@ export default function CareerHubEmployerRegistration() {
               {(taxonomy.countries || []).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
             </select>
           </Field>
-          <Field label="Region / district"><input maxLength="120" value={form.region} onChange={event => update('region', event.target.value)} className={inputClass} /></Field>
+          <Field label={['US', 'AE'].includes(form.country_code) ? 'State / emirate' : 'Region / district'}><input required={['US', 'AE'].includes(form.country_code)} maxLength="120" value={form.region} onChange={event => update('region', event.target.value)} className={inputClass} /></Field>
           <Field label="City / town"><input maxLength="120" value={form.city} onChange={event => update('city', event.target.value)} className={inputClass} /></Field>
           <Field label="Official website"><input type="url" placeholder="https://" value={form.website_url} onChange={event => update('website_url', event.target.value)} className={inputClass} /></Field>
           <Field label="Recruitment contact email"><input required type="email" maxLength="254" value={form.contact_email} onChange={event => update('contact_email', event.target.value)} className={inputClass} /></Field>
