@@ -92,7 +92,7 @@ export default function CareerHubEmployerWorkspace() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Employer dashboard"><p className="text-sm text-slate-500">Loading organisations…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Employer dashboard"><p className="text-sm text-muted">Loading organisations…</p></CareerHubFrame>;
 
   return (
     <CareerHubFrame audience="employer" title="Employer dashboard" description="Manage your organisation and job posts here. We publish vacancies after your organisation is verified and each job is reviewed.">
@@ -101,19 +101,19 @@ export default function CareerHubEmployerWorkspace() {
       <div className="mb-7 flex flex-wrap gap-3">
         <Link to="/career-hub/employer/register" className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organisation</Link>
         <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Post a vacancy</Link>
-        <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Candidate requests</Link>
+        <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-foreground no-underline hover:bg-background">Candidate requests</Link>
       </div>
-      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No organisation is linked to your account yet. Register one to get started.</p>}
+      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-foreground">No organisation is linked to your account yet. Register one to get started.</p>}
       <div className="space-y-10">
         {workspace.employers.map(employer => (
-          <section key={employer.id} className="career-hub-employer-card border-t border-slate-200 pt-6">
+          <section key={employer.id} className="career-hub-employer-card border-t border-border pt-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{employer.organization_type?.replaceAll('_', ' ')}</p>
                 <h2 className="mt-1 text-xl font-extrabold text-primary-950">{employer.display_name}</h2>
-                <p className="mt-1 text-sm text-slate-500">{employer.legal_name} · {employer.country_code}</p>
+                <p className="mt-1 text-sm text-muted">{employer.legal_name} · {employer.country_code}</p>
               </div>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-700">{employer.verification_status.replaceAll('_', ' ')}</span>
+              <span className="rounded-full bg-background px-3 py-1 text-xs font-bold capitalize text-foreground">{employer.verification_status.replaceAll('_', ' ')}</span>
             </div>
             {!employer.terms_accepted && terms && (
               <div className="mt-5 border-l-4 border-amber-500 bg-amber-50 px-4 py-4">
@@ -123,7 +123,7 @@ export default function CareerHubEmployerWorkspace() {
             )}
             {employer.verification_status !== 'verified' && (
               <div className="mt-5">
-                <h3 className="text-sm font-extrabold text-slate-800">Verification documents</h3>
+                <h3 className="text-sm font-extrabold text-foreground">Verification documents</h3>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <DocumentUpload employerId={employer.id} working={working === employer.id} onUpload={uploadDocument} />
                 </div>
@@ -131,32 +131,32 @@ export default function CareerHubEmployerWorkspace() {
                   {(employer.documents || []).map(document => (
                     <div key={document.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                       <div>
-                        <p className="text-sm font-semibold text-slate-800">{document.original_filename}</p>
-                        <p className="mt-1 text-xs text-slate-500">{document.document_type.replaceAll('_', ' ')} · {document.status.replaceAll('_', ' ')} · {document.scan_status}</p>
+                        <p className="text-sm font-semibold text-foreground">{document.original_filename}</p>
+                        <p className="mt-1 text-xs text-muted">{document.document_type.replaceAll('_', ' ')} · {document.status.replaceAll('_', ' ')} · {document.scan_status}</p>
                       </div>
                       {['uploaded','approved'].includes(document.status) && <button type="button" onClick={() => downloadDocument(document.id)} className="text-xs font-bold text-primary-800 underline">Download</button>}
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-xs leading-5 text-slate-500">Your documents stay private. Our team will review them before verifying your organisation.</p>
+                <p className="mt-3 text-xs leading-5 text-muted">Your documents stay private. Our team will review them before verifying your organisation.</p>
               </div>
             )}
           </section>
         ))}
       </div>
-      <section className="mt-10 border-t border-slate-200 pt-7">
+      <section className="mt-10 border-t border-border pt-7">
         <h2 className="text-xl font-extrabold text-primary-950">Your vacancies</h2>
         <div className="mt-4 divide-y divide-slate-200">
           {workspace.opportunities.map(opportunity => (
             <div key={opportunity.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div>
-                <p className="text-sm font-bold text-slate-800">{opportunity.title}</p>
-                <p className="mt-1 text-xs text-slate-500">{opportunity.country_code} · {opportunity.status.replaceAll('_', ' ')}</p>
+                <p className="text-sm font-bold text-foreground">{opportunity.title}</p>
+                <p className="mt-1 text-xs text-muted">{opportunity.country_code} · {opportunity.status.replaceAll('_', ' ')}</p>
               </div>
               <div className="flex gap-3">{['draft','rejected'].includes(opportunity.status) && <Link to={`/career-hub/employer/opportunities/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Edit draft</Link>}<Link to={`/career-hub/employer/matches/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">View matches</Link></div>
             </div>
           ))}
-          {workspace.opportunities.length === 0 && <p className="py-4 text-sm text-slate-500">You haven't posted any vacancies yet.</p>}
+          {workspace.opportunities.length === 0 && <p className="py-4 text-sm text-muted">You haven't posted any vacancies yet.</p>}
         </div>
       </section>
     </CareerHubFrame>
@@ -168,14 +168,14 @@ function DocumentUpload({ employerId, working, onUpload }) {
   const [file, setFile] = useState(null);
   return (
     <form onSubmit={event => { event.preventDefault(); onUpload(employerId, file, type); }} className="career-hub-form flex w-full flex-wrap items-center gap-3">
-      <select aria-label="Verification document type" value={type} onChange={event => setType(event.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800">
+      <select aria-label="Verification document type" value={type} onChange={event => setType(event.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-foreground">
         <option value="registration_certificate">Registration certificate</option>
         <option value="operating_license">Operating licence</option>
         <option value="tax_registration">Tax registration</option>
         <option value="authorization_letter">Authorization letter</option>
         <option value="other">Other supporting document</option>
       </select>
-      <input aria-label="Verification file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={event => setFile(event.target.files?.[0] || null)} className="min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700" />
+      <input aria-label="Verification file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={event => setFile(event.target.files?.[0] || null)} className="min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-foreground" />
       <button type="submit" disabled={!file || working} className="career-hub-action-primary rounded-xl border border-primary-700 px-4 py-2.5 text-xs font-bold text-primary-900 disabled:opacity-40">{working ? 'Uploading…' : 'Upload document'}</button>
     </form>
   );
