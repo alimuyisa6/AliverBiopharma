@@ -1000,7 +1000,7 @@ export default function Dashboard() {
                                 <Icon name="book-open-reader" className="h-5 w-5" />
                               </span>
                               <div className="min-w-0 flex-1">
-                                <p className="line-clamp-2 break-words text-sm font-bold leading-5 text-slate-800">{item.title || 'Study note'}</p>
+                                <p className="line-clamp-2 break-words text-sm font-bold leading-5 text-foreground">{item.title || 'Study note'}</p>
                                 <p className="mt-1 text-xs text-muted">Reading progress</p>
                               </div>
                               <strong className="shrink-0 text-sm font-extrabold text-primary-900">{value}%</strong>
@@ -1402,7 +1402,7 @@ export default function Dashboard() {
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex min-w-0 flex-col">
                                 <span className="text-xs font-bold uppercase tracking-wide text-primary-700">{contentLabel}</span>
-                                <span className="break-words text-sm font-semibold text-slate-800">{activity.details}</span>
+                                <span className="break-words text-sm font-semibold text-foreground">{activity.details}</span>
                                 <span className="text-xs text-muted">
                                   {new Date(activity.date).toLocaleDateString(undefined, {
                                     month: 'short',
