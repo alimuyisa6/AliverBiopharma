@@ -1520,7 +1520,7 @@ html {
 .ab-referral-intro{max-width:31rem}
 .ab-referral-intro h2{margin:0;color:#45434D;font-size:clamp(1.85rem,3.4vw,2.8rem);font-weight:850;line-height:1.12;letter-spacing:-.035em}
 .ab-referral-intro p{margin:1rem 0 1.5rem;color:#777580;font-size:1rem;line-height:1.75}
-.ab-referral-intro .ab-btn-primary,.ab-referral-steps-action .ab-btn-primary,.ab-referral-activity-inner .ab-btn-primary{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border:1px solid #648FA3;border-radius:.8rem;background:#648FA3;color:#F2F1EB;font-weight:800;text-decoration:none}
+.ab-referral-intro .ab-btn-primary,.ab-referral-steps-action .ab-btn-primary,.ab-referral-activity-inner .ab-btn-primary{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:.8rem;font-weight:800;text-decoration:none}
 .ab-referral-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows: minmax(9.25rem,1fr) minmax(9.25rem,1fr);gap:.85rem;min-width:0}
 .ab-referral-tile{display:flex;position:relative;min-width:0;min-height:9.25rem;align-items:stretch;gap:.8rem;overflow:hidden;padding:.85rem;border:1px solid rgb(80 79 85 / 7%);border-radius:1.1rem;background:#F2F1EB;box-shadow:0 8px 24px rgb(80 79 85 / 4%);animation:ab-referral-tile-drift 6.8s ease-in-out infinite}
 .ab-referral-tile--share{grid-column:span 4;background:#E9ECEA;animation-delay:-.8s}
@@ -1744,7 +1744,7 @@ html {
   padding: .7rem .85rem;
   border: 1px solid var(--color-border);
   border-radius: .65rem;
-  background: #FFFFFF;
+  background: var(--color-surface);
   color: var(--color-foreground);
   font: inherit;
   font-size: .92rem;
@@ -1795,7 +1795,7 @@ html {
 .career-hub .career-hub-hero-copy h2 { max-width: 40rem; margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; }
 .career-hub .career-hub-hero-copy > p:not(:first-child) { max-width: 44rem; margin: 0; font-size: 1rem; line-height: 1.8; }
 .career-hub .career-hub-hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .5rem; }
-.career-hub .career-hub-hero-aside { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: #FFFFFF; }
+.career-hub .career-hub-hero-aside { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
 .career-hub .career-hub-hero-aside h3 { margin: 0 0 1.1rem; }
 .career-hub .career-hub-hero-aside ol { display: grid; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
 .career-hub .career-hub-hero-aside li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .75rem; color: var(--color-muted); font-size: .9rem; line-height: 1.65; }
@@ -1811,17 +1811,17 @@ html {
 .career-hub .career-hub-faq h2 { margin: 0 0 .5rem; }
 .career-hub .career-hub-faq details:first-of-type { border-top: 1px solid var(--color-border); }
 .career-hub .career-hub-faq p { line-height: 1.7; }
-.career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .9rem; background: #FFFFFF; }
+.career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .9rem; background: var(--color-surface); }
 .career-hub .career-hub-form-section > h2 { margin: 0 0 1.1rem; }
 .career-hub .career-hub-action-primary { border: 1px solid var(--color-primary-500); border-radius: .7rem; background: var(--color-primary-500); color: var(--color-primary-950); }
 .career-hub .career-hub-action-primary:hover:not(:disabled) { border-color: var(--color-primary-700); background: var(--color-primary-700); }
-.career-hub .career-hub-action-success { border: 1px solid var(--color-success); border-radius: .7rem; background: var(--color-success); color: #FFFFFF; }
-.career-hub .career-hub-action-danger { border: 1px solid var(--color-danger); border-radius: .7rem; background: var(--color-danger); color: #FFFFFF; }
+.career-hub .career-hub-action-success { border: 1px solid var(--color-success); border-radius: .7rem; background: var(--color-success); color: var(--color-surface); }
+.career-hub .career-hub-action-danger { border: 1px solid var(--color-danger); border-radius: .7rem; background: var(--color-danger); color: var(--color-surface); }
 .career-hub .career-hub-action-danger:hover:not(:disabled) { background: var(--color-danger); }
 .career-hub .career-hub-notice-info { border: 1px solid var(--color-primary-200); border-radius: .75rem; background: var(--color-primary-50); color: #315665; }
 .career-hub .career-hub-notice-success { border: 1px solid color-mix(in srgb, var(--color-success) 35%, white); border-radius: .75rem; background: var(--color-secondary-50); color: #285D40; }
 .career-hub .career-hub-notice-warning { border: 1px solid color-mix(in srgb, var(--color-warning) 35%, white); border-radius: .75rem; background: var(--color-section-orange); color: #79511D; }
-.career-hub .career-hub-notice-danger { border: 1px solid #E8BEC2; border-radius: .75rem; background: var(--color-section-orange); color: #8C3039; }
+.career-hub .career-hub-notice-danger { border: 1px solid color-mix(in srgb, var(--color-danger) 35%, white); border-radius: .75rem; background: var(--color-section-orange); color: #8C3039; }
 @media (max-width: 760px) {
   .career-hub { padding: 1.35rem 1rem 2.75rem; }
   .career-hub .career-hub-hero { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-bottom: 2.25rem; }
@@ -1868,7 +1868,7 @@ html {
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: .75rem;
-  background: #FFFFFF;
+  background: var(--color-surface);
   font-size: .875rem;
 }
 .career-hub th {
@@ -1914,7 +1914,7 @@ html {
   font-variant-numeric: tabular-nums;
 }
 .career-hub .career-hub-action-danger:hover:not(:disabled) {
-  background: #FFF3F3;
+  background: color-mix(in srgb, var(--color-danger) 10%, white);
 }
 .career-hub .career-hub-consented-candidate {
   border-color: var(--color-success);
@@ -1927,7 +1927,7 @@ html {
   justify-content: center;
   border: 1px solid var(--color-border);
   background: var(--color-background);
-  color: #535B62;
+  color: var(--color-foreground);
   line-height: 1.35;
 }
 .career-hub .career-hub-status-badge.status-approved,
@@ -1949,7 +1949,7 @@ html {
 .career-hub .career-hub-status-badge.status-rejected,
 .career-hub .career-hub-status-badge.status-withdrawn,
 .career-hub .career-hub-status-badge.status-expired {
-  border-color: #E8BEC2;
+  border-color: color-mix(in srgb, var(--color-danger) 35%, white);
   background: color-mix(in srgb, var(--color-danger) 10%, white);
   color: #8C3039;
 }
@@ -2385,7 +2385,7 @@ html {
   border-left: 4px solid var(--color-primary-600);
   border-radius: .75rem;
   background: var(--color-primary-50);
-  color: #4B4A54;
+  color: var(--color-foreground);
 }
 
 .auth-learning-selection-summary strong {
