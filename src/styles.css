@@ -286,7 +286,7 @@ html {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:pointer-events-none disabled:opacity-50;
   }
   .ab-btn-primary {
-    @apply border-primary-700 bg-primary-700 text-white shadow-sm hover:border-primary-800 hover:bg-primary-800;
+    @apply border-primary-500 bg-primary-500 text-primary-950 shadow-sm hover:border-primary-600 hover:bg-primary-600;
   }
   .ab-btn-secondary {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-secondary-500 bg-secondary-500 text-primary-900 shadow-sm hover:border-secondary-600 hover:bg-secondary-600;
@@ -1820,10 +1820,11 @@ html {
 .career-hub .career-hub-faq p { line-height: 1.7; }
 .career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .9rem; background: #FFFFFF; }
 .career-hub .career-hub-form-section > h2 { margin: 0 0 1.1rem; }
-.career-hub .career-hub-action-primary { border: 1px solid var(--color-primary-500); border-radius: .7rem; background: var(--color-primary-500); color: #FFFFFF; }
+.career-hub .career-hub-action-primary { border: 1px solid var(--color-primary-500); border-radius: .7rem; background: var(--color-primary-500); color: var(--color-primary-950); }
 .career-hub .career-hub-action-primary:hover:not(:disabled) { border-color: var(--color-primary-700); background: var(--color-primary-700); }
 .career-hub .career-hub-action-success { border: 1px solid var(--color-success); border-radius: .7rem; background: var(--color-success); color: #FFFFFF; }
 .career-hub .career-hub-action-danger { border: 1px solid var(--color-danger); border-radius: .7rem; background: var(--color-danger); color: #FFFFFF; }
+.career-hub .career-hub-action-danger:hover:not(:disabled) { background: var(--color-danger); }
 .career-hub .career-hub-notice-info { border: 1px solid #B9DCE8; border-radius: .75rem; background: var(--color-primary-50); color: #315665; }
 .career-hub .career-hub-notice-success { border: 1px solid #B8D9C3; border-radius: .75rem; background: var(--color-secondary-50); color: #285D40; }
 .career-hub .career-hub-notice-warning { border: 1px solid #E7C58F; border-radius: .75rem; background: var(--color-section-orange); color: #79511D; }
@@ -1918,21 +1919,6 @@ html {
 .career-hub .career-hub-match-score {
   color: var(--color-primary-700);
   font-variant-numeric: tabular-nums;
-}
-.career-hub .career-hub-action-primary {
-  border: 1px solid var(--color-primary-700);
-  background: var(--color-primary-700);
-  color: #FFFFFF;
-}
-.career-hub .career-hub-action-success {
-  border: 1px solid #287A50;
-  background: #287A50;
-  color: #FFFFFF;
-}
-.career-hub .career-hub-action-danger {
-  border: 1px solid #B94B55;
-  background: #FFFFFF;
-  color: #963640;
 }
 .career-hub .career-hub-action-danger:hover:not(:disabled) {
   background: #FFF3F3;
@@ -2120,7 +2106,7 @@ html {
   border: 1px solid var(--color-primary-500);
   border-radius: .7rem;
   background: var(--color-primary-500);
-  color: #fff;
+  color: var(--color-primary-950);
   font-size: .9rem;
   font-weight: 750;
   line-height: 1.2;
