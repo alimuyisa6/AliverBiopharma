@@ -202,8 +202,8 @@ Advertising
 
     <PageHeader
       label="Campaign payment"
-      title="Confirm your campaign payment."
-      subtitle="Enter your transaction’s payment reference. We’ll check it against your campaign before it moves forward."
+      title="Confirm your payment"
+      subtitle="Enter your payment reference. We'll check it before your advert moves forward."
     />
   </section>
 
@@ -236,7 +236,7 @@ Advertising
           <h2>Campaign details unavailable</h2>
 
           <p>
-            We couldn’t find the campaign linked to this payment page.
+            We couldn't find the campaign linked to this payment.
           </p>
 
           <button
@@ -343,13 +343,13 @@ Advertising
                 <div className="space-y-3">
                   
                   <h2>
-                    Match your payment
+                    Confirm your payment
                     <br />
-                    to this campaign.
+                    for this advert.
                   </h2>
 
                   <p>
-                    Enter the transaction reference from your payment confirmation. An administrator will verify it before your campaign is marked as paid.
+                    Enter the reference from your payment message. We'll verify it before marking the campaign as paid.
                   </p>
                 </div>
 
@@ -380,8 +380,8 @@ Advertising
                 </label>
 
                 <SlideToConfirmButton
-                  label="Slide to verify payment"
-                  confirmLabel="Payment verification submitted"
+                  label="Slide to submit payment"
+                  confirmLabel="Payment details submitted"
                   disabled={!paymentReference.trim()}
                   loading={verifying}
                   onConfirm={() => handleSubmitPayment()}
@@ -394,14 +394,11 @@ Advertising
               <div>
                 
                 <h2>
-                  Ready for
-                  <br />
-                  review.
+                  Ready for review.
                 </h2>
 
                 <p>
-                  Your campaign remains subject to AliverBiopharm's
-                  advertising review requirements before it goes live.
+                  We'll review your advert before it goes live.
                 </p>
               </div>
 
@@ -424,14 +421,11 @@ Advertising
 
       
       <h2>
-        Payment isn't
-        <br />
-        activation.
+        Payment isn't approval.
       </h2>
 
       <p>
-        A verified payment doesn't publish your advert automatically —
-        campaigns must also pass review.
+        Payment doesn't publish your advert. We must review and approve it first.
       </p>
 
       <div className="mt-7 grid gap-3">
