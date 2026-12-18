@@ -3848,6 +3848,10 @@ export async function registerCareerHubEmployer(payload) {
   return apiCall('career-hub-employers', 'register', payload);
 }
 
+export async function getCareerHubEmployerVerificationRequirements(country_code, organization_type) {
+  return getRequest('career-hub-employers', 'verification_requirements', { country_code, organization_type });
+}
+
 export async function acceptCareerHubEmployerTerms(policy_id, employer_id) {
   return apiCall('career-hub-employers', 'accept_terms', { policy_id, employer_id });
 }
