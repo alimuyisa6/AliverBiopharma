@@ -92,18 +92,18 @@ export default function CareerHubEmployerWorkspace() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Employer workspace"><p className="text-sm text-slate-500">Loading organizations…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Employer dashboard"><p className="text-sm text-slate-500">Loading organisations…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame audience="employer" title="Employer workspace" description="Keep your organization details and verification documents up to date, then manage the roles you want to advertise. Opportunities can be published only after the organization has been verified and the role reviewed.">
+    <CareerHubFrame audience="employer" title="Employer dashboard" description="Manage your organisation and job posts here. We publish vacancies after your organisation is verified and each job is reviewed.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <div className="mb-7 flex flex-wrap gap-3">
-        <Link to="/career-hub/employer/register" className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organization</Link>
-        <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Create opportunity</Link>
-        <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Introduction requests</Link>
+        <Link to="/career-hub/employer/register" className="career-hub-action-primary rounded-xl bg-primary-800 px-4 py-3 text-sm font-bold text-white no-underline hover:bg-primary-900">Register organisation</Link>
+        <Link to="/career-hub/employer/opportunities/new" className="rounded-xl border border-primary-700 px-4 py-3 text-sm font-bold text-primary-900 no-underline hover:bg-primary-50">Post a vacancy</Link>
+        <Link to="/career-hub/employer/introductions" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 no-underline hover:bg-slate-50">Candidate requests</Link>
       </div>
-      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">There is no organization linked to your account yet. Register your organization to start the verification process.</p>}
+      {workspace.employers.length === 0 && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-slate-700">No organisation is linked to your account yet. Register one to get started.</p>}
       <div className="space-y-10">
         {workspace.employers.map(employer => (
           <section key={employer.id} className="career-hub-employer-card border-t border-slate-200 pt-6">
@@ -138,14 +138,14 @@ export default function CareerHubEmployerWorkspace() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-xs leading-5 text-slate-500">Your documents are stored privately. The Career Hub team will review them before your organization can be verified.</p>
+                <p className="mt-3 text-xs leading-5 text-slate-500">Your documents stay private. Our team will review them before verifying your organisation.</p>
               </div>
             )}
           </section>
         ))}
       </div>
       <section className="mt-10 border-t border-slate-200 pt-7">
-        <h2 className="text-xl font-extrabold text-primary-950">Your opportunities</h2>
+        <h2 className="text-xl font-extrabold text-primary-950">Your vacancies</h2>
         <div className="mt-4 divide-y divide-slate-200">
           {workspace.opportunities.map(opportunity => (
             <div key={opportunity.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
@@ -153,10 +153,10 @@ export default function CareerHubEmployerWorkspace() {
                 <p className="text-sm font-bold text-slate-800">{opportunity.title}</p>
                 <p className="mt-1 text-xs text-slate-500">{opportunity.country_code} · {opportunity.status.replaceAll('_', ' ')}</p>
               </div>
-              <div className="flex gap-3">{['draft','rejected'].includes(opportunity.status) && <Link to={`/career-hub/employer/opportunities/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Edit draft</Link>}<Link to={`/career-hub/employer/matches/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Review compatibility</Link></div>
+              <div className="flex gap-3">{['draft','rejected'].includes(opportunity.status) && <Link to={`/career-hub/employer/opportunities/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">Edit draft</Link>}<Link to={`/career-hub/employer/matches/${opportunity.id}`} className="text-xs font-bold text-primary-800 underline">View matches</Link></div>
             </div>
           ))}
-          {workspace.opportunities.length === 0 && <p className="py-4 text-sm text-slate-500">No opportunities have been created.</p>}
+          {workspace.opportunities.length === 0 && <p className="py-4 text-sm text-slate-500">You haven't posted any vacancies yet.</p>}
         </div>
       </section>
     </CareerHubFrame>
