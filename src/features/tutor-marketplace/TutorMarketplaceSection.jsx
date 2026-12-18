@@ -67,12 +67,12 @@ export default function TutorMarketplaceSection() {
         {tutors.length > 0 ? (
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tutors.map((tutor) => <SplitCard key={tutor.id} image={tutor.avatar_url} fallbackImage={getUiImage('default_tutor_avatar') || '/images/default-tutor.jpg'} title={tutor.display_name} subtitle={tutor.headline || 'Qualifiedd Tutor'} badge={tutor.specialty || 'Tutor'} badgeVariant="success" link={`/tutor/${tutor.id}`} buttonText="View" onButtonClick={() => handleContact(tutor)} contactLoading={contactingId === tutor.user_id} />)}
+              {tutors.map((tutor) => <SplitCard key={tutor.id} image={tutor.avatar_url} fallbackImage={getUiImage('default_tutor_avatar') || '/images/default-tutor.jpg'} title={tutor.display_name} subtitle={tutor.headline || 'Qualified tutor'} badge={tutor.specialty || 'Tutor'} badgeVariant="success" link={`/tutor/${tutor.id}`} buttonText="View" onButtonClick={() => handleContact(tutor)} contactLoading={contactingId === tutor.user_id} />)}
             </div>
             <div className="flex flex-wrap gap-3"><Link to="/tutors" className={UI.primaryButton}>Browse All Tutors <Icon name="arrow-right" /></Link></div>
           </>
         ) : (
-          <EmptyState image={getUiImage('empty_state_tutors')} title="Be the first to teach here" description="Our marketplace is just getting started — apply as a tutor and claim your spot before anyone else." action={<div className="flex flex-wrap justify-center gap-3"><Link to="/tutors" className={UI.secondaryButton}>Browse anyway</Link><Link to="/tutor/apply" className={UI.primaryButton}>Apply as a Tutor</Link></div>} />
+          <EmptyState image={getUiImage('empty_state_tutors')} title="Be the first to teach here" description="No tutors are listed yet. Apply if you'd like to teach." action={<div className="flex flex-wrap justify-center gap-3"><Link to="/tutors" className={UI.secondaryButton}>Browse tutors</Link><Link to="/tutor/apply" className={UI.primaryButton}>Apply to teach</Link></div>} />
         )}
       </div>
     </section>
