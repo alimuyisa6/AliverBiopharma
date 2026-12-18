@@ -207,7 +207,7 @@ function ContentBlocks({ blocks }) {
     return (
       <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-primary-200 bg-primary-50 px-5 py-10 text-center">
         <i className="fa-solid fa-file-lines text-2xl text-primary-700" aria-hidden="true" />
-        <p>Content coming soon.</p>
+        <p>We're preparing this page. Please check back soon.</p>
       </div>
     );
   }
