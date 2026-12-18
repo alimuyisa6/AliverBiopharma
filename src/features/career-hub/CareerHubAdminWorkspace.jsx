@@ -96,7 +96,7 @@ export default function CareerHubAdminWorkspace() {
 
   useEffect(() => {
     let active = true;
-    load().catch(() => { if (active) setError('Career Hub administration is unavailable or your account lacks the required permission.'); })
+    load().catch(() => { if (active) setError('Career Hub admin is unavailable or your account lacks the required permission.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [load]);
@@ -358,10 +358,10 @@ export default function CareerHubAdminWorkspace() {
     await run(() => saveCareerHubMatchingPolicy(matchingWeights), 'matching-policy', 'Matching policy saved as a draft.');
   }
 
-  if (loading) return <CareerHubFrame audience="admin" title="Career Hub administration"><p className="text-sm text-slate-500">Loading administrative queues…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="admin" title="Career Hub admin"><p className="text-sm text-slate-500">Loading reviews…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame audience="admin" title="Career Hub administration" description="Manage verification, opportunity moderation, service policies, compensation benchmarks, matching controls, exchange rates, and database-backed classifications.">
+    <CareerHubFrame audience="admin" title="Career Hub admin" description="Manage verification, opportunity moderation, service policies, compensation benchmarks, matching controls, exchange rates, and database-backed classifications.">
       {error && <p className="mb-4 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {message && <p className="mb-4 text-sm font-semibold text-emerald-700" role="status">{message}</p>}
       <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Administration sections">
@@ -370,7 +370,7 @@ export default function CareerHubAdminWorkspace() {
 
       {tab === 'candidates' && (
         <section>
-          <h2 className="text-xl font-extrabold text-primary-950">Candidate profile review</h2>
+          <h2 className="text-xl font-extrabold text-primary-950">Candidate profiles</h2>
           <div className="mt-4 grid gap-7 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="divide-y divide-slate-200">
               {candidateQueue.map(candidate => (
@@ -379,10 +379,10 @@ export default function CareerHubAdminWorkspace() {
                   <span className="mt-1 block text-xs text-slate-500">{candidate.country_code} · {candidate.profile_status} · submitted {candidate.submitted_at ? new Date(candidate.submitted_at).toLocaleDateString() : '—'}</span>
                 </button>
               ))}
-              {candidateQueue.length === 0 && <p className="py-4 text-sm text-slate-500">No candidate profiles are awaiting review.</p>}
+              {candidateQueue.length === 0 && <p className="py-4 text-sm text-slate-500">No candidate profiles need review.</p>}
             </div>
             <div>
-              {!candidateDetail && <p className="text-sm text-slate-500">Select a candidate to review their submitted profile and supporting records.</p>}
+              {!candidateDetail && <p className="text-sm text-slate-500">Choose a candidate to review their profile and documents.</p>}
               {candidateDetail && (
                 <div className="space-y-7">
                   <section>
@@ -439,8 +439,8 @@ export default function CareerHubAdminWorkspace() {
 
       {tab === 'employers' && (
         <section>
-          <h2 className="text-xl font-extrabold text-primary-950">Employer verification queue</h2>
-          {employers.length === 0 && <p className="mt-4 text-sm text-slate-500">No organizations are waiting for verification review.</p>}
+          <h2 className="text-xl font-extrabold text-primary-950">Employers to verify</h2>
+          {employers.length === 0 && <p className="mt-4 text-sm text-slate-500">No organisations need verification.</p>}
           <div className="divide-y divide-slate-200">
             {employers.map(employer => (
               <article key={employer.id} className="py-6">
@@ -455,8 +455,8 @@ export default function CareerHubAdminWorkspace() {
                 <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-sm font-extrabold text-slate-800">Official registry verification</h4>
-                      <p className="mt-1 text-xs text-slate-600">{registryCatalogue.authorities?.find(item => item.country_code === employer.country_code)?.authority_name || 'Registry authority not configured'}</p>
+                      <h4 className="text-sm font-extrabold text-slate-800">Check official registration</h4>
+                      <p className="mt-1 text-xs text-slate-600">{registryCatalogue.authorities?.find(item => item.country_code === employer.country_code)?.authority_name || 'No registry source available'}</p>
                     </div>
                     <button type="button" disabled={working === `registry:${employer.id}`} onClick={() => runEmployerRegistryCheck(employer.id)} className="rounded-lg bg-primary-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Run registry check</button>
                   </div>
@@ -505,8 +505,8 @@ export default function CareerHubAdminWorkspace() {
                           </div>
                         )}
                         <div className="mt-4 border-t border-slate-200 pt-4">
-                          <p className="text-xs font-bold text-slate-700">Record an official manual search</p>
-                          <p className="mt-1 text-xs leading-5 text-slate-500">Use this only after checking the authority’s official registry. A successful result requires an approved registration document.</p>
+                          <p className="text-xs font-bold text-slate-700">Record a manual registry check</p>
+                          <p className="mt-1 text-xs leading-5 text-slate-500">Check the official registry first. Record the result and attach approved registration evidence.</p>
                           <div className="mt-3 grid gap-2 sm:grid-cols-2">
                             <select aria-label="Registry result" value={form.result_status || 'matched'} onChange={event => updateRegistryForm(employer.id, 'result_status', event.target.value)} className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
                               <option value="matched">Legal name and number match</option>
@@ -566,7 +566,7 @@ export default function CareerHubAdminWorkspace() {
 
       {tab === 'registries' && (
         <section>
-          <h2 className="text-xl font-extrabold text-primary-950">Official registries across supported countries</h2>
+          <h2 className="text-xl font-extrabold text-primary-950">Official registration sources</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">These are the configured legal-entity authorities for the countries currently enabled in Career Hub. Automated checks are used only where an authorised API is configured; other countries use documented official-source review.</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {(registryCatalogue.authorities || []).map(authority => (
@@ -589,8 +589,8 @@ export default function CareerHubAdminWorkspace() {
 
       {tab === 'opportunities' && (
         <section>
-          <h2 className="text-xl font-extrabold text-primary-950">Opportunity moderation queue</h2>
-          {opportunities.length === 0 && <p className="mt-4 text-sm text-slate-500">No opportunities are awaiting moderation.</p>}
+          <h2 className="text-xl font-extrabold text-primary-950">Jobs awaiting review</h2>
+          {opportunities.length === 0 && <p className="mt-4 text-sm text-slate-500">No job posts need review.</p>}
           <div className="divide-y divide-slate-200">
             {opportunities.map(opportunity => (
               <article key={opportunity.id} className="py-6">
@@ -630,7 +630,7 @@ export default function CareerHubAdminWorkspace() {
             <p className="mt-3 text-xs leading-5 text-amber-800">The initial terms are a draft and require legal review before activation.</p>
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-primary-950">Compensation policy versions</h2>
+            <h2 className="text-xl font-extrabold text-primary-950">Salary policy versions</h2>
             {(configuration.compensation_policies || []).map(policy => (
               <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div><h3 className="font-bold text-slate-800">{policy.policy_key} · v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.currency_code} {Number(policy.benchmark_amount).toLocaleString()} · {policy.status}</p><p className="mt-1 text-xs text-slate-500">{policy.benchmark_scope}</p></div>
@@ -650,7 +650,7 @@ export default function CareerHubAdminWorkspace() {
               <button type="submit" className="career-hub-action-primary w-fit rounded-lg border border-primary-700 px-3 py-2 text-xs font-bold text-primary-900">Save compensation policy draft</button>
             </form>
           <div>
-            <h2 className="text-xl font-extrabold text-primary-950">Matching weights</h2>
+            <h2 className="text-xl font-extrabold text-primary-950">Matching settings</h2>
             {(configuration.matching_policies || []).map(policy => (
               <article key={policy.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div><h3 className="font-bold text-slate-800">Matching policy v{policy.version}</h3><p className="mt-1 text-xs text-slate-500">{policy.status} · total weight {Object.values(policy.dimension_weights || {}).reduce((sum, value) => sum + Number(value), 0)}</p></div>
@@ -674,7 +674,7 @@ export default function CareerHubAdminWorkspace() {
                 {rate.status === 'draft' && <button type="button" onClick={() => run(() => activateCareerHubExchangeRate(rate.id), rate.id, 'Exchange rate activated.')} className="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Activate rate</button>}
               </article>
             ))}
-            <p className="mt-3 text-xs leading-5 text-slate-500">Only administrator-approved, timestamped rates are used to normalize cross-currency salary comparisons. No exchange rate is inferred or invented.</p>
+            <p className="mt-3 text-xs leading-5 text-slate-500">Only approved, dated exchange rates are used to compare salaries in different currencies.</p>
           </div>
             <form onSubmit={createExchangeRate} className="mt-4 grid gap-3 border-b border-slate-200 pb-5 sm:grid-cols-2">
               <select aria-label="Base currency" value={exchangeForm.base_currency_code} onChange={event => setExchangeForm(value => ({ ...value, base_currency_code: event.target.value }))} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">{(catalogue.currencies || []).map(item => <option key={item.code} value={item.code}>{item.code}</option>)}</select>
