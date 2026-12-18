@@ -117,20 +117,16 @@ export default function AdCampaignSuccess({
 
 
         <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl">
-          Your advertising campaign
-          <br />
-          is now in the process.
+          Your advert is in review.
         </h1>
 
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Thank you for choosing AliverBiopharm. Your campaign details have
-          been submitted and will move through payment verification and
-          advertising review before activation.
+          Thanks for choosing AliverBiopharm. We've received your campaign. We'll verify the payment and review the advert before it goes live.
         </p>
 
         {campaignPlacementId && (
           <div className="mx-auto mt-5 inline-flex rounded-full border border-primary-100 bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-800">
-            <span>Campaign placement reference</span>
+            <span>Campaign reference</span>
             <strong>{campaignPlacementId}</strong>
           </div>
         )}
@@ -157,7 +153,7 @@ export default function AdCampaignSuccess({
                 <div>
                   <strong>Campaign submitted</strong>
                   <p>
-                    Your campaign configuration has been received.
+                    We've received your advert.
                   </p>
                 </div>
               </div>
@@ -174,7 +170,7 @@ export default function AdCampaignSuccess({
                   <p>
                     {isPaid
                       ? 'Payment has been verified.'
-                      : 'Payment must be verified before activation.'}
+                      : 'We'll verify your payment before the advert goes live.'}
                   </p>
                 </div>
               </div>
@@ -197,7 +193,7 @@ export default function AdCampaignSuccess({
                       ? 'The campaign requires attention before it can proceed.'
                       : reviewStatus === 'approved'
                         ? 'Your campaign has passed review.'
-                        : 'The advertising team will review the campaign.'}
+                        : 'Our team will review your advert.'}
                   </p>
                 </div>
               </div>
@@ -214,8 +210,7 @@ export default function AdCampaignSuccess({
                 <div>
                   <strong>Campaign activation</strong>
                   <p>
-                    The campaign becomes eligible to run after approval and
-                    all required conditions are satisfied.
+                    Your advert can run once it's approved and all requirements are met.
                   </p>
                 </div>
               </div>
