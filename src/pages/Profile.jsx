@@ -1111,7 +1111,7 @@ export default function Profile() {
                 </span>
                 <div>
                   <h2 id="profile-overview-title">Your profile</h2>
-                  <p>Keep your personal details and learning programme up to date.</p>
+                  <p>Keep your details and study programme up to date.</p>
                 </div>
               </div>
 
@@ -1590,7 +1590,7 @@ export default function Profile() {
                     <option value="15">15 completed activities</option>
                     <option value="20">20 completed activities</option>
                   </select>
-                  <p className="text-sm leading-6 text-muted">Choose how many completed quizzes, recall sessions, full flashcard decks and readings make up your daily learning goal.</p>
+                  <p className="text-sm leading-6 text-muted">Set your daily goal for quizzes, recall, flashcards and reading.</p>
                 </div>
 
                 <div className={UI.profile.formGroup}>
@@ -1852,7 +1852,7 @@ export default function Profile() {
                     <div className={UI.profile.planList}>
                       <h4 className="text-base font-bold text-primary-900">{t('profile.availablePlans')}</h4>
                       {(billing?.available_plans || []).length === 0 && (
-                        <p className={UI.profile.detailDescription}>No subscription plans have been published yet. Please check back soon.</p>
+                        <p className={UI.profile.detailDescription}>No plans are available yet. Please check back soon.</p>
                       )}
                       {(billing?.available_plans || []).map((plan) => (
                         <div key={plan.id} className="flex flex-wrap items-center justify-between gap-4">
