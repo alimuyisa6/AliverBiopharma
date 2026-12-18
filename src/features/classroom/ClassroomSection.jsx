@@ -81,8 +81,8 @@ export function ClassroomSection({ user }) {
       {feed.length > 0 && <div className="absolute inset-0 -z-0 bg-primary-900/80" aria-hidden="true" />}
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <header className="mb-8 max-w-3xl">
-          <h2 className={`text-3xl font-extrabold leading-tight sm:text-4xl ${feed.length > 0 ? 'text-white' : 'text-primary-900'}`}>Where Questions<br />Meet Real Answers</h2>
-          <p className={`mt-4 text-base leading-7 ${feed.length > 0 ? 'text-primary-100' : 'text-muted'}`}>Step into live sessions with verified tutors — ask, discuss, and learn in real time.</p>
+          <h2 className={`text-3xl font-extrabold leading-tight sm:text-4xl ${feed.length > 0 ? 'text-white' : 'text-primary-900'}`}>Ask. Discuss. Learn.</h2>
+          <p className={`mt-4 text-base leading-7 ${feed.length > 0 ? 'text-primary-100' : 'text-muted'}`}>Join a live session, ask questions and learn with others.</p>
         </header>
 
         {feedError && feed.length > 0 && (
@@ -95,7 +95,7 @@ export function ClassroomSection({ user }) {
         {feedError && feed.length === 0 ? (
           <EmptyState icon="warning" title="Classroom updates are unavailable" description="We could not load live sessions just now. Please try again." action={<Button variant="secondary" onClick={() => { setLoading(true); setRetryKey((value) => value + 1); }}>Try again</Button>} />
         ) : feed.length === 0 ? (
-          <EmptyState image={getUiImage('empty_state_classroom') || '/Svg%20illustrations/Chat-rafiki.svg'} title="The room is quiet, for now" description="No live discussions are running at the moment. Start one yourself or check back shortly." action={<Button variant="secondary" onClick={() => navigate('/tutor/apply')}><Icon name="user-pen" /> Become a Tutor</Button>} />
+          <EmptyState image={getUiImage('empty_state_classroom') || '/Svg%20illustrations/Chat-rafiki.svg'} title="No live sessions yet" description="No live sessions are running right now. Start one or check back shortly." action={<Button variant="secondary" onClick={() => navigate('/tutor/apply')}><Icon name="user-pen" /> Become a Tutor</Button>} />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {feed.slice(0, 6).map((room) => (
