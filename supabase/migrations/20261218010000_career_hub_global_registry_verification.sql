@@ -154,6 +154,26 @@ on conflict (country_code, organization_type, requirement_code) do update set
   authority_url=excluded.authority_url,
   is_active=true;
 
+insert into public.career_hub_registry_requirements
+  (country_code, organization_type, requirement_code, requirement_name, evidence_document_type, is_mandatory, condition_text, guidance, authority_url, display_order)
+select c.code, t.code, 'tax_registration_evidence', 'Tax registration or tax-compliance evidence',
+  'tax_registration', false,
+  'Provide where required by local law, the organisation’s legal form, or the nature of the employment relationship.',
+  'This is a supporting compliance check and is not a substitute for legal entity registration or a sector operating licence.',
+  a.authority_url, 40
+from public.career_hub_countries c
+cross join public.career_hub_organization_types t
+join public.career_hub_registry_authorities a on a.country_code=c.code
+where c.is_active=true and t.is_active=true
+on conflict (country_code, organization_type, requirement_code) do update set
+  requirement_name=excluded.requirement_name,
+  evidence_document_type=excluded.evidence_document_type,
+  is_mandatory=excluded.is_mandatory,
+  condition_text=excluded.condition_text,
+  guidance=excluded.guidance,
+  authority_url=excluded.authority_url,
+  is_active=true;
+
 alter table public.career_hub_registry_authorities enable row level security;
 alter table public.career_hub_registry_requirements enable row level security;
 alter table public.career_hub_employer_registry_checks enable row level security;
@@ -300,7 +320,8 @@ begin
     end if;
     if not exists (
       select 1 from public.career_hub_employer_verification_documents d
-      where d.employer_id=p_employer_id and d.document_type='registration_certificate'
+      where d.employer_id=p_employer_id
+        and (d.document_type='registration_certificate' or (v_employer.organization_type='government' and d.document_type='other'))
         and d.status='approved' and d.scan_status='clean'
     ) then
       raise exception 'Approved legal registration evidence is required' using errcode='22023';
