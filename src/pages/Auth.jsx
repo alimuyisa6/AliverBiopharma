@@ -611,29 +611,29 @@ export default function Auth() {
         </div>
 
         <div className="relative z-10 my-auto max-w-xl py-16">
-          <h1 className="text-4xl font-extrabold leading-tight text-white xl:text-5xl">Learn with clarity. Build confidence.</h1>
+          <h1 className="text-4xl font-extrabold leading-tight text-white xl:text-5xl">Let's get learning.</h1>
           <p>
-            Study Biology or Pharmacy with clear learning resources and practical tools that help you understand, retain, and apply what you learn.
+            Study Biology or Pharmacy with clear notes, useful tools and plenty of practice.
           </p>
 
           <ul className="auth-feature-list">
             <li>
               <Icon name="book-open-reader" />
-              Learning resources for Biology and Pharmacy.
+              Biology and Pharmacy, made easier to study.
             </li>
             <li>
               <Icon name="clipboard-check" />
-              Notes, flashcards, quizzes, and revision activities.
+              Notes, flashcards, quizzes and revision.
             </li>
             <li>
               <Icon name="chart-line" />
-              Track your progress as you learn.
+              See how you're getting on.
             </li>
           </ul>
         </div>
 
         <div className="auth-brand-footer">
-          Helping you learn, practise, and make progress.
+          Learn a little. Improve a lot.
         </div>
       </aside>
 
@@ -657,9 +657,9 @@ export default function Auth() {
               <div className="auth-state-icon-wrap">
                 <Spinner context="brand" />
               </div>
-              <h2 className="mt-5 text-2xl font-bold text-primary-900">Waiting for further verification. Please wait.</h2>
+              <h2 className="mt-5 text-2xl font-bold text-primary-900">Just a moment. We're checking your sign-in.</h2>
               <p className="mt-3 leading-7 text-muted">
-                The server is verifying your administrator email address, registered device, session, and security binding. Sign-in will continue automatically when verification succeeds.
+                We're checking your account and registered device. You'll be signed in automatically when the check is complete.
               </p>
             </div>
           ) : mfaStep ? (
@@ -783,7 +783,7 @@ export default function Auth() {
               {onboardingStep === 1 && (
                 <div className="auth-onboarding-step">
                   <h3 className="auth-step-title">{t('auth.iAmA')}</h3>
-                  <p className="auth-step-description">Select the role that best describes how you’ll use AliverBiopharm.</p>
+                  <p className="auth-step-description">How will you use Aliver?</p>
                   <div className="auth-options auth-role-options">
                     <Button
                       variant={role === 'student' ? 'primary' : 'secondary'}
@@ -811,8 +811,8 @@ export default function Auth() {
               {onboardingStep === 2 && (
                 isLearningJourney ? (
                   <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Confirm your learning choices</h3>
-                    <p className="auth-step-description">Your account will be set up for the programme and study area you selected.</p>
+                    <h3 className="auth-step-title">Check your study choices</h3>
+                    <p className="auth-step-description">We'll set up your account for this programme.</p>
                     <div className="auth-learning-selection-summary">
                       <strong>{learningSelection.levelLabel || learningSelection.levelId}</strong>
                       <span>{learningSelection.groupLabel}</span>
@@ -836,7 +836,7 @@ export default function Auth() {
                   <div className="auth-onboarding-step">
                     <h3 className="auth-step-title">Create your Aliver account</h3>
                     <p className="auth-step-description">
-                      Your account will be ready to continue with the service you selected. Service access and any required verification are managed separately.
+                      Your account is ready for the service you chose. Some services may need extra checks.
                     </p>
                     <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
@@ -855,7 +855,7 @@ export default function Auth() {
                 ) : (
                   <div className="auth-onboarding-step">
                                     <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                                    <p className="auth-step-description">Choose your programme to access the classes, lessons, and revision resources relevant to your studies.</p>
+                                    <p className="auth-step-description">Choose your programme and class.</p>
                   
                                     {levelsLoading && (
                                       <div className="auth-levels-loading">
