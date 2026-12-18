@@ -170,7 +170,7 @@ export default function AdCampaignSuccess({
                   <p>
                     {isPaid
                       ? 'Payment has been verified.'
-                      : 'We'll verify your payment before the advert goes live.'}
+                      : "We’ll verify your payment before the advert goes live."}
                   </p>
                 </div>
               </div>
