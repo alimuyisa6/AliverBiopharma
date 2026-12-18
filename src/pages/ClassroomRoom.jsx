@@ -442,7 +442,7 @@ export default function ClassroomRoom() {
 
           <section className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5" aria-label="Classroom controls">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div><h3 className="m-0 text-sm font-bold text-foreground sm:text-base">Your devices</h3><p className="m-0 mt-1 text-xs text-muted">Control your local camera, microphone and screen preview.</p></div>
+              <div><h3 className="m-0 text-sm font-bold text-foreground sm:text-base">Your devices</h3><p className="m-0 mt-1 text-xs text-muted">Manage your camera, microphone and screen.</p></div>
               <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">Local preview only · not broadcasting</span>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5 sm:gap-3">
@@ -549,11 +549,11 @@ export default function ClassroomRoom() {
 
           <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-50/70 px-4 py-3">
-              <div><h4 className="m-0"><Icon name="users" /> Participants ({participants.length})</h4><p className="m-0 mt-1 text-xs text-muted">People currently in this classroom</p></div>
+              <div><h4 className="m-0"><Icon name="users" /> Participants ({participants.length})</h4><p className="m-0 mt-1 text-xs text-muted">People in this room now</p></div>
               <span className="rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">Live audio not connected</span>
             </div>
             <div className="grid max-h-72 gap-1 overflow-y-auto p-3">
-              {participants.length === 0 && <p className="m-0 px-3 py-6 text-center text-sm text-muted">Participant list is loading or no one else has joined yet.</p>}
+              {participants.length === 0 && <p className="m-0 px-3 py-6 text-center text-sm text-muted">Loading participants, or you're the first to join.</p>}
               {participants.map((participant) => (
                 <div key={participant.id || participant.user_id} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-background">
                   <Icon
