@@ -3916,6 +3916,22 @@ export async function getCareerHubEmployerReviewQueue(status = 'pending_review')
   return getRequest('career-hub-admin', 'employer_review_queue', { status });
 }
 
+export async function getCareerHubRegistryCatalogue() {
+  return getRequest('career-hub-registry', 'catalogue');
+}
+
+export async function getCareerHubRegistryReviewQueue(status = 'pending_review') {
+  return getRequest('career-hub-registry', 'review_queue', { status });
+}
+
+export async function runCareerHubEmployerRegistryCheck(employer_id) {
+  return apiCall('career-hub-registry', 'run_check', { employer_id });
+}
+
+export async function recordCareerHubManualRegistryCheck(payload) {
+  return apiCall('career-hub-registry', 'record_manual_check', payload);
+}
+
 export async function getCareerHubOpportunityReviewQueue() {
   return getRequest('career-hub-admin', 'opportunity_review_queue');
 }
