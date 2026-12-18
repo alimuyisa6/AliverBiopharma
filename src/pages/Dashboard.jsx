@@ -538,8 +538,8 @@ export default function Dashboard() {
               ))}
             </div>
             <div className="mt-5 rounded-xl border border-primary-100 bg-primary-50 p-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Refer a learner</p>
-              <p className="mt-1 text-xs leading-5 text-muted">Share your invitation link and follow your rewards in one place.</p>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Invite a learner</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Share your link and track your rewards.</p>
               <a href="#referral-programme-section" className="mt-3 inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-primary-600 px-3 py-2 text-xs font-extrabold text-white no-underline transition hover:bg-primary-700">Open referrals</a>
             </div>
           </nav>
@@ -635,12 +635,12 @@ export default function Dashboard() {
           <section className={cardPrimary} id="today-plan-section" aria-labelledby="today-plan-title">
             <div className={panelHeader}>
               <h3 className={panelTitle} id="today-plan-title">
-                Today's Learning Plan
+                Today's study plan
               </h3>
             </div>
             <div className={panelBody}>
               <p className={sectionIntro}>A few useful tasks to get you going.</p>
-              <DashboardSectionAside>Choose one task to begin with. When you finish, move to the next one rather than trying to do everything at once.</DashboardSectionAside>
+              <DashboardSectionAside>Start with one task, then move to the next.</DashboardSectionAside>
               <div className={listGrid}>
                 {todayTasks.map((task, index) => (
                   <Link key={task.key} to={task.to} className={listItemLink}>
@@ -661,18 +661,18 @@ export default function Dashboard() {
             <div className={cardPrimary} id="platform-stats-section">
               <div className={panelHeader}>
                 <h3 className={panelTitle}>
-                  Platform Stats
+                  Your progress
                 </h3>
               </div>
               <div className={panelBody}>
                 <p className={sectionIntro}>Your progress, practice and recent activity.</p>
-                <DashboardSectionAside>Pick one measure you want to improve this week, then use quizzes or revision to work towards it.</DashboardSectionAside>
+                <DashboardSectionAside>Pick one goal for this week and work towards it.</DashboardSectionAside>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" id="top-stats">
                   {[
                     { key: 'xp', value: platform.total_xp?.toLocaleString?.() ?? platform.total_xp, label: t('common.totalXp'), tone: 'emerald', icon: <path d="M13.5 2.8 6.2 13h5.1l-.8 8.2 7.3-10.1h-5.1l.8-8.3z" /> },
                     { key: 'streak', value: platform.current_streak, label: t('common.dayStreak'), tone: 'amber', icon: <><path d="M12 2.8c.7 2.5 3.8 4.1 3.2 7.1-.3 1.2-1 1.9-1.8 2.3.1-1.6-.7-2.6-1.7-3.5-1.2 2.3-3.8 3.6-3.8 6.6a4.1 4.1 0 0 0 8.2 0c2.4-3.5.3-8.3-4.1-12.5z"/><path d="M11.9 16.1a1.8 1.8 0 0 0 1.8-1.8c-.8.3-1.4.8-1.8 1.8z"/></> },
                     { key: 'badges', value: achievements.earned_count, label: t('common.badges'), tone: 'violet', icon: <><path d="M7 3.5h10v5.2a5 5 0 0 1-10 0V3.5z"/><path d="M7 5H4.5v2a3.5 3.5 0 0 0 3.2 3.5M17 5h2.5v2a3.5 3.5 0 0 1-3.2 3.5M12 13.7v3.1m-3 3h6"/><path d="m9.5 8.4 1.6 1.6 3.4-3.5"/></> },
-                    { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz Blocks Done', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
+                    { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz blocks completed', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
                   ].map((stat) => {
                     const tone = {
                       emerald: 'border-secondary-100 bg-secondary-50 text-secondary-700',
