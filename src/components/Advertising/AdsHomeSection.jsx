@@ -12,7 +12,7 @@ export default function AdsHomeSection() {
           </h2>
           <div className="mt-5 grid max-w-3xl gap-3 text-sm leading-7 text-slate-600 sm:text-base">
             <p>Advertise to learners studying Biology and Pharmacy. Choose the level, class or programme you want to reach.</p>
-            <p>Promote courses, scholarships, events and relevant services to an interested audience.</p>
+            <p>Share courses, scholarships, events and useful services.</p>
           </div>
         </div>
         <div className="flex w-full min-w-0 flex-col items-start gap-3 lg:w-auto lg:items-end">
