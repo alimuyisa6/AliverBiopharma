@@ -126,7 +126,7 @@ export default function ResourcesView({ navigate, user }) {
 
         <header className="mt-8 grid grid-cols-1 items-center gap-7 rounded-3xl bg-primary-50 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:gap-10 lg:p-10">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">Explore your study tools</h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">What would you like to study?</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
             <div className="mt-6 inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
               <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
@@ -153,9 +153,9 @@ export default function ResourcesView({ navigate, user }) {
         {user && activeGroupId && (
           <section className="mt-8 flex flex-col gap-5 rounded-2xl bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="resources-curriculum-heading">
             <div className="max-w-2xl">
-                            <h2 id="resources-curriculum-heading" className="text-2xl font-bold text-primary-900 sm:text-3xl">Browse the curriculum</h2>
+                            <h2 id="resources-curriculum-heading" className="text-2xl font-bold text-primary-900 sm:text-3xl">Find your topics</h2>
               <p className="mt-2 text-sm leading-6 text-primary-800 sm:text-base">
-                {isPharmacy ? 'Browse your programme and open the learning materials linked to each course unit and lesson.' : 'Browse your syllabus and open the learning materials linked to each topic and lesson.'}
+                {isPharmacy ? 'Choose a course unit to see its lessons.' : 'Choose a topic to see its lessons.'}
               </p>
             </div>
             <Button size="sm" variant="primary" onClick={() => navigate(`/curriculum/${encodeURIComponent(activeGroupId)}`)}>
@@ -202,7 +202,7 @@ export default function ResourcesView({ navigate, user }) {
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Learn · Practise · Apply · Review</span>
-              <h2 id="resources-grid-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Browse resources</h2>
+              <h2 id="resources-grid-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Pick a study tool</h2>
             </div>
             <span className="text-sm font-semibold text-muted">{filteredTypes.length} {filteredTypes.length === 1 ? 'resource' : 'resources'}</span>
           </div>
@@ -235,7 +235,7 @@ export default function ResourcesView({ navigate, user }) {
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{!user ? 'Explore this learning tool' : countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
+                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{!user ? 'Take a look' : countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
                   </div>
 
                   <div className="mt-6 pt-2">
@@ -244,7 +244,7 @@ export default function ResourcesView({ navigate, user }) {
                       className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
                       aria-label={user ? `Explore ${type.label} in your learning pathway` : `View access options for ${type.label}`}
                     >
-                      {user ? 'Open resource' : 'Explore resource'}
+                      {user ? 'Open' : 'Open'}
                       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" focusable="false">
                         <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -257,7 +257,7 @@ export default function ResourcesView({ navigate, user }) {
             <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
               <SearchEmptyIllustration />
               <h3 className="mt-5 text-xl font-bold text-primary-900">No matching resources</h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Change your search term and select a category to narrow the results.</p>
+              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Try another search or choose a different category.</p>
               <Button variant="secondary" size="sm" className="mt-5" onClick={() => { setQuery(''); setFilter('all'); }}>
                 <Icon name="refresh" /> Reset search and filters
               </Button>
