@@ -117,9 +117,9 @@ export default function Donate() {
       <section className="ab-donation-hero relative isolate overflow-hidden bg-primary-900 px-5 py-14 text-white sm:py-20">
         <img className="absolute inset-0 -z-20 h-full w-full object-cover" src={config?.background_image || "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6"} alt="" aria-hidden="true" /><div className="absolute inset-0 -z-0 bg-primary-900/85" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid max-w-4xl justify-items-center gap-4 text-center">
-          <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{config?.title || 'Help learners study Biology and Pharmacy'}</h1>
+          <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{config?.title || 'Help learners keep learning'}</h1>
           <StorysetIllustration name="achievement" alt="Learners celebrating educational progress" className="mx-auto my-2 w-full max-w-[180px] object-contain" />
-          <p className="max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">{config?.subtitle || 'Your contribution helps us improve access to Biology and Pharmacy learning materials.'}</p>
+          <p className="max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">{config?.subtitle || 'Your support helps us create better learning materials for Biology and Pharmacy.'}</p>
         </div>
       </section>
 
@@ -147,19 +147,19 @@ export default function Donate() {
           <section className="grid gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6" aria-labelledby="crypto-title">
             <div className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
               <Icon name="bitcoin" className="h-8 w-8 rounded-xl bg-primary-50 p-1.5 text-primary-700" />
-              <h2 id="crypto-title" className="text-xl font-bold text-primary-900">Donate with cryptocurrency</h2>
+              <h2 id="crypto-title" className="text-xl font-bold text-primary-900">Donate with crypto</h2>
             </div>
-            <p className="text-center text-sm text-muted">Choose a donation method.</p>
+            <p className="text-center text-sm text-muted">Choose how you'd like to donate.</p>
             {cryptoAvailable ? (
               <div className="grid justify-items-center gap-3 rounded-xl bg-primary-50 p-5 text-center">
                 <Icon name="circle-info" />
-                <p className="text-sm leading-6 text-slate-700">Cryptocurrency checkout is available for premium subscriptions from your Profile Billing section.</p>
+                <p className="text-sm leading-6 text-slate-700">Crypto payments for subscriptions are available in Profile → Billing.</p>
                 <Link to="/profile?section=billing" className={UI.primaryButton}>View subscription plans</Link>
               </div>
             ) : (
               <div className="grid justify-items-center gap-3 rounded-xl bg-primary-50 p-5 text-center">
                 <Icon name="circle-info" />
-                <p className="text-sm leading-6 text-slate-700">Cryptocurrency payments are being configured. You can currently support AliverBiopharm through Mobile Money.</p>
+                <p className="text-sm leading-6 text-slate-700">Crypto donations aren't available yet. You can support AliverBiopharm with Mobile Money.</p>
               </div>
             )}
           </section>
@@ -192,7 +192,7 @@ export default function Donate() {
             </div>
 
             <form className="mt-2 grid gap-4 rounded-2xl bg-primary-50 p-4 sm:p-5" onSubmit={handleSubmit}>
-              <p className="text-sm leading-6 text-muted">After sending your donation, enter the transaction ID and amount so our team can verify the payment.</p>
+              <p className="text-sm leading-6 text-muted">After sending the money, enter the transaction ID and amount. We'll check the payment.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="grid min-w-0 gap-2 text-sm font-bold text-slate-700">
                   <span>Name <em className="font-normal text-muted">optional</em></span>
@@ -204,7 +204,7 @@ export default function Donate() {
                 </label>
                 <label className="grid min-w-0 gap-2 text-sm font-bold text-slate-700 sm:col-span-2">
                   <span>Transaction ID *</span>
-                  <input value={form.txid} onChange={(e) => updateField('txid', e.target.value)} maxLength={100} placeholder="Enter the transaction ID from your Mobile Money confirmation message" required className={UI.inputBase} />
+                  <input value={form.txid} onChange={(e) => updateField('txid', e.target.value)} maxLength={100} placeholder="Enter the transaction ID from your confirmation message" required className={UI.inputBase} />
                 </label>
               </div>
               <Button type="submit" icon="paper-plane" loading={submitting} loadingLabel="Submitting…" disabled={submitting}>Submit donation</Button>
@@ -220,7 +220,7 @@ export default function Donate() {
           </div>
           <div className="grid gap-1">
             {donorsLoading && <p className="py-4 text-center text-sm text-muted">Loading supporters…</p>}
-            {!donorsLoading && donors.length === 0 && <p className="py-4 text-center text-sm text-muted">Be the first to support our work.</p>}
+            {!donorsLoading && donors.length === 0 && <p className="py-4 text-center text-sm text-muted">Be the first to support Aliver.</p>}
             {!donorsLoading && donors.map((donor, index) => (
               <div className="flex flex-wrap items-center gap-3 border-b border-border py-3 last:border-0" key={donor.id || `${donor.name}-${donor.date}-${index}`}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-100 font-bold text-primary-800">{(donor.name || 'A').charAt(0).toUpperCase()}</span>
