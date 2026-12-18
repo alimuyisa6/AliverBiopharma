@@ -716,7 +716,7 @@ html {
   outline: 3px solid #829EAA;
   outline-offset: 3px;
 }
-.auth-level-options > button { justify-content: flex-start !important; text-align: left !important; }
+.auth-onboarding-card .auth-level-options > button { justify-content: flex-start; text-align: left; }
 .auth-levels-loading {
   display: grid;
   min-height: 6rem;
@@ -807,7 +807,7 @@ html {
     min-height: 17.25rem;
     flex-direction: column;
     overflow: hidden;
-    padding: 0 !important;
+    padding: 0;
     border: 1px solid #D5DFDF;
     border-radius: 1.35rem 1.35rem .3rem .3rem;
     background: #F2F1EB;
@@ -1358,15 +1358,20 @@ html {
   gap: .65rem;
   margin-top: 1.5rem;
   padding: .75rem 1.25rem;
+  border: 1px solid var(--color-primary-500);
   border-radius: .8rem;
-  background: #648FA3;
-  color: #F2F1EB !important;
+  background: var(--color-primary-500);
+  color: var(--color-primary-950);
   font-size: .9rem;
   font-weight: 850;
   text-decoration: none;
-  transition: background-color .2s ease, transform .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
-.ab-referral-cta:hover { background: #668D91; transform: translateY(-2px); }
+.ab-referral-cta:hover {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-600);
+  transform: translateY(-2px);
+}
 .ab-referral-scene {
   position: relative;
   display: grid;
@@ -1562,9 +1567,7 @@ html {
 @media(max-width:640px){.ab-referral-step .ab-referral-sample-image{height:10rem;min-height:10rem}.ab-referral-activity-art.ab-referral-sample-image{height:14rem;min-height:14rem}}
 
 
-.ab-home-page .ab-home-action,
-.ab-home-page a.ab-btn-primary,
-.ab-home-page button.ab-btn-primary {
+.ab-home-page .ab-home-action {
   display: inline-flex;
   width: 15rem;
   max-width: 100%;
@@ -1572,20 +1575,10 @@ html {
   align-items: center;
   justify-content: center;
   gap: .6rem;
-  border: 1px solid #648FA3;
   border-radius: .75rem;
-  background: #648FA3;
-  color: #F1F0E9 !important;
   font-weight: 800;
   text-align: center;
   text-decoration: none;
-}
-.ab-home-page .ab-home-action:hover,
-.ab-home-page a.ab-btn-primary:hover,
-.ab-home-page button.ab-btn-primary:hover {
-  border-color: #668D91;
-  background: #668D91;
-  color: #F1F0E9 !important;
 }
 .ab-home-page .ab-home-action:disabled,
 .ab-home-page a.ab-btn-primary:disabled,
