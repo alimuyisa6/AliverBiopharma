@@ -487,6 +487,20 @@ export default function CareerHubAdminWorkspace() {
                             </div>)}
                           </div>
                         </div>}
+                        {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs font-bold text-slate-700">Sector regulator sources</p>
+                            <div className="mt-2 space-y-2">
+                              {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === employer.country_code && item.applies_to_types.includes(employer.organization_type)).map(item => (
+                                <div key={item.id} className="rounded-lg bg-white p-3">
+                                  <p className="text-xs font-semibold text-slate-800">{item.authority_name}</p>
+                                  <p className="mt-1 text-xs leading-5 text-slate-500">{item.verification_notes}</p>
+                                  <a href={item.registry_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-bold text-primary-800 underline">Open regulator source</a>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                         <div className="mt-4 border-t border-slate-200 pt-4">
                           <p className="text-xs font-bold text-slate-700">Record an official manual search</p>
                           <p className="mt-1 text-xs leading-5 text-slate-500">Use this only after checking the authority’s official registry. A successful result requires an approved registration document.</p>
@@ -563,7 +577,7 @@ export default function CareerHubAdminWorkspace() {
                 </div>
                 <p className="mt-2 text-xs leading-5 text-slate-600">{authority.access_notes}</p>
                 <a href={authority.registry_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs font-bold text-primary-800 underline">Open official source</a>
-                <p className="mt-2 text-[11px] text-slate-400">Requirements configured: {(registryCatalogue.requirements || []).filter(item => item.country_code === authority.country_code).length}</p>
+                <p className="mt-2 text-[11px] text-slate-400">Evidence requirements: {(registryCatalogue.requirements || []).filter(item => item.country_code === authority.country_code).length} · Sector regulators: {(registryCatalogue.sector_regulators || []).filter(item => item.country_code === authority.country_code).length}</p>
               </article>
             ))}
           </div>
