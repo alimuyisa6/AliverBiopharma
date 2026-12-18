@@ -7,7 +7,7 @@ const pathways = [
     id: 'o-level',
     label: 'O-Level Biology',
     title: 'Build strong foundations',
-    description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
+    description: 'Learn key Biology topics and build a strong foundation.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
     image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory equipment for practical science learning'
@@ -16,7 +16,7 @@ const pathways = [
     id: 'a-level',
     label: 'A-Level Biology',
     title: 'Think across biological systems',
-    description: 'Connect complex processes, interpret evidence and apply biological principles to unfamiliar problems.',
+    description: 'Explore advanced ideas and apply Biology to new problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used to study cells and biological structures'
@@ -25,7 +25,7 @@ const pathways = [
     id: 'pharmacy',
     label: 'Pharmacy',
     title: 'Connect science with medicines',
-    description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
+    description: 'Study medicines and how they are used in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Pharmaceutical medicines arranged for study'
@@ -35,21 +35,21 @@ const pathways = [
 const studios = {
   olevel: {
     title: 'Build strong foundations in Biology.',
-    description: 'Explore the O-Level curriculum from topic to subtopic, theme and lesson. Each stage connects to the materials available for that part of the syllabus.',
+    description: 'Choose a topic, then move through its lessons.',
     focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
     image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory glassware and equipment'
   },
   alevel: {
     title: 'Connect biological concepts. Think critically.',
-    description: 'Explore advanced Biology through connected topics, detailed explanations and curriculum-linked activities.',
+    description: 'Study advanced topics and put your knowledge to work.',
     focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used for advanced biological study'
   },
   pharmacy: {
     title: 'Understand medicines. Apply pharmaceutical science.',
-    description: 'Explore Pharmacy through its programme and course-unit structure, with learning content connected to each area of study.',
+    description: 'Choose a course unit and start studying.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Medicines and pharmaceutical supplies'
@@ -76,7 +76,7 @@ function PublicPathways() {
             Find a programme that moves you forward.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
-            Whether you are studying Biology or Pharmacy, start with learning that makes sense for your course and your next step.
+            Choose your programme and get started.
           </p>
         </header>
 
