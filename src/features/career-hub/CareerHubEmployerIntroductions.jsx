@@ -31,15 +31,15 @@ export default function CareerHubEmployerIntroductions() {
   }, [selectedEmployer]);
 
   return (
-    <CareerHubFrame audience="employer" title="Professional introductions" description="A candidate's identity and full professional details become available only after they agree to your introduction request.">
-      {loading && <p className="text-sm text-slate-500">Loading organizations…</p>}
+    <CareerHubFrame audience="employer" title="Candidate requests" description="You'll see a candidate's full details only after they accept your request.">
+      {loading && <p className="text-sm text-slate-500">Loading organisations…</p>}
       {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {employers.length > 1 && (
         <select aria-label="Organization" value={selectedEmployer} onChange={event => setSelectedEmployer(event.target.value)} className="mb-5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900">
           {employers.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}
         </select>
       )}
-      {introductions.length === 0 && !loading && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm text-slate-700">There are no introduction requests for this organization.</p>}
+      {introductions.length === 0 && !loading && <p className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm text-slate-700">No candidate requests yet.</p>}
       <div className="divide-y divide-slate-200">
         {introductions.map(item => (
           <article key={item.request_id} className="career-hub-record-card py-6">
