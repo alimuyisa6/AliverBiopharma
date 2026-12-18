@@ -228,7 +228,7 @@ Advertising
       )}
 
       {!campaign && !error && (
-        <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl bg-slate-50 p-8 text-center">
+        <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl bg-background p-8 text-center">
           <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-100 text-primary-700">
             <AdStepIcon name="campaign" size={36} />
           </div>
@@ -337,7 +337,7 @@ Advertising
             paymentState !== 'rejected' &&
             paymentState !== 'submitted' && (
               <form
-                className="mt-6 grid gap-5 rounded-2xl border border-border bg-slate-50 p-5"
+                className="mt-6 grid gap-5 rounded-2xl border border-border bg-background p-5"
                 onSubmit={handleSubmitPayment}
               >
                 <div className="space-y-3">
@@ -353,7 +353,7 @@ Advertising
                   </p>
                 </div>
 
-                <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+                <label className="grid min-w-0 gap-2 text-sm font-semibold text-foreground">
                   Payment reference
                   <input
                     type="text"
@@ -368,7 +368,7 @@ Advertising
                    className={`${UI.inputBase} border-border`} />
                 </label>
 
-                <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+                <label className="grid min-w-0 gap-2 text-sm font-semibold text-foreground">
                   Payment method
                   <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className={`${UI.inputBase} border-border`}>
                     <option value="mtn_momo">MTN Mobile Money</option>
