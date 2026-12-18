@@ -142,7 +142,7 @@ export default function CareerHubCandidateProfile() {
     try {
       await acceptCareerHubTerms(information.terms.id);
       setTermsAccepted(true);
-      setMessage('Current Career Hub terms accepted.');
+      setMessage('Current Terms and conditions accepted.');
     } catch (acceptError) {
       setError(acceptError?.message || 'Terms acceptance could not be recorded.');
     } finally {
@@ -158,7 +158,7 @@ export default function CareerHubCandidateProfile() {
       const result = await submitCareerHubCandidateProfile();
       if (!result?.success) {
         setMessage(result?.reason === 'current_service_terms_acceptance_required'
-          ? 'Accept the current Career Hub terms before submitting your profile.'
+          ? 'Accept the current Terms and conditions before submitting your profile.'
           : 'Complete the required profile information and consent acknowledgements before submitting.');
       } else {
         setMessage('Your profile is now with the Career Hub team for review.');
@@ -173,7 +173,7 @@ export default function CareerHubCandidateProfile() {
   if (loading) return <CareerHubFrame title="Professional profile"><p className="text-sm text-slate-500">Loading profile…</p></CareerHubFrame>;
 
   return (
-    <CareerHubFrame title="Professional profile" description="Keep your professional details up to date and choose how your information can be used. Your salary expectations are kept private." audience="candidate">
+    <CareerHubFrame title="Professional profile" description="Update your profile and work preferences. Your salary expectations stay private." audience="candidate">
       <form onSubmit={handleSave} className="career-hub-form space-y-9">
         <section className="grid gap-5 md:grid-cols-2">
           <div>
@@ -181,7 +181,7 @@ export default function CareerHubCandidateProfile() {
             <input id="professional-title" maxLength={160} value={profile.professional_title || ''} onChange={event => updateProfile('professional_title', event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-100" />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-bold text-slate-700" htmlFor="years-experience">Relevant years of experience</label>
+            <label className="mb-2 block text-sm font-bold text-slate-700" htmlFor="years-experience">Years of experience</label>
             <input id="years-experience" type="number" min="0" max="60" step="0.5" value={profile.years_experience ?? 0} onChange={event => updateProfile('years_experience', Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-100" />
           </div>
           <div className="md:col-span-2">
@@ -273,8 +273,8 @@ export default function CareerHubCandidateProfile() {
         </section>
 
         <section className="border-t border-slate-200 pt-7">
-          <h2 className="text-xl font-extrabold text-primary-950">Private compensation expectations</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">These figures are used for backend compatibility assessment. Exact amounts are not shown to employers.</p>
+          <h2 className="text-xl font-extrabold text-primary-950">Salary expectations</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">We use these figures to check salary fit. Employers cannot see your exact amounts.</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ['minimum_acceptable', 'Minimum acceptable'],
@@ -322,9 +322,9 @@ export default function CareerHubCandidateProfile() {
           <h2 className="text-xl font-extrabold text-primary-950">Privacy and matching consent</h2>
           <div className="mt-4 grid gap-4">
             {[
-              ['allow_match_processing', 'Allow backend compatibility assessment', 'Your structured profile and preferences may be evaluated against published opportunities.'],
-              ['allow_employer_discovery', 'Allow anonymized employer discovery', 'Verified employers may see limited, non-identifying compatibility information.'],
-              ['allow_introduction_requests', 'Allow introduction requests', 'Verified employers may request an introduction. Your identity and profile are shared only after your approval.']
+              ['allow_match_processing', 'Help us find suitable matches', 'We compare your profile with available jobs.'],
+              ['allow_employer_discovery', 'Let employers find your profile', 'Verified employers can see limited details without your name.'],
+              ['allow_introduction_requests', 'Allow employers to contact you', 'Verified employers can request an introduction. We share your details only if you agree.']
             ].map(([key, label, detail]) => (
               <label key={key} className="flex items-start gap-3 border-b border-slate-100 pb-4">
                 <input type="checkbox" checked={Boolean(profile[key])} onChange={event => updateProfile(key, event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 text-primary-700" />
@@ -341,7 +341,7 @@ export default function CareerHubCandidateProfile() {
 
         {information.terms && (
           <section className="border-t border-slate-200 pt-7">
-            <h2 className="text-xl font-extrabold text-primary-950">Career Hub terms</h2>
+            <h2 className="text-xl font-extrabold text-primary-950">Terms and conditions</h2>
             <details className="mt-3">
               <summary className="cursor-pointer text-sm font-bold text-primary-800">{information.terms.title} · version {information.terms.version}</summary>
               <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-7 text-slate-600">{information.terms.policy_text}</pre>
@@ -357,7 +357,7 @@ export default function CareerHubCandidateProfile() {
         <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6">
           <button type="submit" disabled={saving} className="career-hub-action-primary rounded-xl bg-primary-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-900 disabled:opacity-50">{saving ? 'Saving…' : 'Save profile'}</button>
           <button type="button" disabled={saving || !termsAccepted} onClick={handleSubmit} className="career-hub-action-primary rounded-xl border border-primary-700 px-5 py-3 text-sm font-bold text-primary-900 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-50">Submit for review</button>
-          <span className="self-center text-xs text-slate-500">Profile completeness: {completeness}%</span>
+          <span className="self-center text-xs text-slate-500">Profile complete: {completeness}%</span>
         </div>
       </form>
     </CareerHubFrame>
