@@ -270,7 +270,7 @@ export default function FlashcardsPage() {
             </div>
 
             <p className={`${UI.pageTitleDescription} mt-6`}>
-              Review key facts and test your recall in {levelName || 'your programme'}.
+              Flip through cards and check what you remember in {levelName || 'your programme'}.
             </p>
 
             {decks.length === 0 ? (
@@ -278,7 +278,7 @@ export default function FlashcardsPage() {
                 <EmptyState
                   image={getEmptyStateImage('flashcards')}
                   title="No flashcards yet"
-                  description={`Flashcard sets for ${classLabel || levelName || 'your programme'} haven’t been added yet.`}
+                  description={`No flashcard sets have been added for ${classLabel || levelName || 'your programme'} yet.`}
                 />
               </div>
             ) : (
@@ -288,7 +288,7 @@ export default function FlashcardsPage() {
                     key={deck.id}
                     image={deck.cover_image_url || deck.image_url || deck.thumbnail_url || 'https://images.pexels.com/photos/16420473/pexels-photo-16420473.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
                     title={deck.title}
-                    description={deck.description || 'Test your recall of key ideas.'}
+                    description={deck.description || 'See what you remember.'}
                     className={UI.flashcardDeckCard}
                     footer={
                       <Button variant="3d" size="sm" icon="play" onClick={() => handleDeckSelect(deck)} disabled={locked}>
