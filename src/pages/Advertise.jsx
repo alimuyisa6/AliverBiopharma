@@ -8,32 +8,32 @@ const BENEFITS = [
   {
     icon: 'audience',
     title: 'Relevant learners',
-    description: 'Target learners by Biology level, school class, and Pharmacy programme.',
+    description: 'Choose the Biology level, class or Pharmacy programme you want to reach.',
   },
   {
     icon: 'campaign',
     title: 'Clear campaigns',
-    description: 'Present your offer with a clear headline and campaign artwork.',
+    description: 'Add a headline and an image to your advert.',
   },
   {
     icon: 'review',
     title: 'Responsible advertising',
-    description: 'Every campaign is checked before it appears to learners.',
+    description: 'We review every advert before it goes live.',
   },
 ];
 
 const PROGRAMMES = [
   {
     title: 'Biology O-Level',
-    description: 'Students studying O-Level Biology in Forms 1–4.',
+    description: 'O-Level Biology learners in Forms 1–4.',
   },
   {
     title: 'Biology A-Level',
-    description: 'Students studying A-Level Biology in Forms 5–6.',
+    description: 'A-Level Biology learners in Forms 5–6.',
   },
   {
     title: 'Pharmacy',
-    description: 'Students enrolled in Pharmacy Certificate, Diploma, and Degree programmes.',
+    description: 'Pharmacy certificate, diploma and degree students.',
   },
 ];
 
@@ -51,8 +51,8 @@ export default function Advertise() {
         <div className="absolute inset-0 -z-0 bg-primary-800/30" aria-hidden="true" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
           <div className="max-w-2xl">
-                        <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Reach learners who are ready to discover opportunities.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-blue-100">Introduce your organisation to learners studying Biology and Pharmacy.</p>
+                        <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Reach Biology and Pharmacy learners.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-blue-100">Show your organisation to Biology and Pharmacy learners.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#start" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start your campaign <Icon name="arrow-right" /></a>
               <a href="#how-it-works" className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/50 underline-offset-4 transition hover:text-secondary-100">See how it works</a>
@@ -71,8 +71,8 @@ export default function Advertise() {
       <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="advertise-programmes-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 id="advertise-programmes-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach learners where they study.</h2>
-            <p className="mt-4 text-base text-slate-600">Select the learner group you want your campaign to reach.</p>
+            <h2 id="advertise-programmes-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">Choose who sees your advert.</h2>
+            <p className="mt-4 text-base text-slate-600">Pick the learners you want to reach.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {PROGRAMMES.map((programme,index)=><article className="flex gap-4 rounded-2xl border border-border bg-white p-6 transition hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg" key={programme.title}>
@@ -86,8 +86,8 @@ export default function Advertise() {
       <section className="w-full bg-secondary-50 px-5 py-16 sm:px-8 sm:py-20" id="how-it-works" aria-labelledby="advertise-benefits-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 id="advertise-benefits-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Reach the right learners, with a relevant message.</h2>
-            <p className="mt-4 text-base text-slate-600">Show learners opportunities that match their studies and career goals.</p>
+            <h2 id="advertise-benefits-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Why advertise with Aliver?</h2>
+            <p className="mt-4 text-base text-slate-600">Share opportunities that fit what learners study.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {BENEFITS.map(benefit=><article className="rounded-2xl border border-border bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" key={benefit.title}>
@@ -102,13 +102,13 @@ export default function Advertise() {
       <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" id="start">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
           <div className="max-w-2xl">
-                        <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Set up your campaign in a few steps.</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Select your audience and ad placement, enter your campaign details, then submit it for review.</p>
+                        <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Ready to advertise?</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Choose your audience, write your advert and send it for review.</p>
             <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-secondary-600">Create campaign <Icon name="arrow-right" /></Link>
           </div>
           <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name="review" size={34} /></span>
-            <div><h3 className="text-lg font-bold text-primary-900">Reviewed before it goes live</h3><p className="mt-2 text-sm leading-7 text-slate-700">We check each campaign for accuracy and relevance before it appears on the site.</p></div>
+            <div><h3 className="text-lg font-bold text-primary-900">Checked before it goes live</h3><p className="mt-2 text-sm leading-7 text-slate-700">We check every advert before it appears on Aliver.</p></div>
           </div>
         </div>
       </section>
