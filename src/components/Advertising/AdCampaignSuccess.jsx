@@ -120,7 +120,7 @@ export default function AdCampaignSuccess({
           Your advert has been submitted.
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-slate-600">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Thanks for choosing AliverBiopharm. We've received your campaign. We'll verify the payment and review the advert before it goes live.
         </p>
 
@@ -134,7 +134,7 @@ export default function AdCampaignSuccess({
 
       <section className="mx-auto mt-10 grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
         <div className="min-w-0 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-start gap-4">
               <div>
  
@@ -202,7 +202,7 @@ export default function AdCampaignSuccess({
                 className={`rounded-xl border p-4 text-sm font-semibold transition ${
                   reviewStatus === 'approved'
                     ? 'border-primary-200 bg-primary-50 text-primary-800'
-                    : 'border-slate-200 bg-white text-slate-500'
+                    : 'border-border bg-white text-muted'
                 }`}
               >
                 <span>04</span>
@@ -217,7 +217,7 @@ export default function AdCampaignSuccess({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h2>
@@ -288,7 +288,7 @@ export default function AdCampaignSuccess({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
+          <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6">
             {onBack ? (
               <button
                 type="button"
