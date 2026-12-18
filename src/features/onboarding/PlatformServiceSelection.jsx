@@ -48,31 +48,31 @@ export default function PlatformServiceSelection() {
             onClick={() => navigate('/onboarding', { state: location.state })}
           >
             <Icon name="arrow-left" size="sm" />
-            Back to ways to use Aliver
+            Back
           </button>
           <h1 className="platform-onboarding__title" id="platform-service-title">
-            Which service would you like to use?
+            What would you like to offer?
           </h1>
           <p className="platform-onboarding__description">
-            Choose the service that best describes what you want to do. Each has its own application and access process.
+            Choose how you would like to work with Aliver. You can teach, offer one-to-one tutoring or advertise relevant services.
           </p>
         </header>
 
         {loading && (
           <div className="platform-onboarding__status" role="status">
-            Loading available services…
+            Getting services ready…
           </div>
         )}
 
         {!loading && error && (
           <div className="platform-onboarding__status platform-onboarding__status--error" role="alert">
-            We could not load the available services. Please try again.
+            We could not load these services. Please try again in a moment.
           </div>
         )}
 
         {!loading && !error && options.length === 0 && (
           <div className="platform-onboarding__status" role="status">
-            There are no services available at the moment.
+            There are no services to choose from right now.
           </div>
         )}
 
