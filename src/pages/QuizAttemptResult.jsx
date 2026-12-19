@@ -78,7 +78,7 @@ export default function QuizAttemptResult() {
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${attempt.passed ? 'bg-secondary-100 text-secondary-800' : 'bg-danger-soft text-danger'}`}>{attempt.passed ? 'Passed' : 'Assessment complete'}</span>
+                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${attempt.passed ? 'bg-secondary-100 text-secondary-800' : 'bg-danger-soft text-danger-text'}`}>{attempt.passed ? 'Passed' : 'Assessment complete'}</span>
                 <strong className="mt-3 block text-4xl font-extrabold leading-none text-primary-950">{Number(attempt.percentage || 0).toFixed(1)}%</strong>
                 <span className="mt-2 block text-sm font-semibold text-muted">{marksAwarded}/{maxMarks} marks awarded</span>
               </div>
@@ -98,7 +98,7 @@ export default function QuizAttemptResult() {
                     {answer.review_status === 'pending_review' ? 'Awaiting marking' : 'Marked'}
                   </span>
                 ) : (
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.correct ? 'bg-success-soft text-secondary-800' : 'bg-danger-soft text-danger'}`}>
+                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.correct ? 'bg-success-soft text-secondary-800' : 'bg-danger-soft text-danger-text'}`}>
                     {answer.correct ? 'Correct' : 'Incorrect'}
                   </span>
                 )}
