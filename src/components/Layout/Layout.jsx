@@ -63,13 +63,13 @@ export default function Layout({ children }) {
   const footerSeenPaths = new Set(['/privacy', '/terms', '/about']);
   const footerLinkGroups = [
     { key: 'community', label: t('common.community'), links: footer.community_links || [] },
-    { key: 'quick', label: t('common.quickLinks'), links: [...(footer.quick_links || []), { label: 'Career Hub', path: '/career-hub' }] },
+    { key: 'quick', label: t('common.quickLinks'), links: [...(footer.quick_links || []), { label: 'Career Hub', path: '/career-hub' }, { label: 'Advertising', path: '/advertise' }, { label: 'Live Room', path: '/classroom' }, { label: 'Tutor Marketplace', path: '/tutors' }] },
     { key: 'resources', label: t('common.resources'), links: footer.resource_links || [] },
   ].map((group) => ({
     ...group,
     links: group.links.filter((item) => {
       const path = String(item?.path || '').trim();
-      if (!path || footerSeenPaths.has(path)) return false;
+      if (!path || path === '/' || path.replace(/\/$/, '') === '' || /^home$/i.test(String(item?.label || '').trim()) || footerSeenPaths.has(path)) return false;
       footerSeenPaths.add(path);
       return true;
     }),
