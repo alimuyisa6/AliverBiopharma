@@ -5,8 +5,8 @@ const TOAST_BADGE_STYLES = {
   secondary: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
   success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
   warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
-  danger: 'bg-danger-soft text-danger ring-1 ring-danger-border',
-  error: 'bg-danger-soft text-danger ring-1 ring-danger-border',
+  danger: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
+  error: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
   info: 'bg-primary-soft text-primary-800 ring-1 ring-primary-100',
   accent: 'bg-accent-soft text-text ring-1 ring-accent/30',
   neutral: 'bg-background text-text'
