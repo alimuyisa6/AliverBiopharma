@@ -29,7 +29,7 @@
   --color-warning: #F37F29;
   --color-danger: #C62828;
   --color-danger-text: var(--color-danger);
-  --color-warning-text: color-mix(in srgb, var(--color-warning) 65%, var(--color-text));
+  --color-warning-text: color-mix(in srgb, var(--color-warning) 55%, var(--color-text));
   --color-on-warning: #2E2020;
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
