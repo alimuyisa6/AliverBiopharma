@@ -116,8 +116,8 @@ export default function QuizAttemptResult() {
                     </div>
                   )}
                   {answer.teacher_feedback && (
-                    <div className="mt-4 rounded-xl border border-secondary-200 bg-secondary-50 p-4">
-                      <span className="inline-flex items-center gap-2 text-sm font-bold text-secondary-900"><Icon name="comment" /> Teacher feedback</span>
+                    <div className="mt-4 rounded-xl border border-primary-200 bg-primary-50 p-4">
+                      <span className="inline-flex items-center gap-2 text-sm font-bold text-primary-800"><Icon name="comment" /> Teacher feedback</span>
                       <p className="mt-2 text-sm leading-6 text-slate-700">{answer.teacher_feedback}</p>
                     </div>
                   )}
