@@ -48,7 +48,7 @@ export default function QuizChallenges({ user, level, class_name }) {
           {levelName && <span className="block text-sm leading-6 text-slate-600"> — {levelName}{classLabel ? ` · ${classLabel}` : ''}</span>}
         </h4>
 
-        <p className="mt-1 text-sm font-semibold leading-5 text-accent">{challenge.reward_xp} XP reward</p>
+        <p className="mt-1 text-sm font-semibold leading-5 text-primary-800">{challenge.reward_xp} XP reward</p>
         <ProgressBar value={challenge.progress} max={challenge.target} variant="secondary" />
       </div>
 
