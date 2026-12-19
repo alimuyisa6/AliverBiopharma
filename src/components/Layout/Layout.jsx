@@ -63,7 +63,7 @@ export default function Layout({ children }) {
   const footerSeenPaths = new Set(['/privacy', '/terms', '/about']);
   const footerLinkGroups = [
     { key: 'community', label: t('common.community'), links: footer.community_links || [] },
-    { key: 'quick', label: t('common.quickLinks'), links: [{ label: 'Home', path: '/' }, ...(footer.quick_links || []), { label: 'Career Hub', path: '/career-hub' }] },
+    { key: 'quick', label: t('common.quickLinks'), links: [...(footer.quick_links || []), { label: 'Career Hub', path: '/career-hub' }] },
     { key: 'resources', label: t('common.resources'), links: footer.resource_links || [] },
   ].map((group) => ({
     ...group,
@@ -96,7 +96,7 @@ export default function Layout({ children }) {
       >
         <div className="mb-3 flex items-center justify-end">
           <button type="button" onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary-800 transition hover:border-primary-300 hover:bg-primary-50" tabIndex={mobileOpen ? 0 : -1}>
-            <NavigationImage name="close" size="1.2rem" />
+            <Icon name="close" size="md" className="shrink-0" />
           </button>
         </div>
         <nav className="flex flex-col gap-1" aria-label={t('common.menu')}>
