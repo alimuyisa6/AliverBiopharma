@@ -51,15 +51,18 @@ export default function Layout({ children }) {
 
   const handleSignout = async () => { setSigningOut(true); try { await signout(); await refreshUser(); navigate('/'); } catch { navigate('/'); } finally { setSigningOut(false); } };
   const loginButton = uiMap.login_button || { label: 'Sign In', variant: 'outline', color: 'primary' }, signupButton = uiMap.signup_button || { label: 'Sign Up', variant: 'solid', color: 'primary' }, isDarkTheme = theme === 'dark';
-  const menuLinks = isAuthenticated
-    ? [
-        { href: '/profile', label: t('common.profile'), icon: 'user' },
-        { href: '/dashboard', label: t('common.dashboard'), icon: 'grid' },
-      ]
-    : [
-        { href: '/login', label: loginButton.label, icon: 'key' },
-        { href: '/register', label: signupButton.label, icon: 'userPen' },
-      ];
+  const menuLinks = [
+    { href: '/', label: t('common.home'), icon: 'home' },
+    ...(isAuthenticated
+      ? [
+          { href: '/profile', label: t('common.profile'), icon: 'user' },
+          { href: '/dashboard', label: t('common.dashboard'), icon: 'grid' },
+        ]
+      : [
+          { href: '/login', label: loginButton.label, icon: 'key' },
+          { href: '/register', label: signupButton.label, icon: 'userPen' },
+        ]),
+  ];
   const footerSeenPaths = new Set(['/privacy', '/terms', '/about']);
   const footerLinkGroups = [
     { key: 'community', label: t('common.community'), links: footer.community_links || [] },
@@ -90,12 +93,12 @@ export default function Layout({ children }) {
     {!hideHeader && <>
       <button className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} tabIndex={mobileOpen ? 0 : -1} type="button" />
       <section
-        className={`fixed left-1/2 top-[76px] z-50 w-[min(92vw,380px)] max-w-[calc(100vw-2rem)] -translate-x-1/2 origin-top rounded-3xl border border-blue-100 bg-white/95 p-4 shadow-[0_24px_70px_-24px_rgba(21,48,75,0.42)] backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out sm:top-[88px] sm:p-7 ${mobileOpen ? "visible translate-y-0 scale-y-100 opacity-100" : "invisible -translate-y-2 scale-y-75 opacity-0"}`}
+        className={`fixed left-1/2 top-[76px] z-50 w-[min(92vw,380px)] max-w-[calc(100vw-2rem)] -translate-x-1/2 origin-top rounded-3xl border border-border bg-surface p-4 text-foreground shadow-xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out sm:top-[88px] sm:p-7 ${mobileOpen ? "visible translate-y-0 scale-y-100 opacity-100" : "invisible -translate-y-2 scale-y-75 opacity-0"}`}
         aria-hidden={!mobileOpen}
         aria-label={t('common.menu')}
       >
         <div className="mb-3 flex items-center justify-end">
-          <button type="button" onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary-800 transition hover:border-primary-300 hover:bg-primary-50" tabIndex={mobileOpen ? 0 : -1}>
+          <button type="button" onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition hover:border-primary-300 hover:bg-background" tabIndex={mobileOpen ? 0 : -1}>
             <Icon name="close" size="md" className="shrink-0" />
           </button>
         </div>
@@ -103,7 +106,7 @@ export default function Layout({ children }) {
           {menuLinks.map((link) => {
             const active = location.pathname === link.href || location.pathname.startsWith(`${link.href}/`);
             return <Link key={link.href} to={link.href} onClick={() => setMobileOpen(false)} tabIndex={mobileOpen ? 0 : -1}
-              className={`group flex min-h-20 w-full items-center gap-5 rounded-xl border-0 px-4 py-4 text-left no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-50 font-bold text-primary-950' : 'bg-transparent text-primary-900 hover:bg-primary-50/70'}`}>
+              className={`group flex min-h-20 w-full items-center gap-5 rounded-xl border-0 px-4 py-4 text-left no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-50 font-bold text-primary-900' : 'bg-transparent text-foreground hover:bg-background'}`}>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center">
                 <AccountMenuIcon name={link.icon} size="2rem" />
               </span>
