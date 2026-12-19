@@ -24,11 +24,11 @@ function getReadDuration(text) {
 
 const TONE_STYLES = {
   offline: {
-    panel: 'border-danger-border bg-danger-soft text-danger',
-    icon: 'bg-danger-soft text-danger ring-danger-border',
+    panel: 'border-danger-border bg-danger-soft text-danger-text',
+    icon: 'bg-danger-soft text-danger-text ring-danger-border',
     label: 'Connection lost',
-    labelText: 'text-danger',
-    close: 'text-danger hover:bg-danger-soft focus-visible:outline-danger'
+    labelText: 'text-danger-text',
+    close: 'text-danger-text hover:bg-danger-soft focus-visible:outline-danger'
   },
   slow: {
     panel: 'border-warning-border bg-warning-soft text-text',
