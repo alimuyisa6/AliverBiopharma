@@ -2,7 +2,7 @@ const PROGRESS_RING_PALETTE = [
   'var(--color-primary)',
   'var(--color-accent)',
   'var(--color-success)',
-  'var(--color-warning)',
+  'var(--color-warning-text)',
   'var(--color-danger)',
 ];
 
