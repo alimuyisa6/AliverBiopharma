@@ -265,7 +265,7 @@ html {
     @apply m-0 text-2xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-3xl lg:text-4xl;
   }
   .ab-section-description {
-    @apply m-0 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base;
+    @apply m-0 max-w-3xl text-sm leading-7 text-muted sm:text-base;
   }
   .ab-content-grid {
     @apply grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3;
@@ -273,28 +273,28 @@ html {
 
   
   .ab-card {
-    @apply min-w-0 rounded-card border border-border bg-white p-4 shadow-card sm:p-6;
+    @apply min-w-0 rounded-card border border-border bg-surface p-4 shadow-card sm:p-6;
   }
   .ab-card-muted {
-    @apply min-w-0 rounded-card border border-border bg-slate-50 p-4 sm:p-6;
+    @apply min-w-0 rounded-card border border-border bg-background p-4 sm:p-6;
   }
   .ab-card-interactive {
     @apply transition duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover;
   }
   .ab-card-header {
-    @apply mb-4 flex min-w-0 flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4;
+    @apply mb-4 flex min-w-0 flex-wrap items-start justify-between gap-3 border-b border-border pb-4;
   }
   .ab-card-title {
     @apply m-0 text-lg font-extrabold leading-snug tracking-tight text-primary-900 sm:text-xl;
   }
   .ab-card-description {
-    @apply mt-2 text-sm leading-6 text-slate-600;
+    @apply mt-2 text-sm leading-6 text-muted;
   }
   .ab-card-body {
     @apply min-w-0 space-y-4;
   }
   .ab-card-footer {
-    @apply mt-5 flex min-w-0 flex-wrap items-center gap-3 border-t border-slate-100 pt-4;
+    @apply mt-5 flex min-w-0 flex-wrap items-center gap-3 border-t border-border pt-4;
   }
 
   .quiz-topic-grid {
@@ -357,7 +357,7 @@ html {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-border bg-surface text-text shadow-sm hover:border-primary-300 hover:bg-primary-50;
   }
   .ab-btn-outline {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-primary-200 bg-white text-primary-800 hover:border-primary-400 hover:bg-primary-50;
+    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-primary-200 bg-surface text-primary-800 hover:border-primary-400 hover:bg-primary-50;
   }
   .ab-btn-quiet {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-transparent bg-primary-50 text-primary-800 hover:bg-primary-100;
@@ -366,7 +366,7 @@ html {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-[color:var(--color-danger)] bg-[color:var(--color-danger)] text-white hover:opacity-90;
   }
   .ab-icon-btn {
-    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-border bg-white text-primary-800 transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-border bg-surface text-primary-800 transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50;
   }
   .ab-icon-btn svg {
     @apply h-5 w-5 shrink-0;
@@ -377,18 +377,18 @@ html {
     @apply grid min-w-0 gap-2;
   }
   .ab-field-label {
-    @apply text-sm font-bold text-slate-700;
+    @apply text-sm font-bold text-text;
   }
   .ab-input,
   .ab-select,
   .ab-textarea {
-    @apply block min-h-11 w-full min-w-0 rounded-control border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-6 text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500;
+    @apply block min-h-11 w-full min-w-0 rounded-control border border-border bg-surface px-3.5 py-2.5 text-sm leading-6 text-text shadow-sm outline-none transition placeholder:text-muted focus:border-primary-500 focus:ring-4 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-background disabled:text-muted;
   }
   .ab-textarea {
     @apply min-h-32 resize-y;
   }
   .ab-field-hint {
-    @apply text-xs leading-5 text-slate-500;
+    @apply text-xs leading-5 text-muted;
   }
   .ab-field-error {
     @apply text-xs font-semibold leading-5 text-red-700;
@@ -403,7 +403,7 @@ html {
   .ab-badge-success { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-secondary-100 text-secondary-800; }
   .ab-badge-warning { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-[color:color-mix(in_srgb,var(--color-warning)_18%,white)] text-[color:var(--color-warning)]; }
   .ab-badge-danger { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-[color:color-mix(in_srgb,var(--color-danger)_14%,white)] text-[color:var(--color-danger)]; }
-  .ab-badge-neutral { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-slate-100 text-slate-700; }
+  .ab-badge-neutral { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-background text-text; }
   .ab-alert {
     @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6;
   }
@@ -412,13 +412,13 @@ html {
   .ab-alert-warning { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-[color:color-mix(in_srgb,var(--color-warning)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-warning)_10%,white)] text-[color:var(--color-warning)]; }
   .ab-alert-danger { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-[color:color-mix(in_srgb,var(--color-danger)_30%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]; }
   .ab-empty-state {
-    @apply grid justify-items-center gap-3 rounded-panel border border-dashed border-slate-300 bg-white px-5 py-10 text-center;
+    @apply grid justify-items-center gap-3 rounded-panel border border-dashed border-border bg-surface px-5 py-10 text-center;
   }
   .ab-empty-state-title {
     @apply m-0 text-lg font-extrabold text-primary-900;
   }
   .ab-empty-state-description {
-    @apply m-0 max-w-xl text-sm leading-6 text-slate-600;
+    @apply m-0 max-w-xl text-sm leading-6 text-muted;
   }
   .ab-divider {
     @apply h-px w-full border-0 bg-slate-200;
@@ -451,7 +451,7 @@ html {
 
 @media (max-width: 767px) {
   .ab-home-hero-background { background-position: 62% center; }
-  .ab-home-hero-vignette { background-color: rgb(34 33 50 / 88%); }
+  .ab-home-hero-vignette { background-color: color-mix(in srgb, var(--color-section-deep) 88%, transparent); }
 }
 
 .quiz-result-page {
@@ -509,7 +509,7 @@ html {
   padding: 1rem 1.6rem;
   border: 1px solid;
   border-radius: 1.25rem;
-  box-shadow: 0 8px 22px rgb(15 23 42 / 6%);
+  box-shadow: 0 8px 22px rgb(46 32 32 / 6%);
 }
 .quiz-result-score strong { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 900; line-height: 1; }
 .quiz-result-score span { font-size: .85rem; font-weight: 800; }
@@ -557,7 +557,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   background: var(--color-surface);
-  box-shadow: 0 7px 22px rgb(48 75 142 / 5%);
+  box-shadow: 0 7px 22px color-mix(in srgb, var(--color-primary) 5%, transparent);
 }
 .quiz-result-question-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .quiz-result-status {
@@ -623,7 +623,7 @@ html {
   min-width: min(19rem, calc(100vw - 3rem));
   border: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: 0 18px 40px rgb(15 35 55 / 16%);
+  box-shadow: 0 18px 40px rgb(46 32 32 / 16%);
 }
 
 .auth-brand-top { display:flex; align-items:center; }
@@ -809,8 +809,8 @@ html {
   .ab-cookie-consent.is-visible { @apply translate-y-0 opacity-100; }
   .ab-cookie-consent.is-hidden { @apply pointer-events-none translate-y-4 opacity-0; }
   .ab-cookie-panel {
-    @apply relative rounded-card border border-border bg-white p-5 shadow-2xl sm:p-7;
-    box-shadow: 0 24px 70px rgb(15 23 42 / .22);
+    @apply relative rounded-card border border-border bg-surface p-5 shadow-2xl sm:p-7;
+    box-shadow: 0 24px 70px rgb(46 32 32 / .22);
   }
   .ab-cookie-close {
     @apply absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-primary-50 text-2xl leading-none text-primary-800 transition hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600;
@@ -820,16 +820,16 @@ html {
   .ab-cookie-site-name { @apply text-base font-extrabold text-primary-900; }
   .ab-cookie-content { @apply space-y-4; }
   .ab-cookie-title { @apply m-0 pr-8 text-xl font-extrabold leading-7 text-primary-900 sm:text-2xl sm:leading-8; }
-  .ab-cookie-content > p { @apply m-0 text-sm leading-7 text-slate-600 sm:text-base; }
+  .ab-cookie-content > p { @apply m-0 text-sm leading-7 text-muted sm:text-base; }
   .ab-cookie-settings { @apply grid gap-3 rounded-card border border-border bg-primary-50/60 p-3 sm:p-4; }
-  .ab-cookie-essential { @apply flex items-center justify-between gap-4 border-b border-border pb-3 text-sm text-slate-700; }
-  .ab-cookie-option { @apply flex items-center justify-between gap-4 rounded-control border border-border bg-white p-3 text-sm text-slate-700 transition hover:border-primary-200; }
+  .ab-cookie-essential { @apply flex items-center justify-between gap-4 border-b border-border pb-3 text-sm text-text; }
+  .ab-cookie-option { @apply flex items-center justify-between gap-4 rounded-control border border-border bg-surface p-3 text-sm text-text transition hover:border-primary-200; }
   .ab-cookie-essential strong, .ab-cookie-option strong { @apply block font-bold text-primary-900; }
-  .ab-cookie-essential span, .ab-cookie-option span { @apply mt-1 block leading-5 text-slate-600; }
+  .ab-cookie-essential span, .ab-cookie-option span { @apply mt-1 block leading-5 text-muted; }
   .ab-cookie-actions { @apply flex flex-wrap gap-2.5; }
   .ab-cookie-button { @apply inline-flex min-h-11 items-center justify-center rounded-control border px-4 py-2 text-sm font-bold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60; }
   .ab-cookie-button-primary { @apply border-primary-800 bg-primary-800 text-white hover:border-primary-900 hover:bg-primary-900; }
-  .ab-cookie-button-secondary { @apply border-border bg-white text-primary-800 hover:border-primary-300 hover:bg-primary-50; }
+  .ab-cookie-button-secondary { @apply border-border bg-surface text-primary-800 hover:border-primary-300 hover:bg-primary-50; }
   .ab-cookie-button-quiet { @apply border-transparent bg-transparent text-primary-800 hover:bg-primary-50; }
   .ab-cookie-checkbox { @apply h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700; }
 }
@@ -891,7 +891,7 @@ html {
   }
   .ab-illustrated-card.is-selected {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 14%, transparent), 0 10px 24px rgb(37 91 139 / 12%);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 14%, transparent), 0 10px 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
   }
   .ab-illustrated-card__art {
     position: relative;
@@ -938,12 +938,12 @@ html {
   .ab-illustrated-card__stripe--back {
     top: 1rem;
     left: -3.2rem;
-    border: .75rem solid rgb(108 192 235 / 58%);
+    border: .75rem solid color-mix(in srgb, var(--color-primary) 58%, transparent);
   }
   .ab-illustrated-card__stripe--front {
     top: 1.55rem;
     left: -2.7rem;
-    border: .48rem solid rgb(43 132 199 / 40%);
+    border: .48rem solid color-mix(in srgb, var(--color-primary) 40%, transparent);
   }
   .ab-illustrated-card__image {
     position: relative;
@@ -952,7 +952,7 @@ html {
     width: 76%;
     height: 7.5rem;
     object-fit: contain;
-    filter: drop-shadow(0 5px 9px rgb(34 91 139 / 10%));
+    filter: drop-shadow(0 5px 9px color-mix(in srgb, var(--color-primary) 10%, transparent));
   }
   .ab-illustrated-card__body {
     display: flex;
@@ -1008,7 +1008,7 @@ html {
     border: 1px solid var(--color-border);
     border-radius: 1.55rem;
     background: var(--color-surface);
-    box-shadow: 0 14px 34px rgb(20 35 68 / 10%);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--color-primary) 10%, transparent);
   }
   .ab-learning-stage-card__top {
     position: relative;
@@ -1074,7 +1074,7 @@ html {
     height: 7.5rem;
     margin-top: 1.8rem;
     object-fit: contain;
-    filter: drop-shadow(0 7px 10px rgb(12 39 68 / 10%));
+    filter: drop-shadow(0 7px 10px color-mix(in srgb, var(--color-primary) 10%, transparent));
   }
   .ab-learning-stage-card__detail {
     position: relative;
@@ -1459,7 +1459,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.35rem;
   background: var(--color-surface);
-  box-shadow: 0 18px 45px rgb(34 33 50 / 10%);
+  box-shadow: 0 18px 45px rgb(46 32 32 / 10%);
 }
 .ab-referral-status {
   padding: .35rem .65rem;
@@ -1518,7 +1518,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow: 0 12px 28px rgb(34 33 50 / 10%);
+  box-shadow: 0 12px 28px rgb(46 32 32 / 10%);
 }
 .ab-referral-mini-card strong { display: block; color: var(--color-text); font-size: .75rem; font-weight: 850; }
 .ab-referral-mini-card small { display: block; margin-top: .2rem; color: var(--color-muted); font-size: .63rem; }
@@ -1797,7 +1797,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: .9rem;
   background: var(--color-surface);
-  box-shadow: 0 2px 8px rgb(30 45 55 / 4%);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 4%, transparent);
 }
 .career-hub label { display: block; margin-bottom: .4rem; color: var(--color-foreground); font-size: .875rem; font-weight: 650; }
 .career-hub input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -1972,7 +1972,7 @@ html {
   display: grid;
   gap: 1rem;
   border-color: var(--color-border);
-  box-shadow: 0 1px 2px rgb(28 48 58 / 4%);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary) 4%, transparent);
 }
 .career-hub .career-hub-match-score {
   color: var(--color-primary);
@@ -2116,14 +2116,14 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   background: var(--color-surface);
-  box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
+  box-shadow: 0 8px 28px rgb(46 32 32 / 4%);
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 .platform-onboarding__option:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--color-primary) 35%, white);
-  box-shadow: 0 14px 34px rgb(34 33 50 / 8%);
+  box-shadow: 0 14px 34px rgb(46 32 32 / 8%);
 }
 
 .platform-onboarding__art {
@@ -2198,7 +2198,7 @@ html {
 
 .platform-onboarding__status--error {
   border-color: color-mix(in srgb, var(--color-danger) 35%, white);
-  color: #9b2828;
+  color: var(--color-danger);
 }
 
 .platform-onboarding__footer {
@@ -2353,7 +2353,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.2rem;
   background: var(--color-surface);
-  box-shadow: 0 8px 28px rgb(34 33 50 / 4%);
+  box-shadow: 0 8px 28px rgb(46 32 32 / 4%);
 }
 
 .platform-onboarding__field {
@@ -2380,7 +2380,7 @@ html {
 
 .platform-onboarding__field select:focus-visible {
   border-color: var(--color-primary);
-  outline: 3px solid rgb(0 178 255 / 20%);
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
   outline-offset: 2px;
 }
 
