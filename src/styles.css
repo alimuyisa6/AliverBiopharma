@@ -2612,22 +2612,33 @@ html {
   .ring-slate-300 { --tw-ring-color: var(--color-border) !important; }
 
   .bg-orange-50,
-  .bg-orange-100 { background-color: var(--color-warning-soft) !important; }
+  .bg-orange-100,
+  .bg-yellow-50,
+  .bg-yellow-100 { background-color: var(--color-warning-soft) !important; }
   .border-orange-100,
   .border-orange-200,
-  .border-orange-300 { border-color: var(--color-warning-border) !important; }
+  .border-orange-300,
+  .border-yellow-100,
+  .border-yellow-200,
+  .border-yellow-300 { border-color: var(--color-warning-border) !important; }
   .ring-orange-100,
   .ring-orange-200,
   .ring-orange-300 { --tw-ring-color: var(--color-warning-border) !important; }
   .text-orange-700,
   .text-orange-800,
   .text-orange-900,
+  .text-yellow-700,
+  .text-yellow-800,
+  .text-yellow-900,
   .text-amber-500,
   .text-amber-600,
   .text-amber-950 { color: var(--color-text) !important; }
   .bg-orange-500,
   .bg-orange-600,
-  .bg-orange-700 { background-color: var(--color-warning) !important; color: var(--color-on-warning) !important; }
+  .bg-orange-700,
+  .bg-yellow-500,
+  .bg-yellow-600,
+  .bg-yellow-700 { background-color: var(--color-warning) !important; color: var(--color-on-warning) !important; }
 
   .bg-violet-50,
   .bg-violet-100,
