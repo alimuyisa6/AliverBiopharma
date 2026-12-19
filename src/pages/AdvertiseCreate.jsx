@@ -830,7 +830,7 @@ Advertising
             </p>
           </div>
 
-          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-slate-50/70 p-5">
+          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-background p-5">
             <h3>Placement</h3>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -880,7 +880,7 @@ Advertising
             </div>
           </div>
 
-          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-slate-50/70 p-5">
+          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-background p-5">
             <h3>Campaign duration</h3>
 
             <div className="grid gap-3 sm:grid-cols-2">
