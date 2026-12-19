@@ -32,20 +32,20 @@ const SLOPE = 0.375;
 
 const EDGE_CONFIG = [
   { base: -0.03, amplitude: 0.05, frequency: 1.25, phase: 0.4, motion: 0.032, motionFrequency: 1.6, motionPhase: 0.2, speed: 0.55, secondaryMotion: 0.014, secondaryFrequency: 3.1, secondarySpeed: -0.8, color: 'var(--color-primary-700)', fill: 'var(--color-primary-900)', fillOpacity: 0.3, width: 3 },
-  { base: 0.24, amplitude: 0.055, frequency: 1.15, phase: 1.9, motion: 0.036, motionFrequency: 1.45, motionPhase: 1.4, speed: 0.48, secondaryMotion: 0.016, secondaryFrequency: 2.9, secondarySpeed: -0.7, color: 'var(--color-secondary-600)', fill: 'var(--color-primary-700)', fillOpacity: 0.2, width: 3.2 },
+  { base: 0.24, amplitude: 0.055, frequency: 1.15, phase: 1.9, motion: 0.036, motionFrequency: 1.45, motionPhase: 1.4, speed: 0.48, secondaryMotion: 0.016, secondaryFrequency: 2.9, secondarySpeed: -0.7, color: 'var(--color-accent)', fill: 'var(--color-primary-700)', fillOpacity: 0.2, width: 3.2 },
   { base: 0.5, amplitude: 0.058, frequency: 1.05, phase: 3.4, motion: 0.04, motionFrequency: 1.35, motionPhase: 2.6, speed: 0.42, secondaryMotion: 0.018, secondaryFrequency: 2.7, secondarySpeed: -0.65, color: 'var(--color-primary-500)', fill: 'var(--color-primary-500)', fillOpacity: 0.22, width: 3.4 },
-  { base: 0.76, amplitude: 0.06, frequency: 0.95, phase: 4.8, motion: 0.044, motionFrequency: 1.25, motionPhase: 3.8, speed: 0.36, secondaryMotion: 0.02, secondaryFrequency: 2.5, secondarySpeed: -0.6, color: 'var(--color-secondary-500)', fill: 'var(--color-secondary-600)', fillOpacity: 0.18, width: 3.6 }
+  { base: 0.76, amplitude: 0.06, frequency: 0.95, phase: 4.8, motion: 0.044, motionFrequency: 1.25, motionPhase: 3.8, speed: 0.36, secondaryMotion: 0.02, secondaryFrequency: 2.5, secondarySpeed: -0.6, color: 'var(--color-accent)', fill: 'var(--color-accent)', fillOpacity: 0.18, width: 3.6 }
 ];
 
 const SMALL_CONFIG = [
-  { base: 0.07, amplitude: 0.035, frequency: 1.9, phase: 0.5, speed: -0.9, width: 1.6, opacity: 0.9, color: 'var(--color-secondary-600)' },
+  { base: 0.07, amplitude: 0.035, frequency: 1.9, phase: 0.5, speed: -0.9, width: 1.6, opacity: 0.9, color: 'var(--color-accent)' },
   { base: 0.11, amplitude: 0.03, frequency: 2.4, phase: 2.4, speed: 1.1, width: 1.2, opacity: 0.75, color: 'var(--color-primary-500)' },
   { base: 0.34, amplitude: 0.04, frequency: 1.8, phase: 1.2, speed: -0.8, width: 1.6, opacity: 0.9, color: 'var(--color-primary-700)' },
-  { base: 0.38, amplitude: 0.032, frequency: 2.3, phase: 3.6, speed: 1, width: 1.2, opacity: 0.75, color: 'var(--color-secondary-600)' },
+  { base: 0.38, amplitude: 0.032, frequency: 2.3, phase: 3.6, speed: 1, width: 1.2, opacity: 0.75, color: 'var(--color-accent)' },
   { base: 0.6, amplitude: 0.042, frequency: 1.7, phase: 0.2, speed: -0.7, width: 1.6, opacity: 0.9, color: 'var(--color-primary-500)' },
   { base: 0.64, amplitude: 0.034, frequency: 2.2, phase: 2.9, speed: 0.95, width: 1.2, opacity: 0.75, color: 'var(--color-primary-700)' },
-  { base: 0.18, amplitude: 0.026, frequency: 3, phase: 4.4, speed: 1.25, width: 1, opacity: 0.55, color: 'var(--color-secondary-500)' },
-  { base: 0.52, amplitude: 0.028, frequency: 2.8, phase: 5.3, speed: -1.2, width: 1, opacity: 0.55, color: 'var(--color-secondary-600)' }
+  { base: 0.18, amplitude: 0.026, frequency: 3, phase: 4.4, speed: 1.25, width: 1, opacity: 0.55, color: 'var(--color-accent)' },
+  { base: 0.52, amplitude: 0.028, frequency: 2.8, phase: 5.3, speed: -1.2, width: 1, opacity: 0.55, color: 'var(--color-accent)' }
 ];
 
 function createSvgElement(name, attributes = {}) {
@@ -328,19 +328,19 @@ export default function Hero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             {isAuthenticated ? (
               resume && resumeAllowed ? (
-                <Link to={resumeHref(resume)} className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-secondary-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <Link to={resumeHref(resume)} className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                   <span>Continue to {MODULE_LABELS[resume.module] || 'Learning'}</span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15" aria-hidden="true"><Icon name="arrowUpRight" size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                 </Link>
               ) : (
-                <Link to="/notes" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-secondary-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <Link to="/notes" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                   <span>Continue Learning</span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"><ArrowUpRight size={21} strokeWidth={1.8} /></span>
                 </Link>
               )
             ) : (
               <>
-                <Link to="/onboarding" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-secondary-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <Link to="/onboarding" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                   <span>Start Learning</span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"><ArrowUpRight size={21} strokeWidth={1.8} /></span>
                 </Link>
