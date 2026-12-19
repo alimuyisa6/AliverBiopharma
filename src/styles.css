@@ -2499,7 +2499,7 @@ html {
   .border-slate-300 { border-color: var(--color-border) !important; }
   .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
   .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-border) !important; }
-  .text-slate-300 { color: var(--color-border) !important; }
+  .text-slate-300 { color: var(--color-muted) !important; }
   .text-slate-400,
   .text-slate-500,
   .text-slate-600 { color: var(--color-muted) !important; }
