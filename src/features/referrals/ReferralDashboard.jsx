@@ -108,7 +108,7 @@ export default function ReferralDashboard() {
         </div>
       </section>
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-3 bg-slate-950 px-5 py-4 text-white"><Icon name="radio" /><div><p className="text-xs font-bold uppercase tracking-wider text-slate-300">Programme status</p><p className="font-extrabold">{programme.is_active ? 'Active' : 'Not currently active'}</p></div></div>
+        <div className="flex items-center gap-3 bg-slate-950 px-5 py-4 text-white"><Icon name="radio" /><div><p className="text-xs font-bold uppercase tracking-wider text-white/80">Programme status</p><p className="font-extrabold">{programme.is_active ? 'Active' : 'Not currently active'}</p></div></div>
         <div className="p-5"><p className="flex items-center gap-2 text-sm font-bold text-slate-800"><span className={`h-2.5 w-2.5 rounded-full ${programme.is_active ? 'bg-emerald-500' : 'bg-slate-400'}`} />{programme.is_active ? 'Referral programme is accepting invitations' : 'Referral rewards are currently paused'}</p><p className="mt-3 text-sm leading-6 text-slate-600">{Number(programme.withdrawal_eligibility_referrals) > 0 ? `Payout eligibility begins after ${programme.withdrawal_eligibility_referrals} successful premium referrals.` : 'Referral activity is recorded here as it happens.'}</p><p className="mt-2 text-sm leading-6 text-slate-600">{Number(programme.commission_unlock_referrals) > 0 ? `Subscription commission unlocks at ${programme.commission_unlock_referrals} referrals.` : 'Commission milestones will appear when configured.'}</p></div>
       </section>
     </div>
