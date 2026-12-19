@@ -1,15 +1,15 @@
 import Icon from '../Icon/Icon';
 
 const TOAST_BADGE_STYLES = {
-  primary: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
-  secondary: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
-  success: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100',
-  warning: 'bg-amber-50 text-amber-900 ring-1 ring-amber-100',
-  danger: 'bg-red-50 text-red-800 ring-1 ring-red-100',
-  error: 'bg-red-50 text-red-800 ring-1 ring-red-100',
-  info: 'bg-sky-50 text-sky-800 ring-1 ring-sky-100',
-  accent: 'bg-violet-50 text-violet-800 ring-1 ring-violet-100',
-  neutral: 'bg-slate-100 text-slate-700'
+  primary: 'bg-primary-soft text-primary-800 ring-1 ring-primary-100',
+  secondary: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
+  success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
+  warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
+  danger: 'bg-danger-soft text-danger ring-1 ring-danger-border',
+  error: 'bg-danger-soft text-danger ring-1 ring-danger-border',
+  info: 'bg-primary-soft text-primary-800 ring-1 ring-primary-100',
+  accent: 'bg-accent-soft text-text ring-1 ring-accent/30',
+  neutral: 'bg-background text-text'
 };
 
 export default function Badge({ children, variant = 'primary', icon, className = '' }) {
