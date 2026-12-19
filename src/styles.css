@@ -7,11 +7,11 @@
   --color-primary-300: #8ACBEA;
   --color-primary-400: #55B8E5;
   --color-primary-500: #00B2FF;
-  --color-primary-600: #168FC2;
-  --color-primary-700: #28749A;
-  --color-primary-800: #315D76;
-  --color-primary-900: #354C5D;
-  --color-primary-950: #293B49;
+  --color-primary-600: #008FCB;
+  --color-primary-700: #006FA8;
+  --color-primary-800: #00558F;
+  --color-primary-900: #003294;
+  --color-primary-950: #222132;
 
   --color-secondary-50: #EAF2F2;
   --color-secondary-100: #D5E5E4;
@@ -36,7 +36,7 @@
   --color-section-cyan: #EAF2F3;
   --color-section-blue: #EAF0F6;
   --color-section-orange: #F4EDE7;
-  --color-section-deep: #354C5D;
+  --color-section-deep: #4B4A54;
   --color-success: #71866F;
   --color-warning: #A88968;
   --color-danger: #A87978;
@@ -257,23 +257,23 @@ html {
     overflow: visible;
     overflow-wrap: anywhere;
     white-space: normal;
-    font-size: 7px;
+    font-size: 0.875rem;
     font-weight: 700;
-    line-height: 0.625rem;
+    line-height: 1.25rem;
   }
   .quiz-topic-card p {
     display: block;
     overflow: visible;
     overflow-wrap: anywhere;
     white-space: normal;
-    font-size: 7px;
-    line-height: 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
   }
   .quiz-topic-card button {
-    min-height: 1.25rem;
-    padding: 0.125rem 0.375rem;
-    font-size: 7px;
-    line-height: 0.625rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
   }
   .quiz-topic-card footer,
   .quiz-topic-card > div:last-child {
@@ -289,7 +289,7 @@ html {
     @apply border-primary-500 bg-primary-500 text-primary-950 shadow-sm hover:border-primary-600 hover:bg-primary-600;
   }
   .ab-btn-secondary {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-secondary-500 bg-secondary-500 text-primary-900 shadow-sm hover:border-secondary-600 hover:bg-secondary-600;
+    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-secondary-700 bg-secondary-700 text-white shadow-sm hover:border-secondary-800 hover:bg-secondary-800;
   }
   .ab-btn-outline {
     @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-bold leading-tight no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:pointer-events-none disabled:opacity-50 border-primary-200 bg-white text-primary-800 hover:border-primary-400 hover:bg-primary-50;
@@ -336,7 +336,7 @@ html {
   .ab-badge-primary { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-primary-100 text-primary-800; }
   .ab-badge-secondary { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-secondary-100 text-secondary-800; }
   .ab-badge-success { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-secondary-100 text-secondary-800; }
-  .ab-badge-warning { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-primary-100 text-primary-800; }
+  .ab-badge-warning { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-[color:color-mix(in_srgb,var(--color-warning)_18%,white)] text-[color:var(--color-warning)]; }
   .ab-badge-danger { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-[color:color-mix(in_srgb,var(--color-danger)_14%,white)] text-[color:var(--color-danger)]; }
   .ab-badge-neutral { @apply inline-flex min-h-6 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-slate-100 text-slate-700; }
   .ab-alert {
@@ -344,7 +344,7 @@ html {
   }
   .ab-alert-info { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-primary-200 bg-primary-50 text-primary-900; }
   .ab-alert-success { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-secondary-200 bg-secondary-50 text-secondary-900; }
-  .ab-alert-warning { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-primary-200 bg-primary-50 text-primary-900; }
+  .ab-alert-warning { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-[color:color-mix(in_srgb,var(--color-warning)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-warning)_10%,white)] text-[color:var(--color-warning)]; }
   .ab-alert-danger { @apply flex min-w-0 items-start gap-3 rounded-control border px-4 py-3 text-sm leading-6 border-[color:color-mix(in_srgb,var(--color-danger)_30%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]; }
   .ab-empty-state {
     @apply grid justify-items-center gap-3 rounded-panel border border-dashed border-slate-300 bg-white px-5 py-10 text-center;
@@ -386,7 +386,7 @@ html {
 
 @media (max-width: 767px) {
   .ab-home-hero-background { background-position: 62% center; }
-  .ab-home-hero-vignette { background-color: rgb(24 39 76 / 92%); }
+  .ab-home-hero-vignette { background-color: rgb(34 33 50 / 88%); }
 }
 
 .quiz-result-page {
