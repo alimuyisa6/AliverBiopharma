@@ -94,7 +94,7 @@ export default function QuizAttemptResult() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <span className="text-sm font-bold text-muted">Question {index + 1}</span>
                 {answer.question_type === 'essay' ? (
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.review_status === 'pending_review' ? 'bg-[#E6DED3] text-text' : 'bg-success-soft text-secondary-800'}`}>
+                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.review_status === 'pending_review' ? 'bg-warning-soft text-text' : 'bg-success-soft text-secondary-800'}`}>
                     {answer.review_status === 'pending_review' ? 'Awaiting marking' : 'Marked'}
                   </span>
                 ) : (
