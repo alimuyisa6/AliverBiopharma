@@ -557,7 +557,7 @@ Advertising
       {!loadingConfig && step === 1 && (
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
               Step 02
             </span>
 
@@ -688,7 +688,7 @@ Advertising
       {!loadingConfig && step === 2 && (
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
               Step 03
             </span>
 
@@ -817,7 +817,7 @@ Advertising
       {!loadingConfig && step === 3 && (
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
               Step 04
             </span>
 
@@ -943,7 +943,7 @@ Advertising
       {!loadingConfig && step === 4 && (
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-700">
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
               Step 05
             </span>
 
@@ -1032,7 +1032,7 @@ Advertising
           </div>
 
           {estimatedPrice && (
-            <div className="mt-5 rounded-2xl border border-secondary-200 bg-secondary-50 p-5 text-secondary-900">
+            <div className="mt-5 rounded-2xl border border-primary-200 bg-primary-50 p-5 text-primary-800">
               <span>
                 Estimated campaign cost
               </span>
