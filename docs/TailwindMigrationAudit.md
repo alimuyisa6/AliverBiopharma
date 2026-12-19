@@ -5,7 +5,7 @@ Base audited: `main` at `9883fe099bab75bb116d5ce40b380b438f2feb9c` (PR #227).
 ## Review rules
 - Read every listed source file from first line to last line before changing its presentation.
 - Preserve behavior, data flow, accessibility, responsive behavior, and authentication/security logic.
-- Use the central Aliver palette, Maven Pro typography, Tailwind utilities, and shared contracts in `src/design-system.jsx` where they genuinely reduce duplication.
+- Use the central Aliver palette, DM Serif Display for headings, DM Sans for body text, Tailwind utilities, and shared contracts in `src/design-system.jsx` where they genuinely reduce duplication.
 - Keep dynamic inline styles only when values are runtime-driven (for example chart geometry, progress widths, pointer coordinates, measured dimensions, or user-selected colors); replace static presentation styles with Tailwind classes.
 - Use a card only for a distinct content object that benefits from a bounded surface (for example a resource tile, independent chart, result/summary panel, or actionable item). Do not wrap page sections, forms, tables, navigation, or ordinary text groups in cards by default.
 - Do not add new CSS files. Keep any genuinely necessary non-utility CSS in `src/styles.css` and remove obsolete selectors only after confirming no remaining consumers.
