@@ -2511,7 +2511,7 @@ html {
   .text-blue-600,
   .text-blue-700,
   .text-blue-800,
-  .text-blue-900 { color: var(--color-primary) !important; }
+  .text-blue-900 { color: var(--color-primary-800) !important; }
   .text-primary { color: var(--color-primary-800) !important; }
   .text-primary-900,
   .text-primary-950 { color: var(--color-primary-800) !important; }
@@ -2529,7 +2529,7 @@ html {
   .text-teal-700,
   .text-teal-800,
   .text-sky-700,
-  .text-sky-800 { color: var(--color-primary) !important; }
+  .text-sky-800 { color: var(--color-primary-800) !important; }
 
   .bg-emerald-50,
   .bg-emerald-100,
@@ -2662,6 +2662,7 @@ html {
     --color-on-primary: #ffffff;
     --color-accent: #ffa0a7;
     --color-danger-text: color-mix(in srgb, var(--color-danger) 42%, white);
+    --color-warning-text: var(--color-warning);
     --color-foreground: var(--color-text);
     --color-primary-50: color-mix(in srgb, var(--color-primary) 8%, var(--color-background));
     --color-primary-100: color-mix(in srgb, var(--color-primary) 14%, var(--color-background));
