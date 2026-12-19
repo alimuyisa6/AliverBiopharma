@@ -18,13 +18,13 @@ export function ChatWidget({ chatOpen, chatMessages = [], chatInput, adminOnline
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {chatOpen && (
-        <section className="pointer-events-auto flex h-[min(78vh,42rem,calc(100dvh-6rem))] max-h-[min(78vh,42rem,calc(100dvh-6rem))] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-slate-950/20" aria-label="Live chat support">
+        <section className="pointer-events-auto flex h-[min(78vh,42rem,calc(100dvh-6rem))] max-h-[min(78vh,42rem,calc(100dvh-6rem))] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-primary/10" aria-label="Live chat support">
           <header className="flex min-w-0 items-start gap-3 bg-primary p-4 text-white sm:p-5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface/15 text-white"><Icon name="headset" className="h-6 w-6" /></span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface/15 text-white"><Icon name="message" className="h-6 w-6" /></span>
             <div className="min-w-0 flex-1">
               <h2 className="text-lg font-bold text-white">Support</h2>
               <p className="mt-1 text-xs leading-5 text-primary-100">Questions about your learning experience? We’re here to help.</p>
-              <div className="mt-2 flex items-center gap-2 text-xs text-primary-100"><span className={`h-2 w-2 shrink-0 rounded-full ${adminOnline ? 'bg-emerald-400' : 'bg-secondary-400'}`} />{adminOnline ? 'We usually reply within minutes' : 'Currently offline — leave a message'}</div>
+              <div className="mt-2 flex items-center gap-2 text-xs text-primary-100"><span className={`h-2 w-2 shrink-0 rounded-full ${adminOnline ? 'bg-emerald-400' : 'bg-muted'}`} />{adminOnline ? 'We usually reply within minutes' : 'Currently offline — leave a message'}</div>
             </div>
             <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white transition hover:bg-surface/15" onClick={onToggle} aria-label="Close chat"><Icon name="close" className="h-5 w-5" /></button>
           </header>
@@ -56,7 +56,7 @@ export function ChatWidget({ chatOpen, chatMessages = [], chatInput, adminOnline
         </section>
       )}
 
-      <button type="button" className="pointer-events-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white shadow-xl shadow-primary-900/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500" onClick={onToggle} aria-label={chatOpen ? 'Close live chat' : 'Open live chat'} aria-expanded={chatOpen}>
+      <button type="button" className="pointer-events-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white shadow-xl shadow-primary/15 transition hover:-translate-y-0.5 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500" onClick={onToggle} aria-label={chatOpen ? 'Close live chat' : 'Open live chat'} aria-expanded={chatOpen}>
         {chatOpen ? <Icon name="close" className="h-5 w-5" /> : <Icon name="chat" className="h-5 w-5" />}<span>{chatOpen ? 'Close' : 'Live Chat'}</span>
       </button>
     </div>
