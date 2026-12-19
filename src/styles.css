@@ -2509,6 +2509,9 @@ html {
   .text-slate-800,
   .text-slate-900,
   .text-slate-950 { color: var(--color-text) !important; }
+  :is(h1, h2, h3, h4, h5, h6):is(.text-slate-600, .text-slate-700, .text-slate-800, .text-slate-900, .text-slate-950, .text-text):not([class*="text-white"]) {
+    color: var(--color-primary-ink) !important;
+  }
   .text-blue-100,
   .text-primary-100,
   .text-primary-200,
