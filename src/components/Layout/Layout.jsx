@@ -10,13 +10,6 @@ const NetworkStatus = lazy(() => import('../NetworkStatus/NetworkStatus'));
 const NotificationCenter = lazy(() => import('../NotificationCenter/NotificationCenter'));
 const ClassSwitcher = lazy(() => import('../ClassSwitcher/ClassSwitcher'));
 
-const NAV_ICON_BASE = '/images/icons/navigation/';
-
-function NavigationImage({ name, size = '2rem', className = '' }) {
-  const sizeClass = ({ '1rem': 'ab-nav-image--1', '1.2rem': 'ab-nav-image--1-2', '1.5rem': 'ab-nav-image--1-5', '2rem': 'ab-nav-image--2' })[size] || 'ab-nav-image--2';
-  return <img src={`${NAV_ICON_BASE}nav-${name}.svg`} alt="" aria-hidden="true" draggable="false" className={`ab-nav-image ${sizeClass} ${className}`} />;
-}
-
 function MenuGlyph({ isOpen }) {
   return <Icon name={isOpen ? 'close' : 'menu'} size="lg" className="shrink-0" />;
 }
