@@ -226,7 +226,7 @@ export default function AIAssistant({ initialOpen = false }) {
           <div ref={bodyRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-primary-50 p-3 sm:p-4">
             <button
               type="button"
-              className="flex w-full items-center gap-3 rounded-2xl border border-secondary-200 bg-secondary-50 p-3 text-left text-secondary-900 transition hover:border-secondary-400 hover:bg-secondary-100"
+              className="flex w-full items-center gap-3 rounded-2xl border border-primary-200 bg-primary-50 p-3 text-left text-primary-800 transition hover:border-primary-300 hover:bg-primary-100"
               onClick={handleOpenLiveChat}
             >
               <svg className="h-12 w-12 shrink-0" viewBox="0 0 64 56" role="img" aria-label="Animated live chat bubbles" focusable="false">
@@ -245,14 +245,14 @@ export default function AIAssistant({ initialOpen = false }) {
               </svg>
               <span>
                 <strong className="block font-extrabold">Live Chat</strong>
-                <small className="block text-xs text-secondary-800">Talk to our support team</small>
+                <small className="block text-xs text-primary-800">Talk to our support team</small>
               </span>
               <TutorIcon name="arrow-right" className="h-5 w-5 shrink-0" />
             </button>
             {messages.length === 0 ? (
               <div className="rounded-2xl border border-primary-100 bg-white p-4 text-center shadow-sm">
                 <img src="/images/illustrations/ai-tutor-hero.svg" alt="AI Tutor helping learners study" className="mx-auto mb-3 block w-full max-w-[320px] bg-white object-contain" loading="lazy" />
-                <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-secondary-700" aria-hidden="true">
+                <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-primary-700" aria-hidden="true">
                   <TutorIcon name="lightbulb" className="h-6 w-6" />
                 </span>
                 <h3 className="mb-2 text-lg font-extrabold text-primary-900">Study with your AI tutor</h3>
