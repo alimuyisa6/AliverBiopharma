@@ -1019,7 +1019,7 @@ export default function Quiz() {
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-semibold text-muted">
                 <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-success" /> Answered</span>
-                <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-secondary-500" /> Review</span>
+                <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-accent" /> Review</span>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1050,7 +1050,7 @@ export default function Quiz() {
               <div className={UI.quizTimerPanel}>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted"><Icon name="clock" /> {t('common.timeRemaining')}</span>
-                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-secondary-800' : timerClass === 'is-warn' ? 'text-secondary-700' : 'text-danger-text'}`}>
+                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-secondary-800' : timerClass === 'is-warn' ? 'text-warning' : 'text-danger-text'}`}>
                     {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
                   </span>
                 </div>
