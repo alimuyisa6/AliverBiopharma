@@ -65,7 +65,7 @@ function renderBlockContent(block, node) {
   if (block.content_type === 'quiz_ref') {
     return (
       <div className="my-5 rounded-2xl border border-secondary-200 bg-secondary-50 p-5 sm:p-7">
-        {content ? <p>{content}</p> : <p>Check your understanding with questions connected to this lesson.</p>}
+        {content ? <p>{content}</p> : <p>Test what you've learned in this lesson.</p>}
         {node?.id && <Link to={`/quiz?unit_id=${encodeURIComponent(node.id)}&activity_scope=lesson`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Start lesson quiz <Icon name="arrow-right" /></Link>}
       </div>
     );
@@ -207,7 +207,7 @@ export default function CurriculumNodePage() {
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: rootLabelPlural, href: null }]} />
         <PageHeader
           title={`Choose a ${rootLabel}`}
-          subtitle={isPharmacy ? 'Begin with a course unit, then follow its sub-course units, themes and lessons.' : 'Begin with a topic, then follow its subtopics, themes and lessons.'}
+          subtitle={isPharmacy ? 'Choose a course unit, then open its themes and lessons.' : 'Choose a topic, then open its themes and lessons.'}
           className="max-w-4xl border-b border-border pb-8"
         />
         <section className="mt-10">
@@ -289,7 +289,7 @@ export default function CurriculumNodePage() {
                 {block.title && <h3>{block.title}</h3>}
                 {block.locked ? (
                   <div className="my-8 rounded-2xl border border-primary-200 bg-primary-50 p-6 text-primary-900">
-                    <p>This lesson is part of premium access.</p>
+                    <p>This lesson needs premium access.</p>
                     <Link to={getSubscriptionPath(location, { preserveCurrent: true, reason: 'premium' })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Unlock this lesson</Link>
                   </div>
                 ) : renderBlockContent(block)}
@@ -335,7 +335,7 @@ export default function CurriculumNodePage() {
         <section className="mt-8 border-y border-border bg-surface py-6 text-foreground sm:py-8">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-primary-950">Build a test from this lesson</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">Search the questions linked to this lesson, select the concepts you want to practise and save a custom assessment.</p>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">Find questions for this lesson and build a test around the ideas you want to practise.</p>
           </div>
           <Link to={`/question-bank?unit_id=${encodeURIComponent(node.id)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
             Open lesson question bank <Icon name="arrow-right" />

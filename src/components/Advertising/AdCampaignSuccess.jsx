@@ -117,20 +117,16 @@ export default function AdCampaignSuccess({
 
 
         <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl">
-          Your advertising campaign
-          <br />
-          is now in the process.
+          Your advert has been submitted.
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Thank you for choosing AliverBiopharm. Your campaign details have
-          been submitted and will move through payment verification and
-          advertising review before activation.
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Thanks for choosing AliverBiopharm. We've received your campaign. We'll verify the payment and review the advert before it goes live.
         </p>
 
         {campaignPlacementId && (
           <div className="mx-auto mt-5 inline-flex rounded-full border border-primary-100 bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-800">
-            <span>Campaign placement reference</span>
+            <span>Campaign reference</span>
             <strong>{campaignPlacementId}</strong>
           </div>
         )}
@@ -138,7 +134,7 @@ export default function AdCampaignSuccess({
 
       <section className="mx-auto mt-10 grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
         <div className="min-w-0 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-start gap-4">
               <div>
  
@@ -157,7 +153,7 @@ export default function AdCampaignSuccess({
                 <div>
                   <strong>Campaign submitted</strong>
                   <p>
-                    Your campaign configuration has been received.
+                    We've received your advert.
                   </p>
                 </div>
               </div>
@@ -174,7 +170,7 @@ export default function AdCampaignSuccess({
                   <p>
                     {isPaid
                       ? 'Payment has been verified.'
-                      : 'Payment must be verified before activation.'}
+                      : "We’ll verify your payment before the advert goes live."}
                   </p>
                 </div>
               </div>
@@ -197,7 +193,7 @@ export default function AdCampaignSuccess({
                       ? 'The campaign requires attention before it can proceed.'
                       : reviewStatus === 'approved'
                         ? 'Your campaign has passed review.'
-                        : 'The advertising team will review the campaign.'}
+                        : 'Our team will review your advert.'}
                   </p>
                 </div>
               </div>
@@ -206,7 +202,7 @@ export default function AdCampaignSuccess({
                 className={`rounded-xl border p-4 text-sm font-semibold transition ${
                   reviewStatus === 'approved'
                     ? 'border-primary-200 bg-primary-50 text-primary-800'
-                    : 'border-slate-200 bg-white text-slate-500'
+                    : 'border-border bg-white text-muted'
                 }`}
               >
                 <span>04</span>
@@ -214,15 +210,14 @@ export default function AdCampaignSuccess({
                 <div>
                   <strong>Campaign activation</strong>
                   <p>
-                    The campaign becomes eligible to run after approval and
-                    all required conditions are satisfied.
+                    Your advert can run once it's approved and all requirements are met.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h2>
@@ -293,7 +288,7 @@ export default function AdCampaignSuccess({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
+          <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6">
             {onBack ? (
               <button
                 type="button"

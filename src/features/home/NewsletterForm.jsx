@@ -17,7 +17,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
           </div>
           <div className="mx-auto mt-2 max-w-2xl text-center">
             <h2 id="lernwick-newsletter-title" className="ab-section-title">Subscribe</h2>
-            <p className="mt-2 text-sm font-medium leading-6 text-muted sm:text-base">Subscribe to our newsletter &amp; stay updated!</p>
+            <p className="mt-2 text-sm font-medium leading-6 text-muted sm:text-base">Get news and updates from Aliver.</p>
           </div>
           <form onSubmit={onSubmit} className="mx-auto mt-6 flex w-full max-w-xl flex-col gap-3" aria-label="Subscribe to Aliver Biopharm updates">
             <Input

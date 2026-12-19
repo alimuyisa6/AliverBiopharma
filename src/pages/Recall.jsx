@@ -754,12 +754,12 @@ export default function BioRecall() {
           
 
           <div className="flex items-center justify-between gap-5">
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl font-fraunces">{levelName || 'Strengthen your learning with active recall'}</h1>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl font-fraunces">{levelName || 'Recall practice'}</h1>
 
           </div>
 
           <p className="text-sm leading-7 text-muted">
-            Use spaced repetition to review key ideas, answer questions, and track your progress.
+            Review key ideas, answer questions and see your progress.
           </p>
 
           {levelName && (
@@ -802,7 +802,7 @@ export default function BioRecall() {
                   </h3>
 
                   <p className="text-sm leading-6 text-muted font-source-sans">
-                    Review these questions to strengthen your memory.
+                    Review these questions to keep them fresh.
                   </p>
                 </div>
               </div>
@@ -975,7 +975,7 @@ export default function BioRecall() {
                                     analyzing ||
                                     locked
                                   }
-                                  placeholder="..."
+                                  placeholder="Enter the missing word"
                                   aria-label="Fill in the blank"
                                 />
                               )}
@@ -994,7 +994,7 @@ export default function BioRecall() {
 
                     <Input
                       ref={answerInputRef}
-                      placeholder="Type your answer..."
+                      placeholder="Your answer..."
                       disabled={
                         analyzing || locked
                       }
@@ -1112,7 +1112,7 @@ export default function BioRecall() {
 
                   <div className="grid gap-3">
                     <span className="text-sm font-bold text-primary-900 font-poppins">
-                      How well did you recall this?
+                      How well did you remember?
                     </span>
 
                     <div className="flex flex-wrap gap-2">
@@ -1153,7 +1153,7 @@ export default function BioRecall() {
               <Card className="border border-border bg-white p-5">
                 <div className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-comfortaa">
                   <Icon name="calendar-clock" />
-                  Due Review
+                  Due for review
                 </div>
 
                 <h3 className="text-lg font-extrabold leading-7 text-primary-900 font-poppins">
@@ -1175,7 +1175,7 @@ export default function BioRecall() {
 
                 <div className="grid gap-3">
                   <span className="text-sm font-bold text-primary-900 font-poppins">
-                    How well did you recall this?
+                    How well did you remember?
                   </span>
 
                   <div className="flex flex-wrap gap-2">
@@ -1299,7 +1299,7 @@ export default function BioRecall() {
               {newlyAwarded.length > 0 && (
                 <div className="grid gap-3">
                   <h4 className="font-poppins">
-                    New Achievements
+                    New achievements
                   </h4>
 
                   <div className="flex flex-wrap gap-2">
@@ -1367,7 +1367,7 @@ export default function BioRecall() {
           <div className="grid max-h-[60vh] gap-3 overflow-y-auto">
             {topicList.length === 0 && (
               <p className="rounded-xl bg-primary-50 p-4 text-sm leading-6 text-muted font-open-sans">
-                Explore your {unitLabel.toLowerCase()}s here when they are ready for study.
+                No {unitLabel.toLowerCase()}s are available yet.
               </p>
             )}
 
@@ -1396,7 +1396,7 @@ export default function BioRecall() {
         <Modal
           open={dueQueueOpen}
           onClose={closeDueQueue}
-          title={`Review Queue (${dueTotal} due)`}
+          title={`Reviews due (${dueTotal})`}
         >
           <div className="grid max-h-[60vh] gap-3 overflow-y-auto">
             {dueQueue.length === 0 ? (

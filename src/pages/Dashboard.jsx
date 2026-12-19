@@ -538,8 +538,8 @@ export default function Dashboard() {
               ))}
             </div>
             <div className="mt-5 rounded-xl border border-primary-100 bg-primary-50 p-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Refer a learner</p>
-              <p className="mt-1 text-xs leading-5 text-muted">Share your invitation link and follow your rewards in one place.</p>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-primary-900">Invite a learner</p>
+              <p className="mt-1 text-xs leading-5 text-muted">Share your link and track your rewards.</p>
               <a href="#referral-programme-section" className="mt-3 inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-primary-600 px-3 py-2 text-xs font-extrabold text-white no-underline transition hover:bg-primary-700">Open referrals</a>
             </div>
           </nav>
@@ -635,12 +635,12 @@ export default function Dashboard() {
           <section className={cardPrimary} id="today-plan-section" aria-labelledby="today-plan-title">
             <div className={panelHeader}>
               <h3 className={panelTitle} id="today-plan-title">
-                Today's Learning Plan
+                Today's study plan
               </h3>
             </div>
             <div className={panelBody}>
-              <p className={sectionIntro}>Here’s a simple place to start. Work through these suggested tasks at your own pace.</p>
-              <DashboardSectionAside>Choose one task to begin with. When you finish, move to the next one rather than trying to do everything at once.</DashboardSectionAside>
+              <p className={sectionIntro}>A few useful tasks to get you going.</p>
+              <DashboardSectionAside>Start with one task, then move to the next.</DashboardSectionAside>
               <div className={listGrid}>
                 {todayTasks.map((task, index) => (
                   <Link key={task.key} to={task.to} className={listItemLink}>
@@ -661,18 +661,18 @@ export default function Dashboard() {
             <div className={cardPrimary} id="platform-stats-section">
               <div className={panelHeader}>
                 <h3 className={panelTitle}>
-                  Platform Stats
+                  Your progress
                 </h3>
               </div>
               <div className={panelBody}>
-                <p className={sectionIntro}>A quick snapshot of your learning so far, including progress and practice activity.</p>
-                <DashboardSectionAside>Pick one measure you want to improve this week, then use quizzes or revision to work towards it.</DashboardSectionAside>
+                <p className={sectionIntro}>Your progress, practice and recent activity.</p>
+                <DashboardSectionAside>Pick one goal for this week and work towards it.</DashboardSectionAside>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" id="top-stats">
                   {[
                     { key: 'xp', value: platform.total_xp?.toLocaleString?.() ?? platform.total_xp, label: t('common.totalXp'), tone: 'emerald', icon: <path d="M13.5 2.8 6.2 13h5.1l-.8 8.2 7.3-10.1h-5.1l.8-8.3z" /> },
                     { key: 'streak', value: platform.current_streak, label: t('common.dayStreak'), tone: 'amber', icon: <><path d="M12 2.8c.7 2.5 3.8 4.1 3.2 7.1-.3 1.2-1 1.9-1.8 2.3.1-1.6-.7-2.6-1.7-3.5-1.2 2.3-3.8 3.6-3.8 6.6a4.1 4.1 0 0 0 8.2 0c2.4-3.5.3-8.3-4.1-12.5z"/><path d="M11.9 16.1a1.8 1.8 0 0 0 1.8-1.8c-.8.3-1.4.8-1.8 1.8z"/></> },
                     { key: 'badges', value: achievements.earned_count, label: t('common.badges'), tone: 'violet', icon: <><path d="M7 3.5h10v5.2a5 5 0 0 1-10 0V3.5z"/><path d="M7 5H4.5v2a3.5 3.5 0 0 0 3.2 3.5M17 5h2.5v2a3.5 3.5 0 0 1-3.2 3.5M12 13.7v3.1m-3 3h6"/><path d="m9.5 8.4 1.6 1.6 3.4-3.5"/></> },
-                    { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz Blocks Done', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
+                    { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz blocks completed', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
                   ].map((stat) => {
                     const tone = {
                       emerald: 'border-secondary-100 bg-secondary-50 text-secondary-700',
@@ -714,8 +714,8 @@ export default function Dashboard() {
                 <Link to="/quiz" className={sectionLink}>Practice quizzes</Link>
               </div>
               <div className={panelBody}>
-                <p className={sectionIntro}>See how you’re doing in scored quizzes and use your results to guide your next revision.</p>
-                <DashboardSectionAside>Open a quiz and try a short practice round. Review any questions you miss before attempting them again.</DashboardSectionAside>
+                <p className={sectionIntro}>See your quiz results and what to revise next.</p>
+                <DashboardSectionAside>Try a short quiz. Review any questions you miss.</DashboardSectionAside>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                   <div className={metricBox}>
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3h8l3 3v15H5V3z"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span>
@@ -741,7 +741,7 @@ export default function Dashboard() {
                 {Number(quiz.total_attempts) > 0 && quizOutcomeChart.some((item) => item.value > 0) && (
                   <div className={insightChart}>
                     <ChartBlock><DonutChart data={quizOutcomeChart.map((item) => item.value)} labels={quizOutcomeChart.map((item) => item.label)} segmentColors={['var(--color-success)', 'var(--color-danger)']} title="Quiz outcomes" subtitle="Passed versus not-passed recorded attempts." height={220} /></ChartBlock>
-                    <p className={graphGuide}>Each slice shows the share of quiz attempts that passed or did not pass. Compare the slices to see your recent quiz results.</p>
+                    <p className={graphGuide}>Compare the slices to see how your quiz attempts went.</p>
                   </div>
                 )}
                 <div className="space-y-3" aria-label="Quiz pass and not-passed comparison">
@@ -772,7 +772,7 @@ export default function Dashboard() {
                   ) : (
                     <p className={noteText}>Complete a scored quiz to start your score trend graph.</p>
                   )}
-                  <p className={noteText}>Based on your recorded quiz attempts. Use the unit mastery and weak-area sections to decide what to revise next.</p>
+                  <p className={noteText}>Use these results to decide what to revise next.</p>
                 </div>
               </div>
             </section>
@@ -783,8 +783,8 @@ export default function Dashboard() {
                 <Link to="/recall" className={sectionLink}>Open BioRecall</Link>
               </div>
               <div className={panelBody}>
-                <p className={sectionIntro}>Track the memory practice you’ve completed with BioRecall and keep building what you remember.</p>
-                <DashboardSectionAside>Spend a few minutes recalling answers without looking at your notes, then revisit the concepts that feel difficult.</DashboardSectionAside>
+                <p className={sectionIntro}>See what you remember and what needs another look.</p>
+                <DashboardSectionAside>Try to answer from memory, then revisit anything tricky.</DashboardSectionAside>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   <div className={statCell}><strong>{recall.total_sessions ?? 0}</strong><span>Sessions</span></div>
                   <div className={statCell}><strong>{recall.total_questions ?? 0}</strong><span>Questions practiced</span></div>
@@ -794,11 +794,11 @@ export default function Dashboard() {
                 </div>
                 {Number(recall.total_sessions) > 0 && (
                   <div className={insightChart}>
-                    <ChartBlock><BarChart data={recallComparisonChart} labels={['Recall accuracy', 'Best mastery']} label="Score" title="Recall performance" subtitle="Your recall accuracy and best recorded mastery, shown as percentages." height={220} /></ChartBlock>
+                    <ChartBlock><BarChart data={recallComparisonChart} labels={['Recall accuracy', 'Best mastery']} label="Score" title="Recall performance" subtitle="Compare your recall accuracy with your best mastery." height={220} /></ChartBlock>
                     <p className={graphGuide}>Compare your recall accuracy with your highest recorded mastery. The percentages show how closely they match.</p>
                   </div>
                 )}
-                <p className={noteText}>Recall is tracked separately from scored quiz attempts so your memory practice and assessment results stay distinct.</p>
+                <p className={noteText}>Recall practice is tracked separately from quiz results.</p>
               </div>
             </section>
 
@@ -825,15 +825,15 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>See how regularly you’ve been studying and spot the habits that help you make progress.</p>
-                  <DashboardSectionAside>Aim for a steady study routine. A short, focused session today is a useful start.</DashboardSectionAside>
-                  <p className={graphGuide}>The area chart compares recorded quiz and recall activity across the selected period. Peaks indicate days with more activity; flat periods may indicate time away from practice.</p>
+                  <p className={sectionIntro}>See your study routine at a glance.</p>
+                  <DashboardSectionAside>A short study session today is a good start.</DashboardSectionAside>
+                  <p className={graphGuide}>See which days you studied most and when you took a break.</p>
                   <ChartBlock><DualAreaTrend
                     embedded
                     activities={recentActivity}
                     days={activityDays}
                   /></ChartBlock>
-                  <p className={graphGuide}>This activity view summarizes the number of learning events recorded on each date. Use it to identify consistent study periods and days when you may want to resume practice.</p>
+                  <p className={graphGuide}>Spot your regular study days and when you may want to get back to it.</p>
                   <ChartBlock><TotalLearningActivity
                     embedded
                     data={heatmapValues.map((item) => ({
@@ -854,11 +854,11 @@ export default function Dashboard() {
                   <span className="rounded-full bg-white px-3 py-1 text-sm font-bold text-primary-800">{overallMastery}% assessed mastery</span>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>Explore the topics you’ve practised and see which areas may need another review.</p>
-                  <DashboardSectionAside>Choose one topic with a lower mastery level and revise it before testing yourself again.</DashboardSectionAside>
+                  <p className={sectionIntro}>See which topics are going well and which need more practice.</p>
+                  <DashboardSectionAside>Revise one topic, then test yourself again.</DashboardSectionAside>
                   {assessedMastery.length > 0 ? (
                     <>
-                      <p className={graphGuide}>Each segment represents a curriculum unit with an assessed mastery score. Compare the segments to review your results across units and identify topics that need further study.</p>
+                      <p className={graphGuide}>Compare your results across units and spot topics to revisit.</p>
                       <ChartBlock><MasteryDonut
                         embedded
                         data={assessedMastery.map((item) => ({
@@ -868,7 +868,7 @@ export default function Dashboard() {
                       /></ChartBlock>
                     </>
                   ) : (
-                    <p className={graphGuide}>No unit mastery scores are available yet. Complete a scored assessment to see your results here and identify topics for further study.</p>
+                    <p className={graphGuide}>Complete a scored quiz to see your progress here.</p>
                   )}
                   <div className="flex items-center gap-4 rounded-xl border border-border bg-white p-4">
                     <ProgressRing value={overallMastery} size="lg" tone="mastery" ariaLabel={`${overallMastery}% assessed mastery`} />
@@ -902,16 +902,16 @@ export default function Dashboard() {
                 <Link to="/past-papers" className={sectionLink}>Browse past papers</Link>
               </div>
               <div className={panelBody}>
-                <p className={sectionIntro}>Keep track of your past-paper downloads and find help if a file doesn’t open.</p>
-                <DashboardSectionAside>Choose a paper for your level and practise under timed conditions when you feel ready.</DashboardSectionAside>
+                <p className={sectionIntro}>See your recent downloads and find help with file issues.</p>
+                <DashboardSectionAside>Choose a paper for your level and practise with a timer.</DashboardSectionAside>
                 <div className="flex items-baseline gap-2 rounded-xl border border-border bg-white p-4">
                   <strong className="text-3xl font-extrabold text-primary-900">{downloadHistory.total}</strong>
                   <span className="text-sm text-muted">Recorded download-link events</span>
                 </div>
                 {downloadOutcomeChart.some((value) => value > 0) && (
                   <div className={insightChart}>
-                    <ChartBlock><DonutChart data={downloadOutcomeChart} labels={['Links issued', 'Premium blocked', 'Request/network failures']} title="Download request outcomes" subtitle="Breakdown of recorded PDF download attempts." height={220} /></ChartBlock>
-                    <p className={graphGuide}>The slices show the outcomes of download requests, including successful links, premium restrictions, and failed requests. Use them to understand what happened when you tried to download content.</p>
+                    <ChartBlock><DonutChart data={downloadOutcomeChart} labels={['Links issued', 'Premium blocked', 'Request/network failures']} title="Download request outcomes" subtitle="Results from your PDF download requests." height={220} /></ChartBlock>
+                    <p className={graphGuide}>See which downloads worked, were restricted or failed.</p>
                   </div>
                 )}
                 <div className="grid grid-cols-3 gap-3">
@@ -934,7 +934,7 @@ export default function Dashboard() {
                     ))}
                   </div>
                 ) : (
-                  <p className={noteText}>No completed downloads yet. Browse past papers to find a paper to practise with.</p>
+                  <p className={noteText}>No downloads yet. Browse past papers to get started.</p>
                 )}
                 {downloadAttempts.recent.length > 0 && (
                   <div className="space-y-1">
@@ -975,10 +975,10 @@ export default function Dashboard() {
             {Array.isArray(notes.reading_analytics?.recent_progress) && notes.reading_analytics.recent_progress.length > 0 && (
               <section className={cardPrimary} id="notes-reading-analytics">
                 <div className={panelHeader}>
-                  <h3 className={panelTitle}>Notes Reading Progress</h3>
+                  <h3 className={panelTitle}>Notes progress</h3>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>Track how far you've progressed through notes in your active curriculum.</p>
+                  <p className={sectionIntro}>See how far you've got with your notes.</p>
                   <div className="grid grid-cols-3 gap-3" aria-label="Notes reading summary">
                     <div className={statCell}><strong>{Number(notes.reading_analytics.notes_started) || 0}</strong><span>Notes started</span></div>
                     <div className={statCell}><strong>{Number(notes.reading_analytics.notes_completed) || 0}</strong><span>Notes completed</span></div>
@@ -1000,7 +1000,7 @@ export default function Dashboard() {
                                 <Icon name="book-open-reader" className="h-5 w-5" />
                               </span>
                               <div className="min-w-0 flex-1">
-                                <p className="line-clamp-2 break-words text-sm font-bold leading-5 text-slate-800">{item.title || 'Study note'}</p>
+                                <p className="line-clamp-2 break-words text-sm font-bold leading-5 text-foreground">{item.title || 'Study note'}</p>
                                 <p className="mt-1 text-xs text-muted">Reading progress</p>
                               </div>
                               <strong className="shrink-0 text-sm font-extrabold text-primary-900">{value}%</strong>
@@ -1025,8 +1025,8 @@ export default function Dashboard() {
                   </h3>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>Continue where you left off without having to search for your study materials.</p>
-                  <DashboardSectionAside>Open the item you were reading and continue from your last saved progress.</DashboardSectionAside>
+                  <p className={sectionIntro}>Pick up where you left off.</p>
+                  <DashboardSectionAside>Pick up where you left off.</DashboardSectionAside>
                   <div className="grid gap-3" id="continue-reading-list">
                     {continueReading.map((item) => {
                       const progress = Math.round(item.progress_percentage);
@@ -1062,8 +1062,8 @@ export default function Dashboard() {
                   </h3>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>These suggestions can help you decide what to study next.</p>
-                  <DashboardSectionAside>Choose the recommendation that matches what you want to improve, and start with that one.</DashboardSectionAside>
+                  <p className={sectionIntro}>A few ideas for your next study session.</p>
+                  <DashboardSectionAside>Choose one suggestion and start there.</DashboardSectionAside>
                   <div className="grid gap-3 sm:grid-cols-2" id="recommendations-list">
                     {recommendations.slice(0, 4).map((item, index) => {
                       const link = item.type === 'due_review'
@@ -1114,8 +1114,8 @@ export default function Dashboard() {
             <section className="rounded-2xl border border-border bg-white p-5 shadow-card" aria-labelledby="weekly-activity-title">
               <div className="space-y-3">
                 <h3 id="weekly-activity-title" className="text-xl font-bold text-primary-900 sm:text-2xl">{activityPeriodLabel} Activity</h3>
-                <p className="text-sm text-muted">Your recent study activity, grouped by the time period you choose.</p>
-                <DashboardSectionAside>Use the daily, weekly, or monthly view to notice your study rhythm and plan your next session.</DashboardSectionAside>
+                <p className="text-sm text-muted">Your study activity over the period you choose.</p>
+                <DashboardSectionAside>Check your study rhythm and plan your next session.</DashboardSectionAside>
                 <button
                   type="button"
                   className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-primary-200 bg-white px-3 py-2 text-sm font-bold text-primary-800 transition hover:border-primary-400 hover:bg-primary-50"
@@ -1205,7 +1205,7 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <div className="flex items-center gap-4"><p className={`${sectionIntro} flex-1`}>Here are some of the learning milestones you've reached so far.</p><StorysetIllustration name="teamGoals" alt="Learner reaching study milestones" className="hidden w-28 shrink-0 object-contain sm:block" /></div>
-                  <DashboardSectionAside>Use your best result as encouragement, then set a small goal for your next session.</DashboardSectionAside>
+                  <DashboardSectionAside>Celebrate your progress and set one small goal.</DashboardSectionAside>
                   <div className={listGrid} id="personal-records-stats">
                     <div className={listItem}>
                       <span className="min-w-0 text-foreground">{t('common.bestRecallMastery')}</span>
@@ -1237,7 +1237,7 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <p className={sectionIntro}>See the learning milestones you've reached and how your progress has changed.</p>
-                  <DashboardSectionAside>Look for a skill you have improved and decide what you would like to strengthen next.</DashboardSectionAside>
+                  <DashboardSectionAside>See what has improved and choose what to work on next.</DashboardSectionAside>
                   <div className={listGrid}>
                     {[
                       ['highest_score', 'Highest Score'],
@@ -1262,7 +1262,7 @@ export default function Dashboard() {
               </div>
               <div className={panelBody}>
                 <p className={sectionIntro}>See how many learners are studying in each programme.</p>
-                <DashboardSectionAside>Learn at your own pace with resources matched to your programme.</DashboardSectionAside>
+                <DashboardSectionAside>Choose a resource for your programme.</DashboardSectionAside>
                 {levelUserCounts.available ? (
                   <>
                     <div className="flex flex-col rounded-xl border border-border bg-white p-4">
@@ -1288,7 +1288,7 @@ export default function Dashboard() {
               </div>
               <div className={panelBody}>
                 <p className={sectionIntro}>See what's happening in the classrooms linked to your learning group.</p>
-                <DashboardSectionAside>Open your classroom to check current discussions, shared work, or upcoming learning activities.</DashboardSectionAside>
+                <DashboardSectionAside>Open a classroom to join discussions or see what's coming up.</DashboardSectionAside>
                 {classroomRooms.length > 0 ? (
                   <div className={listGrid}>
                     {classroomRooms.map((room) => (
@@ -1324,10 +1324,10 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <p className={sectionIntro}>Use these topics to decide what to revise next. Finding a difficult area is a useful first step.</p>
-                  <DashboardSectionAside>Start with one topic, review the lesson, and try a few practice questions to check your understanding.</DashboardSectionAside>
+                  <DashboardSectionAside>Start with one topic. Read the lesson, then try a few questions.</DashboardSectionAside>
                   {weakAreaChart.some((item) => item.value > 0) && (
                     <div className={insightChart}>
-                      <ChartBlock><BarChart data={weakAreaChart.map((item) => item.value)} labels={weakAreaChart.map((item) => item.label)} label="Incorrect attempts" title="Concepts to revisit" subtitle="Most frequently missed concepts among your unresolved weak areas." horizontal height={Math.max(220, weakAreaChart.length * 48)} /></ChartBlock>
+                      <ChartBlock><BarChart data={weakAreaChart.map((item) => item.value)} labels={weakAreaChart.map((item) => item.label)} label="Incorrect attempts" title="Concepts to revisit" subtitle="Concepts you have missed most often." horizontal height={Math.max(220, weakAreaChart.length * 48)} /></ChartBlock>
                       <p className={graphGuide}>Concepts with more incorrect attempts need extra practice. Start with the longest bars, then review those concepts and try again.</p>
                     </div>
                   )}
@@ -1358,7 +1358,7 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <p className={sectionIntro}>Review your recent learning and choose what you'd like to do next.</p>
-                  <DashboardSectionAside>Use this recap to return to a recent activity or pick one small task to do next.</DashboardSectionAside>
+                  <DashboardSectionAside>Return to a recent activity or choose one small task.</DashboardSectionAside>
                   {Array.isArray(flashcards.recent_sessions) && flashcards.recent_sessions.length > 0 && (
                     <div className={insightChart}>
                       <ChartBlock><BarChart data={flashcards.recent_sessions.map((item) => Math.max(0, Number(item.cards_seen) || 0))} labels={flashcards.recent_sessions.map((item) => item.date ? new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'Session')} label="Cards seen" title="Flashcard practice" subtitle="Cards seen in each of your latest completed flashcard sessions." height={Math.max(220, flashcards.recent_sessions.length * 28)} /></ChartBlock>
@@ -1402,7 +1402,7 @@ export default function Dashboard() {
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex min-w-0 flex-col">
                                 <span className="text-xs font-bold uppercase tracking-wide text-primary-700">{contentLabel}</span>
-                                <span className="break-words text-sm font-semibold text-slate-800">{activity.details}</span>
+                                <span className="break-words text-sm font-semibold text-foreground">{activity.details}</span>
                                 <span className="text-xs text-muted">
                                   {new Date(activity.date).toLocaleDateString(undefined, {
                                     month: 'short',
@@ -1446,7 +1446,7 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <p className={sectionIntro}>See where you’ve earned learning points and which course units you’ve been practising.</p>
-                  <DashboardSectionAside>Choose a course unit you want to strengthen and practise it regularly; points are a record of activity, not a measure of your worth.</DashboardSectionAside>
+                  <DashboardSectionAside>Choose a course unit to practise. Points track activity, not your worth.</DashboardSectionAside>
                   <div className="grid gap-5">
                     <div className={listGrid} id="unit-xp-list">
                       {unitXp.map((unit, index) => (

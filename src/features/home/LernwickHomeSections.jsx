@@ -7,7 +7,7 @@ const pathways = [
     id: 'o-level',
     label: 'O-Level Biology',
     title: 'Build strong foundations',
-    description: 'Explore living systems, understand essential biological processes and develop confidence with the O-Level Biology syllabus.',
+    description: 'Learn key Biology topics and build a strong foundation.',
     focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
     image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory equipment for practical science learning'
@@ -16,7 +16,7 @@ const pathways = [
     id: 'a-level',
     label: 'A-Level Biology',
     title: 'Think across biological systems',
-    description: 'Connect complex processes, interpret evidence and apply biological principles to unfamiliar problems.',
+    description: 'Explore advanced ideas and apply Biology to new problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used to study cells and biological structures'
@@ -25,7 +25,7 @@ const pathways = [
     id: 'pharmacy',
     label: 'Pharmacy',
     title: 'Connect science with medicines',
-    description: 'Explore pharmaceutical science through course units, medicine-related concepts and their application in patient care.',
+    description: 'Study medicines and how they are used in patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Pharmaceutical medicines arranged for study'
@@ -35,21 +35,21 @@ const pathways = [
 const studios = {
   olevel: {
     title: 'Build strong foundations in Biology.',
-    description: 'Explore the O-Level curriculum from topic to subtopic, theme and lesson. Each stage connects to the materials available for that part of the syllabus.',
+    description: 'Choose a topic, then move through its lessons.',
     focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
     image: '/images/illustrations/learning-journey.svg',
     imageAlt: 'Biology laboratory glassware and equipment'
   },
   alevel: {
     title: 'Connect biological concepts. Think critically.',
-    description: 'Explore advanced Biology through connected topics, detailed explanations and curriculum-linked activities.',
+    description: 'Study advanced topics and put your knowledge to work.',
     focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used for advanced biological study'
   },
   pharmacy: {
     title: 'Understand medicines. Apply pharmaceutical science.',
-    description: 'Explore Pharmacy through its programme and course-unit structure, with learning content connected to each area of study.',
+    description: 'Choose a course unit and start studying.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Medicines and pharmaceutical supplies'
@@ -73,10 +73,10 @@ function PublicPathways() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
-            Find a programme that moves you forward.
+            What are you studying?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
-            Whether you are studying Biology or Pharmacy, start with learning that makes sense for your course and your next step.
+            Choose your programme and get started.
           </p>
         </header>
 
@@ -133,7 +133,7 @@ function PublicPathways() {
               ))}
             </ul>
           </div>
-          <Link to="/onboarding" className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to="/onboarding" className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Get started
           </Link>
         </div>
@@ -156,7 +156,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
         </div>
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
-          <Link to={destination} className="ab-home-action inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+          <Link to={destination} className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
             Explore your curriculum
           </Link>
         </div>
@@ -169,7 +169,7 @@ const learningStages = [
   {
     number: '01',
     title: 'Learn',
-    description: 'Build understanding with structured notes and supporting documents.',
+    description: 'Read your notes.',
     destination: '/notes',
     action: 'Open study notes',
     image: '/images/illustrations/knowledge-structure.svg',
@@ -178,7 +178,7 @@ const learningStages = [
   {
     number: '02',
     title: 'Practise',
-    description: 'Test your understanding with curriculum questions and custom assessments.',
+    description: 'Try a few questions.',
     destination: '/question-bank',
     action: 'Explore question bank',
     image: '/images/illustrations/practice-process.svg',
@@ -187,7 +187,7 @@ const learningStages = [
   {
     number: '03',
     title: 'Apply',
-    description: 'Work with examination questions and apply knowledge under exam conditions.',
+    description: 'Try past exam questions.',
     destination: '/past-papers',
     action: 'View past papers',
     image: '/images/illustrations/achievement-journey.svg',
@@ -196,7 +196,7 @@ const learningStages = [
   {
     number: '04',
     title: 'Review',
-    description: 'Use your learning history and feedback to decide what to strengthen next.',
+    description: 'Check your progress.',
     destination: '/dashboard',
     action: 'View learning progress',
     image: '/images/illustrations/performance-insight.svg',
@@ -210,20 +210,20 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
   const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
   const hasScope = Boolean(activeLevelName || activeGroupName);
   const copy = isPharmacy
-    ? ["Study pharmaceutical concepts and course-unit materials.", "Practise with questions relevant to your Pharmacy programme.", "Apply pharmaceutical knowledge to medicines and patient-care scenarios.", "Review your progress across your Pharmacy course units."]
+    ? ["Study your Pharmacy course units.", "Try Pharmacy questions.", "Apply what you know to patient care.", "Check your course progress."]
     : isALevel
-      ? ["Study advanced Biology topics and explanations.", "Practise with questions aligned to your A-Level topics.", "Apply knowledge to structured examination questions.", "Review your performance across A-Level topics."]
+      ? ["Study A-Level Biology topics.", "Try A-Level questions.", "Try exam-style questions.", "Check your progress."]
       : hasScope
-        ? ["Study Biology topics and explanations for your class.", "Practise with questions aligned to your O-Level topics.", "Apply knowledge to class-appropriate examination questions.", "Review your progress across your class topics."]
-        : ["Explore structured learning materials.", "Practise with questions and assessments.", "Apply what you learn through guided activities.", "Review your activity and learning progress."];
+        ? ["Study your Biology topics.", "Try O-Level questions.", "Try questions from your class.", "Check your progress."]
+        : ["Choose what to study.", "Try some questions.", "Put your knowledge to work.", "See how you're doing."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
     <section className="w-full bg-[#EBEBF5] py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
-          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn, practise, apply and review</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Each stage opens a tool aligned with your assigned programme and class." : "Explore the tools available across the platform, then choose the programme that matches your studies."}</p>
+          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Get better.</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class guide each step." : "Choose a programme, then explore the tools."}</p>
         </div>
         <ol className="ab-learning-stage-grid" aria-label="Learning stages">
           {stages.map((stage) => (
@@ -261,7 +261,7 @@ export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGro
         <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
           <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
-          <Link to="/settings/scope" className="ab-home-action mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold text-white">Review learning assignment</Link>
+          <Link to="/settings/scope" className="ab-home-action ab-btn-primary mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold">Review learning assignment</Link>
         </div>
       </section>
     );

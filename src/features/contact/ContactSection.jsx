@@ -60,7 +60,7 @@ export function ContactSection({
             />
 
             <fieldset>
-              <legend className="mb-3 text-base font-bold text-slate-900">Select a reason for contacting us <span aria-hidden="true" className="text-red-600">*</span></legend>
+              <legend className="mb-3 text-base font-bold text-slate-900">What do you need help with? <span aria-hidden="true" className="text-red-600">*</span></legend>
               <div className="flex flex-wrap gap-3" role="group" aria-label="Contact reason">
                 {contactReasons.map((reason) => {
                   const selected = contactForm.subject === reason;
@@ -85,7 +85,7 @@ export function ContactSection({
               onChange={(event) => updateField('message', event.target.value)}
               rows={5}
               maxLength={3000}
-              placeholder="Please provide a few details about your inquiry so we can assist you."
+              placeholder="Tell us what happened and how we can help."
               required
             />
             <p className="text-right text-sm text-slate-500">{contactForm.message.length}/3000</p>
@@ -97,7 +97,7 @@ export function ContactSection({
               loadingLabel="Sending…"
               disabled={submitting || !contactForm.subject || !contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()}
             >
-              Send Message
+              Send message
             </Button>
 
             {contactStatus && (
@@ -107,19 +107,19 @@ export function ContactSection({
             )}
 
             <p className="mt-2 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-center font-serif text-base italic leading-7 text-primary-900">
-              Note: You can only send two messages per day.
+              You can send up to two messages a day.
             </p>
           </form>
         </div>
 
         <aside className="space-y-6">
           <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h2 className="text-xl font-bold text-slate-900">Before you send:</h2>
-            <p className="mt-3 leading-7 text-slate-600">A little detail helps us understand your request. Include the page or feature involved and what you expected to happen. Never send passwords or payment details.</p>
+            <h2 className="text-xl font-bold text-slate-900">Before you send</h2>
+            <p className="mt-3 leading-7 text-slate-600">Tell us which page you're having trouble with and what you expected. Never share your password or payment details.</p>
           </div>
 
           <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h2 className="text-xl font-bold text-slate-900">Contact form help</h2>
+            <h2 className="text-xl font-bold text-slate-900">Contact form questions</h2>
             <div className="mt-4 divide-y divide-slate-200">
               {contactFaqs.map((item) => (
                 <details key={item.question} className="group py-4 first:pt-0 last:pb-0">
@@ -136,8 +136,8 @@ export function ContactSection({
           </div>
 
           <div className="rounded-3xl bg-slate-900 p-6 text-white">
-            <h2 className="text-xl font-extrabold tracking-tight text-white">What happens next?</h2>
-            <p className="mt-3 leading-7 text-white">Your message will be sent to our support team for review. We will follow up using the email address you provided.</p>
+            <h2 className="text-xl font-extrabold tracking-tight text-white">What happens next</h2>
+            <p className="mt-3 leading-7 text-white">Our support team will review your message and reply to your email.</p>
           </div>
         </aside>
       </div>

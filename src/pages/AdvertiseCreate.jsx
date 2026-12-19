@@ -443,7 +443,7 @@ Advertising
       <PageHeader
         label="Create a campaign"
         title="Build your campaign."
-        subtitle="Complete the steps below. Available options and pricing come from the advertising system."
+        subtitle="Set up your advert. We'll show the available options and prices as you go."
       />
     </div>
 
@@ -479,13 +479,11 @@ Advertising
           <div className="mb-2 max-w-2xl space-y-3">
  
             <h2>
-              About your
-              <br />
-              organisation.
+              About your organisation.
             </h2>
 
             <p>
-              These details identify who's responsible for the campaign.
+              Tell us who is running this campaign.
             </p>
           </div>
 
@@ -564,13 +562,11 @@ Advertising
             </span>
 
             <h2>
-              Campaign
-              <br />
-              details.
+              Your advert.
             </h2>
 
             <p>
-              Keep the message clear and relevant to learners.
+              Write a clear message for learners.
             </p>
           </div>
 
@@ -586,7 +582,7 @@ Advertising
                     event.target.value
                   )
                 }
-                placeholder="Internal campaign name"
+                placeholder="Name your campaign"
                 maxLength={200}
                 required
                className={`${UI.inputBase} border-border`} />
@@ -648,7 +644,7 @@ Advertising
                     event.target.value
                   )
                 }
-                placeholder="A clear message for learners"
+                placeholder="What should learners know?"
                 maxLength={180}
                 required
                className={`${UI.inputBase} border-border`} />
@@ -664,7 +660,7 @@ Advertising
                     event.target.value
                   )
                 }
-                placeholder="Explain the opportunity, service or message."
+                placeholder="Add a few details about your offer."
                 rows={5}
                 maxLength={5000}
                className={`${UI.inputBase} min-h-32 resize-y border-border`} />
@@ -703,8 +699,7 @@ Advertising
             </h2>
 
             <p>
-              Targeting options come from the current advertising
-              configuration.
+              Choose the learners you want to reach.
             </p>
           </div>
 
@@ -827,13 +822,11 @@ Advertising
             </span>
 
             <h2>
-              Placement
-              <br />
-              and timing.
+              Where and when should it appear?
             </h2>
 
             <p>
-              Placement availability is confirmed when you submit your campaign.
+              We'll confirm availability when you submit.
             </p>
           </div>
 
@@ -955,14 +948,11 @@ Advertising
             </span>
 
             <h2>
-              Review and
-              <br />
-              submit.
+              Check your advert.
             </h2>
 
             <p>
-              Confirm the details below. Payment and review follow after
-              submission.
+              Check everything before you submit. Payment and review come next.
             </p>
           </div>
 

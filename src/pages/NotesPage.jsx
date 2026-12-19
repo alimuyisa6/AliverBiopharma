@@ -179,7 +179,7 @@ export default function NotesPage() {
         <header className="flex flex-col gap-5 border-b border-border pb-8">
           <div className="max-w-3xl">
             <h1 className={UI.pageTitleHeading}>Study notes</h1>
-            <p className={`${UI.pageTitleDescription} max-w-2xl`}>Build your understanding step by step. Search your notes, follow your learning path, and revisit ideas that need more practice.</p>
+            <p className={`${UI.pageTitleDescription} max-w-2xl`}>Search your notes and revisit topics that need more practice.</p>
           </div>
 
         </header>
@@ -276,14 +276,14 @@ export default function NotesPage() {
           <div className="mt-8">
             <EmptyState
               image={getEmptyStateImage('notes')}
-              title="No study notes are available for this selection yet"
-              description={`Notes for ${contextTitle || classLabel || levelName || 'your selected study level'} will appear here as they become available.`}
+              title="No notes for this selection yet"
+              description={`Notes for ${contextTitle || classLabel || levelName || 'your selected study level'} will appear here when they're ready.`}
             />
           </div>
         ) : filteredNotes.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center">
             <SearchEmptyIllustration />
-            <h3 className="mt-4 text-xl font-bold text-primary-900">No matching study notes</h3>
+            <h3 className="mt-4 text-xl font-bold text-primary-900">No notes found</h3>
             <p className="mt-2 text-sm text-muted">No notes match “{searchTerm}”. Try a different search term.</p>
             <button type="button" className="mt-4 rounded-xl border border-primary-200 bg-primary-50 px-4 py-2.5 text-sm font-bold text-primary-800 hover:bg-primary-100" onClick={() => setSearchTerm('')}>Clear search</button>
           </div>
@@ -305,7 +305,7 @@ export default function NotesPage() {
                     {note.is_premium && <span className="rounded-full border border-secondary-200 bg-secondary-50 px-2.5 py-1 text-secondary-800">Premium</span>}
                   </div>
                   <h3 className="mt-3 text-xl font-bold leading-snug text-primary-900">{note.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{note.content_preview || 'Open this note to read the full explanation and review its key ideas.'}</p>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{note.content_preview || 'Open this note to read more.'}</p>
                   <div className="mt-5 border-t border-border pt-4">
                     <Link to={`/notes/read?id=${encodeURIComponent(note.id)}`} className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
                       Read note <Icon name="arrow-right" className="h-4 w-4" />

@@ -142,7 +142,7 @@ export default function TutorApply() {
     return (
       <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto grid w-full max-w-3xl gap-7">
-          <PageHeader label="Tutor application" title="Application status" subtitle="Check the latest status of your tutor application." />
+          <PageHeader label="Tutor application" title="Application status" subtitle="See where your application stands." />
           <section className={`${UI.card} mx-auto grid w-full max-w-xl justify-items-center gap-5 p-6 text-center sm:p-8`}>
             <span className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl ${statusTone}`}><Icon name="circle-info" size="2rem" /></span>
             <h2 className="text-xl font-extrabold text-primary-900">{status.label}</h2>
@@ -169,7 +169,7 @@ export default function TutorApply() {
     <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto grid w-full max-w-6xl gap-8">
         <header className="grid items-center gap-5 border-b border-border pb-7 sm:grid-cols-[minmax(0,1fr)_150px]">
-          <PageHeader label="Tutor application" title="Apply to become a tutor" subtitle="Share your knowledge and help learners succeed. Complete the steps below to apply." />
+          <PageHeader label="Tutor application" title="Apply to become a tutor" subtitle="Share what you know. Complete the steps below to apply." />
           <StorysetIllustration name="careerProgress" alt="Career growth through tutoring" className="mx-auto hidden w-36 shrink-0 object-contain sm:block" />
         </header>
 
@@ -178,7 +178,7 @@ export default function TutorApply() {
         </nav>
 
         {step === 1 && !user?.profile?.track && (
-          <section className="grid gap-5"><h2 className="text-xl font-extrabold text-primary-900">Choose the level you’d like to teach</h2><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{levels.map((level, index) => <article key={level.key} className={`${UI.card} grid gap-4 p-5 text-center`}><span className={`mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl ${LEVEL_ICON_TONES[index % LEVEL_ICON_TONES.length]}`}><Icon name={level.icon === 'dna' ? 'microscope' : level.icon || 'graduation-cap'} size="2rem" /></span><h3 className="text-lg font-extrabold text-primary-900">{level.key}</h3><Button size="sm" onClick={() => handleLevelSelect(level)}>Select</Button></article>)}</div></section>
+          <section className="grid gap-5"><h2 className="text-xl font-extrabold text-primary-900">Which level can you teach?</h2><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{levels.map((level, index) => <article key={level.key} className={`${UI.card} grid gap-4 p-5 text-center`}><span className={`mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl ${LEVEL_ICON_TONES[index % LEVEL_ICON_TONES.length]}`}><Icon name={level.icon === 'dna' ? 'microscope' : level.icon || 'graduation-cap'} size="2rem" /></span><h3 className="text-lg font-extrabold text-primary-900">{level.key}</h3><Button size="sm" onClick={() => handleLevelSelect(level)}>Select</Button></article>)}</div></section>
         )}
 
         {step === 2 && selectedLevel && (
@@ -188,7 +188,7 @@ export default function TutorApply() {
         {step === 3 && (
           <section className="grid gap-5"><Button variant="ghost" className="w-fit" onClick={() => setStep(2)} icon="arrow-left">Back</Button><h2 className="text-xl font-extrabold text-primary-900">Choose the topics you can teach in {selectedClass?.name}</h2>
             {topics.length === 0 ? <p className="rounded-xl bg-white p-4 text-sm text-muted">No topics available for this class.</p> : <div className="flex flex-wrap gap-3">{topics.map((topic) => <Button key={topic.id} variant={selectedTopics.includes(topic.topic_name) ? 'primary' : 'secondary'} onClick={() => toggleTopic(topic.topic_name)} icon={selectedTopics.includes(topic.topic_name) ? 'square-check' : 'square'}>{topic.topic_name}{topic.is_hard_topic && <span className="ml-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">Hard</span>}</Button>)}</div>}
-            <div className="grid gap-4 rounded-2xl border border-border bg-white p-5 sm:p-6"><Textarea label="Qualifications" placeholder="Describe your qualifications..." value={qualifications} onChange={(event) => setQualifications(event.target.value)} rows={4} /><Textarea label="Teaching Experience" placeholder="Describe your teaching experience..." value={experience} onChange={(event) => setExperience(event.target.value)} rows={4} /><div className="flex justify-end border-t border-border pt-4"><Button onClick={handleSubmit} loading={submitting} disabled={selectedTopics.length === 0} icon="paper-plane">Submit application</Button></div></div>
+            <div className="grid gap-4 rounded-2xl border border-border bg-white p-5 sm:p-6"><Textarea label="Qualifications" placeholder="Tell us about your qualifications..." value={qualifications} onChange={(event) => setQualifications(event.target.value)} rows={4} /><Textarea label="Teaching Experience" placeholder="Describe your teaching experience..." value={experience} onChange={(event) => setExperience(event.target.value)} rows={4} /><div className="flex justify-end border-t border-border pt-4"><Button onClick={handleSubmit} loading={submitting} disabled={selectedTopics.length === 0} icon="paper-plane">Submit application</Button></div></div>
           </section>
         )}
       </div>

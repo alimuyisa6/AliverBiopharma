@@ -90,7 +90,7 @@ export default function QuizReview() {
     <main className="min-h-screen w-full bg-background text-foreground">
       <div className={`${UI.container} py-8 lg:px-8`}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-          <PageHeader title="Essay marking" subtitle="Review written responses, award marks and provide useful feedback to learners." className="mb-0" />
+          <PageHeader title="Essay marking" subtitle="Mark written answers and leave feedback." className="mb-0" />
           <div className="mb-8 inline-flex items-center gap-3 rounded-xl bg-secondary-50 px-4 py-3 text-secondary-900">
             <strong className="text-2xl font-extrabold">{submissions.length}</strong>
             <span className="text-sm font-semibold">Awaiting review</span>
@@ -103,14 +103,14 @@ export default function QuizReview() {
           <EmptyState
             icon="circle-check"
             title="All caught up"
-            description="There are no essay responses waiting for your review."
+            description="No answers are waiting for review."
             action={<Button variant="secondary" onClick={loadQueue}>Refresh queue</Button>}
           />
         ) : (
           <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.5fr)]">
             <aside className={`${UI.card} h-fit`} aria-labelledby="quiz-review-queue-title">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-4">
-                <h2 id="quiz-review-queue-title" className="text-lg font-bold text-primary-950">Submission queue</h2>
+                <h2 id="quiz-review-queue-title" className="text-lg font-bold text-primary-950">Waiting for review</h2>
                 <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-800">{submissions.length}</span>
               </div>
               <div className="grid gap-2">
@@ -180,7 +180,7 @@ export default function QuizReview() {
                 <form className="grid gap-4 border-t border-border pt-6" onSubmit={submitGrade}>
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <h2 className="mt-1 text-xl font-bold text-primary-950">Mark this response</h2>
+                      <h2 className="mt-1 text-xl font-bold text-primary-950">Mark this answer</h2>
                     </div>
                     <strong className="text-2xl font-extrabold text-primary-900">/ {selected.max_marks}</strong>
                   </div>
@@ -207,7 +207,7 @@ export default function QuizReview() {
                       className={`${UI.inputBase} min-h-32 resize-y text-sm leading-6`}
                       rows={5}
                       maxLength={5000}
-                      placeholder="Explain what was done well and what could be improved..."
+                      placeholder="Tell the learner what went well and what to improve..."
                     />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">

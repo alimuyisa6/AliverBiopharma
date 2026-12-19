@@ -42,8 +42,8 @@ export default function GlossaryView({
     <main className="min-h-screen w-full bg-background text-foreground">
       <header className="w-full bg-primary-900 px-5 py-10 text-white sm:px-8 sm:py-14">
         <div className="mx-auto grid w-full max-w-7xl gap-4">
-                    <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Learning Glossary</h1>
-          <p className="max-w-2xl text-sm leading-7 text-primary-100 sm:text-base">Look up key terms and open related study materials.</p>
+                    <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">Glossary</h1>
+          <p className="max-w-2xl text-sm leading-7 text-primary-100 sm:text-base">Find a term, read its meaning and explore related material.</p>
           {selectedClass && <span className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${activeLevelTone}`}><span className="opacity-70">Your class:</span>{selectedClass}</span>}
         </div>
       </header>
@@ -62,7 +62,7 @@ export default function GlossaryView({
                 <label htmlFor="glossary-search" className="text-sm font-bold text-primary-900">Search terms</label>
                 <div className="relative">
                   <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-                  <input id="glossary-search" type="search" className={`${UI.inputBase} border-border pl-11 pr-12`} placeholder="Search for a term…" value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} />
+                  <input id="glossary-search" type="search" className={`${UI.inputBase} border-border pl-11 pr-12`} placeholder="Search terms…" value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} />
                   {searchQuery && <button type="button" className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-primary-100 hover:text-primary-900" onClick={onClearSearch} aria-label="Clear search"><i className="fa-solid fa-xmark" aria-hidden="true" /></button>}
                 </div>
                 <label htmlFor="glossary-category" className="text-sm font-bold text-primary-900">Category</label>
@@ -88,8 +88,8 @@ export default function GlossaryView({
             {!activeTerm ? (
               <div className="grid justify-items-center gap-4 rounded-3xl border border-border bg-white px-6 py-12 text-center sm:py-16">
                 <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-primary-700"><i className="fa-solid fa-book-open text-3xl" aria-hidden="true" /></span>
-                <h2 className="text-2xl font-extrabold text-primary-900">Choose a term to see its definition</h2>
-                <p className="max-w-xl text-sm leading-7 text-muted">Open a term to read its definition and find related study material and practice.</p>
+                <h2 className="text-2xl font-extrabold text-primary-900">Choose a term</h2>
+                <p className="max-w-xl text-sm leading-7 text-muted">Select a term to see its meaning and related practice.</p>
                 <div className="grid w-full max-w-lg grid-cols-3 gap-3 pt-3">
                   {[['Terms', terms.length], ['Categories', Object.keys(groupedTerms).length], ['Class', selectedClass || selectedLevel || '—']].map(([label, value]) => <div key={label} className="grid min-w-0 gap-1 rounded-xl bg-primary-50 p-3"><strong className="break-words text-lg font-extrabold text-primary-900">{value}</strong><span className="text-xs font-semibold text-muted">{label}</span></div>)}
                 </div>
@@ -102,7 +102,7 @@ export default function GlossaryView({
                   <div className="flex flex-wrap items-center gap-3 text-sm"><span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white">{term.category}</span>{term.pronunciation && <span className="inline-flex items-center gap-2 text-primary-100"><i className="fa-solid fa-volume-high" aria-hidden="true" />{term.pronunciation}</span>}</div>
                   <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{term.term}</h2>
                   <div className="grid gap-4">
-                    <div className="rounded-2xl bg-white p-5 text-slate-800"><h3 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-primary-700">In simple terms</h3><p className="text-sm leading-7 sm:text-base">{term.plain_definition}</p></div>
+                    <div className="rounded-2xl bg-white p-5 text-slate-800"><h3 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-primary-700">In simple words</h3><p className="text-sm leading-7 sm:text-base">{term.plain_definition}</p></div>
                     {term.technical_definition && <div className="rounded-2xl border border-white/20 bg-white/10 p-5"><h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-white"><i className="fa-solid fa-microscope" aria-hidden="true" />Technical definition</h3><p className="text-sm leading-7 text-primary-100">{term.technical_definition}</p></div>}
                   </div>
                   {(term.etymology || term.mnemonic) && <div className="grid gap-3 sm:grid-cols-2">{term.etymology && <div className="rounded-xl border border-white/15 bg-white/10 p-4"><strong className="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-secondary-200"><i className="fa-solid fa-language" aria-hidden="true" />Etymology</strong><p className="text-sm leading-6 text-primary-100">{term.etymology}</p></div>}{term.mnemonic && <div className="rounded-xl border border-white/15 bg-white/10 p-4"><strong className="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-secondary-200"><i className="fa-solid fa-lightbulb" aria-hidden="true" />Memory aid</strong><p className="text-sm leading-6 text-primary-100">{term.mnemonic}</p></div>}</div>}

@@ -40,7 +40,7 @@ export default function ClinicalSimulationsPage() {
     <Container className="py-8 sm:py-12">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'Clinical simulations', href: caseId ? '/clinical-simulations' : null }, ...(caseId && activeCase ? [{ label: activeCase.title, href: null }] : [])]} />
       <div className="mt-7 grid items-center gap-5 border-b border-border bg-primary-50 px-5 py-6 sm:grid-cols-[minmax(0,1fr)_160px] sm:px-7">
-        <PageHeader label="Clinical learning" title={caseId ? activeCase?.title || 'Clinical case' : 'Clinical simulations'} subtitle="Practise clinical reasoning through structured patient encounters, investigation findings and reviewed case feedback." />
+        <PageHeader label="Clinical learning" title={caseId ? activeCase?.title || 'Clinical case' : 'Clinical simulations'} subtitle="Practise clinical decisions with patient cases, investigation results and reviewed case feedback." />
         {!caseId && <StorysetIllustration name="medicalResearch" alt="Clinical research and healthcare learning" className="mx-auto hidden w-40 shrink-0 object-contain sm:block" />}
       </div>
       {loading ? <div className="flex min-h-48 items-center justify-center gap-3 text-sm font-semibold text-muted" role="status"><span className="h-5 w-5 animate-spin rounded-full border-2 border-primary-200 border-t-primary-700" />Loading reviewed clinical cases…</div> : restricted ? (
@@ -51,7 +51,7 @@ export default function ClinicalSimulationsPage() {
           <header className="grid gap-3"><h2 className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{activeCase.title}</h2><p className="text-sm leading-7 text-muted">{activeCase.description || 'This reviewed case is ready for structured clinical reasoning.'}</p></header>
           {Array.isArray(activeCase.learning_objectives) && activeCase.learning_objectives.length > 0 && <section className="grid gap-3 border-t border-border pt-5"><h3 className="text-lg font-bold text-primary-900">Learning objectives</h3><ul className="grid list-disc gap-2 pl-5 text-sm leading-6 text-slate-700">{activeCase.learning_objectives.map((item, index) => <li key={index}>{typeof item === 'string' ? item : item.label || item.description}</li>)}</ul></section>}
           <section className="grid gap-4 border-t border-border pt-5"><h3 className="text-lg font-bold text-primary-900">Encounter stages</h3>{(activeCase.stages || []).length ? activeCase.stages.map((stage) => <article key={stage.id} className="grid gap-2 rounded-xl bg-primary-50 p-4"><h4 className="font-bold text-primary-900">{stage.title || 'Clinical stage ' + stage.stage_order}</h4><p className="text-sm leading-6 text-slate-700">{stage.description || stage.prompt || 'Stage content'}</p></article>) : <p className="text-sm text-muted">Stage content is being prepared for this case.</p>}</section>
-          <p className={UI.status.info}>Patient dialogue, assessment and scoring will be enabled when this case has a reviewed simulation script and evaluation rubric.</p>
+          <p className={UI.status.info}>This case is being prepared. Patient dialogue and scoring will be available after review.</p>
           <Link className={UI.secondaryButton} to="/clinical-simulations"><Icon name="arrow-left" />Back to clinical simulations</Link>
         </article>
       ) : cases.length ? (

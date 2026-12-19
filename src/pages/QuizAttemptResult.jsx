@@ -63,7 +63,7 @@ export default function QuizAttemptResult() {
       <div className={`${UI.container} py-8 lg:px-8`}>
         <PageHeader
           title={pending ? 'Your assessment is being marked' : 'Your assessment result'}
-          subtitle="Review your submitted answers, awarded marks and teacher feedback."
+          subtitle="Check your answers, marks and teacher feedback."
         />
 
         <section className={`${UI.card} mb-8 ${pending ? 'border-[#E2DACE] bg-[#EEEAE0]' : attempt.passed ? 'border-secondary-200 bg-secondary-50' : 'border-[#E2D8D5] bg-[#EEE8E6]'}`}>
@@ -71,8 +71,8 @@ export default function QuizAttemptResult() {
             <div className="flex items-start gap-3">
               <Icon name="clock" className="mt-1 h-6 w-6 shrink-0 text-[#88765B]" />
               <div>
-                <strong className="text-primary-950">Awaiting teacher marking</strong>
-                <p className="mt-2 text-sm leading-6 text-muted">{essays.length} written response{essays.length === 1 ? '' : 's'} still require review. This page checks for updates automatically.</p>
+                <strong className="text-primary-950">Waiting for marking</strong>
+                <p className="mt-2 text-sm leading-6 text-muted">{essays.length} written response{essays.length === 1 ? '' : 's'} still need marking. This page updates automatically.</p>
               </div>
             </div>
           ) : (

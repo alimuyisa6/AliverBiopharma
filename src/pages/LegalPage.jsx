@@ -37,7 +37,7 @@ export default function LegalPage({ type }) {
     return (
       <div className="flex min-h-[55vh] items-center justify-center gap-3 bg-background px-4 py-16 text-muted" aria-busy="true">
         <Spinner size="lg" />
-        <p>Loading page…</p>
+        <p>Loading…</p>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export default function LegalPage({ type }) {
   return (
     <section className="min-h-screen w-full bg-primary-100 px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-4xl rounded-3xl border border-primary-200 bg-white px-6 py-8 shadow-md sm:px-10 sm:py-12">
-        <h1 className="mb-10 border-b-2 border-primary-200 pb-7 text-4xl font-extrabold leading-tight text-primary-950 sm:text-5xl">{page?.title || 'This page isn’t available'}</h1>
+        <h1 className="mb-10 border-b-2 border-primary-200 pb-7 text-4xl font-extrabold leading-tight text-primary-950 sm:text-5xl">{page?.title || 'Page unavailable'}</h1>
         {page?.sections?.length ? (
           <div className="space-y-9">
             {page.sections.map((block, idx) => (
@@ -62,7 +62,7 @@ export default function LegalPage({ type }) {
             ))}
           </div>
         ) : (
-          <p className="rounded-xl border border-primary-200 bg-primary-50 p-5 text-base leading-7 text-slate-800">This page’s content hasn’t been added yet. Please check back later.</p>
+          <p className="rounded-xl border border-primary-200 bg-primary-50 p-5 text-base leading-7 text-slate-800">We’re still preparing this page. Please check back soon.</p>
         )}
       </div>
     </section>

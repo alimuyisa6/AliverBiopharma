@@ -136,12 +136,12 @@ export default function PlatformLearningSelection() {
         <header className="platform-onboarding__intro">
           <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding', { state: location.state })}>
             <Icon name="arrow-left" size="sm" />
-            Back to ways to use Aliver
+            Back
           </button>
           <img className="platform-onboarding__learning-art" src="/images/onboarding/learning-path.svg" alt="" aria-hidden="true" width="240" height="180" />
           <h1 className="platform-onboarding__title" id="platform-learning-title">Choose what you want to study</h1>
           <p className="platform-onboarding__description">
-            Select your learning programme, class or qualification, then the subject or course unit you want to begin with. {isAuthenticated ? 'Your existing account will be set up for this learning pathway.' : 'You will create your account after making these choices.'}
+            Choose your programme and class or qualification, then select the subject or course unit you want to study.
           </p>
         </header>
 
@@ -149,7 +149,7 @@ export default function PlatformLearningSelection() {
         {loading && <div className="platform-onboarding__status" role="status">Loading learning choices…</div>}
 
         {!error && (
-          <section className="platform-onboarding__learning-panel" aria-label="Learning programme selection">
+          <section className="platform-onboarding__learning-panel" aria-label="Programme or level selection">
             <div className="platform-onboarding__field">
               <label htmlFor="learning-level">Learning programme</label>
               <select id="learning-level" value={levelId} onChange={(event) => setLevelId(event.target.value)} disabled={loading && catalogue.levels.length === 0}>
@@ -176,14 +176,14 @@ export default function PlatformLearningSelection() {
 
             {selectedLevel && selectedGroup && (
               <div className="platform-onboarding__selection-summary" aria-live="polite">
-                <span>Selected pathway</span>
+                <span>Your selection</span>
                 <strong>{selectedLevel.display_name} · {selectedGroup.name}{studyId ? ` · ${catalogue.studies.find((study) => study.id === studyId)?.name || ''}` : ''}</strong>
               </div>
             )}
 
             <div className="platform-onboarding__learning-actions">
               <button className="platform-onboarding__action" type="button" disabled={!levelId || !groupId || !studyId || loading || authLoading || submitting} onClick={continueToRegistration}>
-                {authLoading ? 'Checking your account…' : isAuthenticated ? 'Continue to selected study' : 'Continue to create account'} <Icon name="arrow-right" size="sm" />
+                {authLoading ? 'Preparing your next step…' : isAuthenticated ? 'Continue to study' : 'Continue'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
           </section>

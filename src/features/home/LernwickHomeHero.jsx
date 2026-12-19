@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
 const defaultBenefits = [
-  { title: 'Learn with clarity', detail: 'Follow structured lessons, topic explanations and guided study steps.', icon: 'learn' },
-  { title: 'Test your understanding', detail: 'Practise with quizzes and questions, then learn from your results.', icon: 'test' },
-  { title: 'Track your progress', detail: 'See completed work, learning activity and areas that need more practice.', icon: 'track' },
-  { title: 'Reach your goals', detail: 'Build steady study habits and move towards your academic targets.', icon: 'reach' }
+  { title: 'Learn with clarity', detail: 'Clear lessons and useful study guides.', icon: 'learn' },
+  { title: 'Test your understanding', detail: 'Try quizzes and learn from your results.', icon: 'test' },
+  { title: 'Track your progress', detail: 'Track your progress and spot topics to revisit.', icon: 'track' },
+  { title: 'Reach your goals', detail: 'Build good habits and reach your goals.', icon: 'reach' }
 ];
 
 export default function LernwickHomeHero({
@@ -29,20 +29,20 @@ export default function LernwickHomeHero({
   const headingLead = heroContent.headingLead || (isPharmacy ? 'Understand medicines.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build Biology foundations.' : user && !hasAssignedScope ? 'Complete your learning assignment.' : 'Find your learning path.');
   const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your programme comes first.' : 'Choose where to begin.');
   const description = heroContent.description
-    || (isPharmacy ? 'Explore your Pharmacy programme through course units, pharmaceutical concepts, applied practice and progress tools.' : isALevel ? 'Study advanced Biology topics with structured explanations, challenging questions and focused revision.' : isOLevel ? 'Study Biology topics for your class with clear explanations, practice questions and focused revision.' : user ? 'Your assigned programme and class will determine the learning content and tools shown across your homepage.' : 'Discover a learning environment with structured programmes, useful study tools and opportunities to grow.');
+    || (isPharmacy ? 'Study Pharmacy course units and practise what you learn.' : isALevel ? 'Study A-Level Biology, practise questions and revise.' : isOLevel ? 'Learn your Biology topics and practise with questions.' : user ? 'Your class sets the topics and tools you see here.' : 'Choose a programme and start learning.');
   const hasCustomBenefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length > 0;
   const benefits = hasCustomBenefits
     ? heroContent.benefits
     : isPharmacy ? [
-      { title: 'Study medicines science', detail: 'Work through your course units and core pharmaceutical concepts.', icon: 'learn' },
-      { title: 'Practise application', detail: 'Use questions and case-based activities to apply what you learn.', icon: 'test' },
-      { title: 'Monitor your learning', detail: 'Review completed activities and identify topics to revisit.', icon: 'track' },
-      { title: 'Build professional confidence', detail: 'Strengthen your knowledge step by step across your programme.', icon: 'reach' }
+      { title: 'Study medicines science', detail: 'Study your course units.', icon: 'learn' },
+      { title: 'Practise application', detail: 'Try questions and real-life cases.', icon: 'test' },
+      { title: 'Monitor your learning', detail: 'Check your progress and revisit topics.', icon: 'track' },
+      { title: 'Build professional confidence', detail: 'Build your knowledge, one step at a time.', icon: 'reach' }
     ] : isALevel ? [
-      { title: 'Study advanced Biology', detail: 'Explore demanding topics through clear, structured explanations.', icon: 'learn' },
-      { title: 'Practise exam thinking', detail: 'Answer challenging questions and improve how you apply concepts.', icon: 'test' },
-      { title: 'Monitor your progress', detail: 'Identify strengths and topics that need further revision.', icon: 'track' },
-      { title: 'Work towards your goals', detail: 'Build confidence through consistent study and focused practice.', icon: 'reach' }
+      { title: 'Study advanced Biology', detail: 'Tackle advanced topics with clear explanations.', icon: 'learn' },
+      { title: 'Practise exam thinking', detail: 'Practise questions and apply what you know.', icon: 'test' },
+      { title: 'Monitor your progress', detail: 'See what you know and what needs more work.', icon: 'track' },
+      { title: 'Work towards your goals', detail: 'Keep practising and grow your confidence.', icon: 'reach' }
     ] : defaultBenefits;
   const primaryLabel = heroContent.primaryLabel || (user && activeGroupId ? 'Continue learning' : 'Explore curriculum');
   const secondaryLabel = heroContent.secondaryLabel || (user && activeGroupId ? 'Explore curriculum' : 'Browse resources');
@@ -89,13 +89,13 @@ export default function LernwickHomeHero({
 
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
           <Link
-            className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             to={primaryHref}
           >
             {primaryLabel}
           </Link>
           <Link
-            className="ab-home-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             to={secondaryHref}
           >
             {secondaryLabel}

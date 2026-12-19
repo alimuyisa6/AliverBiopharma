@@ -81,7 +81,7 @@ export default function AdSlot({
 
   if (!shouldLoad || loading) {
     return (
-      <div ref={slotRef} className={`mx-auto my-6 w-full max-w-5xl rounded-2xl border border-slate-200 bg-slate-50 p-4 ${className}`} aria-label={label} aria-busy="true">
+      <div ref={slotRef} className={`mx-auto my-6 w-full max-w-5xl rounded-2xl border border-border bg-background p-4 ${className}`} aria-label={label} aria-busy="true">
         <span className="block h-4 w-2/3 animate-pulse rounded bg-slate-200" />
       </div>
     );
@@ -102,7 +102,7 @@ export default function AdSlot({
   };
 
   return (
-    <aside className={`mx-auto my-6 w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`} aria-label={label}>
+    <aside className={`mx-auto my-6 w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-white shadow-sm ${className}`} aria-label={label}>
       <div className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
         <Icon name="bullhorn" aria-hidden="true" />
         <span>{label}</span>
@@ -124,9 +124,9 @@ export default function AdSlot({
           {ad.advertiser_name && (
             <span className="text-xs font-bold uppercase tracking-wider text-secondary-700">{ad.advertiser_name}</span>
           )}
-          <h2 className="text-lg font-bold leading-7 text-slate-900 sm:text-xl">{ad.headline}</h2>
+          <h2 className="text-lg font-bold leading-7 text-primary-950 sm:text-xl">{ad.headline}</h2>
           {ad.body_text && (
-            <p className="text-sm leading-6 text-slate-600">{ad.body_text}</p>
+            <p className="text-sm leading-6 text-muted">{ad.body_text}</p>
           )}
           <a
             href={ad.landing_url}

@@ -51,8 +51,8 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
       <div className="mx-auto max-w-7xl">
         <header className="mb-5 max-w-3xl">
           
-          <h2 id="pricing-title" className="text-3xl font-bold text-primary-900 sm:text-4xl">Choose your premium access</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Unlock premium learning materials across your programme. Pay securely in USDT on the TRON network.</p>
+          <h2 id="pricing-title" className="text-3xl font-bold text-primary-900 sm:text-4xl">Choose a plan</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Get full access to your learning materials. Pay with USDT on TRON.</p>
         </header>
         {availablePlans.length ? (
           <div className="grid grid-cols-1 items-stretch gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -76,7 +76,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="ab-home-action inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold text-white shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500" onClick={() => choosePlan(plan)}>
+                <button type="button" className="ab-home-action ab-btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500" onClick={() => choosePlan(plan)}>
                   Continue with USDT
                 </button>
               </article>

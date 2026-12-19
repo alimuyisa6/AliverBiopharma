@@ -81,7 +81,7 @@ function EmptyState({ onScope, signedIn = true }) {
     <main className="min-h-screen w-full bg-background">
       <PageHeader
         title="Your daily challenge"
-        subtitle="Build your skills with a short learning challenge matched to your selected programme and progress."
+        subtitle="Try a short challenge based on what you're studying."
         className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
       />
       <section className="w-full bg-primary-50 py-7 sm:py-10">
@@ -93,16 +93,16 @@ function EmptyState({ onScope, signedIn = true }) {
                 Daily challenge
               </span>
               <h2 className="mt-5 max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl lg:text-4xl">
-                {signedIn ? 'Your next challenge isn’t ready yet' : 'Sign in to view your daily challenge'}
+                {signedIn ? 'Your next challenge is not ready' : 'Sign in to view your daily challenge'}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
                 {signedIn
-                  ? 'We couldn’t prepare a challenge for your selected programme just yet. Check your learning level and topic, then try again.'
-                  : 'Your personalized daily challenge will appear here after you sign in.'}
+                  ? 'We could not find a challenge for this programme yet. Check your study level and topic, then try again.'
+                  : 'Sign in to see your daily challenge.'}
               </p>
               {signedIn && (
                 <button type="button" onClick={onScope} className={`${UI.primaryButton} mt-7`}>
-                  Check learning level
+                  Check your study level
                   <Icon name="arrow-right" className="h-5 w-5" />
                 </button>
               )}

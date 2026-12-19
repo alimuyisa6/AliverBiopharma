@@ -24,13 +24,13 @@ export default function CareerHubCandidateMatches() {
   }, []);
 
   return (
-    <CareerHubFrame title="Opportunity compatibility" description="These results take account of the role's essential requirements, your experience and skills, work preferences, availability and salary expectations.">
-      {loading && <p className="text-sm text-slate-500">Evaluating compatible opportunities…</p>}
+    <CareerHubFrame title="Your matches" description="See jobs that fit your qualifications, experience and preferences.">
+      {loading && <p className="text-sm text-muted">Checking your matches…</p>}
       {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
       {!loading && !error && matches.length === 0 && (
         <div className="border-l-4 border-primary-600 bg-primary-50 px-5 py-4">
-          <h2 className="text-lg font-bold text-primary-950">No compatible opportunities yet</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">Make sure your qualifications, experience, skills and preferences are up to date. New roles are checked as they are published.</p>
+          <h2 className="text-lg font-bold text-primary-950">No suitable jobs yet</h2>
+          <p className="mt-2 text-sm leading-6 text-foreground">Keep your profile up to date. We'll check it against new jobs as they appear.</p>
         </div>
       )}
       <div className="divide-y divide-slate-200">
@@ -39,13 +39,13 @@ export default function CareerHubCandidateMatches() {
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-primary-700">{match.employer_name}</p>
               <h2 className="mt-1 text-xl font-extrabold text-primary-950">{match.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{match.summary}</p>
-              <p className="mt-3 text-xs text-slate-500">{[match.region, match.country_code].filter(Boolean).join(', ')}</p>
+              <p className="mt-2 text-sm leading-6 text-muted">{match.summary}</p>
+              <p className="mt-3 text-xs text-muted">{[match.region, match.country_code].filter(Boolean).join(', ')}</p>
             </div>
             <div className="min-w-40 sm:text-right">
               <p className="career-hub-match-score text-2xl font-extrabold text-primary-800">{Math.round(match.match_score)}%</p>
-              <p className="mt-1 text-xs font-bold text-slate-700">{STATUS_LABELS[match.compatibility_status] || 'Compatibility assessed'}</p>
-              <p className="mt-1 text-xs text-slate-500">Salary: {STATUS_LABELS[match.salary_match_status] || match.salary_match_status}</p>
+              <p className="mt-1 text-xs font-bold text-foreground">{STATUS_LABELS[match.compatibility_status] || 'Match checked'}</p>
+              <p className="mt-1 text-xs text-muted">Pay: {STATUS_LABELS[match.salary_match_status] || match.salary_match_status}</p>
             </div>
           </article>
         ))}

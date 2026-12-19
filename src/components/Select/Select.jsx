@@ -31,7 +31,7 @@ const Select = forwardRef(function Select(
             <option key={opt.value} value={opt.value}>{opt.label}</option>
           ))}
         </select>
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-muted">
           <span className="h-2 w-2 rotate-45 border-b-2 border-r-2 border-current" />
         </span>
       </div>

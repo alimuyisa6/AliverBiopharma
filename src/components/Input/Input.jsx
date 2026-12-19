@@ -24,7 +24,7 @@ const Input = forwardRef(function Input(
       )}
       <div className="relative flex min-w-0 items-center">
         {safeIcon && (
-          <span className="pointer-events-none absolute left-3 inline-flex h-5 w-5 items-center justify-center text-slate-500">
+          <span className="pointer-events-none absolute left-3 inline-flex h-5 w-5 items-center justify-center text-muted">
             <Icon name={safeIcon} size={20} strokeWidth={2} className="h-5 w-5" />
           </span>
         )}
@@ -40,7 +40,7 @@ const Input = forwardRef(function Input(
         {isPassword && (
           <button
             type="button"
-            className="absolute right-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"
+            className="absolute right-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-background hover:text-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"
             onClick={() => setShowPassword((value) => !value)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}

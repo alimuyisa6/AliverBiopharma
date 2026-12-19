@@ -173,8 +173,8 @@ export default function Classroom() {
 
           <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="m-0 text-2xl font-bold tracking-tight text-primary-950">Explore sessions</h2>
-              <p className="mt-2 text-sm leading-6 text-foreground">Choose a live room or check what's scheduled next.</p>
+              <h2 className="m-0 text-2xl font-bold tracking-tight text-primary-950">Find a session</h2>
+              <p className="mt-2 text-sm leading-6 text-foreground">Join a live room or see what's coming up.</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-xl border border-border bg-background p-1" aria-label="Classroom view">
@@ -203,8 +203,8 @@ export default function Classroom() {
               <EmptyState
                 image={getEmptyStateImage('classrooms')}
                 icon="users"
-                title="No classrooms available yet"
-                description={`There are no active classrooms for ${classLabel ? `${groupLabel.toLowerCase()} ${classLabel}` : levelName || 'your selected learning pathway'} right now. Check back later for new sessions.`}
+                title="No live rooms yet"
+                description={`There are no live rooms for ${classLabel ? `${groupLabel.toLowerCase()} ${classLabel}` : levelName || 'your selected learning pathway'} right now. Check back later.`}
                 action={<Button onClick={() => navigate('/tutor/apply')}><Icon name="user-pen" /> Apply to become a tutor</Button>}
               />
             </div>
