@@ -851,7 +851,7 @@ export default function PastPapers() {
                 key={paper.id}
                 className={`relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${paper.is_premium ? 'border-secondary-300' : 'border-border hover:border-primary-300'}`}
               >
-                <span className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-bold ${paper.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-emerald-100 text-emerald-900'}`} aria-label={paper.is_premium ? 'Premium resource' : 'Free resource'}>{paper.is_premium ? 'Premium' : 'Free'}</span>
+                <span className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-bold ${paper.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-success-soft text-secondary-800'}`} aria-label={paper.is_premium ? 'Premium resource' : 'Free resource'}>{paper.is_premium ? 'Premium' : 'Free'}</span>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
                   <img
                     src={paper.cover_image_url || paper.thumbnail_url || paper.image_url || 'https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
