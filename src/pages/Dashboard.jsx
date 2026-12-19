@@ -30,7 +30,7 @@ import ReferralDashboard from '../features/referrals/ReferralDashboard';
 const pageWrap = 'mx-auto w-full max-w-7xl space-y-7 px-3 py-6 sm:px-6 sm:py-10 lg:px-8';
 const cardBase = 'overflow-hidden rounded-2xl border shadow-card transition-shadow hover:shadow-card-hover';
 const cardPrimary = `${cardBase} border-primary-200 bg-white`;
-const cardSecondary = `${cardBase} border-secondary-200 bg-secondary-50`;
+const cardSecondary = `${cardBase} border-primary-100 bg-primary-50`;
 const panelHeader = 'flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-50/70 px-3 py-4 sm:px-6';
 const panelBody = 'space-y-4 p-3 sm:p-6';
 const panelTitle = 'text-xl font-extrabold text-primary-950 sm:text-2xl';
@@ -733,7 +733,7 @@ export default function Dashboard() {
                     <span className={metricLabel}>Not passed</span>
                   </div>
                   <div className={metricBox}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-50 text-secondary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
                     <span className={metricValue}>{quiz.average_score ?? 0}%</span>
                     <span className={metricLabel}>Average score</span>
                   </div>
@@ -1079,7 +1079,7 @@ export default function Dashboard() {
 
                       return (
                         <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
-                          <span className="w-fit rounded-full bg-secondary-50 px-2.5 py-1 text-xs font-bold text-secondary-800">{typeLabel}</span>
+                          <span className="w-fit rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{typeLabel}</span>
                           <h4 className="text-base font-bold text-primary-900">{item.title}</h4>
                           <p className="text-sm text-muted">{item.reason}</p>
                         </Link>
