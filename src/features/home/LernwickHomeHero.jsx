@@ -66,7 +66,7 @@ export default function LernwickHomeHero({
         decoding="async"
         className="ab-home-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-[#222132]/65" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
 
       <div className="mx-auto flex min-h-[680px] w-full max-w-7xl flex-col justify-center px-5 py-16 sm:min-h-[720px] sm:px-8 sm:py-20 lg:min-h-[760px] lg:px-12 lg:py-24">
         {name && (
