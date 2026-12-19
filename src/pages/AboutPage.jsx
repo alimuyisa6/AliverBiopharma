@@ -39,7 +39,7 @@ function TeamCard({ member }) {
       </div>
       <div className="grid content-start gap-2 p-4 sm:p-5">
         <h3 className="text-lg font-extrabold text-primary-950">{member.name}</h3>
-        <p className="text-sm font-bold text-secondary-700">{member.role}</p>
+        <p className="text-sm font-bold text-muted">{member.role}</p>
         {member.bio && <p className="text-sm leading-7 text-slate-700">{member.bio}</p>}
         {member.social && <div className="mt-2 flex flex-wrap gap-2">{Object.entries(member.social).map(([platform, url]) => <a key={platform} href={url} target="_blank" rel="noopener noreferrer" aria-label={platform} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-primary-700 transition hover:border-primary-300 hover:bg-primary-50"><Icon name={socialIcons[platform] || 'websiteBrand'} size={16} /></a>)}</div>}
       </div>
