@@ -13,8 +13,8 @@
   --color-on-primary: #ffffff;
   --color-accent: #c4666f;
 
-  --font-heading: "DM Serif Display", Georgia, serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "DM Serif Display", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
   --font-sans: var(--font-body);
   --font-editorial: var(--font-heading);
 
