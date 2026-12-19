@@ -32,11 +32,11 @@ Base audited: `main` at `9883fe099bab75bb116d5ce40b380b438f2feb9c` (PR #227).
 ## Baseline findings
 - 211 files under `src/` (181 JSX, 29 JS, 1 CSS), approximately 41,128 lines.
 - 41 page modules, 104 component modules, and 30 feature modules.
-- One stylesheet exists: `src/styles.css` (346 lines after removing page-specific profile/quiz/assistant blocks, legacy generic aliases, unused layout/footer/mobile-menu selectors and redundant component rules; shared `ab-*` and homepage hero primitives remain intentionally centralized).
-- Stylesheet review found duplicate base/body/focus declarations, broad global heading-to-paragraph spacing with `!important`, color utility overrides, overlapping profile rules, and legacy page-scoped selectors. Duplicate base/focus declarations, profile rules, generic legacy aliases and unused page/layout/footer/mobile-menu blocks have been removed. Global heading spacing and a small set of palette compatibility overrides remain centralized pending visual regression review.
+- One stylesheet exists: `src/styles.css`. It remains the only entrypoint and contains global theme tokens, shared contracts, accessibility rules, and the Tailwind v4 compatibility layer that maps legacy utilities to the current palette.
+- Stylesheet review found duplicate base/body/focus declarations, broad global heading-to-paragraph spacing with `!important`, color utility overrides, overlapping profile rules, and legacy page-scoped selectors. Duplicate base/focus declarations, profile rules and unused page/layout/footer/mobile-menu blocks have been removed. Global heading spacing and semantic palette compatibility overrides remain centralized pending visual regression review.
 - Central `UI` contracts now cover page headings, forms, buttons, cards, quiz, profile, challenge, resource, reading and empty-state surfaces; shared `ab-*` Tailwind `@apply` contracts remain for core controls and the homepage hero.
 - Static presentation inline styles have been replaced across migrated active pages. Remaining inline styles are retained only where values are runtime-derived (chart geometry, progress widths, crop/preview coordinates, configured imagery, logo dimensions, and measured footer offsets).
-- Baseline `npm run build` passes (3,352 modules transformed). `npm run test:security` passes (18/18). The verification runtime is Node 25.9 while the project specifies Node 22.x; the build emits an existing mixed static/dynamic import warning for `src/utils/cache.js`.
+- PR #310 GitHub Actions verification passed: dependency installation, administrator reference binding test, frontend build, and backend JavaScript syntax check. Vercel preview is currently blocked by the deployment rate limit, so browser-based visual regression remains pending.
 
 ## File-by-file checklist
 
