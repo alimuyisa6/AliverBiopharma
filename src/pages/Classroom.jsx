@@ -226,7 +226,7 @@ export default function Classroom() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-primary-700">
                       {room.group_name && <span>{room.group_label || 'Class'}: {room.group_name}</span>}
-                      {room.unit_name && <><span className="text-border">/</span><span>{room.unit_label || 'Topic'}: {room.unit_name}</span></>}
+                      {room.unit_name && <><span className="text-muted">/</span><span>{room.unit_label || 'Topic'}: {room.unit_name}</span></>}
                     </div>
                     <h3 className="m-0 text-lg font-bold leading-7 text-primary-950">{room.title}</h3>
                     <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
