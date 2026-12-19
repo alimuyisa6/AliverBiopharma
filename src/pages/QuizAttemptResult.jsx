@@ -66,10 +66,10 @@ export default function QuizAttemptResult() {
           subtitle="Check your answers, marks and teacher feedback."
         />
 
-        <section className={`${UI.card} mb-8 ${pending ? 'border-[#E2DACE] bg-[#EEEAE0]' : attempt.passed ? 'border-secondary-200 bg-secondary-50' : 'border-[#E2D8D5] bg-[#EEE8E6]'}`}>
+        <section className={`${UI.card} mb-8 ${pending ? 'border-warning-border bg-warning-soft' : attempt.passed ? 'border-secondary-200 bg-secondary-50' : 'border-danger-border bg-danger-soft'}`}>
           {pending ? (
             <div className="flex items-start gap-3">
-              <Icon name="clock" className="mt-1 h-6 w-6 shrink-0 text-[#88765B]" />
+              <Icon name="clock" className="mt-1 h-6 w-6 shrink-0 text-text" />
               <div>
                 <strong className="text-primary-950">Waiting for marking</strong>
                 <p className="mt-2 text-sm leading-6 text-muted">{essays.length} written response{essays.length === 1 ? '' : 's'} still need marking. This page updates automatically.</p>
@@ -78,7 +78,7 @@ export default function QuizAttemptResult() {
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${attempt.passed ? 'bg-secondary-100 text-secondary-800' : 'bg-[#E5DAD5] text-[#8B6568]'}`}>{attempt.passed ? 'Passed' : 'Assessment complete'}</span>
+                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${attempt.passed ? 'bg-secondary-100 text-secondary-800' : 'bg-danger-soft text-danger'}`}>{attempt.passed ? 'Passed' : 'Assessment complete'}</span>
                 <strong className="mt-3 block text-4xl font-extrabold leading-none text-primary-950">{Number(attempt.percentage || 0).toFixed(1)}%</strong>
                 <span className="mt-2 block text-sm font-semibold text-muted">{marksAwarded}/{maxMarks} marks awarded</span>
               </div>
@@ -94,11 +94,11 @@ export default function QuizAttemptResult() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <span className="text-sm font-bold text-muted">Question {index + 1}</span>
                 {answer.question_type === 'essay' ? (
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.review_status === 'pending_review' ? 'bg-[#E6DED3] text-[#88765B]' : 'bg-emerald-100 text-secondary-800'}`}>
+                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.review_status === 'pending_review' ? 'bg-[#E6DED3] text-text' : 'bg-success-soft text-secondary-800'}`}>
                     {answer.review_status === 'pending_review' ? 'Awaiting marking' : 'Marked'}
                   </span>
                 ) : (
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.correct ? 'bg-emerald-100 text-secondary-800' : 'bg-red-100 text-[#8B6568]'}`}>
+                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${answer.correct ? 'bg-success-soft text-secondary-800' : 'bg-danger-soft text-danger'}`}>
                     {answer.correct ? 'Correct' : 'Incorrect'}
                   </span>
                 )}
