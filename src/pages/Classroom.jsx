@@ -18,7 +18,7 @@ import StorysetIllustration from '../components/StorysetIllustration';
 
 const STATUS = {
   live: { label: 'Live now', dot: 'bg-secondary-500', badge: 'border-secondary-200 bg-secondary-50 text-secondary-800' },
-  open_floor: { label: 'Open discussion', dot: 'bg-teal-500', badge: 'border-teal-200 bg-teal-50 text-teal-800' },
+  open_floor: { label: 'Open discussion', dot: 'bg-primary-500', badge: 'border-primary-200 bg-primary-50 text-primary-800' },
   upcoming: { label: 'Upcoming', dot: 'bg-primary-500', badge: 'border-primary-200 bg-primary-50 text-primary-800' },
   ended: { label: 'Ended', dot: 'bg-muted', badge: 'border-border bg-background text-muted' },
   offline: { label: 'Offline', dot: 'bg-muted', badge: 'border-border bg-background text-muted' }
@@ -121,28 +121,28 @@ export default function Classroom() {
   const upcomingCount = rooms.filter((room) => room.status === 'upcoming').length;
 
   if (loading) {
-    return <div className="min-h-screen w-full bg-primary-100 px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl"><PageSkeleton variant="compact" /></div></div>;
+    return <div className="min-h-screen w-full bg-background px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl"><PageSkeleton variant="compact" /></div></div>;
   }
 
   return (
-    <main className="min-h-screen w-full bg-primary-100 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+    <main className="min-h-screen w-full bg-background px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto w-full max-w-[1440px]">
-      <section className="overflow-hidden rounded-[2rem] border border-primary-200 bg-white shadow-md">
-        <div className="relative isolate overflow-hidden bg-primary-950 px-5 py-7 text-white sm:px-8 sm:py-9 lg:px-10">
+      <section className="overflow-hidden rounded-[2rem] border border-primary-200 bg-surface shadow-md">
+        <div className="relative isolate overflow-hidden bg-primary px-5 py-7 text-white sm:px-8 sm:py-9 lg:px-10">
           <div className="pointer-events-none absolute -right-10 -top-20 -z-10 h-64 w-64 rounded-full border-[36px] border-white/5" />
           <div className="pointer-events-none absolute -bottom-24 right-1/4 -z-10 h-56 w-56 rounded-full bg-secondary-400/10 blur-2xl" />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <h1 className="m-0 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Your classroom
-                {levelName && <span className="mt-2 block text-xl font-semibold text-primary-100 sm:text-2xl">{levelName}</span>}
+                {levelName && <span className="mt-2 block text-xl font-semibold text-white/80 sm:text-2xl">{levelName}</span>}
               </h1>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-primary-100 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
                 Meet your tutors, ask questions, and learn together in focused live sessions.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {classLabel && <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">{groupLabel}: {classLabel}</span>}
-                {showAll && <span className="rounded-full border border-secondary-200/30 bg-secondary-400/15 px-3 py-1.5 text-xs font-semibold text-secondary-100">{t('common.allLevelsTeacher')}</span>}
+                {classLabel && <span className="rounded-full border border-white/15 bg-surface/10 px-3 py-1.5 text-xs font-semibold text-white">{groupLabel}: {classLabel}</span>}
+                {showAll && <span className="rounded-full border border-secondary-200/30 bg-secondary-400/15 px-3 py-1.5 text-xs font-semibold text-white">{t('common.allLevelsTeacher')}</span>}
               </div>
             </div>
             <div className="flex w-full min-w-0 items-center justify-center sm:max-w-[48%] lg:max-w-[52%]">
@@ -158,16 +158,16 @@ export default function Classroom() {
         <div className="p-5 sm:p-7 lg:p-8">
           <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="flex items-center gap-3 rounded-2xl border border-secondary-100 bg-secondary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-secondary-700 shadow-sm"><Icon name="radio" size="1.25rem" /></span>
-              <div><p className="m-0 text-2xl font-extrabold text-slate-900">{liveCount}</p><p className="m-0 text-xs font-semibold text-foreground">Live sessions</p></div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-secondary-700 shadow-sm"><Icon name="radio" size="1.25rem" /></span>
+              <div><p className="m-0 text-2xl font-extrabold text-text">{liveCount}</p><p className="m-0 text-xs font-semibold text-foreground">Live sessions</p></div>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary-700 shadow-sm"><Icon name="calendar-clock" size="1.25rem" /></span>
-              <div><p className="m-0 text-2xl font-extrabold text-slate-900">{upcomingCount}</p><p className="m-0 text-xs font-semibold text-muted">Upcoming sessions</p></div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="calendar-clock" size="1.25rem" /></span>
+              <div><p className="m-0 text-2xl font-extrabold text-text">{upcomingCount}</p><p className="m-0 text-xs font-semibold text-muted">Upcoming sessions</p></div>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary-700 shadow-sm"><Icon name="users" size="1.25rem" /></span>
-              <div><p className="m-0 text-2xl font-extrabold text-slate-900">{rooms.length}</p><p className="m-0 text-xs font-semibold text-muted">Available rooms</p></div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="users" size="1.25rem" /></span>
+              <div><p className="m-0 text-2xl font-extrabold text-text">{rooms.length}</p><p className="m-0 text-xs font-semibold text-muted">Available rooms</p></div>
             </div>
           </div>
 
@@ -178,10 +178,10 @@ export default function Classroom() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-xl border border-border bg-background p-1" aria-label="Classroom view">
-                <button type="button" onClick={() => setViewMode('grid')} aria-pressed={viewMode === 'grid'} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition ${viewMode === 'grid' ? 'bg-white text-primary-800 shadow-sm' : 'text-muted hover:text-slate-900'}`}>
+                <button type="button" onClick={() => setViewMode('grid')} aria-pressed={viewMode === 'grid'} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition ${viewMode === 'grid' ? 'bg-surface text-primary-800 shadow-sm' : 'text-muted hover:text-text'}`}>
                   <Icon name="grid" /> Grid
                 </button>
-                <button type="button" onClick={() => setViewMode('list')} aria-pressed={viewMode === 'list'} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition ${viewMode === 'list' ? 'bg-white text-primary-800 shadow-sm' : 'text-muted hover:text-slate-900'}`}>
+                <button type="button" onClick={() => setViewMode('list')} aria-pressed={viewMode === 'list'} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition ${viewMode === 'list' ? 'bg-surface text-primary-800 shadow-sm' : 'text-muted hover:text-text'}`}>
                   <Icon name="list" /> List
                 </button>
               </div>
@@ -213,7 +213,7 @@ export default function Classroom() {
           {!error && rooms.length > 0 && viewMode === 'grid' && (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
               {rooms.map((room) => (
-                <article key={room.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-950/5">
+                <article key={room.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-950/5">
                   <div className="relative h-44 overflow-hidden bg-primary-50">
                     <img
                       src={room.cover_image_url || room.topic_image_url || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85'}
@@ -226,7 +226,7 @@ export default function Classroom() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-primary-700">
                       {room.group_name && <span>{room.group_label || 'Class'}: {room.group_name}</span>}
-                      {room.unit_name && <><span className="text-slate-300">/</span><span>{room.unit_label || 'Topic'}: {room.unit_name}</span></>}
+                      {room.unit_name && <><span className="text-border">/</span><span>{room.unit_label || 'Topic'}: {room.unit_name}</span></>}
                     </div>
                     <h3 className="m-0 text-lg font-bold leading-7 text-primary-950">{room.title}</h3>
                     <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
@@ -245,10 +245,10 @@ export default function Classroom() {
               <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(120px,0.7fr)_minmax(120px,0.7fr)_minmax(100px,0.6fr)_140px] gap-4 bg-background px-5 py-3 text-xs font-bold uppercase tracking-wide text-muted md:grid">
                 <span>Classroom</span><span>Session status</span><span>Tutor</span><span>Participants</span><span>Action</span>
               </div>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-border">
                 {rooms.map((room) => (
                   <div key={room.id} className="grid grid-cols-1 gap-3 px-4 py-4 transition hover:bg-primary-50/30 md:grid-cols-[minmax(0,1.5fr)_minmax(120px,0.7fr)_minmax(120px,0.7fr)_minmax(100px,0.6fr)_140px] md:items-center md:gap-4 md:px-5">
-                    <div className="min-w-0"><h3 className="m-0 truncate text-sm font-bold text-slate-900">{room.title}</h3><p className="m-0 mt-1 truncate text-xs text-muted">{[room.group_name && `${room.group_label || 'Class'}: ${room.group_name}`, room.unit_name && `${room.unit_label || 'Topic'}: ${room.unit_name}`].filter(Boolean).join(' · ')}</p></div>
+                    <div className="min-w-0"><h3 className="m-0 truncate text-sm font-bold text-text">{room.title}</h3><p className="m-0 mt-1 truncate text-xs text-muted">{[room.group_name && `${room.group_label || 'Class'}: ${room.group_name}`, room.unit_name && `${room.unit_label || 'Topic'}: ${room.unit_name}`].filter(Boolean).join(' · ')}</p></div>
                     <div><RoomStatus status={room.status} /></div>
                     <div className="text-sm text-foreground">{room.tutor_name || 'Tutor not listed'}</div>
                     <div className="text-sm text-foreground">{room.participant_count || 0} learners</div>
