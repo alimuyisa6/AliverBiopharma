@@ -19,7 +19,7 @@ export default function BiopharmToggle({
         aria-label={ariaLabel || 'Toggle theme'}
       />
       <svg
-        className="h-8 w-auto max-w-full transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary-600 peer-checked:text-secondary-600"
+        className="h-8 w-auto max-w-full transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary-600 peer-checked:text-primary-800"
         viewBox="0 0 212.4992 84.4688"
         overflow="visible"
         aria-hidden="true"
