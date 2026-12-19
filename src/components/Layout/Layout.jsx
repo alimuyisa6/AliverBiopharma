@@ -18,33 +18,19 @@ function NavigationImage({ name, size = '2rem', className = '' }) {
 }
 
 function MenuGlyph({ isOpen }) {
-  return <NavigationImage name={isOpen ? 'close' : 'menu'} size="1.25rem" />;
+  return <Icon name={isOpen ? 'close' : 'menu'} size="lg" className="shrink-0" />;
 }
 
 function SearchGlyph() {
-  return (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="10.8" cy="10.8" r="5.8" />
-      <path d="m15.2 15.2 4.4 4.4" />
-    </svg>
-  );
+  return <Icon name="search" size="lg" className="shrink-0" />;
 }
 
 function ThemeGlyph({ isDark }) {
-  return isDark ? (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M20 15.4A8.2 8.2 0 0 1 8.6 4a8.2 8.2 0 1 0 11.4 11.4Z" />
-    </svg>
-  ) : (
-    <svg className="h-5 w-5 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="3.5" />
-      <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.72 5.28l-1.42 1.42M6.7 17.3l-1.42 1.42M18.72 18.72l-1.42-1.42M6.7 6.7 5.28 5.28" />
-    </svg>
-  );
+  return <Icon name={isDark ? 'moon' : 'sun'} size="lg" className="shrink-0" />;
 }
 
 function AccountMenuIcon({ name, size = '2rem' }) {
-  return <NavigationImage name={name} size={size} />;
+  return <Icon name={name} size={size === '1.2rem' ? 'md' : 'xl'} className="shrink-0" />;
 }
 
 
@@ -74,18 +60,27 @@ export default function Layout({ children }) {
   const loginButton = uiMap.login_button || { label: 'Sign In', variant: 'outline', color: 'primary' }, signupButton = uiMap.signup_button || { label: 'Sign Up', variant: 'solid', color: 'primary' }, isDarkTheme = theme === 'dark';
   const menuLinks = isAuthenticated
     ? [
-        { href: '/', label: 'Home', icon: 'home' },
-        { href: '/dashboard', label: t('common.dashboard'), icon: 'dashboard' },
-        { href: '/profile', label: t('common.profile'), icon: 'profile' },
-        { href: '/career-hub', label: 'Career Hub', icon: 'work' },
-        { href: '/onboarding', label: 'Add a service', icon: 'register' },
+        { href: '/profile', label: t('common.profile'), icon: 'user' },
+        { href: '/dashboard', label: t('common.dashboard'), icon: 'grid' },
       ]
     : [
-        { href: '/', label: 'Home', icon: 'home' },
-        { href: '/career-hub', label: 'Career Hub', icon: 'work' },
-        { href: '/login', label: loginButton.label, icon: 'signin' },
-        { href: '/onboarding', label: signupButton.label, icon: 'register' },
+        { href: '/login', label: loginButton.label, icon: 'key' },
+        { href: '/register', label: signupButton.label, icon: 'userPen' },
       ];
+  const footerSeenPaths = new Set(['/privacy', '/terms', '/about']);
+  const footerLinkGroups = [
+    { key: 'community', label: t('common.community'), links: footer.community_links || [] },
+    { key: 'quick', label: t('common.quickLinks'), links: [{ label: 'Home', path: '/' }, ...(footer.quick_links || []), { label: 'Career Hub', path: '/career-hub' }] },
+    { key: 'resources', label: t('common.resources'), links: footer.resource_links || [] },
+  ].map((group) => ({
+    ...group,
+    links: group.links.filter((item) => {
+      const path = String(item?.path || '').trim();
+      if (!path || footerSeenPaths.has(path)) return false;
+      footerSeenPaths.add(path);
+      return true;
+    }),
+  }));
   return <div className="min-h-screen flex flex-col bg-background text-text">
     <Suspense fallback={null}><NetworkStatus /></Suspense>
     {!hideHeader && <header className={`sticky top-0 z-40 w-full border-b border-primary-800 bg-primary text-white transition-shadow ${scrolled ? 'shadow-lg shadow-primary/20' : ''}`}><div className="mx-auto flex min-h-[68px] w-full max-w-7xl min-w-0 items-center gap-2 px-3 sm:min-h-[76px] sm:gap-4 sm:px-6 lg:gap-6">
@@ -125,7 +120,7 @@ export default function Layout({ children }) {
             </Link>;
           })}
           {isAuthenticated && <button className="mt-1 flex min-h-12 items-center gap-4 rounded-xl border-0 bg-transparent px-3 py-3 text-left text-sm font-bold text-red-700 transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500" onClick={handleSignout} disabled={signingOut} type="button" tabIndex={mobileOpen ? 0 : -1}>
-            <AccountMenuIcon name="signout" size="1.2rem" />
+            <AccountMenuIcon name="logout" size="1.2rem" />
             {signingOut ? t('common.signingOut') : t('common.signOut')}
           </button>}
         </nav>
@@ -166,13 +161,12 @@ export default function Layout({ children }) {
       <div className="max-w-sm"><div className="flex flex-wrap items-center gap-x-5 gap-y-4"><Link to="/" className="inline-flex min-w-0 max-w-full shrink-0 items-center gap-3 text-xl font-extrabold tracking-tight text-white no-underline">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-10 max-h-10 w-auto max-w-[12rem] object-contain brightness-0 invert sm:h-12 sm:max-h-12" /> : siteName}</Link><div className="flex items-center gap-3" aria-label="Proudly Uganda-based platform"><span className="text-5xl leading-none sm:text-6xl" role="img" aria-label="Uganda flag">🇺🇬</span><span className="font-heading text-lg font-bold italic leading-tight tracking-wide text-white sm:text-xl">Proudly<br />Uganda-based platform</span></div></div><p className="mt-5 max-w-xs text-sm leading-7 text-white/80">{t('common.footerTagline')}</p>{footer.social_links && Object.entries(footer.social_links).some(([, url]) => typeof url === 'string' && url.trim()) && <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5" aria-label="Follow Aliver Biopharma">{Object.entries(footer.social_links).filter(([, url]) => typeof url === 'string' && url.trim()).map(([platform, url]) => { const key = platform.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(url|link|com|official|profile)$/, ''); const social = ({ facebook: { icon: 'facebookBrand', color: 'text-[#1877F2]' }, instagram: { icon: 'instagramBrand', color: 'text-[#E4405F]' }, linkedin: { icon: 'linkedinBrand', color: 'text-[#0A66C2]' }, youtube: { icon: 'youtubeBrand', color: 'text-[#FF0033]' }, whatsapp: { icon: 'whatsappBrand', color: 'text-[#25D366]' }, x: { icon: 'xBrand', color: 'text-[#111111]' }, twitter: { icon: 'xBrand', color: 'text-[#111111]' }, website: { icon: 'websiteBrand', color: 'text-primary-700' }, email: { icon: 'emailBrand', color: 'text-primary-700' } })[key] || { icon: 'websiteBrand', color: 'text-primary-700' }; const label = platform.charAt(0).toUpperCase() + platform.slice(1); return <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="group inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-16 sm:w-16" data-platform={key} aria-label={label} title={label}><Icon name={social.icon} size="2rem" className={`h-8 w-8 shrink-0 ${social.color} transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9`} /></a>; })}</div>}</div>
       <div className="grid gap-10 sm:grid-cols-2">
         <div className="grid content-start gap-8 sm:grid-cols-2">
-          {footer.community_links?.length > 0 && <section><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{t('common.community')}</h4><div className="grid content-start gap-3">{footer.community_links.map((item, index) => <Link key={index} to={item.path} className="w-fit text-sm text-white/80 no-underline transition-colors hover:text-white hover:underline">{item.label}</Link>)}</div></section>}
+          {footerLinkGroups.map((group) => group.links.length > 0 && <section key={group.key}><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{group.label}</h4><div className="grid content-start gap-3">{group.links.map((item) => <Link key={item.path} to={item.path} className="w-fit text-sm text-white/80 no-underline transition-colors hover:text-white hover:underline">{item.label}</Link>)}</div></section>)}
         </div>
         <div className="grid content-start gap-8 sm:grid-cols-2">
-          <section><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{t('common.quickLinks')}</h4><div className="grid content-start gap-3">{footer.quick_links?.map((item, index) => <Link key={index} to={item.path} className="w-fit text-sm text-white/80 no-underline transition-colors hover:text-white hover:underline">{item.label}</Link>)}<Link to="/career-hub" className="w-fit text-sm text-white/80 no-underline transition-colors hover:text-white hover:underline">Career Hub</Link></div></section>
-          {footer.resource_links?.length > 0 && <section><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{t('common.resources')}</h4><div className="grid content-start gap-3">{footer.resource_links.map((item, index) => <Link key={index} to={item.path} className="w-fit text-sm text-white/80 no-underline transition-colors hover:text-white hover:underline">{item.label}</Link>)}</div></section>}
+          <section><h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Company</h4><div className="grid content-start gap-3"><Link to="/about" className="w-fit text-sm text-white/80 no-underline hover:text-white hover:underline">{t('common.about')}</Link><Link to="/privacy" className="w-fit text-sm text-white/80 no-underline hover:text-white hover:underline">{t('common.privacy')}</Link><Link to="/terms" className="w-fit text-sm text-white/80 no-underline hover:text-white hover:underline">{t('common.terms')}</Link></div></section>
         </div>
       </div>
-    </div><div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-white/15 px-5 py-6 text-sm text-white/80 sm:px-8 md:flex-row md:items-center md:justify-between"><div className="flex flex-col gap-1"><p className="m-0">&copy; {new Date().getFullYear()} AliverBiopharm. All rights reserved.</p></div><nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal and company links"><Link to="/privacy" className="text-white/80 no-underline hover:text-white hover:underline">{t('common.privacy')}</Link><Link to="/terms" className="text-white/80 no-underline hover:text-white hover:underline">{t('common.terms')}</Link><Link to="/about" className="text-white/80 no-underline hover:text-white hover:underline">{t('common.about')}</Link><a href="https://storyset.com/online" target="_blank" rel="noopener noreferrer" className="text-white/80 no-underline hover:text-white hover:underline">Online illustrations by Storyset</a></nav></div></footer>}
+    </div><div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-white/15 px-5 py-6 text-sm text-white/80 sm:px-8 md:flex-row md:items-center md:justify-between"><div className="flex flex-col gap-1"><p className="m-0">&copy; {new Date().getFullYear()} AliverBiopharm. All rights reserved.</p></div><nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal and company links"> <a href="https://storyset.com/online" target="_blank" rel="noopener noreferrer" className="text-white/80 no-underline hover:text-white hover:underline">Online illustrations by Storyset</a></nav></div></footer>}
   </div>;
 }
