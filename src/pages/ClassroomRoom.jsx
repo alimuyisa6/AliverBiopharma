@@ -433,7 +433,7 @@ export default function ClassroomRoom() {
                 {participant.role === 'admin' && <span className="absolute left-3 top-3 rounded-full border border-primary-200/30 bg-primary-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-900">Admin</span>}
                 <span className="mb-1 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-white"><Icon name={participant.role === "tutor" ? "user-graduate" : participant.role === "admin" ? "shield-halved" : "user"} size="2rem" monochrome /></span>
                 <span className="max-w-full truncate text-sm font-semibold text-white">{participant.user_name || 'Participant'}{participant.user_id === user?.id ? ' (you)' : ''}</span>
-                {participant.is_muted && <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)]0/20 text-[color:var(--color-danger)]"><Icon name="microphone-slash" monochrome /></span>}
+                {participant.is_muted && <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-danger-soft text-danger-text"><Icon name="microphone-slash" monochrome /></span>}
                 {participant.hand_raised && <span className="absolute bottom-3 right-12 flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent"><Icon name="hand" monochrome /></span>}
                 {participant.is_screen_sharing && <span className="absolute bottom-3 right-[5.25rem] flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-900"><Icon name="desktop" monochrome /></span>}
               </div>
