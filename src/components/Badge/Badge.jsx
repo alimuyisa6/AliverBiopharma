@@ -3,7 +3,7 @@ import { UI } from '../../design-system';
 
 const BADGE_STYLES = {
   primary: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
-  secondary: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
+  secondary: 'bg-background text-muted ring-1 ring-border',
   success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
   warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
   danger: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
