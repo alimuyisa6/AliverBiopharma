@@ -410,7 +410,7 @@ export default function ClassroomRoom() {
 
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${room.status === 'live' ? 'border-success-border bg-success-soft text-secondary-800' : 'border-primary-200/30 bg-primary-100 text-primary-900'}`}>
-            <span className={`h-2 w-2 rounded-full ${room.status === 'live' || room.status === 'open_floor' ? 'bg-secondary-600' : 'bg-primary-600'}`} />
+            <span className={`h-2 w-2 rounded-full ${room.status === 'live' ? 'bg-secondary-600' : 'bg-primary-600'}`} />
             <span className="text-xs font-bold uppercase tracking-wider">{room.status === 'upcoming' ? 'Scheduled' : room.status === 'open_floor' ? 'Open floor' : room.status === 'live' ? 'Live' : room.status}</span>
           </div>
         </div>
