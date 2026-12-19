@@ -2473,3 +2473,49 @@ html {
   margin: 0 auto 1.25rem;
   object-fit: contain;
 }
+
+/* Palette compatibility for remaining neutral Tailwind utilities */
+
+@layer utilities {
+  .bg-white { background-color: var(--color-surface) !important; }
+  .bg-slate-50 { background-color: var(--color-background) !important; }
+  .bg-slate-100 { background-color: var(--color-background) !important; }
+  .bg-slate-200,
+  .bg-slate-300,
+  .bg-slate-400 { background-color: var(--color-border) !important; }
+  .border-slate-50,
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300 { border-color: var(--color-border) !important; }
+  .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-border) !important; }
+  .text-slate-300 { color: var(--color-border) !important; }
+  .text-slate-400,
+  .text-slate-500,
+  .text-slate-600 { color: var(--color-muted) !important; }
+  .text-slate-700,
+  .text-slate-800,
+  .text-slate-900,
+  .text-slate-950 { color: var(--color-text) !important; }
+  .text-blue-100 { color: color-mix(in srgb, var(--color-on-primary) 82%, transparent) !important; }
+  .bg-blue-50,
+  .bg-blue-100 { background-color: var(--color-primary-soft) !important; }
+  .border-blue-100,
+  .border-blue-200 { border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border)) !important; }
+  .text-blue-600,
+  .text-blue-700,
+  .text-blue-800,
+  .text-blue-900 { color: var(--color-primary) !important; }
+  .bg-teal-50,
+  .bg-teal-100,
+  .bg-sky-50,
+  .bg-sky-100 { background-color: var(--color-primary-soft) !important; }
+  .border-teal-100,
+  .border-teal-200,
+  .border-sky-100,
+  .border-sky-200 { border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border)) !important; }
+  .text-teal-700,
+  .text-teal-800,
+  .text-sky-700,
+  .text-sky-800 { color: var(--color-primary) !important; }
+}
