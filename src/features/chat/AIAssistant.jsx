@@ -213,21 +213,9 @@ export default function AIAssistant({ initialOpen = false }) {
               className="flex w-full items-center gap-3 rounded-2xl border border-border bg-background p-3 text-left text-primary-700 transition hover:border-primary-200 hover:bg-primary-50"
               onClick={handleOpenLiveChat}
             >
-              <svg className="h-12 w-12 shrink-0" viewBox="0 0 64 56" role="img" aria-label="Animated live chat bubbles" focusable="false">
-                <g className="fill-secondary-200 stroke-secondary-800">
-                  <path d="M8 7.5A5.5 5.5 0 0 1 13.5 2h25A5.5 5.5 0 0 1 44 7.5v15a5.5 5.5 0 0 1-5.5 5.5H22l-8 6v-6.3A5.5 5.5 0 0 1 8 22.5z" />
-                  <path d="M16 11h20M16 17h14" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                </g>
-                <g className="fill-white stroke-secondary-800">
-                  <path d="M24 25.5A6.5 6.5 0 0 1 30.5 19h23a6.5 6.5 0 0 1 6.5 6.5v13a6.5 6.5 0 0 1-6.5 6.5H43l-8 6v-6h-4.5a6.5 6.5 0 0 1-6.5-6.5z" />
-                  <circle cx="34" cy="32" r="1.8" />
-                  <circle cx="42" cy="32" r="1.8" />
-                  <circle cx="50" cy="32" r="1.8" />
-                </g>
-                <circle className="fill-secondary-600" cx="12" cy="43" r="2" />
-                <circle className="fill-secondary-600" cx="55" cy="10" r="1.5" />
-              </svg>
-              <span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700" aria-hidden="true">
+                <Icon name="chat" className="h-7 w-7" />
+              </span>             <span>
                 <strong className="block font-extrabold">Live Chat</strong>
                 <small className="block text-xs text-primary-700">Talk to our support team</small>
               </span>
