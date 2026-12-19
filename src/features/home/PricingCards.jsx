@@ -66,7 +66,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
                 <div className="mt-3 border-b border-slate-100 pb-3">
                   <strong className="text-3xl font-extrabold tracking-tight text-primary-900">{formatPrice(plan)}</strong>
                   <span className="ml-2 text-sm text-slate-500">/ {Number(plan.duration_days) || 0} days</span>
-                  {plan.slug === 'annual-access' && <p className="mt-1 text-xs font-semibold text-accent">Just ${(Number(plan.price_amount) / 12).toFixed(2)} per month, billed annually.</p>}
+                  {plan.slug === 'annual-access' && <p className="mt-1 text-xs font-semibold text-primary-800">Just ${(Number(plan.price_amount) / 12).toFixed(2)} per month, billed annually.</p>}
                 </div>
                 <ul className="my-3 grid flex-1 grid-cols-1 gap-x-3 gap-y-2 p-0 sm:grid-cols-2">
                   {planFeatures(plan.features).map((feature, index) => (
