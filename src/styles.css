@@ -2698,6 +2698,7 @@ html {
     --color-text: #f8f2f2;
     --color-muted: #bdacad;
     --color-primary: #2a5dac;
+    --color-primary-ink: var(--color-primary-800);
     --color-on-primary: #ffffff;
     --color-accent: #ffa0a7;
     --color-danger-text: color-mix(in srgb, var(--color-danger) 42%, white);
