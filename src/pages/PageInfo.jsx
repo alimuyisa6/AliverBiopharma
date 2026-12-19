@@ -251,7 +251,7 @@ function ContentBlocks({ blocks }) {
         return (
           <ul key={i} className="grid gap-3">
             {(block.items || []).map((item, j) => (
-              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-secondary-600" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
+              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-primary-800" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
             ))}
           </ul>
         );
