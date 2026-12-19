@@ -7,7 +7,7 @@ function readVariable(name) {
 
 function readTheme() {
   return {
-    series: ['--color-primary-700', '--color-primary-500', '--color-secondary-700', '--color-primary-800', '--color-secondary-900'].map(readVariable),
+    series: ['--color-primary', '--color-accent', '--color-success', '--color-primary-800', '--color-warning-text'].map(readVariable),
     text: readVariable('--color-foreground'),
     muted: readVariable('--color-muted'),
     main: readVariable('--color-foreground'),
