@@ -239,7 +239,7 @@ export default function PdfLibraryPage() {
             <section className="mt-8 bg-primary-50 px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="pdf-curriculum-heading">
               <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="font-editorial text-2xl italic leading-none text-secondary-800">Find a PDF</p>
+                  <p className="font-editorial text-2xl italic leading-none text-primary-ink">Find a PDF</p>
                   <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Browse by topic or course unit</h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose a topic or course unit to find its PDFs.</p>
                 </div>
