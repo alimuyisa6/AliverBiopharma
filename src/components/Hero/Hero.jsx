@@ -316,7 +316,7 @@ export default function Hero() {
           </div>
 
           <h1 id="hero-title" className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-7xl">
-            Master the science of <span className="text-secondary-300">life and medicine</span>
+            Master the science of <span className="text-accent">life and medicine</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-white/80 sm:text-lg lg:text-xl">
