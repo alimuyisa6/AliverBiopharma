@@ -2512,7 +2512,9 @@ html {
   .border-slate-50,
   .border-slate-100,
   .border-slate-200,
-  .border-slate-300 { border-color: var(--color-border) !important; }
+  .border-slate-300,
+  .border-slate-600,
+  .border-slate-700 { border-color: var(--color-border) !important; }
   .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
   .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-border) !important; }
   .text-slate-400,
