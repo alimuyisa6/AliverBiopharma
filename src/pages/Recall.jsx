@@ -769,7 +769,7 @@ export default function BioRecall() {
               </span>
 
               {classLabel && (
-                <span className="inline-flex rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-body">
+                <span className="inline-flex rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-900 font-body">
                   {groupLabel}: {classLabel}
                 </span>
               )}
@@ -1151,7 +1151,7 @@ export default function BioRecall() {
           reviewQuestion && (
             <div>
               <Card className="border border-border bg-white p-5">
-                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-comfortaa">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-warning-soft px-3 py-1.5 text-xs font-bold text-text font-comfortaa">
                   <Icon name="calendar-clock" />
                   Due for review
                 </div>
@@ -1256,7 +1256,7 @@ export default function BioRecall() {
                 </div>
 
                 <div>
-                  <div className="text-3xl font-extrabold text-secondary-700 font-poppins">
+                  <div className="text-3xl font-extrabold text-warning font-poppins">
                     {sessionReport.developing ||
                       0}
                   </div>
@@ -1408,7 +1408,7 @@ export default function BioRecall() {
                 <button
                   key={item.question_id}
                   className={`${UI.secondaryButton} w-full justify-between font-outfit ${
-                    item.is_weak_concept ? 'border-secondary-300 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'
+                    item.is_weak_concept ? 'border-warning-border bg-warning-soft text-text' : 'border-primary-200 bg-primary-50 text-primary-900'
                   }`}
                   onClick={() =>
                     handleStartReview(item)
@@ -1422,7 +1422,7 @@ export default function BioRecall() {
                   <span
                     className={`inline-flex shrink-0 rounded-full px-3 py-1 text-xs font-bold font-comfortaa ${
                       item.is_weak_concept
-                        ? 'bg-secondary-100 text-secondary-900'
+                        ? 'bg-warning-soft text-text'
                         : 'bg-primary-100 text-primary-900'
                     }`}
                   >
