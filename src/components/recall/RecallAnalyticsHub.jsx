@@ -178,8 +178,8 @@ export default function RecallAnalyticsHub() {
             </Suspense>
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-secondary-100 bg-secondary-50 p-4">
-            <Icon name="lightbulb" className="h-5 w-5 shrink-0 text-secondary-700" />
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-accent-border bg-accent-soft p-4">
+            <Icon name="lightbulb" className="h-5 w-5 shrink-0 text-accent" />
             <div>
                             <p className="text-sm leading-6 text-slate-700">{activeGraphData.insight}</p>
             </div>
@@ -194,7 +194,7 @@ export default function RecallAnalyticsHub() {
       <section className="mb-8 overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-sm" aria-labelledby="knowledge-gap-heading">
         <div className="flex flex-col gap-4 bg-primary-950 px-5 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-400 text-primary-950 shadow-sm"><Icon name="target" size="1.5rem" /></span>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-100 text-primary-800 shadow-sm"><Icon name="target" size="1.5rem" /></span>
             <div>
               <h3 id="knowledge-gap-heading" className="m-0 text-xl font-extrabold text-white sm:text-2xl">Knowledge Gap Detector</h3>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-primary-100">A focused view of the {knowledgeGaps?.unit_label?.toLowerCase() || 'curriculum areas'} that need more practice, based on your recent completed quizzes and recall history.</p>
@@ -202,7 +202,7 @@ export default function RecallAnalyticsHub() {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
-            <Link to="/quiz" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-secondary-400 px-4 py-2 text-sm font-bold text-primary-950 no-underline transition hover:bg-secondary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Practise questions <Icon name="arrow-up-right" /></Link>
+            <Link to="/quiz" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-on-primary no-underline transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Practise questions <Icon name="arrow-up-right" /></Link>
             <Link to="/recall" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white no-underline transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Recall practice</Link>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default function RecallAnalyticsHub() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {GRAPH_TYPES.map((graph) => {
-          const iconTone = graph.key === 'confidence' ? 'text-emerald-700' : graph.key === 'topic_mastery' ? 'text-secondary-700' : 'text-primary-700';
+          const iconTone = graph.key === 'confidence' ? 'text-emerald-700' : graph.key === 'topic_mastery' ? 'text-primary-700' : 'text-primary-700';
           return (
           <Card key={graph.key} className="h-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex h-full min-w-0 flex-col items-start gap-3">
