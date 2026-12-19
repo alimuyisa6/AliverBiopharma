@@ -1071,7 +1071,7 @@ export default function BioRecall() {
                     />
 
                     <div>
-                      <h4 className="font-poppins">
+                      <h4 className="font-heading">
                         {feedbackResult.strength ===
                         'excellent'
                           ? 'Perfect'
@@ -1228,7 +1228,7 @@ export default function BioRecall() {
                 className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 p-3 text-primary-800"
               />
 
-              <h2 className="font-fraunces">
+              <h2 className="font-heading">
                 Session Complete
               </h2>
 
@@ -1298,7 +1298,7 @@ export default function BioRecall() {
 
               {newlyAwarded.length > 0 && (
                 <div className="grid gap-3">
-                  <h4 className="font-poppins">
+                  <h4 className="font-heading">
                     New achievements
                   </h4>
 
