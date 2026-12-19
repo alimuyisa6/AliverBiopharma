@@ -23,7 +23,7 @@ export default function QuizWeakAreas({ user, level, class_name }) {
   return (
     <section className={`${UI.container} mt-8`}>
       <div className={UI.quizWeakAreaPanel}>
-        <Icon name="triangle-exclamation" className="h-8 w-8 shrink-0 text-secondary-800" />
+        <Icon name="triangle-exclamation" className="h-8 w-8 shrink-0 text-warning" />
 
         <div className="min-w-0 flex-1">
           <h4 className="text-lg font-bold leading-7 text-primary-950">
