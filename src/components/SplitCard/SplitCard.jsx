@@ -17,7 +17,7 @@ export default function SplitCard({
 }) {
   const badgeStyle = {
     primary: 'bg-primary text-on-primary',
-    secondary: 'bg-success-soft text-secondary-800',
+    secondary: 'bg-surface text-text ring-1 ring-border',
     success: 'bg-success text-white',
     warning: 'bg-warning-soft text-text',
     danger: 'bg-danger text-white'
