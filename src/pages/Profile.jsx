@@ -1664,7 +1664,7 @@ export default function Profile() {
                       disabled={savingUIPreference === 'font_family'}
                       onChange={(e) => handleUIPreferenceChange('font_family', e.target.value)}
                      className={`${UI.selectBase} border-border`}>
-                      <option value="maven">Maven Pro</option>
+                      <option value="maven">DM Sans</option>
                       <option value="system">System Sans</option>
                       <option value="serif">Serif</option>
                       <option value="mono">Monospace</option>
