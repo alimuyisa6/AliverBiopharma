@@ -91,7 +91,7 @@ export default function QuizReview() {
       <div className={`${UI.container} py-8 lg:px-8`}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
           <PageHeader title="Essay marking" subtitle="Mark written answers and leave feedback." className="mb-0" />
-          <div className="mb-8 inline-flex items-center gap-3 rounded-xl bg-secondary-50 px-4 py-3 text-secondary-900">
+          <div className="mb-8 inline-flex items-center gap-3 rounded-xl bg-primary-50 px-4 py-3 text-primary-800">
             <strong className="text-2xl font-extrabold">{submissions.length}</strong>
             <span className="text-sm font-semibold">Awaiting review</span>
           </div>
@@ -139,7 +139,7 @@ export default function QuizReview() {
                 <div className="flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-800"><Icon name="graduation-cap" /> {selected.learner_name}</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-800"><Icon name="book-open" /> {selected.unit_name}</span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-secondary-50 px-3 py-1.5 text-xs font-semibold text-secondary-900"><Icon name="list-check" /> Assessment {Number(selected.attempt?.block_number || 0) + 1}</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-800"><Icon name="list-check" /> Assessment {Number(selected.attempt?.block_number || 0) + 1}</span>
                 </div>
 
                 <article className={UI.card}>
