@@ -511,9 +511,9 @@ export default function ClassroomRoom() {
                   ) : (
                     <div className={`flex ${message.user_id === user?.id ? 'justify-end' : 'justify-start'}`}>
                       <div className={`max-w-[88%] rounded-2xl border px-3.5 py-3 shadow-sm ${message.user_id === user?.id ? "rounded-tr-md border-primary-700 bg-primary-700 text-white" : "rounded-tl-md border-border bg-white text-foreground"}`}>
-                        <div className={`mb-1 flex items-center justify-between gap-4 text-xs font-bold ${message.user_id === user?.id ? "text-primary-900" : "text-primary-800"}`}>
+                        <div className={`mb-1 flex items-center justify-between gap-4 text-xs font-bold ${message.user_id === user?.id ? "text-white/80" : "text-primary-800"}`}>
                           {message.sender_name || 'User'}
-                          <span className={`text-[10px] font-medium ${message.user_id === user?.id ? "text-primary-900/80" : "text-muted"}`}>
+                          <span className={`text-[10px] font-medium ${message.user_id === user?.id ? "text-white/70" : "text-muted"}`}>
                             {new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
