@@ -746,7 +746,7 @@ export default function Quiz() {
               <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.fullExplanations')}</span></li>
               <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.timeLimit')}</span></li>
               <li><Icon name="exclamation-triangle" className="text-warning" /> <span>{t('common.tabRecorded')}</span></li>
-              <li><Icon name="exclamation-triangle" className="text-danger" /> <span>{t('common.tabAutoSubmit')}</span></li>
+              <li><Icon name="exclamation-triangle" className="text-danger-text" /> <span>{t('common.tabAutoSubmit')}</span></li>
             </ul>
             <div className="mt-6 flex justify-end">
               <Button variant="3d" onClick={confirmStartBlock} loading={startingBlock} loadingContext="brand" loadingLabel={t('common.start')} className="min-w-32">{t('common.start')}</Button>
@@ -943,7 +943,7 @@ export default function Quiz() {
                     <span className="text-xs font-bold text-muted">Q{idx + 1}</span>
                   </div>
                   <p className="quiz-result-question-text">{answer.question}</p>
-                  <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-success-border bg-success-soft text-secondary-800' : 'border border-danger-border bg-danger-soft text-danger'}`}>
+                  <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-success-border bg-success-soft text-secondary-800' : 'border border-danger-border bg-danger-soft text-danger-text'}`}>
                     Your answer: {answer.userAnswerText}
                   </p>
                   {answer.review_status === 'pending_review' && <p className={UI.quizReviewExplanation}>A reviewer will mark this answer.</p>}
@@ -1050,7 +1050,7 @@ export default function Quiz() {
               <div className={UI.quizTimerPanel}>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted"><Icon name="clock" /> {t('common.timeRemaining')}</span>
-                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-secondary-800' : timerClass === 'is-warn' ? 'text-secondary-700' : 'text-danger'}`}>
+                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-secondary-800' : timerClass === 'is-warn' ? 'text-secondary-700' : 'text-danger-text'}`}>
                     {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
                   </span>
                 </div>
@@ -1222,7 +1222,7 @@ export default function Quiz() {
             <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.fullExplanations')}</span></li>
             <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.timeLimit')}</span></li>
             <li><Icon name="exclamation-triangle" className="text-warning" /> <span>{t('common.tabRecorded')}</span></li>
-            <li><Icon name="exclamation-triangle" className="text-danger" /> <span>{t('common.tabAutoSubmit')}</span></li>
+            <li><Icon name="exclamation-triangle" className="text-danger-text" /> <span>{t('common.tabAutoSubmit')}</span></li>
           </ul>
           <div className="mt-6 flex justify-end">
             <Button variant="3d" onClick={confirmStartBlock} loading={startingBlock} loadingContext="brand" loadingLabel={t('common.start')} className="min-w-32">{t('common.start')}</Button>
