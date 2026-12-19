@@ -764,12 +764,12 @@ export default function BioRecall() {
 
           {levelName && (
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-900 font-maven-pro">
+              <span className="inline-flex rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-900 font-body">
                 {levelName}
               </span>
 
               {classLabel && (
-                <span className="inline-flex rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-maven-pro">
+                <span className="inline-flex rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-body">
                   {groupLabel}: {classLabel}
                 </span>
               )}
@@ -1006,7 +1006,7 @@ export default function BioRecall() {
                   <div className="flex items-center gap-3 rounded-xl bg-primary-50 p-4">
                     <Spinner size="sm" />
 
-                    <span className="text-sm font-semibold text-muted font-maven-pro">
+                    <span className="text-sm font-semibold text-muted font-body">
                       Checking
                     </span>
                   </div>
