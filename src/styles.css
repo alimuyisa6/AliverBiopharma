@@ -16,7 +16,7 @@
   --font-heading: "DM Serif Display", Georgia, serif;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-body);
-  --font-editorial: "Caveat", "Segoe Print", cursive;
+  --font-editorial: var(--font-heading);
 
   --radius-ui: 8px;
   --radius-control: var(--radius-ui);
