@@ -7,10 +7,10 @@ export default function Skeleton({
   lines = 1,
   avatar = false
 }) {
-  const base = 'animate-pulse rounded-lg bg-slate-200';
+  const base = 'animate-pulse rounded-lg bg-border';
   if (variant === 'card') {
     return (
-      <div className={`grid min-w-0 gap-3 rounded-2xl border border-border bg-white p-5 ${className}`.trim()} aria-hidden="true">
+      <div className={`grid min-w-0 gap-3 rounded-2xl border border-border bg-surface p-5 ${className}`.trim()} aria-hidden="true">
         {avatar && <div className={`${base} h-12 w-12 rounded-full`} />}
         {Array.from({ length: lines }).map((_, i) => (
           <div key={i} className={`${base} h-4 ${i === lines - 1 ? 'w-4/5' : 'w-full'}`} />
@@ -28,7 +28,7 @@ export default function Skeleton({
     );
   }
   if (variant === 'avatar') {
-    return <div className={`ab-skeleton-avatar animate-pulse rounded-full bg-slate-200 ${className}`.trim()} data-width={width || 60} data-height={height || 60} aria-hidden="true" />;
+    return <div className={`ab-skeleton-avatar animate-pulse rounded-full bg-border ${className}`.trim()} data-width={width || 60} data-height={height || 60} aria-hidden="true" />;
   }
-  return <div className={`ab-skeleton-block animate-pulse bg-slate-200 ${className}`.trim()} data-width={width || '100%'} data-height={height} data-radius={borderRadius || '0.5rem'} aria-hidden="true" />;
+  return <div className={`ab-skeleton-block animate-pulse bg-border ${className}`.trim()} data-width={width || '100%'} data-height={height} data-radius={borderRadius || '0.5rem'} aria-hidden="true" />;
 }

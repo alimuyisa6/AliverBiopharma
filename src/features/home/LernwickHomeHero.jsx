@@ -51,7 +51,7 @@ export default function LernwickHomeHero({
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-[#222132]"
+      className="relative isolate w-full overflow-hidden bg-[var(--color-section-deep)]"
       aria-labelledby="ab-home-hero-title"
     >
       <img
@@ -66,7 +66,7 @@ export default function LernwickHomeHero({
         decoding="async"
         className="ab-home-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-[#222132]/65" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
 
       <div className="mx-auto flex min-h-[680px] w-full max-w-7xl flex-col justify-center px-5 py-16 sm:min-h-[720px] sm:px-8 sm:py-20 lg:min-h-[760px] lg:px-12 lg:py-24">
         {name && (
@@ -80,7 +80,7 @@ export default function LernwickHomeHero({
           className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl xl:text-7xl"
         >
           {headingLead}
-          <span className="mt-2 block text-secondary-300">{headingAccent}</span>
+          <span className="mt-2 block text-accent">{headingAccent}</span>
         </h1>
 
         <p className="mt-6 max-w-3xl text-base leading-8 text-white/90 sm:text-lg">

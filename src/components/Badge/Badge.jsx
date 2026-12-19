@@ -3,12 +3,12 @@ import { UI } from '../../design-system';
 
 const BADGE_STYLES = {
   primary: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
-  secondary: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
-  success: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
-  warning: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
-  danger: 'bg-[color:color-mix(in_srgb,var(--color-danger)_12%,white)] text-[color:var(--color-danger)] ring-1 ring-[color:color-mix(in_srgb,var(--color-danger)_28%,white)]',
+  secondary: 'bg-background text-muted ring-1 ring-border',
+  success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
+  warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
+  danger: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
   info: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
-  accent: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
+  accent: 'bg-accent-soft text-text ring-1 ring-accent/30',
   outline: 'border border-border bg-surface text-foreground',
   neutral: 'bg-background text-foreground'
 };

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { getInfoSection, getAllSiteSections } from '../api/client';
 import Spinner from '../components/Spinner/Spinner';
 import { UI } from '../design-system';
+import { useLayout } from '../contexts/LayoutContext';
 
 const pageVariants = {
   initial: {
@@ -58,7 +59,7 @@ export default function InfoPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const { theme, toggleTheme } = useLayout();
 
 
   useEffect(() => {
@@ -90,15 +91,15 @@ export default function InfoPage() {
   const navLinks = siteSections?.navigation?.links || [{ href: '/', label: 'Home' }];
 
   const header = (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-white shadow-sm" id="site-header">
+    <header className="sticky top-0 z-40 w-full border-b border-primary-800 bg-primary text-white shadow-sm" id="site-header">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-primary-900 no-underline" aria-label="AliverBiopharm Home">
+        <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-white no-underline" aria-label="AliverBiopharm Home">
           <img src="/images/logo.svg" alt="AliverBiopharm" className="h-14 w-auto object-contain" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
+        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-white/90 no-underline transition hover:text-white/80" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-white/90 no-underline transition hover:text-white/80" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
         <div className="flex items-center gap-2">
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50" onClick={() => { const dark = document.body.classList.toggle('dark-mode'); localStorage.setItem('theme', dark ? 'dark' : 'light'); setTheme(dark ? 'dark' : 'light'); }} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15" onClick={toggleTheme} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
         </div>
       </div>
     </header>
@@ -237,7 +238,7 @@ function ContentBlocks({ blocks }) {
         const variant = block.variant || 'info';
         const iconMap = { tip: 'fa-lightbulb', warning: 'fa-triangle-exclamation', info: 'fa-circle-info', danger: 'fa-skull', success: 'fa-circle-info' };
         return (
-          <div key={i} className={`flex items-start gap-3 rounded-xl border p-4 ${variant === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : variant === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : variant === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : variant === 'tip' ? 'border-secondary-200 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'}`}>
+          <div key={i} className={`flex items-start gap-3 rounded-xl border p-4 ${variant === 'warning' ? 'border-warning-border bg-warning-soft text-text' : variant === 'danger' ? 'border-danger-border bg-danger-soft text-danger' : variant === 'success' ? 'border-success-border bg-success-soft text-secondary-800' : variant === 'tip' ? 'border-secondary-200 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'}`}>
             <i className={`fa-solid ${iconMap[variant] || 'fa-circle-info'} mt-0.5 shrink-0`} aria-hidden="true" />
             <div>
               {block.heading && <strong>{escapeHtml(block.heading)}</strong>}
@@ -251,7 +252,7 @@ function ContentBlocks({ blocks }) {
         return (
           <ul key={i} className="grid gap-3">
             {(block.items || []).map((item, j) => (
-              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-secondary-600" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
+              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-primary-800" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
             ))}
           </ul>
         );

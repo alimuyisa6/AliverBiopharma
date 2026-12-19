@@ -23,7 +23,7 @@ export default function QuizLearningPath({ level, class_name }) {
   return (
     <section className={`${UI.container} mt-10`}>
       <h3 className={`${UI.sectionHeadingTitle} mb-5 flex items-start gap-3`}>
-        <Icon name="route" className="mt-1 h-7 w-7 shrink-0 text-secondary-700" />
+        <Icon name="route" className="mt-1 h-7 w-7 shrink-0 text-primary-700" />
         Your learning<br />path{levelName ? ` in ${levelName}` : ''}
         {class_name && <span className="text-base font-semibold text-slate-600"> – {class_name}</span>}
       </h3>

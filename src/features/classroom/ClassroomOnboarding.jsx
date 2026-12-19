@@ -157,12 +157,12 @@ export function ClassroomOnboarding({ onComplete }) {
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {topic.is_hard_topic ? (
-                      <i className="fa-solid fa-triangle-exclamation text-secondary-700"></i>
+                      <i className="fa-solid fa-triangle-exclamation text-warning"></i>
                     ) : (
                       <i className="fa-solid fa-book-open text-primary-700"></i>
                     )}
                     <span className="min-w-0 text-sm font-bold text-primary-950">{topic.topic_name}</span>
-                    {topic.is_hard_topic && <span className="shrink-0 rounded-full bg-secondary-100 px-2 py-1 text-xs font-bold text-secondary-900">Hard Topic</span>}
+                    {topic.is_hard_topic && <span className="shrink-0 rounded-full bg-warning-soft px-2 py-1 text-xs font-bold text-text">Hard Topic</span>}
                   </div>
                   <button type="button" className="min-h-9 shrink-0 rounded-lg border border-primary-200 bg-white px-3 py-2 text-xs font-bold text-primary-800 hover:bg-primary-50" onClick={() => setSelectedTopic(topic)}>
                     {selectedTopic?.id === topic.id ? 'Selected' : 'Select topic'}

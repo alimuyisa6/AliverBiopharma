@@ -851,7 +851,7 @@ export default function PastPapers() {
                 key={paper.id}
                 className={`relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${paper.is_premium ? 'border-secondary-300' : 'border-border hover:border-primary-300'}`}
               >
-                <span className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-bold ${paper.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-emerald-100 text-emerald-900'}`} aria-label={paper.is_premium ? 'Premium resource' : 'Free resource'}>{paper.is_premium ? 'Premium' : 'Free'}</span>
+                <span className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-bold ${paper.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-success-soft text-secondary-800'}`} aria-label={paper.is_premium ? 'Premium resource' : 'Free resource'}>{paper.is_premium ? 'Premium' : 'Free'}</span>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
                   <img
                     src={paper.cover_image_url || paper.thumbnail_url || paper.image_url || 'https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
@@ -877,13 +877,13 @@ export default function PastPapers() {
                   </div>
                   <p className="text-sm font-semibold text-muted">{paper.subject}</p>
                   {paper.avg_rating > 0 && (
-                    <div className="flex items-center gap-1 text-secondary-600">
+                    <div className="flex items-center gap-1 text-accent">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <span
                           key={star}
                           className={
                             star <= Math.round(paper.avg_rating)
-                              ? 'text-secondary-600'
+                              ? 'text-accent'
                               : 'text-slate-300'
                           }
                         >
@@ -1032,7 +1032,7 @@ export default function PastPapers() {
 
               <div className="grid gap-3 border-b border-border pb-6">
                 <span className="text-sm font-bold text-primary-900">Your rating</span>
-                <div className="flex items-center gap-1 text-secondary-600">
+                <div className="flex items-center gap-1 text-accent">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
@@ -1080,11 +1080,11 @@ export default function PastPapers() {
                             <span className="block text-sm font-bold text-primary-900">
                               {review.display_name || 'Anonymous'}
                             </span>
-                            <div className="mt-1 flex items-center gap-1 text-secondary-600">
+                            <div className="mt-1 flex items-center gap-1 text-accent">
                               {[1, 2, 3, 4, 5].map((star) => (
                                 <span
                                   key={star}
-                                  className={star <= review.rating ? 'text-secondary-600' : 'text-slate-300'}
+                                  className={star <= review.rating ? 'text-accent' : 'text-slate-300'}
                                 >
                                   <Icon name="star" />
                                 </span>

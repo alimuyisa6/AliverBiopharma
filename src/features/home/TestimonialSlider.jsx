@@ -9,8 +9,8 @@ const testimonialPortraits = [
 
 const testimonialAccents = [
   { name: 'orange', color: '#F37F29' },
-  { name: 'pink', color: '#E72E78' },
-  { name: 'cyan', color: '#0292D3' }
+  { name: 'rose', color: 'var(--color-accent)' },
+  { name: 'primary', color: 'var(--color-primary)' }
 ];
 
 function getInitials(name = '') {
@@ -49,7 +49,7 @@ function TestimonialCard({ quote, index }) {
         aria-hidden="true"
       />
       <div
-        className="relative mb-5 mr-3 flex min-h-[27rem] flex-col items-center rounded-[2rem] bg-white px-5 pb-7 pt-[6.8rem] text-center shadow-[0_10px_28px_-24px_rgba(34,33,50,0.45)] sm:min-h-[29rem] sm:px-7"
+        className="relative mb-5 mr-3 flex min-h-[27rem] flex-col items-center rounded-[2rem] bg-surface px-5 pb-7 pt-[6.8rem] text-center shadow-[0_10px_28px_-24px_rgba(34,33,50,0.45)] sm:min-h-[29rem] sm:px-7"
         style={{
           clipPath: `url(#${shapeClipId})`
         }}
@@ -75,7 +75,7 @@ function TestimonialCard({ quote, index }) {
           >
             {getInitials(name)}
           </span>
-          <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#8CC63E] text-sm font-black text-white shadow-sm" aria-label="Verified testimonial">
+          <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-success text-sm font-black text-white shadow-sm" aria-label="Verified testimonial">
             ✓
           </span>
         </div>
@@ -87,7 +87,7 @@ function TestimonialCard({ quote, index }) {
           >
             {name}
           </strong>
-          {role && <span className="mt-1 block text-sm font-medium text-[#222132] sm:text-base">{role}</span>}
+          {role && <span className="mt-1 block text-sm font-medium text-text sm:text-base">{role}</span>}
         </figcaption>
 
         {rating > 0 && (
@@ -103,7 +103,7 @@ function TestimonialCard({ quote, index }) {
           </div>
         )}
 
-        <blockquote className="mt-6 w-full max-w-[19rem] text-[0.9rem] italic leading-[1.65] text-[#777681] sm:text-[0.95rem]">
+        <blockquote className="mt-6 w-full max-w-[19rem] text-[0.9rem] italic leading-[1.65] text-muted sm:text-[0.95rem]">
           {content}
         </blockquote>
 
@@ -126,7 +126,7 @@ export function TestimonialSlider({ quotes = [] }) {
   if (!visibleQuotes.length) return null;
 
   return (
-    <section className="w-full bg-[#FFF3E9] px-5 py-14 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="testimonials-heading">
+    <section className="w-full ab-section-surface-accent px-5 py-14 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto mb-16 max-w-3xl text-center">
           <h2 id="testimonials-heading" className="text-3xl font-bold text-primary-900 sm:text-4xl">Experiences shared by our learners</h2>

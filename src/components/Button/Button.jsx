@@ -9,16 +9,16 @@ const variantStyles = {
   ghost: 'ab-btn-quiet',
   danger: 'ab-btn-danger',
   outline: 'ab-btn-outline',
-  success: 'border border-secondary-700 bg-secondary-700 text-white shadow-sm hover:bg-secondary-800',
+  success: 'border border-success bg-success text-white shadow-sm hover:brightness-95',
   link: 'bg-transparent px-0 text-primary-700 underline underline-offset-4 hover:text-primary-900',
   warm: 'ab-btn-secondary',
   gradient: 'ab-btn-primary',
-  info: 'border border-primary-700 bg-primary-700 text-white shadow-sm hover:bg-primary-800',
-  warning: 'border border-accent-orange bg-accent-orange text-white shadow-sm hover:brightness-95',
-  dark: 'bg-slate-900 text-white shadow-sm hover:bg-slate-800',
-  light: 'bg-slate-100 text-slate-800 hover:bg-slate-200',
-  muted: 'bg-slate-100 text-slate-700 hover:bg-slate-200',
-  '3d': 'relative isolate translate-y-0 bg-primary-700 text-white shadow-[0_5px_0_0_rgb(21_59_96)] transition-transform active:translate-y-1 active:shadow-none'
+  info: 'border border-primary bg-primary text-on-primary shadow-sm hover:brightness-95',
+  warning: 'border border-warning bg-warning text-on-warning shadow-sm hover:brightness-95',
+  dark: 'bg-section-deep text-white shadow-sm hover:brightness-95',
+  light: 'bg-background text-text hover:bg-border',
+  muted: 'bg-background text-text hover:bg-border',
+  '3d': 'relative isolate translate-y-0 bg-primary text-on-primary shadow-[0_5px_0_0_var(--color-primary)] transition-transform active:translate-y-1 active:shadow-none'
 };
 
 const Button = forwardRef(function Button(
@@ -51,8 +51,8 @@ const Button = forwardRef(function Button(
     radius === 'wavy' && 'rounded-[1.25rem_0.5rem_1.25rem_0.5rem]',
     flat && 'shadow-none',
     loading && 'cursor-wait',
-    status === 'success' && 'border border-secondary-200 bg-secondary-50 text-secondary-800 hover:bg-secondary-100',
-    status === 'error' && 'border border-red-300 bg-red-50 text-red-800 hover:bg-red-100',
+    status === 'success' && 'border border-success-border bg-success-soft text-secondary-800 hover:brightness-95',
+    status === 'error' && 'border border-danger-border bg-danger-soft text-danger-text hover:brightness-95',
     !children && icon && 'h-10 w-10 px-0',
     className
   ].filter(Boolean).join(' ');

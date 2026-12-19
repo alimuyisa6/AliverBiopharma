@@ -17,7 +17,7 @@ export function CommunitySection({
           <div className="mx-auto grid w-full max-w-7xl gap-6">
             <header className="grid gap-3"><h2 id="community-challenge-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">Weekly Challenge</h2><p className="text-sm leading-7 text-muted">Test your knowledge with this week's question.</p></header>
             <div className="mx-auto grid w-full max-w-2xl gap-5 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-7">
-              <h3 className="flex items-start gap-3 text-lg font-bold leading-7 text-primary-900"><Icon name="trophy" className="mt-1 shrink-0 text-secondary-600" />{weeklyChallenge.question}</h3>
+              <h3 className="flex items-start gap-3 text-lg font-bold leading-7 text-primary-900"><Icon name="trophy" className="mt-1 shrink-0 text-accent" />{weeklyChallenge.question}</h3>
               {!weeklyChallengeAnswer ? (
                 <div className="grid gap-3">{(weeklyChallenge.options || []).map((option, index) => <Button key={index} variant="secondary" className="w-full justify-start text-left" onClick={() => onWeeklySubmit(index)} loading={challengeSubmitting === index}>{String.fromCharCode(65 + index)}) {option}</Button>)}</div>
               ) : (

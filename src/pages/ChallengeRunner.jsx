@@ -7,7 +7,7 @@ import ThreeDButton from '../components/buttons/ThreeDButton';
 
 const META = {
   recall: { title: 'Recall practice', tone: 'primary', icon: 'brain', route: '/recall' },
-  flashcards: { title: 'Flashcard practice', tone: 'secondary', icon: 'layers', route: '/flashcards' },
+  flashcards: { title: 'Flashcard practice', tone: 'primary', icon: 'layers', route: '/flashcards' },
   quiz: { title: 'Quiz practice', tone: 'primary', icon: 'clipboard-check', route: '/quiz' }
 };
 
@@ -21,7 +21,7 @@ export default function ChallengeRunner({ forcedType }) {
   const routeParams = useParams();
   const type = forcedType || routeParams.type;
   const meta = META[type] || META.quiz;
-  const heroToneClass = meta.tone === 'secondary' ? 'bg-secondary-800' : 'bg-primary-900';
+  const heroToneClass = 'bg-primary-900';
 
   useEffect(() => {
     getPersonalizedDailyChallenge().then((result) => {

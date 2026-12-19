@@ -172,11 +172,11 @@ export default function TutorDashboard() {
   const statusLabels = {
     pending: { label: 'Under review', tone: 'warning', icon: 'clock' },
     scheduled: { label: 'Interview scheduled', tone: 'primary', icon: 'calendar' },
-    interviewed: { label: 'Interview completed', tone: 'secondary', icon: 'circle' },
+    interviewed: { label: 'Interview completed', tone: 'primary', icon: 'circle' },
     approved: { label: 'Approved tutor', tone: 'success', icon: 'circle-check' },
     rejected: { label: 'Application rejected', tone: 'error', icon: 'circle-xmark' }
   };
-  const statusTone = { warning: 'bg-primary-100 text-primary-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-secondary-100 text-secondary-900', success: 'bg-secondary-100 text-secondary-900', error: 'bg-[color:color-mix(in_srgb,var(--color-danger)_14%,white)] text-[color:var(--color-danger)]' };
+  const statusTone = { warning: 'bg-warning-soft text-text', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-primary-100 text-primary-900', success: 'bg-secondary-100 text-secondary-900', error: 'bg-danger-soft text-danger-text' };
   const levelName = displayName || '';
 
   return (

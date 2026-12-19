@@ -16,7 +16,7 @@ import { useToast } from '../components/Toast/Toast';
 import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
 
-const LEVEL_ICON_TONES = ['bg-primary-100 text-primary-800', 'bg-secondary-100 text-secondary-800', 'bg-emerald-100 text-emerald-800'];
+const LEVEL_ICON_TONES = ['bg-primary-100 text-primary-800', 'bg-accent-soft text-accent', 'bg-primary-50 text-primary-800'];
 
 export default function TutorApply() {
   const { user } = useAuth();
@@ -132,12 +132,12 @@ export default function TutorApply() {
     const statusLabels = {
       pending: { label: 'Under review', tone: 'warning' },
       scheduled: { label: 'Interview scheduled', tone: 'primary' },
-      interviewed: { label: 'Interview completed', tone: 'secondary' },
+      interviewed: { label: 'Interview completed', tone: 'primary' },
       approved: { label: 'Approved', tone: 'success' },
       rejected: { label: 'Rejected', tone: 'error' }
     };
     const status = statusLabels[existingApplication.status] || statusLabels.pending;
-    const statusTone = { warning: 'bg-amber-100 text-amber-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-secondary-100 text-secondary-900', success: 'bg-emerald-100 text-emerald-900', error: 'bg-red-100 text-red-900' }[status.tone];
+    const statusTone = { warning: 'bg-amber-100 text-amber-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-primary-100 text-primary-900', success: 'bg-emerald-100 text-emerald-900', error: 'bg-red-100 text-red-900' }[status.tone];
 
     return (
       <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">

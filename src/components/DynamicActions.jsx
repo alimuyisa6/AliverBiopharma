@@ -25,7 +25,7 @@ export default function DynamicActions({ pageId, contentType = null, contentId =
     };
   }, [pageId, contentType, contentId]);
 
-  const variantStyles = { primary: 'ab-btn-primary', secondary: 'ab-btn-outline', ghost: 'ab-btn-quiet', danger: 'ab-btn-danger', success: 'bg-secondary-700 text-white hover:bg-secondary-800', warning: 'bg-accent-orange text-white hover:brightness-95', info: 'bg-primary-700 text-white hover:bg-primary-800', outline: 'ab-btn-outline', gradient: 'ab-btn-primary', warm: 'ab-btn-secondary' };
+  const variantStyles = { primary: 'ab-btn-primary', secondary: 'ab-btn-outline', ghost: 'ab-btn-quiet', danger: 'ab-btn-danger', success: 'bg-success text-white hover:brightness-95', warning: 'bg-warning text-on-warning hover:brightness-95', info: 'bg-primary text-on-primary hover:brightness-95', outline: 'ab-btn-outline', gradient: 'ab-btn-primary', warm: 'ab-btn-secondary' };
 
   const available = actions.filter(
     (action) =>

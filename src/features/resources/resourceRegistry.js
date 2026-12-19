@@ -97,8 +97,8 @@ export const RESOURCE_CATEGORY_PRESENTATION = {
     icon: 'bg-primary-50 text-primary-700'
   },
   practise: {
-    badge: 'bg-secondary-50 text-secondary-800',
-    icon: 'bg-secondary-50 text-secondary-700'
+    badge: 'bg-accent-soft text-text',
+    icon: 'bg-accent-soft text-text'
   },
   apply: {
     badge: 'bg-emerald-50 text-emerald-800',

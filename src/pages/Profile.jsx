@@ -1284,7 +1284,7 @@ export default function Profile() {
             {activeSection === 'curriculum' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="route" className="text-secondary-700" />
+                  <AliverProfileGlyph name="route" className="text-primary-700" />
                   Learning Curriculum
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1339,7 +1339,7 @@ export default function Profile() {
             {activeSection === 'notifications' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="bell" className="text-secondary-700" />
+                  <AliverProfileGlyph name="bell" className="text-primary-700" />
                   Notifications
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1412,7 +1412,7 @@ export default function Profile() {
                           data-progress={Math.round(((passwordStrength?.score || 0) / 5) * 100)}
                         />
                       </div>
-                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength?.strength === 'strong' ? 'text-secondary-700' : passwordStrength?.strength === 'fair' ? 'text-primary-700' : 'text-[color:var(--color-danger)]'}`}>
+                      <span className={`min-w-14 text-right text-xs font-medium ${passwordStrength?.strength === 'strong' ? 'text-primary-700' : passwordStrength?.strength === 'fair' ? 'text-primary-700' : 'text-[color:var(--color-danger)]'}`}>
                         {passwordStrength?.strength || 'Checking…'}
                       </span>
                     </div>
@@ -1440,7 +1440,7 @@ export default function Profile() {
 
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="fingerprint" className="text-secondary-700" />
+                  <AliverProfileGlyph name="fingerprint" className="text-primary-700" />
                   Passkeys
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1523,7 +1523,7 @@ export default function Profile() {
             {activeSection === 'devices' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="laptop" className="text-secondary-700" />
+                  <AliverProfileGlyph name="laptop" className="text-primary-700" />
                   Connected Devices
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1566,7 +1566,7 @@ export default function Profile() {
             {activeSection === 'preferences' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.preferencesTitle}>
-                  <AliverProfileGlyph name="sliders" className="text-secondary-700" />
+                  <AliverProfileGlyph name="sliders" className="text-primary-700" />
                   {t('profile.preferencesTheme')}
                 </h3>
                 <p className={UI.profile.preferencesDescription}>
@@ -1664,7 +1664,7 @@ export default function Profile() {
                       disabled={savingUIPreference === 'font_family'}
                       onChange={(e) => handleUIPreferenceChange('font_family', e.target.value)}
                      className={`${UI.selectBase} border-border`}>
-                      <option value="maven">Maven Pro</option>
+                      <option value="maven">DM Sans</option>
                       <option value="system">System Sans</option>
                       <option value="serif">Serif</option>
                       <option value="mono">Monospace</option>
@@ -1789,7 +1789,7 @@ export default function Profile() {
               <form onSubmit={handleSaveGuardian}>
                 <Card variant="inset" className={UI.profile.card}>
                   <h3 className={UI.profile.detailTitle}>
-                    <AliverProfileGlyph name="user-group" className="text-secondary-700" />
+                    <AliverProfileGlyph name="user-group" className="text-primary-700" />
                     {t('profile.parentGuardianInformation')}
                   </h3>
                   <p className={UI.profile.detailDescription}>
@@ -1829,7 +1829,7 @@ export default function Profile() {
             {activeSection === 'billing' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="credit-card" className="text-secondary-700" />
+                  <AliverProfileGlyph name="credit-card" className="text-primary-700" />
                   {t('profile.billingPayments')}
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1883,7 +1883,7 @@ export default function Profile() {
             {activeSection === 'certificates' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="award" className="text-secondary-700" />
+                  <AliverProfileGlyph name="award" className="text-primary-700" />
                   {t('profile.certificatesEarned')}
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1930,7 +1930,7 @@ export default function Profile() {
             {activeSection === 'api' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="terminal" className="text-secondary-700" />
+                  <AliverProfileGlyph name="terminal" className="text-primary-700" />
                   {t('profile.apiAccess')}
                 </h3>
                 <p className={UI.profile.detailDescription}>
@@ -1979,7 +1979,7 @@ export default function Profile() {
             {activeSection === 'webhooks' && (
               <Card variant="inset" className={UI.profile.card}>
                 <h3 className={UI.profile.detailTitle}>
-                  <AliverProfileGlyph name="webhook" className="text-secondary-700" />
+                  <AliverProfileGlyph name="webhook" className="text-primary-700" />
                   {t('profile.webhooks')}
                 </h3>
                 <p className={UI.profile.detailDescription}>

@@ -1,5 +1,9 @@
 const PROGRESS_RING_PALETTE = [
-  '#2563eb', '#1d4ed8', '#0f766e', '#047857', '#7c3aed', '#c2410c', '#16a34a',
+  'var(--color-primary)',
+  'var(--color-accent)',
+  'var(--color-success)',
+  'var(--color-warning-text)',
+  'var(--color-danger)',
 ];
 
 function hashProgressKey(value) {
@@ -39,7 +43,7 @@ export function ProgressRing({
         <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-border)" strokeWidth={variant === 'thin' ? 7 : 10} />
         <circle cx="50" cy="50" r="42" fill="none" stroke={ringColor} strokeWidth={variant === 'thin' ? 7 : 10} strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={ringOffset} />
       </svg>
-      <span className="relative z-10 font-bold text-slate-800">{label ?? `${progress}%`}</span>
+      <span className="relative z-10 font-bold text-text">{label ?? `${progress}%`}</span>
     </span>
   );
 }

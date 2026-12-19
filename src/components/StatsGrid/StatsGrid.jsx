@@ -3,10 +3,10 @@ import Icon from '../Icon/Icon';
 import { UI } from '../../design-system';
 
 const ITEMS = [
-  { key: 'resources_count', label: 'Resources', icon: 'book-open', accent: 'bg-white text-primary-700' },
-  { key: 'users_count', label: 'Learners', icon: 'users', accent: 'bg-white text-secondary-700' },
-  { key: 'downloads_count', label: 'Downloads', icon: 'download', accent: 'bg-white text-emerald-700' },
-  { key: 'quiz_attempts', label: 'Quiz Attempts', icon: 'pen-to-square', accent: 'bg-white text-violet-700' },
+  { key: 'resources_count', label: 'Resources', icon: 'book-open', accent: 'bg-surface text-primary-700' },
+  { key: 'users_count', label: 'Learners', icon: 'users', accent: 'bg-surface text-accent' },
+  { key: 'downloads_count', label: 'Downloads', icon: 'download', accent: 'bg-surface text-success' },
+  { key: 'quiz_attempts', label: 'Quiz Attempts', icon: 'pen-to-square', accent: 'bg-surface text-warning' },
 ];
 
 function AnimatedNumber({ target, label, icon, accent }) {

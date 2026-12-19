@@ -122,7 +122,7 @@ export default function AdSlot({
 
         <div className="flex min-w-0 flex-col items-start gap-3 p-5 sm:p-6">
           {ad.advertiser_name && (
-            <span className="text-xs font-bold uppercase tracking-wider text-secondary-700">{ad.advertiser_name}</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-primary-800">{ad.advertiser_name}</span>
           )}
           <h2 className="text-lg font-bold leading-7 text-primary-950 sm:text-xl">{ad.headline}</h2>
           {ad.body_text && (

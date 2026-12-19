@@ -8,7 +8,7 @@ export default function AdsHomeSection() {
         <div className="min-w-0">
           
           <h2 id="ads-home-title" className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
-            Reach the <span className="text-secondary-700">right learners.</span>
+            Reach the <span className="text-accent">right learners.</span>
           </h2>
           <div className="mt-5 grid max-w-3xl gap-3 text-sm leading-7 text-slate-600 sm:text-base">
             <p>Advertise to learners studying Biology and Pharmacy. Choose the level, class or programme you want to reach.</p>

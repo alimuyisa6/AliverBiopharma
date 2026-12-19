@@ -69,7 +69,7 @@ function PublicPathways() {
   const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
-    <section className="ab-home-card-section w-full overflow-hidden bg-[#FFF3E9] py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
+    <section className="ab-home-card-section w-full overflow-hidden ab-section-surface-accent py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
@@ -127,7 +127,7 @@ function PublicPathways() {
             <ul className="mt-5 grid gap-3 sm:grid-cols-3">
               {selected.focus.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-700" />
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -218,7 +218,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
         : ["Choose what to study.", "Try some questions.", "Put your knowledge to work.", "See how you're doing."];
   const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
   return (
-    <section className="w-full bg-[#EBEBF5] py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
+    <section className="w-full ab-section-surface-primary py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           

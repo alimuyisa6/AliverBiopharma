@@ -76,11 +76,11 @@ export default function RelatedResources({ unitId, currentType, title = 'You may
   }
 
   return (
-    <section className="mt-10 w-full overflow-hidden rounded-2xl bg-secondary-100 px-5 py-8 sm:px-7 sm:py-10 lg:px-9" aria-labelledby="related-resources-heading" aria-busy={loading}>
+    <section className="mt-10 w-full overflow-hidden rounded-2xl bg-primary-50 px-5 py-8 sm:px-7 sm:py-10 lg:px-9" aria-labelledby="related-resources-heading" aria-busy={loading}>
       <div className="mx-auto w-full">
         <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p className="font-editorial text-xl italic leading-none text-secondary-900">Keep exploring</p>
+            <p className="font-editorial text-xl italic leading-none text-primary-ink">Keep exploring</p>
             <h2 id="related-resources-heading" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">{title}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">Explore other published learning materials linked to this same curriculum area.</p>
           </div>

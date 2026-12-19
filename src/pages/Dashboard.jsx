@@ -30,7 +30,7 @@ import ReferralDashboard from '../features/referrals/ReferralDashboard';
 const pageWrap = 'mx-auto w-full max-w-7xl space-y-7 px-3 py-6 sm:px-6 sm:py-10 lg:px-8';
 const cardBase = 'overflow-hidden rounded-2xl border shadow-card transition-shadow hover:shadow-card-hover';
 const cardPrimary = `${cardBase} border-primary-200 bg-white`;
-const cardSecondary = `${cardBase} border-secondary-200 bg-secondary-50`;
+const cardSecondary = `${cardBase} border-primary-100 bg-primary-50`;
 const panelHeader = 'flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-50/70 px-3 py-4 sm:px-6';
 const panelBody = 'space-y-4 p-3 sm:p-6';
 const panelTitle = 'text-xl font-extrabold text-primary-950 sm:text-2xl';
@@ -54,14 +54,14 @@ const skeletonBlock = 'animate-shimmer rounded-xl bg-border';
 
 const downloadStatusStyles = {
   link_issued: 'bg-secondary-50 text-secondary-800',
-  premium_blocked: 'bg-secondary-50 text-secondary-800',
+  premium_blocked: 'bg-warning-soft text-text',
   network_error: 'bg-background text-foreground',
-  request_failed: 'bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]'
+  request_failed: 'bg-danger-soft text-danger-text'
 };
 
 const classroomStatusStyles = {
-  live: 'bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]',
-  open_floor: 'bg-secondary-50 text-secondary-800',
+  live: 'bg-success-soft text-secondary-800',
+  open_floor: 'bg-primary-50 text-primary-800',
   upcoming: 'bg-primary-50 text-primary-800'
 };
 
@@ -69,7 +69,7 @@ const activityIconStyles = {
   recall: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
   quiz: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
   flashcards: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200',
-  reading: 'bg-secondary-100 text-secondary-800 ring-1 ring-secondary-200'
+  reading: 'bg-primary-100 text-primary-800 ring-1 ring-primary-200'
 };
 
 function ChartFallback() {
@@ -86,9 +86,9 @@ function ChartBlock({ children }) {
 
 function DashboardSectionAside({ children }) {
   return (
-    <aside className="rounded-xl border-l-4 border-secondary-500 bg-secondary-50 px-4 py-3 text-sm text-secondary-900" aria-label="Helpful next step">
+    <aside className="rounded-xl border-l-4 border-primary-500 bg-primary-50 px-4 py-3 text-sm text-primary-800" aria-label="Helpful next step">
       <strong className="font-bold">Your next step</strong>
-      <p className="mt-1 text-secondary-800">{children}</p>
+      <p className="mt-1 text-primary-800">{children}</p>
     </aside>
   );
 }
@@ -591,7 +591,7 @@ export default function Dashboard() {
                         <Link key={item.id} to={detailPath} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg sm:p-5">
                           <span className="flex items-center justify-between gap-2">
                             <span className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{curriculumRootLabel}</span>
-                            {item.is_premium && <span className="rounded-full bg-secondary-50 px-2.5 py-1 text-xs font-bold text-secondary-800">Premium</span>}
+                            {item.is_premium && <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent">Premium</span>}
                           </span>
                           <strong className="break-words text-lg font-bold text-primary-900">{item.name}</strong>
                           <span className="text-sm leading-6 text-muted">
@@ -675,9 +675,9 @@ export default function Dashboard() {
                     { key: 'quiz', value: quiz.blocks_completed ?? 0, label: 'Quiz blocks completed', tone: 'blue', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h5"/><circle cx="15.5" cy="16" r="2.5"/><path d="m14.3 16 1 1 1.5-2"/></> }
                   ].map((stat) => {
                     const tone = {
-                      emerald: 'border-secondary-100 bg-secondary-50 text-secondary-700',
-                      amber: 'border-primary-100 bg-primary-50 text-primary-700',
-                      violet: 'border-secondary-100 bg-secondary-50 text-secondary-700',
+                      emerald: 'border-secondary-100 bg-secondary-50 text-secondary-800',
+                      amber: 'border-warning-border bg-warning-soft text-warning-text',
+                      violet: 'border-accent-border bg-accent-soft text-accent',
                       blue: 'border-primary-100 bg-primary-50 text-primary-700'
                     }[stat.tone];
                     return (
@@ -733,7 +733,7 @@ export default function Dashboard() {
                     <span className={metricLabel}>Not passed</span>
                   </div>
                   <div className={metricBox}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-50 text-secondary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
                     <span className={metricValue}>{quiz.average_score ?? 0}%</span>
                     <span className={metricLabel}>Average score</span>
                   </div>
@@ -992,7 +992,7 @@ export default function Dashboard() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       {notes.reading_analytics.recent_progress.slice(0, 6).map((item, index) => {
                         const value = Math.max(0, Math.min(100, Math.round(Number(item.progress_percentage) || 0)));
-                        const colors = ['bg-primary-700', 'bg-primary-500', 'bg-secondary-700', 'bg-primary-800', 'bg-secondary-900', 'bg-secondary-600'];
+                        const colors = ['bg-primary', 'bg-accent', 'bg-success', 'bg-warning-text', 'bg-danger', 'bg-muted'];
                         return (
                           <div key={item.note_id || item.id || item.title || index} className="min-w-0 rounded-xl border border-border bg-background p-4">
                             <div className="mb-3 flex items-start gap-3">
@@ -1079,7 +1079,7 @@ export default function Dashboard() {
 
                       return (
                         <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
-                          <span className="w-fit rounded-full bg-secondary-50 px-2.5 py-1 text-xs font-bold text-secondary-800">{typeLabel}</span>
+                          <span className="w-fit rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{typeLabel}</span>
                           <h4 className="text-base font-bold text-primary-900">{item.title}</h4>
                           <p className="text-sm text-muted">{item.reason}</p>
                         </Link>
@@ -1098,7 +1098,7 @@ export default function Dashboard() {
               >
                 <div className={`${panelBody} flex items-center justify-between gap-4`}>
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-secondary-700">{t('common.continuePracticing')}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-primary-800">{t('common.continuePracticing')}</span>
                     <span className="text-lg font-bold text-primary-900" id="quiz-pass-rate-text">
                       Recent quiz pass rate: {quiz.recent_pass_rate}%
                     </span>

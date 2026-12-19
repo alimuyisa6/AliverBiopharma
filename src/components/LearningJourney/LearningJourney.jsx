@@ -168,7 +168,7 @@ export default function LearningJourney({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {stages.map((stage, index) => (
-          <section className={`${UI.card} overflow-hidden p-0 text-slate-800 ${stage.key === (({ quizzes: "quiz", past_papers: "papers", "past-papers": "papers" })[resourceFocus] || resourceFocus) ? "border-primary-400 bg-white ring-2 ring-primary-100" : "bg-white"}`} key={stage.key} aria-labelledby={'learning-journey-' + stage.key}>
+          <section className={`${UI.card} overflow-hidden p-0 text-text ${stage.key === (({ quizzes: "quiz", past_papers: "papers", "past-papers": "papers" })[resourceFocus] || resourceFocus) ? "border-primary-400 bg-surface ring-2 ring-primary-100" : "bg-surface"}`} key={stage.key} aria-labelledby={'learning-journey-' + stage.key}>
             <img src={getStageImage(stage)} alt="" className="h-36 w-full object-cover sm:h-40" width="1000" height="400" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85'; }} />
             <div className="p-5 sm:p-6">
             <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary-800 text-xs font-bold text-white" aria-hidden="true">
@@ -178,10 +178,10 @@ export default function LearningJourney({
               <div className="mb-5 flex flex-wrap items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-50 text-secondary-800"><Icon name={stage.meta.icon} /></span>
                 <div>
-                  <h3 id={'learning-journey-' + stage.key} className="text-base font-bold leading-6 text-slate-900">{stage.meta.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">{stage.meta.description}</p>
+                  <h3 id={'learning-journey-' + stage.key} className="text-base font-bold leading-6 text-text">{stage.meta.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted">{stage.meta.description}</p>
                 </div>
-                <span className="ml-auto rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">{stage.items.length} {stage.items.length === 1 ? 'resource' : 'resources'}</span>
+                <span className="ml-auto rounded-full bg-background px-3 py-1 text-xs font-semibold text-muted">{stage.items.length} {stage.items.length === 1 ? 'resource' : 'resources'}</span>
               </div>
 
               <div className="grid gap-2">
@@ -189,9 +189,9 @@ export default function LearningJourney({
                   const content = (
                     <>
                       <span className="flex min-w-0 flex-1 flex-col gap-1 text-left">
-                        <strong className="text-sm font-semibold leading-5 text-slate-800">{item.title}</strong>
-                        {item.detail && <small className="text-xs leading-5 text-slate-500">{item.detail}</small>}
-                        {item.preview && <small className="text-xs leading-5 text-slate-500">{item.preview}</small>}
+                        <strong className="text-sm font-semibold leading-5 text-text">{item.title}</strong>
+                        {item.detail && <small className="text-xs leading-5 text-muted">{item.detail}</small>}
+                        {item.preview && <small className="text-xs leading-5 text-muted">{item.preview}</small>}
                       </span>
                       <span className="inline-flex shrink-0 items-center gap-2 text-xs font-bold text-primary-800">
                         {item.action

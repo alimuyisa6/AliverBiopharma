@@ -11,7 +11,7 @@ const UI_PREFERENCE_DEFAULTS = {
 
 export const UI_PREFERENCE_MAPS = {
   font_family: {
-    maven: "'Maven Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+    maven: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
     system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
     mono: "'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace"

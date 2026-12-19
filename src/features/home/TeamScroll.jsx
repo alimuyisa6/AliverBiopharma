@@ -74,7 +74,7 @@ export function TeamScroll({ members }) {
                   {member.avatar_url ? <img src={member.avatar_url} alt={member.name} className="h-full w-full object-cover" loading="lazy" /> : <i className="fa-solid fa-user-tie text-3xl" aria-hidden="true" />}
                 </div>
                 <h3 className="text-lg font-extrabold text-primary-900">{member.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-secondary-700">{member.title || 'Faculty Member'}</p>
+                <p className="mt-1 text-sm font-semibold text-muted">{member.title || 'Faculty Member'}</p>
                 {member.bio && <p className="mt-3 line-clamp-4 text-sm leading-6 text-muted">{member.bio}</p>}
                 <div className="mt-auto flex gap-2 pt-4">
                   {member.linkedin && <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary-700 hover:bg-primary-50"><i className="fa-brands fa-linkedin-in" aria-hidden="true" /></a>}

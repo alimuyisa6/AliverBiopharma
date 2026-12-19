@@ -59,7 +59,7 @@ export default function Advertise() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-3 rounded-[2rem] bg-secondary-500/20" aria-hidden="true" />
+            <div className="absolute -inset-3 rounded-[2rem] bg-accent/20" aria-hidden="true" />
             <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover shadow-2xl" src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }} />
             <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900 shadow-xl sm:left-8 sm:right-8">
               <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name="audience" size={24} /></span><div><strong className="block text-sm font-bold">A focused learning audience</strong><span className="text-xs text-slate-600">Biology and Pharmacy learners</span></div></div>
@@ -91,7 +91,7 @@ export default function Advertise() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {BENEFITS.map(benefit=><article className="rounded-2xl border border-border bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" key={benefit.title}>
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary-100 text-secondary-700"><AdStepIcon name={benefit.icon} size={28} /></div>
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon} size={28} /></div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">{benefit.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{benefit.description}</p>
             </article>)}

@@ -9,7 +9,7 @@ export function SectionTeaser({
   const image = imageUrl || null;
   const storysetName = teaserIllustrations[illustrationType];
   const reverse = imageSide === 'left';
-  const backgroundClass = backgroundTone === 'secondary' ? 'bg-[#EBEBF5]' : 'bg-[#EAF7FC]';
+  const backgroundClass = backgroundTone === 'secondary' ? 'ab-section-surface-accent' : 'ab-section-surface-primary';
 
   return (
     <section className={`w-full px-5 py-8 sm:px-8 sm:py-10 lg:px-12 ${backgroundClass}`} aria-label={title}>

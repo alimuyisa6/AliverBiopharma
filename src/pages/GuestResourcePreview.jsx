@@ -51,13 +51,13 @@ export default function GuestResourcePreview() {
         </nav>
 
         <header className="rounded-3xl bg-primary-900 px-6 py-8 text-white sm:px-10 sm:py-11">
-          <div className="flex items-center gap-3 text-sm font-bold text-secondary-200">
+          <div className="flex items-center gap-3 text-sm font-bold text-white/80">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
               <Icon name="book-open" className="h-5 w-5" />
             </span>
             PUBLIC PREVIEW
           </div>
-          <h1 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">{preview?.title || title}</h1>
+          <h1 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl">{preview?.title || title}</h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-primary-100 sm:text-lg">
             {preview?.description || 'Explore a sample of the learning experience before creating an account.'}
           </p>

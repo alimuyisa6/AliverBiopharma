@@ -1,11 +1,27 @@
 # Sitewide Tailwind Migration Audit
 
+## Current global theme (PR #310)
+The site now uses the supplied eight-role palette in both themes.
+
+| Role | Light | Dark |
+|---|---|---|
+| Background | `#FCF5F5` | `#120909` |
+| Surface | `#FFFFFF` | `#231718` |
+| Border | `#E3D1D2` | `#3A2C2D` |
+| Text | `#2E2020` | `#F8F2F2` |
+| Muted | `#715E5F` | `#BDACAD` |
+| Primary | `#2457A6` | `#2A5DAC` |
+| On primary | `#FFFFFF` | `#FFFFFF` |
+| Accent | `#C4666F` | `#FFA0A7` |
+
+Headings use DM Serif Display; body text uses DM Sans. Success, warning and danger remain separate semantic action colours. Tailwind v4 compatibility shades are derived from the new semantic tokens rather than maintained as independent brand palettes. The `dark:` variant follows the app's explicit `data-theme` setting.
+
 Base audited: `main` at `9883fe099bab75bb116d5ce40b380b438f2feb9c` (PR #227).
 
 ## Review rules
 - Read every listed source file from first line to last line before changing its presentation.
 - Preserve behavior, data flow, accessibility, responsive behavior, and authentication/security logic.
-- Use the central Aliver palette, Maven Pro typography, Tailwind utilities, and shared contracts in `src/design-system.jsx` where they genuinely reduce duplication.
+- Use the central Aliver palette, DM Serif Display for headings, DM Sans for body text, Tailwind utilities, and shared contracts in `src/design-system.jsx` where they genuinely reduce duplication.
 - Keep dynamic inline styles only when values are runtime-driven (for example chart geometry, progress widths, pointer coordinates, measured dimensions, or user-selected colors); replace static presentation styles with Tailwind classes.
 - Use a card only for a distinct content object that benefits from a bounded surface (for example a resource tile, independent chart, result/summary panel, or actionable item). Do not wrap page sections, forms, tables, navigation, or ordinary text groups in cards by default.
 - Do not add new CSS files. Keep any genuinely necessary non-utility CSS in `src/styles.css` and remove obsolete selectors only after confirming no remaining consumers.
@@ -16,11 +32,11 @@ Base audited: `main` at `9883fe099bab75bb116d5ce40b380b438f2feb9c` (PR #227).
 ## Baseline findings
 - 211 files under `src/` (181 JSX, 29 JS, 1 CSS), approximately 41,128 lines.
 - 41 page modules, 104 component modules, and 30 feature modules.
-- One stylesheet exists: `src/styles.css` (346 lines after removing page-specific profile/quiz/assistant blocks, legacy generic aliases, unused layout/footer/mobile-menu selectors and redundant component rules; shared `ab-*` and homepage hero primitives remain intentionally centralized).
-- Stylesheet review found duplicate base/body/focus declarations, broad global heading-to-paragraph spacing with `!important`, color utility overrides, overlapping profile rules, and legacy page-scoped selectors. Duplicate base/focus declarations, profile rules, generic legacy aliases and unused page/layout/footer/mobile-menu blocks have been removed. Global heading spacing and a small set of palette compatibility overrides remain centralized pending visual regression review.
+- One stylesheet exists: `src/styles.css`. It remains the only entrypoint and contains global theme tokens, shared contracts, accessibility rules, and the Tailwind v4 compatibility layer that maps legacy utilities to the current palette.
+- Stylesheet review found duplicate base/body/focus declarations, broad global heading-to-paragraph spacing with `!important`, color utility overrides, overlapping profile rules, and legacy page-scoped selectors. Duplicate base/focus declarations, profile rules and unused page/layout/footer/mobile-menu blocks have been removed. Global heading spacing and semantic palette compatibility overrides remain centralized pending visual regression review.
 - Central `UI` contracts now cover page headings, forms, buttons, cards, quiz, profile, challenge, resource, reading and empty-state surfaces; shared `ab-*` Tailwind `@apply` contracts remain for core controls and the homepage hero.
 - Static presentation inline styles have been replaced across migrated active pages. Remaining inline styles are retained only where values are runtime-derived (chart geometry, progress widths, crop/preview coordinates, configured imagery, logo dimensions, and measured footer offsets).
-- Baseline `npm run build` passes (3,352 modules transformed). `npm run test:security` passes (18/18). The verification runtime is Node 25.9 while the project specifies Node 22.x; the build emits an existing mixed static/dynamic import warning for `src/utils/cache.js`.
+- PR #310 GitHub Actions verification passed: dependency installation, administrator reference binding test, frontend build, and backend JavaScript syntax check. Vercel preview is currently blocked by the deployment rate limit, so browser-based visual regression remains pending.
 
 ## File-by-file checklist
 
