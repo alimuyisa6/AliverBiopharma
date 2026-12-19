@@ -38,7 +38,7 @@ export default function RecallProgressTab({ xpProgress, accuracy, rankTitle, ach
 
         <Card>
           <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
-            <Icon name="trophy" className="h-7 w-7 text-secondary-700" />
+            <Icon name="trophy" className="h-7 w-7 text-accent" />
             <h3 className="text-base font-bold leading-6 text-primary-900 font-poppins">Achievements</h3>
             <div className="flex flex-wrap gap-2">
               {achievementsList.slice(0, 6).map((achievement) => (
