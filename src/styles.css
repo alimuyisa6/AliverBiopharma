@@ -837,7 +837,7 @@ html {
   .ab-cookie-essential span, .ab-cookie-option span { @apply mt-1 block leading-5 text-muted; }
   .ab-cookie-actions { @apply flex flex-wrap gap-2.5; }
   .ab-cookie-button { @apply inline-flex min-h-11 items-center justify-center rounded-control border px-4 py-2 text-sm font-bold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-60; }
-  .ab-cookie-button-primary { @apply border-primary-800 bg-primary-800 text-white hover:border-primary-900 hover:bg-primary-900; }
+  .ab-cookie-button-primary { @apply border-primary bg-primary text-on-primary hover:brightness-95; }
   .ab-cookie-button-secondary { @apply border-border bg-surface text-primary-800 hover:border-primary-300 hover:bg-primary-50; }
   .ab-cookie-button-quiet { @apply border-transparent bg-transparent text-primary-800 hover:bg-primary-50; }
   .ab-cookie-checkbox { @apply h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700; }
