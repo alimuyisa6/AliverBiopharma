@@ -1198,10 +1198,10 @@ html {
   transition: width 500ms ease;
 }
 
-.ab-progress-bar--primary { --ab-progress-color: color-mix(in srgb, var(--color-primary) 90%, black); }
-.ab-progress-bar--secondary { --ab-progress-color: var(--color-secondary-800); }
+.ab-progress-bar--primary { --ab-progress-color: var(--color-primary-ink); }
+.ab-progress-bar--secondary { --ab-progress-color: var(--color-accent); }
 .ab-progress-bar--success { --ab-progress-color: var(--color-secondary-800); }
-.ab-progress-bar--warning { --ab-progress-color: var(--color-text); }
+.ab-progress-bar--warning { --ab-progress-color: var(--color-warning-text); }
 .ab-progress-bar--danger { --ab-progress-color: var(--color-danger-text); }
 .ab-progress-bar--info { --ab-progress-color: var(--color-primary-ink); }
 
@@ -1517,7 +1517,7 @@ html {
 .ab-referral-main-footer span { display: inline-flex; align-items: center; gap: .4rem; }
 .ab-referral-dot { width: .48rem; height: .48rem; border-radius: 50%; }
 .ab-referral-dot-green { background: var(--color-success); }
-.ab-referral-dot-orange { background: var(--color-warning); }
+.ab-referral-dot-orange { background: var(--color-warning-text); }
 .ab-referral-mini-card {
   position: absolute;
   z-index: 3;
