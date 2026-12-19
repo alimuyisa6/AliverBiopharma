@@ -1397,7 +1397,7 @@ html {
   border: 1px solid var(--color-primary);
   border-radius: .8rem;
   background: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-on-primary);
   font-size: .9rem;
   font-weight: 850;
   text-decoration: none;
@@ -1849,7 +1849,7 @@ html {
 .career-hub .career-hub-faq p { line-height: 1.7; }
 .career-hub .career-hub-form-section { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .9rem; background: var(--color-surface); }
 .career-hub .career-hub-form-section > h2 { margin: 0 0 1.1rem; }
-.career-hub .career-hub-action-primary { border: 1px solid var(--color-primary); border-radius: .7rem; background: var(--color-primary); color: var(--color-text); }
+.career-hub .career-hub-action-primary { border: 1px solid var(--color-primary); border-radius: .7rem; background: var(--color-primary); color: var(--color-on-primary); }
 .career-hub .career-hub-action-primary:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-primary); }
 .career-hub .career-hub-action-success { border: 1px solid var(--color-success); border-radius: .7rem; background: var(--color-success); color: var(--color-surface); }
 .career-hub .career-hub-action-danger { border: 1px solid var(--color-danger); border-radius: .7rem; background: var(--color-danger); color: var(--color-surface); }
@@ -2054,8 +2054,8 @@ html {
 
 .platform-onboarding__title {
   margin: 0;
-  color: var(--color-foreground);
-  font-family: var(--font-body);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 4.2vw, 3.15rem);
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -2112,7 +2112,8 @@ html {
 
 .platform-onboarding__option-title {
   margin: 0;
-  color: var(--color-foreground);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
   font-size: 1.16rem;
   font-weight: 800;
   line-height: 1.3;
