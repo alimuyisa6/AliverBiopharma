@@ -4,9 +4,9 @@ import { UI } from '../../design-system';
 const BADGE_STYLES = {
   primary: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
   secondary: 'bg-secondary-50 text-secondary-800 ring-1 ring-secondary-100',
-  success: 'bg-success-soft text-success ring-1 ring-success-border',
+  success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
   warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
-  danger: 'bg-danger-soft text-danger ring-1 ring-danger-border',
+  danger: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
   info: 'bg-primary-50 text-primary-800 ring-1 ring-primary-100',
   accent: 'bg-accent-soft text-text ring-1 ring-accent/30',
   outline: 'border border-border bg-surface text-foreground',
