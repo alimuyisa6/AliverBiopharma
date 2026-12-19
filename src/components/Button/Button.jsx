@@ -15,7 +15,7 @@ const variantStyles = {
   gradient: 'ab-btn-primary',
   info: 'border border-primary bg-primary text-on-primary shadow-sm hover:brightness-95',
   warning: 'border border-warning bg-warning text-on-warning shadow-sm hover:brightness-95',
-  dark: 'bg-slate-900 text-white shadow-sm hover:bg-slate-800',
+  dark: 'bg-section-deep text-white shadow-sm hover:brightness-95',
   light: 'bg-background text-text hover:bg-border',
   muted: 'bg-background text-text hover:bg-border',
   '3d': 'relative isolate translate-y-0 bg-primary text-on-primary shadow-[0_5px_0_0_var(--color-primary)] transition-transform active:translate-y-1 active:shadow-none'
