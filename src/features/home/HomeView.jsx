@@ -70,7 +70,7 @@ function ContinueLearningRail({ items, navigate }) {
           
           <h2 className={UI.sectionHeadingTitle}>Continue learning</h2>
         </div>
-        <Link to="/dashboard" className="text-sm font-bold text-primary-700 hover:text-secondary-700">View all learning activity →</Link>
+        <Link to="/dashboard" className="text-sm font-bold text-primary-700 hover:text-primary-800">View all learning activity →</Link>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-3">
         {items.map((item) => (
@@ -176,7 +176,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
   }
 
   return (
-    <section className="w-full bg-secondary-50 px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="home-curriculum-heading">
+    <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="home-curriculum-heading">
       <div className="mx-auto mb-6 flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           
