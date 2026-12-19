@@ -23,7 +23,7 @@ function EarningsChart({ data }) {
   const area = points.length ? `${line} L 744 174 L 16 174 Z` : '';
   return <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Daily referral earnings chart" className="mt-5 h-auto w-full">
     {[0, 1, 2, 3].map((n) => <line key={n} x1="16" x2="744" y1={16 + n * 52.6} y2={16 + n * 52.6} stroke="#E2E8F0" strokeDasharray="4 6" />)}
-    <path d={area} fill="#00B2FF" fillOpacity=".12" />
+    <path d={area} fill="#2457A6" fillOpacity=".12" />
     <path d={line} fill="none" stroke="#0292D3" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
     {points.filter((point, index) => index === 0 || index === points.length - 1 || point.amount > 0).map((point) => <circle key={point.date} cx={point.x} cy={point.y} r="4" fill="white" stroke="#0292D3" strokeWidth="2.5" />)}
     <text x="16" y="205" fill="#64748B" fontSize="11">{dateText(data[0].date)}</text>
