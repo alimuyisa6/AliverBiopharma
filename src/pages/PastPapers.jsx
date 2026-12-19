@@ -877,13 +877,13 @@ export default function PastPapers() {
                   </div>
                   <p className="text-sm font-semibold text-muted">{paper.subject}</p>
                   {paper.avg_rating > 0 && (
-                    <div className="flex items-center gap-1 text-secondary-600">
+                    <div className="flex items-center gap-1 text-accent">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <span
                           key={star}
                           className={
                             star <= Math.round(paper.avg_rating)
-                              ? 'text-secondary-600'
+                              ? 'text-accent'
                               : 'text-slate-300'
                           }
                         >
@@ -1032,7 +1032,7 @@ export default function PastPapers() {
 
               <div className="grid gap-3 border-b border-border pb-6">
                 <span className="text-sm font-bold text-primary-900">Your rating</span>
-                <div className="flex items-center gap-1 text-secondary-600">
+                <div className="flex items-center gap-1 text-accent">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
@@ -1080,11 +1080,11 @@ export default function PastPapers() {
                             <span className="block text-sm font-bold text-primary-900">
                               {review.display_name || 'Anonymous'}
                             </span>
-                            <div className="mt-1 flex items-center gap-1 text-secondary-600">
+                            <div className="mt-1 flex items-center gap-1 text-accent">
                               {[1, 2, 3, 4, 5].map((star) => (
                                 <span
                                   key={star}
-                                  className={star <= review.rating ? 'text-secondary-600' : 'text-slate-300'}
+                                  className={star <= review.rating ? 'text-accent' : 'text-slate-300'}
                                 >
                                   <Icon name="star" />
                                 </span>
