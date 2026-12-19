@@ -130,7 +130,7 @@ export default function Classroom() {
       <section className="overflow-hidden rounded-[2rem] border border-primary-200 bg-surface shadow-md">
         <div className="relative isolate overflow-hidden bg-primary px-5 py-7 text-white sm:px-8 sm:py-9 lg:px-10">
           <div className="pointer-events-none absolute -right-10 -top-20 -z-10 h-64 w-64 rounded-full border-[36px] border-white/5" />
-          <div className="pointer-events-none absolute -bottom-24 right-1/4 -z-10 h-56 w-56 rounded-full bg-secondary-400/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-24 right-1/4 -z-10 h-56 w-56 rounded-full bg-primary/10 blur-2xl" />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <h1 className="m-0 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -142,7 +142,7 @@ export default function Classroom() {
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {classLabel && <span className="rounded-full border border-white/15 bg-surface/10 px-3 py-1.5 text-xs font-semibold text-white">{groupLabel}: {classLabel}</span>}
-                {showAll && <span className="rounded-full border border-secondary-200/30 bg-secondary-400/15 px-3 py-1.5 text-xs font-semibold text-white">{t('common.allLevelsTeacher')}</span>}
+                {showAll && <span className="rounded-full border border-primary-200/30 bg-primary-400/15 px-3 py-1.5 text-xs font-semibold text-white">{t('common.allLevelsTeacher')}</span>}
               </div>
             </div>
             <div className="flex w-full min-w-0 items-center justify-center sm:max-w-[48%] lg:max-w-[52%]">
@@ -157,8 +157,8 @@ export default function Classroom() {
 
         <div className="p-5 sm:p-7 lg:p-8">
           <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="flex items-center gap-3 rounded-2xl border border-secondary-100 bg-secondary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-secondary-700 shadow-sm"><Icon name="radio" size="1.25rem" /></span>
+            <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="radio" size="1.25rem" /></span>
               <div><p className="m-0 text-2xl font-extrabold text-text">{liveCount}</p><p className="m-0 text-xs font-semibold text-foreground">Live sessions</p></div>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
