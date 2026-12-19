@@ -409,7 +409,7 @@ export default function ClassroomRoom() {
         />
 
         <div className="ml-auto flex flex-wrap items-center gap-3">
-          <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${room.status === 'live' || room.status === 'open_floor' ? 'border-secondary-200/30 bg-secondary-100 text-secondary-900' : 'border-primary-200/30 bg-primary-100 text-primary-900'}`}>
+          <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${room.status === 'live' ? 'border-success-border bg-success-soft text-secondary-800' : 'border-primary-200/30 bg-primary-100 text-primary-900'}`}>
             <span className={`h-2 w-2 rounded-full ${room.status === 'live' || room.status === 'open_floor' ? 'bg-secondary-600' : 'bg-primary-600'}`} />
             <span className="text-xs font-bold uppercase tracking-wider">{room.status === 'upcoming' ? 'Scheduled' : room.status === 'open_floor' ? 'Open floor' : room.status === 'live' ? 'Live' : room.status}</span>
           </div>
@@ -429,12 +429,12 @@ export default function ClassroomRoom() {
                 key={participant.id || participant.user_id}
                 className={`relative flex min-h-48 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-primary-100 bg-primary-900 p-5 text-center text-white shadow-lg ${participant.is_speaking ? 'ring-2 ring-emerald-400 ring-offset-2' : ''} ${participant.user_id === user?.id ? 'border-primary-300' : ''}`}
               >
-                {participant.role === 'tutor' && <span className="absolute left-3 top-3 rounded-full border border-secondary-200/30 bg-secondary-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-secondary-900">Tutor</span>}
+                {participant.role === 'tutor' && <span className="absolute left-3 top-3 rounded-full border border-primary-200/30 bg-primary-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-800">Tutor</span>}
                 {participant.role === 'admin' && <span className="absolute left-3 top-3 rounded-full border border-primary-200/30 bg-primary-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-900">Admin</span>}
                 <span className="mb-1 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-white"><Icon name={participant.role === "tutor" ? "user-graduate" : participant.role === "admin" ? "shield-halved" : "user"} size="2rem" monochrome /></span>
                 <span className="max-w-full truncate text-sm font-semibold text-white">{participant.user_name || 'Participant'}{participant.user_id === user?.id ? ' (you)' : ''}</span>
                 {participant.is_muted && <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)]0/20 text-[color:var(--color-danger)]"><Icon name="microphone-slash" monochrome /></span>}
-                {participant.hand_raised && <span className="absolute bottom-3 right-12 flex h-8 w-8 items-center justify-center rounded-full bg-secondary-100 text-secondary-900"><Icon name="hand" monochrome /></span>}
+                {participant.hand_raised && <span className="absolute bottom-3 right-12 flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent"><Icon name="hand" monochrome /></span>}
                 {participant.is_screen_sharing && <span className="absolute bottom-3 right-[5.25rem] flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-900"><Icon name="desktop" monochrome /></span>}
               </div>
             ))}
@@ -566,7 +566,7 @@ export default function ClassroomRoom() {
                   </div>
                   <div className="ml-auto flex shrink-0 items-center gap-2">
                     {participant.is_muted && <span title="Microphone muted" className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] text-[color:var(--color-danger)]"><Icon name="microphone-slash" /></span>}
-                    {participant.hand_raised && <span title="Hand raised" className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary-50 text-secondary-700"><Icon name="hand" /></span>}
+                    {participant.hand_raised && <span title="Hand raised" className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent"><Icon name="hand" /></span>}
                     {participant.is_screen_sharing && <span title="Screen sharing" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-50 text-primary-700"><Icon name="desktop" /></span>}
                   </div>
                 </div>
