@@ -24,25 +24,25 @@ function getReadDuration(text) {
 
 const TONE_STYLES = {
   offline: {
-    panel: 'border-[#E2D8D5] bg-[#EEE8E6] text-[#8B6568]',
-    icon: 'bg-[#E5DAD5] text-[#8B6568] ring-[#E2D8D5]',
+    panel: 'border-danger-border bg-danger-soft text-danger',
+    icon: 'bg-danger-soft text-danger ring-danger-border',
     label: 'Connection lost',
-    labelText: 'text-red-700',
-    close: 'text-[#8B6568] hover:bg-[#E5DAD5] focus-visible:outline-[#A77D76]'
+    labelText: 'text-danger',
+    close: 'text-danger hover:bg-danger-soft focus-visible:outline-danger'
   },
   slow: {
-    panel: 'border-[#E2DACE] bg-[#EEEAE0] text-[#88765B]',
-    icon: 'bg-[#E6DED3] text-[#88765B] ring-[#E2DACE]',
+    panel: 'border-warning-border bg-warning-soft text-text',
+    icon: 'bg-warning-soft text-text ring-warning-border',
     label: 'Slow connection',
-    labelText: 'text-amber-800',
-    close: 'text-[#88765B] hover:bg-[#E6DED3] focus-visible:outline-[#B98563]'
+    labelText: 'text-text',
+    close: 'text-text hover:bg-warning-soft focus-visible:outline-warning'
   },
   good: {
-    panel: 'border-secondary-200 bg-secondary-50 text-secondary-800',
-    icon: 'bg-secondary-100 text-secondary-700 ring-secondary-200',
+    panel: 'border-success-border bg-success-soft text-secondary-800',
+    icon: 'bg-success-soft text-secondary-800 ring-success-border',
     label: 'Connection restored',
-    labelText: 'text-emerald-800',
-    close: 'text-secondary-800 hover:bg-secondary-100 focus-visible:outline-secondary-600'
+    labelText: 'text-secondary-800',
+    close: 'text-secondary-800 hover:bg-success-soft focus-visible:outline-success'
   }
 };
 
@@ -134,7 +134,7 @@ export default function NetworkStatus() {
 
           <button
             type="button"
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-current/20 bg-white shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${tone.close}`}
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-current/20 bg-surface shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${tone.close}`}
             onClick={() => setVisible(false)}
             aria-label="Close network status"
             title="Close"
