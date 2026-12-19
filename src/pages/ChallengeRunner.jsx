@@ -7,7 +7,7 @@ import ThreeDButton from '../components/buttons/ThreeDButton';
 
 const META = {
   recall: { title: 'Recall practice', tone: 'primary', icon: 'brain', route: '/recall' },
-  flashcards: { title: 'Flashcard practice', tone: 'secondary', icon: 'layers', route: '/flashcards' },
+  flashcards: { title: 'Flashcard practice', tone: 'primary', icon: 'layers', route: '/flashcards' },
   quiz: { title: 'Quiz practice', tone: 'primary', icon: 'clipboard-check', route: '/quiz' }
 };
 
