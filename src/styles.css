@@ -2498,6 +2498,17 @@ html {
   .bg-slate-200,
   .bg-slate-300,
   .bg-slate-400 { background-color: var(--color-border) !important; }
+  .bg-slate-800,
+  .bg-slate-900,
+  .bg-slate-950 { background-color: var(--color-section-deep) !important; }
+  [class~="bg-slate-950/10"] { background-color: color-mix(in srgb, var(--color-section-deep) 10%, transparent) !important; }
+  [class~="bg-slate-950/45"] { background-color: color-mix(in srgb, var(--color-section-deep) 45%, transparent) !important; }
+  [class~="bg-slate-950/50"] { background-color: color-mix(in srgb, var(--color-section-deep) 50%, transparent) !important; }
+  [class~="bg-slate-950/60"] { background-color: color-mix(in srgb, var(--color-section-deep) 60%, transparent) !important; }
+  [class~="bg-slate-950/90"] { background-color: color-mix(in srgb, var(--color-section-deep) 90%, transparent) !important; }
+  [class~="bg-slate-950/95"] { background-color: color-mix(in srgb, var(--color-section-deep) 95%, transparent) !important; }
+  [class~="bg-slate-900/60"] { background-color: color-mix(in srgb, var(--color-section-deep) 60%, transparent) !important; }
+  .text-slate-300 { color: var(--color-border) !important; }
   .border-slate-50,
   .border-slate-100,
   .border-slate-200,
