@@ -127,7 +127,7 @@ function PublicPathways() {
             <ul className="mt-5 grid gap-3 sm:grid-cols-3">
               {selected.focus.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-700" />
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span>{item}</span>
                 </li>
               ))}
