@@ -33,15 +33,15 @@ export default function Modal({ open, onClose, title, children, footer, size }) 
         if (event.target === overlayRef.current) onClose();
       }}
     >
-      <div className={`my-auto w-full ${sizeClass} overflow-hidden rounded-2xl border border-border bg-white shadow-2xl`}>
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
+      <div className={`my-auto w-full ${sizeClass} overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl`}>
+        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
           <h2 className="min-w-0 text-lg font-bold leading-7 text-primary-950 sm:text-xl">{title}</h2>
           <button type="button" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-background hover:text-primary-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={onClose} aria-label="Close">
             <Icon name="xmark" className="h-5 w-5" />
           </button>
         </div>
         <div className="max-h-[min(75vh,48rem)] overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">{children}</div>
-        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 bg-background px-5 py-4 sm:px-6">{footer}</div>}
+        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-background px-5 py-4 sm:px-6">{footer}</div>}
       </div>
     </div>,
     document.body
