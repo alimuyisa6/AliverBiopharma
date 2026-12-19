@@ -129,7 +129,7 @@ export default function SlideToConfirmButton({
     <div className={`w-full min-w-0 ${className}`.trim()} {...props}>
       <div
         ref={trackRef}
-        className={`relative flex min-h-16 w-full items-center overflow-hidden rounded-full border px-2 shadow-inner transition-colors ${confirmed ? "border-emerald-300 bg-emerald-50" : isDisabled ? "border-border bg-background" : variant === "secondary" ? "border-secondary-200 bg-secondary-50" : "border-primary-200 bg-primary-50"}`}
+        className={`relative flex min-h-16 w-full items-center overflow-hidden rounded-full border px-2 shadow-inner transition-colors ${confirmed ? "border-emerald-300 bg-emerald-50" : isDisabled ? "border-border bg-background" : variant === "secondary" ? "border-border bg-surface" : "border-primary-200 bg-primary-50"}`}
         role="group"
         aria-label={label}
         aria-describedby={actionError ? undefined : 'slide-confirm-hint'}
@@ -143,7 +143,7 @@ export default function SlideToConfirmButton({
         <button
           ref={knobRef}
           type="button"
-          className={`relative z-10 flex h-12 w-12 shrink-0 touch-none items-center justify-center rounded-full shadow-md transition-colors ${isDisabled ? "cursor-not-allowed bg-border text-white" : confirmed ? "cursor-default bg-success text-white" : variant === "secondary" ? "cursor-grab bg-secondary-600 text-white active:cursor-grabbing" : "cursor-grab bg-primary-700 text-white active:cursor-grabbing"}`}
+          className={`relative z-10 flex h-12 w-12 shrink-0 touch-none items-center justify-center rounded-full shadow-md transition-colors ${isDisabled ? "cursor-not-allowed bg-border text-white" : confirmed ? "cursor-default bg-success text-white" : variant === "secondary" ? "cursor-grab bg-text text-white active:cursor-grabbing" : "cursor-grab bg-primary-700 text-white active:cursor-grabbing"}`}
           aria-label={`${label}. Drag right to confirm.`}
           aria-valuemin={0}
           aria-valuemax={100}
