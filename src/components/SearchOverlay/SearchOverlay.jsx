@@ -123,14 +123,14 @@ export default function SearchOverlay({ open, onClose }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="relative z-30 mx-auto w-full max-w-7xl border-b border-slate-200 bg-white px-3 py-3 shadow-lg sm:px-6 sm:py-4"
+          className="relative z-30 mx-auto w-full max-w-7xl border-b border-border bg-surface px-3 py-3 shadow-lg sm:px-6 sm:py-4"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.2 }}
         >
-          <div className="flex w-full items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 shadow-inner">
-            <svg className="h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" aria-hidden="true" ><circle cx="10.8" cy="10.8" r="5.8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m15.2 15.2 4.4 4.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <div className="flex w-full items-center gap-2 rounded-2xl border border-border bg-background p-2 shadow-inner">
+            <svg className="h-5 w-5 shrink-0 text-muted" viewBox="0 0 24 24" aria-hidden="true" ><circle cx="10.8" cy="10.8" r="5.8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m15.2 15.2 4.4 4.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             <input
               ref={inputRef}
               type="text"
@@ -139,19 +139,19 @@ export default function SearchOverlay({ open, onClose }) {
               value={query}
               onChange={handleChange}
             />
-            <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={onClose} aria-label="Close search" type="button">
+            <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-text transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={onClose} aria-label="Close search" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true" className="block h-5 w-5"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
             </button>
           </div>
 
           {loading && (
-            <div className="mt-3 flex min-h-16 items-center justify-center rounded-xl border border-slate-100 bg-white p-4">
+            <div className="mt-3 flex min-h-16 items-center justify-center rounded-xl border border-border bg-surface p-4">
               <Spinner size="sm" />
             </div>
           )}
 
           {!loading && hasResults && (
-            <div className="mt-3 max-h-[65vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="mt-3 max-h-[65vh] overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4">
               {CATEGORIES.map((category) => {
                 const items = results.results.filter((item) => item.type === category.key);
 
@@ -159,7 +159,7 @@ export default function SearchOverlay({ open, onClose }) {
 
                 return (
                   <div key={category.key} className="mb-3 last:mb-0">
-                    <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-500">{category.label}</div>
+                    <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-muted">{category.label}</div>
 
                     {items.map((item, idx) => (
                       <button
@@ -169,10 +169,10 @@ export default function SearchOverlay({ open, onClose }) {
                       >
                         <Icon name={category.icon === 'dna' ? 'microscope' : category.icon} className="h-5 w-5 shrink-0 text-primary-700" />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate font-semibold text-slate-800">{item.title}</div>
+                          <div className="truncate font-semibold text-text">{item.title}</div>
                           {item.preview && (
                             <div
-                              className="mt-1 line-clamp-2 text-sm leading-5 text-slate-600"
+                              className="mt-1 line-clamp-2 text-sm leading-5 text-muted"
                               dangerouslySetInnerHTML={{
                                 __html: DOMPurify.sanitize(item.preview)
                               }}
@@ -189,7 +189,7 @@ export default function SearchOverlay({ open, onClose }) {
 
           {!loading && query.length >= 2 && !hasResults && (
             <div className="mt-3">
-              <div className="rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">No results for "{query}"</div>
+              <div className="rounded-xl bg-background px-4 py-6 text-center text-sm text-muted">No results for "{query}"</div>
             </div>
           )}
         </motion.div>
