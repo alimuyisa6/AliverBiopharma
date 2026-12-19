@@ -17,7 +17,7 @@ export function FlashcardSection({ headingTitle, headingSubtitle, onStartStudy, 
           {previewCards.map((item, index) => (
             <article key={index} className="grid min-h-48 content-between gap-5 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6">
               <p className="text-lg font-bold leading-7 text-primary-900">{item.q}</p>
-              <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-secondary-50 px-3 py-1.5 text-xs font-bold text-secondary-800">{item.label}</span><div className="flex gap-1.5" aria-label={`Card ${index + 1} of ${previewCards.length}`}>{previewCards.map((_, dot) => <span key={dot} className={`h-2 w-2 rounded-full ${dot === index ? 'bg-primary-700' : 'bg-primary-100'}`} />)}</div></div>
+              <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-accent-soft px-3 py-1.5 text-xs font-bold text-accent">{item.label}</span><div className="flex gap-1.5" aria-label={`Card ${index + 1} of ${previewCards.length}`}>{previewCards.map((_, dot) => <span key={dot} className={`h-2 w-2 rounded-full ${dot === index ? 'bg-primary-700' : 'bg-primary-100'}`} />)}</div></div>
             </article>
           ))}
         </div>
