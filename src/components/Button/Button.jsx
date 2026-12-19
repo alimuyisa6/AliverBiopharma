@@ -14,7 +14,7 @@ const variantStyles = {
   warm: 'ab-btn-secondary',
   gradient: 'ab-btn-primary',
   info: 'border border-primary bg-primary text-on-primary shadow-sm hover:brightness-95',
-  warning: 'border border-warning bg-warning text-text shadow-sm hover:brightness-95',
+  warning: 'border border-warning bg-warning text-on-warning shadow-sm hover:brightness-95',
   dark: 'bg-slate-900 text-white shadow-sm hover:bg-slate-800',
   light: 'bg-background text-text hover:bg-border',
   muted: 'bg-background text-text hover:bg-border',
@@ -51,8 +51,8 @@ const Button = forwardRef(function Button(
     radius === 'wavy' && 'rounded-[1.25rem_0.5rem_1.25rem_0.5rem]',
     flat && 'shadow-none',
     loading && 'cursor-wait',
-    status === 'success' && 'border border-success-border bg-success-soft text-success hover:brightness-95',
-    status === 'error' && 'border border-danger-border bg-danger-soft text-danger hover:brightness-95',
+    status === 'success' && 'border border-success-border bg-success-soft text-secondary-800 hover:brightness-95',
+    status === 'error' && 'border border-danger-border bg-danger-soft text-danger-text hover:brightness-95',
     !children && icon && 'h-10 w-10 px-0',
     className
   ].filter(Boolean).join(' ');
