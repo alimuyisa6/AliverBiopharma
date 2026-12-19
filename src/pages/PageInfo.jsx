@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { getInfoSection, getAllSiteSections } from '../api/client';
 import Spinner from '../components/Spinner/Spinner';
 import { UI } from '../design-system';
+import { useLayout } from '../contexts/LayoutContext';
 
 const pageVariants = {
   initial: {
