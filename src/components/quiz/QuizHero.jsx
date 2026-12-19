@@ -54,7 +54,7 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
                 <>Master Your<br />Studies</>
               )}
 
-              {classLabel && <span className="mt-3 block text-lg font-semibold text-secondary-800 sm:text-xl">{classLabel}</span>}
+              {classLabel && <span className="mt-3 block text-lg font-semibold text-white/80 sm:text-xl">{classLabel}</span>}
             </h1>
 
             <p className={UI.quizHeroDescription}>
