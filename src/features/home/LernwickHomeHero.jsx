@@ -51,7 +51,7 @@ export default function LernwickHomeHero({
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-[#222132]"
+      className="relative isolate w-full overflow-hidden bg-[var(--color-section-deep)]"
       aria-labelledby="ab-home-hero-title"
     >
       <img
