@@ -64,7 +64,7 @@ export default function FileUpload({ category, onUploadComplete }) {
         </div>
         <div className="min-w-0 flex-1">
           <p className="m-0 text-sm font-semibold text-primary-900">Add an attachment</p>
-          <p className="m-0 mt-1 text-xs leading-5 text-slate-600">PDF or image · Maximum file size 10 MB</p>
+          <p className="m-0 mt-1 text-xs leading-5 text-muted">PDF or image · Maximum file size 10 MB</p>
         </div>
         <Button
           variant="secondary"
@@ -93,12 +93,12 @@ export default function FileUpload({ category, onUploadComplete }) {
       {files.length > 0 && (
         <ul className="m-0 grid list-none gap-2 p-0" aria-label="Uploaded files">
           {files.map((file) => (
-            <li key={file.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <li key={file.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-sm sm:p-4">
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${file.file_mime_type === 'application/pdf' ? 'bg-white text-red-700' : 'bg-white text-primary-700'}`}>
                 <Icon name={getFileIcon(file.file_mime_type)} className="h-5 w-5" />
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">{file.file_name}</span>
-              <span className="shrink-0 text-xs text-slate-500">{(file.file_size / 1024).toFixed(0)} KB</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text">{file.file_name}</span>
+              <span className="shrink-0 text-xs text-muted">{(file.file_size / 1024).toFixed(0)} KB</span>
               <Button
                 variant="ghost"
                 size="sm"
