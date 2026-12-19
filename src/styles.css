@@ -2502,7 +2502,9 @@ html {
   .text-slate-800,
   .text-slate-900,
   .text-slate-950 { color: var(--color-text) !important; }
-  .text-blue-100 { color: color-mix(in srgb, var(--color-on-primary) 82%, transparent) !important; }
+  .text-blue-100,
+  .text-primary-100,
+  .text-primary-200 { color: color-mix(in srgb, var(--color-on-primary) 82%, transparent) !important; }
   .bg-blue-50,
   .bg-blue-100 { background-color: var(--color-primary-soft) !important; }
   .border-blue-100,
