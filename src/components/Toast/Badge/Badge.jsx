@@ -2,7 +2,7 @@ import Icon from '../Icon/Icon';
 
 const TOAST_BADGE_STYLES = {
   primary: 'bg-primary-soft text-primary-800 ring-1 ring-primary-100',
-  secondary: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
+  secondary: 'bg-background text-muted ring-1 ring-border',
   success: 'bg-success-soft text-secondary-800 ring-1 ring-success-border',
   warning: 'bg-warning-soft text-text ring-1 ring-warning-border',
   danger: 'bg-danger-soft text-danger-text ring-1 ring-danger-border',
