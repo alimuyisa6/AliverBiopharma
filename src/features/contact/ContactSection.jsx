@@ -106,7 +106,7 @@ export function ContactSection({
               </p>
             )}
 
-            <p className="mt-2 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-center font-serif text-base italic leading-7 text-primary-900">
+            <p className="mt-2 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-center font-heading text-base italic leading-7 text-primary-900">
               You can send up to two messages a day.
             </p>
           </form>
