@@ -1066,7 +1066,7 @@ export default function BioRecall() {
                           : feedbackResult.strength ===
                             'strong'
                           ? 'bg-primary-100 text-primary-800'
-                          : 'bg-secondary-100 text-secondary-800'
+                          : 'bg-warning-soft text-text'
                       }`}
                     />
 
@@ -1307,7 +1307,7 @@ export default function BioRecall() {
                       (achievement) => (
                         <span
                           key={achievement.id}
-                          className="inline-flex items-center gap-2 rounded-full bg-secondary-100 px-3 py-1.5 text-xs font-bold text-secondary-900 font-comfortaa"
+                          className="inline-flex items-center gap-2 rounded-full bg-warning-soft px-3 py-1.5 text-xs font-bold text-text font-comfortaa"
                           title={
                             achievement.description ||
                             achievement.name
