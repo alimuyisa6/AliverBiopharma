@@ -2512,8 +2512,8 @@ html {
   .text-blue-800,
   .text-blue-900 { color: var(--color-primary-800) !important; }
   .text-primary { color: var(--color-primary-800) !important; }
-  .text-primary-500,
-  .text-secondary-500 { color: var(--color-primary-800) !important; }
+  .text-primary-500 { color: var(--color-primary-800) !important; }
+  .text-secondary-500 { color: var(--color-secondary-800) !important; }
   .text-primary-900,
   .text-primary-950 { color: var(--color-primary-800) !important; }
   .text-success { color: var(--color-secondary-800) !important; }
@@ -2654,13 +2654,13 @@ html {
   .bg-secondary-800,
   .bg-secondary-900,
   .bg-secondary-950 { background-color: var(--color-success) !important; }
-  .hover\\:bg-primary-600:hover,
-  .hover\\:bg-primary-700:hover,
-  .hover\\:bg-primary-800:hover,
-  .hover\\:bg-primary-900:hover { background-color: var(--color-primary) !important; }
-  .hover\\:bg-secondary-600:hover,
-  .hover\\:bg-secondary-700:hover,
-  .hover\\:bg-secondary-800:hover { background-color: var(--color-success) !important; }
+  .hover\:bg-primary-600:hover,
+  .hover\:bg-primary-700:hover,
+  .hover\:bg-primary-800:hover,
+  .hover\:bg-primary-900:hover { background-color: var(--color-primary) !important; }
+  .hover\:bg-secondary-600:hover,
+  .hover\:bg-secondary-700:hover,
+  .hover\:bg-secondary-800:hover { background-color: var(--color-success) !important; }
 
   .text-violet-700,
   .text-violet-800,
