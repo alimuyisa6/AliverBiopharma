@@ -88,7 +88,7 @@ function EmptyState({ onScope, signedIn = true }) {
         <div className={UI.container}>
           <div className="grid min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-sm lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)]">
             <div className="flex min-w-0 flex-col items-start justify-center p-6 sm:p-9 lg:p-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-secondary-200 bg-secondary-50 px-3 py-1.5 text-sm font-bold text-secondary-900">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-3 py-1.5 text-sm font-bold text-primary-800">
                 <Icon name="target" className="h-4 w-4" />
                 Daily challenge
               </span>
