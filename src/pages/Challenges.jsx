@@ -51,7 +51,7 @@ function ChallengeCard({ challenge, onOpen }) {
             </div>
           </div>
           <div className={UI.challengeMeta}>
-            <Icon name="star" className="mt-0.5 h-5 w-5 shrink-0 text-secondary-700" />
+            <Icon name="star" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
             <div>
               <p className={UI.challengeMetaLabel}>Reward</p>
               <p className={UI.challengeMetaValue}>+{challenge.reward_xp} XP</p>
