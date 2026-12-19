@@ -21,7 +21,7 @@ export default function ChallengeRunner({ forcedType }) {
   const routeParams = useParams();
   const type = forcedType || routeParams.type;
   const meta = META[type] || META.quiz;
-  const heroToneClass = meta.tone === 'secondary' ? 'bg-secondary-800' : 'bg-primary-900';
+  const heroToneClass = 'bg-primary-900';
 
   useEffect(() => {
     getPersonalizedDailyChallenge().then((result) => {
