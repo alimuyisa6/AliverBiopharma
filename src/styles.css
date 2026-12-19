@@ -2525,7 +2525,7 @@ html {
   .text-primary { color: var(--color-primary-ink) !important; }
   .text-primary-500 { color: var(--color-primary-ink) !important; }
   .text-secondary-500 { color: var(--color-secondary-800) !important; }
-  .text-primary-ink,
+  .text-primary-900,
   .text-primary-950 { color: var(--color-primary-ink) !important; }
   .text-success { color: var(--color-secondary-800) !important; }
   .text-warning { color: var(--color-warning-text) !important; }
