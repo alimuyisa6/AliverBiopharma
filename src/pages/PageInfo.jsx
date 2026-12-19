@@ -58,7 +58,7 @@ export default function InfoPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const { theme, toggleTheme } = useLayout();
 
 
   useEffect(() => {
@@ -90,15 +90,15 @@ export default function InfoPage() {
   const navLinks = siteSections?.navigation?.links || [{ href: '/', label: 'Home' }];
 
   const header = (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-white shadow-sm" id="site-header">
+    <header className="sticky top-0 z-40 w-full border-b border-primary-800 bg-primary text-white shadow-sm" id="site-header">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-primary-900 no-underline" aria-label="AliverBiopharm Home">
+        <Link to="/" className="shrink-0 text-lg font-extrabold tracking-tight text-white no-underline" aria-label="AliverBiopharm Home">
           <img src="/images/logo.svg" alt="AliverBiopharm" className="h-14 w-auto object-contain" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
+        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-white/90 no-underline transition hover:text-accent" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-foreground no-underline transition hover:text-primary-800" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
         <div className="flex items-center gap-2">
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50" onClick={() => { const dark = document.body.classList.toggle('dark-mode'); localStorage.setItem('theme', dark ? 'dark' : 'light'); setTheme(dark ? 'dark' : 'light'); }} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-primary-800 hover:bg-primary-50 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15" onClick={toggleTheme} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
         </div>
       </div>
     </header>
