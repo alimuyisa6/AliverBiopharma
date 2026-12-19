@@ -395,7 +395,7 @@ export default function ClassroomRoom() {
             {room.title}<br />
             <span className="mt-3 flex flex-wrap gap-2">
               {roomUnit && <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border border-white/20 bg-white/15 text-white">{unitLabel}: {roomUnit}</span>}
-              {roomGroup && <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border border-secondary-200/40 bg-secondary-100 text-secondary-900">{groupLabel}: {roomGroup}</span>}
+              {roomGroup && <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border border-primary-200/40 bg-primary-100 text-primary-900">{groupLabel}: {roomGroup}</span>}
               {levelName && <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border border-primary-200/40 bg-primary-100 text-primary-900">{levelName}</span>}
             </span>
           </h2>
@@ -558,7 +558,7 @@ export default function ClassroomRoom() {
                 <div key={participant.id || participant.user_id} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-background">
                   <Icon
                     name={participant.role === 'tutor' ? 'user-graduate' : participant.role === 'admin' ? 'shield-halved' : 'user'}
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 p-2 ${participant.role === 'tutor' ? 'bg-secondary-50 text-secondary-700' : participant.role === 'admin' ? 'bg-primary-100 text-primary-800' : 'text-primary-700'}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 p-2 ${participant.role === 'tutor' ? 'bg-primary-50 text-primary-700' : participant.role === 'admin' ? 'bg-primary-100 text-primary-800' : 'text-primary-700'}`}
                   />
                   <div>
                     <div className="text-sm font-semibold text-foreground">{participant.user_name || 'Participant'}</div>
