@@ -36,7 +36,7 @@ export default function GlossaryView({
 
   const related = termContent?.content || {};
   const term = termContent?.term || {};
-  const activeLevelTone = selectedLevel === 'Pharmacy' ? 'bg-secondary-100 text-secondary-900' : 'bg-primary-100 text-primary-900';
+  const activeLevelTone = 'bg-primary-100 text-primary-900';
 
   return (
     <main className="min-h-screen w-full bg-background text-foreground">
@@ -110,9 +110,9 @@ export default function GlossaryView({
 
                 <div className="grid gap-7">
                   <RelatedResourceGroup title="Quizzes" icon="fa-circle-question" items={related.quizzes} to={(item) => `/quiz?topic=${encodeURIComponent(item.subject || item.category || '')}`} getTitle={(item) => item.title} getMeta={(item) => [item.difficulty, item.subject || item.category].filter(Boolean).join(' · ')} iconTone="bg-white text-primary-700" />
-                  <RelatedResourceGroup title="Study notes" icon="fa-file-lines" items={related.notes} to={(item) => `/notes/read?id=${item.subtopic_id || item.id}`} getTitle={(item) => item.subtopic_name || item.title} getMeta={(item) => [item.topic, item.read_time].filter(Boolean).join(' · ')} iconTone="bg-white text-secondary-700" />
+                  <RelatedResourceGroup title="Study notes" icon="fa-file-lines" items={related.notes} to={(item) => `/notes/read?id=${item.subtopic_id || item.id}`} getTitle={(item) => item.subtopic_name || item.title} getMeta={(item) => [item.topic, item.read_time].filter(Boolean).join(' · ')} iconTone="bg-white text-primary-700" />
                   <RelatedResourceGroup title="Flashcard decks" icon="fa-layer-group" items={related.flashcards} to={() => '/flashcards'} getTitle={(item) => item.title} getMeta={(item) => item.category || 'Flashcard deck'} iconTone="bg-primary-50 text-primary-700" />
-                  <RelatedResourceGroup title="Recall practice" icon="fa-brain" items={related.recall_questions} to={(item) => `/recall?topic=${encodeURIComponent(item.topic || '')}`} getTitle={(item) => item.question_text?.length > 80 ? `${item.question_text.substring(0, 77)}...` : item.question_text} getMeta={(item) => [item.topic, item.difficulty].filter(Boolean).join(' · ')} iconTone="bg-secondary-50 text-secondary-700" />
+                  <RelatedResourceGroup title="Recall practice" icon="fa-brain" items={related.recall_questions} to={(item) => `/recall?topic=${encodeURIComponent(item.topic || '')}`} getTitle={(item) => item.question_text?.length > 80 ? `${item.question_text.substring(0, 77)}...` : item.question_text} getMeta={(item) => [item.topic, item.difficulty].filter(Boolean).join(' · ')} iconTone="bg-accent-soft text-accent" />
                   {term.related_terms_data?.length > 0 && <section className="grid gap-4"><h3 className="border-b border-border pb-3 text-lg font-extrabold text-primary-900">Related terms</h3><div className="flex flex-wrap gap-2">{term.related_terms_data.map((item) => <button key={item.slug} type="button" onClick={() => onTermClick({ id: item.slug, term: item.term, slug: item.slug, plain_definition: item.plain_definition })} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-800 transition hover:border-primary-400 hover:bg-primary-100">{item.term}<i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" /></button>)}</div></section>}
                 </div>
               </div>
