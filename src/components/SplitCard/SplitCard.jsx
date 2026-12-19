@@ -16,12 +16,12 @@ export default function SplitCard({
   className = ''
 }) {
   const badgeStyle = {
-    primary: 'bg-primary-700 text-white',
-    secondary: 'bg-secondary-600 text-primary-900',
-    success: 'bg-secondary-700 text-white',
-    warning: 'bg-primary-100 text-primary-800',
-    danger: 'bg-[color:var(--color-danger)] text-white'
-  }[badgeVariant] || 'bg-primary-900 text-white';
+    primary: 'bg-primary text-on-primary',
+    secondary: 'bg-secondary-700 text-white',
+    success: 'bg-success text-white',
+    warning: 'bg-warning-soft text-text',
+    danger: 'bg-danger text-white'
+  }[badgeVariant] || 'bg-primary text-on-primary';
 
   return (
     <article className={`${UI.mediaCard} ${className}`}>
@@ -39,7 +39,7 @@ export default function SplitCard({
             {buttonText} <Icon name="arrow-right" />
           </Button>
         ) : (
-          <Link to={link} className="mt-auto inline-flex min-h-9 items-center justify-center gap-2 self-start rounded-lg bg-primary-700 px-3 py-2 text-xs font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+          <Link to={link} className="mt-auto inline-flex min-h-9 items-center justify-center gap-2 self-start rounded-lg bg-primary px-3 py-2 text-xs font-bold text-on-primary transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
             {buttonText} <Icon name="arrow-right" />
           </Link>
         )}
