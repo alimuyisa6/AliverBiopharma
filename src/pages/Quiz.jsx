@@ -82,10 +82,10 @@ function QuizSubmitLottie() {
 
 function QuizResultArtwork({ type = 'review' }) {
   const artwork = {
-    score: <><circle cx="24" cy="24" r="19" fill="#fff1c2" /><path d="m24 8 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4L24 8Z" fill="#e6a629" stroke="#a9551d" strokeWidth="1.5"/><path d="m17 38-2 8 9-4 9 4-2-8" fill="#2c78a8" stroke="#194775" strokeWidth="1.5" strokeLinejoin="round"/></>,
-    review: <><rect x="9" y="6" width="30" height="36" rx="6" fill="#dff6fb" stroke="#1685a6" strokeWidth="2"/><path d="M16 16h16M16 23h11M16 30h8" stroke="#194775" strokeWidth="2.5" strokeLinecap="round"/><circle cx="33" cy="33" r="8" fill="#f8c65a" stroke="#a9551d" strokeWidth="1.5"/><path d="m29.5 33 2.3 2.3 4-4.7" fill="none" stroke="#194775" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
-    correct: <><circle cx="24" cy="24" r="19" fill="#d9f7e8" stroke="#15945b" strokeWidth="2"/><path d="m14 24 7 7 14-16" fill="none" stroke="#087443" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></>,
-    incorrect: <><circle cx="24" cy="24" r="19" fill="#ffe4e6" stroke="#dc5662" strokeWidth="2"/><path d="m17 17 14 14m0-14L17 31" fill="none" stroke="#a91f32" strokeWidth="3.5" strokeLinecap="round"/></>
+    score: <><circle cx="24" cy="24" r="19" fill="var(--color-warning-soft)" /><path d="m24 8 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4L24 8Z" fill="var(--color-warning)" stroke="var(--color-text)" strokeWidth="1.5"/><path d="m17 38-2 8 9-4 9 4-2-8" fill="var(--color-primary)" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinejoin="round"/></>,
+    review: <><rect x="9" y="6" width="30" height="36" rx="6" fill="var(--color-primary-soft)" stroke="var(--color-primary)" strokeWidth="2"/><path d="M16 16h16M16 23h11M16 30h8" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round"/><circle cx="33" cy="33" r="8" fill="var(--color-warning)" stroke="var(--color-text)" strokeWidth="1.5"/><path d="m29.5 33 2.3 2.3 4-4.7" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
+    correct: <><circle cx="24" cy="24" r="19" fill="var(--color-success-soft)" stroke="var(--color-success)" strokeWidth="2"/><path d="m14 24 7 7 14-16" fill="none" stroke="var(--color-success)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></>,
+    incorrect: <><circle cx="24" cy="24" r="19" fill="var(--color-danger-soft)" stroke="var(--color-danger)" strokeWidth="2"/><path d="m17 17 14 14m0-14L17 31" fill="none" stroke="var(--color-danger)" strokeWidth="3.5" strokeLinecap="round"/></>
   };
   return <svg viewBox="0 0 48 48" className="quiz-result-artwork" aria-hidden="true">{artwork[type] || artwork.review}</svg>;
 }
@@ -745,8 +745,8 @@ export default function Quiz() {
               <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.immediateFeedback')}</span></li>
               <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.fullExplanations')}</span></li>
               <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.timeLimit')}</span></li>
-              <li><Icon name="exclamation-triangle" className="text-amber-700" /> <span>{t('common.tabRecorded')}</span></li>
-              <li><Icon name="exclamation-triangle" className="text-red-700" /> <span>{t('common.tabAutoSubmit')}</span></li>
+              <li><Icon name="exclamation-triangle" className="text-warning" /> <span>{t('common.tabRecorded')}</span></li>
+              <li><Icon name="exclamation-triangle" className="text-danger" /> <span>{t('common.tabAutoSubmit')}</span></li>
             </ul>
             <div className="mt-6 flex justify-end">
               <Button variant="3d" onClick={confirmStartBlock} loading={startingBlock} loadingContext="brand" loadingLabel={t('common.start')} className="min-w-32">{t('common.start')}</Button>
@@ -943,7 +943,7 @@ export default function Quiz() {
                     <span className="text-xs font-bold text-muted">Q{idx + 1}</span>
                   </div>
                   <p className="quiz-result-question-text">{answer.question}</p>
-                  <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-emerald-200 bg-emerald-50 text-emerald-900' : 'border border-red-200 bg-red-50 text-red-900'}`}>
+                  <p className={`${UI.quizReviewAnswer} ${answer.review_status === 'pending_review' ? '' : answer.isCorrect ? 'border border-success-border bg-success-soft text-secondary-800' : 'border border-danger-border bg-danger-soft text-danger'}`}>
                     Your answer: {answer.userAnswerText}
                   </p>
                   {answer.review_status === 'pending_review' && <p className={UI.quizReviewExplanation}>A reviewer will mark this answer.</p>}
@@ -1018,7 +1018,7 @@ export default function Quiz() {
                 <p className="mt-1 text-sm text-muted">{userAnswers.filter(Boolean).length} of {quizQuestions.length} answered</p>
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-semibold text-muted">
-                <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Answered</span>
+                <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-success" /> Answered</span>
                 <span className="inline-flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-secondary-500" /> Review</span>
               </div>
             </div>
@@ -1050,7 +1050,7 @@ export default function Quiz() {
               <div className={UI.quizTimerPanel}>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted"><Icon name="clock" /> {t('common.timeRemaining')}</span>
-                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-emerald-700' : timerClass === 'is-warn' ? 'text-secondary-700' : 'text-red-700'}`}>
+                  <span className={`text-lg font-extrabold tabular-nums ${timerClass === 'is-good' ? 'text-secondary-800' : timerClass === 'is-warn' ? 'text-secondary-700' : 'text-danger'}`}>
                     {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
                   </span>
                 </div>
@@ -1221,8 +1221,8 @@ export default function Quiz() {
             <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.immediateFeedback')}</span></li>
             <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.fullExplanations')}</span></li>
             <li><span className={UI.quizRulesBullet} aria-hidden="true" /> <span>{t('common.timeLimit')}</span></li>
-            <li><Icon name="exclamation-triangle" className="text-amber-700" /> <span>{t('common.tabRecorded')}</span></li>
-            <li><Icon name="exclamation-triangle" className="text-red-700" /> <span>{t('common.tabAutoSubmit')}</span></li>
+            <li><Icon name="exclamation-triangle" className="text-warning" /> <span>{t('common.tabRecorded')}</span></li>
+            <li><Icon name="exclamation-triangle" className="text-danger" /> <span>{t('common.tabAutoSubmit')}</span></li>
           </ul>
           <div className="mt-6 flex justify-end">
             <Button variant="3d" onClick={confirmStartBlock} loading={startingBlock} loadingContext="brand" loadingLabel={t('common.start')} className="min-w-32">{t('common.start')}</Button>
