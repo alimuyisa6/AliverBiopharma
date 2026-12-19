@@ -221,7 +221,7 @@ export default function RecallAnalyticsHub() {
               {knowledgeGaps.areas.slice(0, 6).map((area) => {
                 const status = gapStatus[area.status] || gapStatus.insufficient_evidence;
                 return (
-                  <article key={area.unit_id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-primary-200 hover:bg-white hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                  <article key={area.unit_id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-background p-4 transition hover:border-primary-200 hover:bg-white hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <p className="m-0 truncate text-sm font-bold text-slate-900">{area.unit_name}</p>
                       <p className="m-0 mt-1 text-xs text-slate-500">{area.quiz_attempts} quiz attempts · {area.recall_attempts} recall practices</p>
