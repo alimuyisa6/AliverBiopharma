@@ -2494,7 +2494,7 @@ html {
   .bg-white\/80 { background-color: color-mix(in srgb, var(--color-surface) 80%, transparent) !important; }
   .bg-white\/95 { background-color: color-mix(in srgb, var(--color-surface) 95%, transparent) !important; }
   .bg-slate-50 { background-color: var(--color-background) !important; }
-  .bg-slate-100 { background-color: var(--color-background) !important; }
+  .bg-slate-100 { background-color: var(--color-surface) !important; }
   .bg-slate-200,
   .bg-slate-300,
   .bg-slate-400 { background-color: var(--color-border) !important; }
