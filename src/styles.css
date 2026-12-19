@@ -38,7 +38,7 @@
   --color-primary-700: color-mix(in srgb, var(--color-primary) 82%, black);
   --color-primary-800: color-mix(in srgb, var(--color-primary) 75%, black);
   --color-primary-900: var(--color-primary);
-  --color-primary-950: var(--color-text);
+  --color-primary-950: var(--color-primary);
 
   --color-secondary-50: color-mix(in srgb, var(--color-success) 7%, white);
   --color-secondary-100: color-mix(in srgb, var(--color-success) 13%, white);
@@ -72,6 +72,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --color-background: #120909;
     --color-surface: #231718;
     --color-border: #3a2c2d;
@@ -86,7 +87,7 @@
     --color-primary-700: color-mix(in srgb, var(--color-primary) 82%, white);
     --color-primary-800: color-mix(in srgb, var(--color-primary) 75%, white);
     --color-primary-900: var(--color-primary);
-    --color-primary-950: var(--color-text);
+    --color-primary-950: var(--color-primary);
     --color-section-ivory: var(--color-background);
     --color-section-cyan: color-mix(in srgb, var(--color-primary) 12%, var(--color-background));
     --color-section-blue: color-mix(in srgb, var(--color-primary) 15%, var(--color-background));
