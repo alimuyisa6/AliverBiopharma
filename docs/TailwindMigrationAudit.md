@@ -1,5 +1,21 @@
 # Sitewide Tailwind Migration Audit
 
+## Current global theme (PR #310)
+The site now uses the supplied eight-role palette in both themes.
+
+| Role | Light | Dark |
+|---|---|---|
+| Background | `#FCF5F5` | `#120909` |
+| Surface | `#FFFFFF` | `#231718` |
+| Border | `#E3D1D2` | `#3A2C2D` |
+| Text | `#2E2020` | `#F8F2F2` |
+| Muted | `#715E5F` | `#BDACAD` |
+| Primary | `#2457A6` | `#2A5DAC` |
+| On primary | `#FFFFFF` | `#FFFFFF` |
+| Accent | `#C4666F` | `#FFA0A7` |
+
+Headings use DM Serif Display; body text uses DM Sans. Success, warning and danger remain separate semantic action colours. Tailwind v4 compatibility shades are derived from the new semantic tokens rather than maintained as independent brand palettes. The `dark:` variant follows the app's explicit `data-theme` setting.
+
 Base audited: `main` at `9883fe099bab75bb116d5ce40b380b438f2feb9c` (PR #227).
 
 ## Review rules
