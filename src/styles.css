@@ -2508,7 +2508,7 @@ html {
   [class~="bg-slate-950/90"] { background-color: color-mix(in srgb, var(--color-section-deep) 90%, transparent) !important; }
   [class~="bg-slate-950/95"] { background-color: color-mix(in srgb, var(--color-section-deep) 95%, transparent) !important; }
   [class~="bg-slate-900/60"] { background-color: color-mix(in srgb, var(--color-section-deep) 60%, transparent) !important; }
-  .text-slate-300 { color: var(--color-border) !important; }
+  .text-slate-300 { color: var(--color-muted) !important; }
   .border-slate-50,
   .border-slate-100,
   .border-slate-200,
