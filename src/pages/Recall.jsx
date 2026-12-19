@@ -754,7 +754,7 @@ export default function BioRecall() {
           
 
           <div className="flex items-center justify-between gap-5">
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl font-fraunces">{levelName || 'Recall practice'}</h1>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl">{levelName || 'Recall practice'}</h1>
 
           </div>
 
@@ -797,7 +797,7 @@ export default function BioRecall() {
                 />
 
                 <div>
-                  <h3 className="text-lg font-extrabold text-primary-900 font-poppins">
+                  <h3 className="text-lg font-extrabold text-primary-900">
                     {dueTotal} {dueTotal === 1 ? 'review' : 'reviews'} due
                   </h3>
 
@@ -887,7 +887,7 @@ export default function BioRecall() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-                    <h3 className="text-lg font-extrabold text-primary-900 font-poppins">
+                    <h3 className="text-lg font-extrabold text-primary-900">
                       Study preferences
                     </h3>
 
@@ -932,7 +932,7 @@ export default function BioRecall() {
               </p>
 
               {sessionQuote && (
-                <p className="rounded-xl bg-primary-50 p-4 text-sm leading-7 text-primary-900 font-fraunces">
+                <p className="rounded-xl bg-primary-50 p-4 text-sm leading-7 text-primary-900">
                   "{sessionQuote.quote}"
                   {sessionQuote.author
                     ? ` — ${sessionQuote.author}`
@@ -986,7 +986,7 @@ export default function BioRecall() {
                   </div>
                 ) : (
                   <>
-                    <h3 className="text-lg font-extrabold leading-7 text-primary-900 font-poppins">
+                    <h3 className="text-lg font-extrabold leading-7 text-primary-900">
                       {
                         currentQuestion.question_text
                       }
@@ -1111,7 +1111,7 @@ export default function BioRecall() {
                   )}
 
                   <div className="grid gap-3">
-                    <span className="text-sm font-bold text-primary-900 font-poppins">
+                    <span className="text-sm font-bold text-primary-900">
                       How well did you remember?
                     </span>
 
@@ -1151,12 +1151,12 @@ export default function BioRecall() {
           reviewQuestion && (
             <div>
               <Card className="border border-border bg-white p-5">
-                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-warning-soft px-3 py-1.5 text-xs font-bold text-text font-comfortaa">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-warning-soft px-3 py-1.5 text-xs font-bold text-text">
                   <Icon name="calendar-clock" />
                   Due for review
                 </div>
 
-                <h3 className="text-lg font-extrabold leading-7 text-primary-900 font-poppins">
+                <h3 className="text-lg font-extrabold leading-7 text-primary-900">
                   {reviewQuestion.question_text}
                 </h3>
 
@@ -1174,7 +1174,7 @@ export default function BioRecall() {
                 )}
 
                 <div className="grid gap-3">
-                  <span className="text-sm font-bold text-primary-900 font-poppins">
+                  <span className="text-sm font-bold text-primary-900">
                     How well did you remember?
                   </span>
 
@@ -1234,7 +1234,7 @@ export default function BioRecall() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <div className="text-3xl font-extrabold text-emerald-700 font-poppins">
+                  <div className="text-3xl font-extrabold text-emerald-700">
                     {sessionReport.excellent ||
                       0}
                   </div>
@@ -1245,7 +1245,7 @@ export default function BioRecall() {
                 </div>
 
                 <div>
-                  <div className="text-3xl font-extrabold text-primary-800 font-poppins">
+                  <div className="text-3xl font-extrabold text-primary-800">
                     {sessionReport.strong ||
                       0}
                   </div>
@@ -1256,7 +1256,7 @@ export default function BioRecall() {
                 </div>
 
                 <div>
-                  <div className="text-3xl font-extrabold text-warning font-poppins">
+                  <div className="text-3xl font-extrabold text-warning">
                     {sessionReport.developing ||
                       0}
                   </div>
@@ -1307,7 +1307,7 @@ export default function BioRecall() {
                       (achievement) => (
                         <span
                           key={achievement.id}
-                          className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1.5 text-xs font-bold text-secondary-800 font-comfortaa"
+                          className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1.5 text-xs font-bold text-secondary-800"
                           title={
                             achievement.description ||
                             achievement.name
@@ -1420,7 +1420,7 @@ export default function BioRecall() {
                   </span>
 
                   <span
-                    className={`inline-flex shrink-0 rounded-full px-3 py-1 text-xs font-bold font-comfortaa ${
+                    className={`inline-flex shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
                       item.is_weak_concept
                         ? 'bg-warning-soft text-text'
                         : 'bg-primary-100 text-primary-900'
