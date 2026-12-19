@@ -2632,3 +2632,46 @@ html {
   .text-rose-700,
   .text-rose-800 { color: var(--color-text) !important; }
 }
+
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #120909;
+    --color-surface: #231718;
+    --color-border: #3a2c2d;
+    --color-text: #f8f2f2;
+    --color-muted: #bdacad;
+    --color-primary: #2a5dac;
+    --color-on-primary: #ffffff;
+    --color-accent: #ffa0a7;
+    --color-danger-text: color-mix(in srgb, var(--color-danger) 42%, white);
+    --color-foreground: var(--color-text);
+    --color-primary-50: color-mix(in srgb, var(--color-primary) 8%, var(--color-background));
+    --color-primary-100: color-mix(in srgb, var(--color-primary) 14%, var(--color-background));
+    --color-primary-200: color-mix(in srgb, var(--color-primary) 22%, var(--color-background));
+    --color-primary-300: color-mix(in srgb, var(--color-primary) 35%, var(--color-background));
+    --color-primary-400: color-mix(in srgb, var(--color-primary) 55%, var(--color-background));
+    --color-primary-500: var(--color-primary);
+    --color-primary-600: color-mix(in srgb, var(--color-primary) 90%, white);
+    --color-primary-700: color-mix(in srgb, var(--color-primary) 82%, white);
+    --color-primary-800: color-mix(in srgb, var(--color-primary) 75%, white);
+    --color-primary-900: var(--color-primary);
+    --color-primary-950: var(--color-primary);
+    --color-secondary-50: color-mix(in srgb, var(--color-success) 8%, var(--color-background));
+    --color-secondary-100: color-mix(in srgb, var(--color-success) 14%, var(--color-background));
+    --color-secondary-200: color-mix(in srgb, var(--color-success) 22%, var(--color-background));
+    --color-secondary-300: color-mix(in srgb, var(--color-success) 32%, var(--color-background));
+    --color-secondary-400: color-mix(in srgb, var(--color-success) 45%, var(--color-background));
+    --color-secondary-600: color-mix(in srgb, var(--color-success) 55%, white);
+    --color-secondary-700: color-mix(in srgb, var(--color-success) 65%, white);
+    --color-secondary-800: color-mix(in srgb, var(--color-success) 75%, white);
+    --color-secondary-900: color-mix(in srgb, var(--color-success) 85%, white);
+    --color-secondary-950: color-mix(in srgb, var(--color-success) 92%, white);
+    --color-section-ivory: var(--color-background);
+    --color-section-cyan: color-mix(in srgb, var(--color-primary) 12%, var(--color-background));
+    --color-section-blue: color-mix(in srgb, var(--color-primary) 15%, var(--color-background));
+    --color-section-primary: color-mix(in srgb, var(--color-primary) 12%, var(--color-background));
+    --color-section-accent: color-mix(in srgb, var(--color-accent) 12%, var(--color-background));
+    --color-section-orange: color-mix(in srgb, var(--color-warning) 14%, var(--color-background));
+    --color-section-deep: #120909;
+  }
