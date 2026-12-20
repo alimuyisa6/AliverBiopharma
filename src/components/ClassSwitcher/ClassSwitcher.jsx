@@ -37,7 +37,9 @@ export default function ClassSwitcher({ className = '' }) {
   const [open, setOpen] = useState(false);
   const toast = useToast();
 
-  const availableGroups = (switchGroups || []).filter((group) => group.level_id === level?.id);
+  const availableGroups = isAuthenticated
+    ? (switchGroups || []).filter((group) => group.level_id === level?.id)
+    : (switchGroups || []);
   if (!availableGroups.length) return null;
 
   const current = availableGroups.find((group) => group.id === activeGroupId) || availableGroups[0];
@@ -93,7 +95,7 @@ export default function ClassSwitcher({ className = '' }) {
           <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,28rem)] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl sm:left-auto sm:right-0 sm:w-[min(19rem,calc(100vw-2rem))]" role="menu" aria-label={label}>
             <div className="rounded-xl bg-primary-50 p-3">
               <strong className="mt-1 block break-words text-sm text-primary-950">{level?.display_name || level?.name || 'Your learning level'}</strong>
-              <span className="mt-1 block text-xs leading-5 text-slate-600">{isPharmacy ? 'Choose a class within your approved curriculum level.' : 'Choose any available class or programme.'}</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-600">{!isAuthenticated ? 'Choose a class or programme to explore.' : isPharmacy ? 'Choose a programme within your approved curriculum level.' : 'Choose a class within your approved curriculum level.'}</span>
             </div>
 
             {availableGroups.map((group) => (
