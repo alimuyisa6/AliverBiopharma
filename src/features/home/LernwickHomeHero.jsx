@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
 const defaultBenefits = [
-  { title: 'Learn with clarity', detail: 'Clear lessons and useful study guides.', icon: 'learn' },
-  { title: 'Test your understanding', detail: 'Try quizzes and learn from your results.', icon: 'test' },
-  { title: 'Track your progress', detail: 'Track your progress and spot topics to revisit.', icon: 'track' },
-  { title: 'Reach your goals', detail: 'Build good habits and reach your goals.', icon: 'reach' }
+  { title: 'Learn with clarity', detail: 'Clear lessons, notes and study guides.', icon: 'learn' },
+  { title: 'Test your understanding', detail: 'Practise with questions and learn from your results.', icon: 'test' },
+  { title: 'Track your progress', detail: 'See your progress and the topics to revisit.', icon: 'track' },
+  { title: 'Reach your goals', detail: 'Keep a steady routine and work towards your goals.', icon: 'reach' }
 ];
 
 export default function LernwickHomeHero({
@@ -26,23 +26,23 @@ export default function LernwickHomeHero({
   const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
   const isOLevel = /o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(scope);
   const hasAssignedScope = Boolean(activeGroupId);
-  const headingLead = heroContent.headingLead || (isPharmacy ? 'Understand medicines.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build Biology foundations.' : user && !hasAssignedScope ? 'Complete your learning assignment.' : 'Find your learning path.');
-  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Apply science with confidence.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your programme comes first.' : 'Choose where to begin.');
+  const headingLead = heroContent.headingLead || (isPharmacy ? 'Study Pharmacy with confidence.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build a strong Biology foundation.' : user && !hasAssignedScope ? 'Let’s set up your learning.' : 'Find your place to begin.');
+  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Understand medicines and their uses.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your class will guide what you study.' : 'Choose where to begin.');
   const description = heroContent.description
-    || (isPharmacy ? 'Study Pharmacy course units and practise what you learn.' : isALevel ? 'Study A-Level Biology, practise questions and revise.' : isOLevel ? 'Learn your Biology topics and practise with questions.' : user ? 'Your class sets the topics and tools you see here.' : 'Choose a programme and start learning.');
+    || (isPharmacy ? 'Study Pharmacy course units, understand medicines and practise what you learn.' : isALevel ? 'Explore advanced Biology, test your understanding and prepare for exams.' : isOLevel ? 'Build your Biology knowledge, one topic and question at a time.' : user ? 'Your class determines the topics and study tools shown here.' : 'Choose a programme to see where to begin.');
   const hasCustomBenefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length > 0;
   const benefits = hasCustomBenefits
     ? heroContent.benefits
     : isPharmacy ? [
-      { title: 'Study medicines science', detail: 'Study your course units.', icon: 'learn' },
-      { title: 'Practise application', detail: 'Try questions and real-life cases.', icon: 'test' },
-      { title: 'Monitor your learning', detail: 'Check your progress and revisit topics.', icon: 'track' },
-      { title: 'Build professional confidence', detail: 'Build your knowledge, one step at a time.', icon: 'reach' }
+      { title: 'Study medicines science', detail: 'Understand medicines and their uses.', icon: 'learn' },
+      { title: 'Practise application', detail: 'Work through questions and practical cases.', icon: 'test' },
+      { title: 'Monitor your learning', detail: 'See what you know and what to revisit.', icon: 'track' },
+      { title: 'Build professional confidence', detail: 'Build your knowledge one step at a time.', icon: 'reach' }
     ] : isALevel ? [
-      { title: 'Study advanced Biology', detail: 'Tackle advanced topics with clear explanations.', icon: 'learn' },
-      { title: 'Practise exam thinking', detail: 'Practise questions and apply what you know.', icon: 'test' },
-      { title: 'Monitor your progress', detail: 'See what you know and what needs more work.', icon: 'track' },
-      { title: 'Work towards your goals', detail: 'Keep practising and grow your confidence.', icon: 'reach' }
+      { title: 'Study advanced Biology', detail: 'Understand advanced topics with clear explanations.', icon: 'learn' },
+      { title: 'Practise exam thinking', detail: 'Use questions to put your knowledge to work.', icon: 'test' },
+      { title: 'Monitor your progress', detail: 'See what you know and what to work on next.', icon: 'track' },
+      { title: 'Work towards your goals', detail: 'Keep practising and build your confidence.', icon: 'reach' }
     ] : defaultBenefits;
   const primaryLabel = heroContent.primaryLabel || (user && activeGroupId ? 'Continue learning' : 'Explore curriculum');
   const secondaryLabel = heroContent.secondaryLabel || (user && activeGroupId ? 'Explore curriculum' : 'Browse resources');
