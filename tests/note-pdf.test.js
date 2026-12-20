@@ -53,6 +53,8 @@ test('selected PDF uses the exact highlighted passage without repeating it in th
   assert.ok(Buffer.isBuffer(pdf));
   assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
   assert.ok(pdf.length > 500);
+  const pageCount = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+  assert.equal(pageCount, 1, 'a short highlighted passage should fit on one page');
 });
 
 test('selected PDF falls back to exact selection text when HTML block extraction includes unselected text', async () => {
