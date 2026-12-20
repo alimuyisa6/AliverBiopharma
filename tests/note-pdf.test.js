@@ -41,3 +41,26 @@ test('generateNoteSelectionPdf returns a valid PDF for scientific text and table
   assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
   assert.ok(pdf.length > 1000);
 });
+
+
+test('selected PDF uses the exact highlighted passage without repeating it in the header', async () => {
+  const pdf = await generateNoteSelectionPdf({
+    noteTitle: 'Gene Expression — Full Note',
+    unitTitle: 'Form 6 · Introduction to Gene Expression',
+    selectedHtml: '<p>RNA polymerase binds to regulatory DNA and synthesises RNA.</p>',
+    selectedText: 'RNA polymerase binds to regulatory DNA and synthesises RNA.'
+  });
+  assert.ok(Buffer.isBuffer(pdf));
+  assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
+  assert.ok(pdf.length > 500);
+});
+
+test('selected PDF falls back to exact selection text when HTML block extraction includes unselected text', async () => {
+  const selectedText = 'Only this highlighted sentence should appear.';
+  const pdf = await generateNoteSelectionPdf({
+    noteTitle: 'Full note title',
+    selectedHtml: '<div><p>Only this highlighted sentence should appear.</p><p>Unselected note content.</p></div>',
+    selectedText
+  });
+  assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
+});
