@@ -12,6 +12,7 @@ test('extractPlainText preserves paragraph boundaries and decodes named and nume
     extractPlainText('<h2>Cell structure</h2><p>The cell &amp; its membrane &#945; &#x03B2;.</p>'),
     'Cell structure\nThe cell & its membrane α β.'
   );
+  assert.equal(extractPlainText('<p>Invalid entity &#99999999; remains safe.</p>'), 'Invalid entity remains safe.');
 });
 
 test('normalizeSelectionText ignores whitespace and case differences', () => {
