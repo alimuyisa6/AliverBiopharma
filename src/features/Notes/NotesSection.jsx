@@ -3,6 +3,12 @@ import { highlightBiologyTerms } from '../../utils/highlightBiologyTerms';
 import EmptyState from '../../components/EmptyState/EmptyState';
 import { UI } from '../../design-system';
 
+function punctuatePreview(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  return /[.!?…][”’\"')\]]*$/.test(text) ? text : `${text}.`;
+}
+
 export function NotesSection({
   groupedNotes,
   notesContent,
@@ -20,9 +26,9 @@ export function NotesSection({
 
   const heading = (
     <header className="mb-8 max-w-3xl">
-      <h2 className={UI.sectionHeroTitle}>Structured Notes for Serious Students</h2>
-      <p className={UI.sectionHeroDescription}>
-        Organised by topic. Everything you need for focused, efficient revision.
+      <h2 className={`${UI.sectionHeroTitle} text-primary-900`}>Structured notes for serious students.</h2>
+      <p className={`${UI.sectionHeroDescription} text-muted`}>
+        Find clear notes by topic and revise with confidence.
       </p>
     </header>
   );
@@ -56,16 +62,16 @@ export function NotesSection({
                       <span className="mb-3 inline-flex w-fit rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-800">
                         {topic}
                       </span>
-                      <h4 className="text-lg font-bold leading-snug text-primary-950">{item.subtopic_name}</h4>
+                      <h4 className="text-lg font-bold leading-snug text-primary-900">{item.subtopic_name}</h4>
                       <p className="mt-2 flex-1 text-sm leading-6 text-muted">
-                        {item.content_preview || item.subtopic_preview || 'Comprehensive study notes covering key concepts.'}
+                        {punctuatePreview(item.content_preview || item.subtopic_preview || 'Comprehensive study notes covering key concepts')}
                       </p>
                       <button
                         type="button"
                         className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-primary-800"
                         onClick={() => onReadNote(item.subtopic_id)}
                       >
-                        <i className="fa-solid fa-book-open-reader" aria-hidden="true" /> Read This Note
+                        Read this note
                       </button>
                     </div>
                   </article>
