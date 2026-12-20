@@ -172,6 +172,7 @@ const learningStages = [
     description: 'Read your notes.',
     destination: '/notes',
     action: 'Open study notes',
+    image: '/images/geometric/learning-learn.svg',
   },
   {
     number: '02',
@@ -179,6 +180,7 @@ const learningStages = [
     description: 'Try a few questions.',
     destination: '/question-bank',
     action: 'Explore question bank',
+    image: '/images/geometric/learning-practise.svg',
   },
   {
     number: '03',
@@ -186,6 +188,7 @@ const learningStages = [
     description: 'Try past exam questions.',
     destination: '/past-papers',
     action: 'View past papers',
+    image: '/images/geometric/learning-apply.svg',
   },
   {
     number: '04',
@@ -193,6 +196,7 @@ const learningStages = [
     description: 'Check your progress.',
     destination: '/dashboard',
     action: 'View learning progress',
+    image: '/images/geometric/learning-review.svg',
   }
 ];
 
@@ -224,11 +228,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
                 <div className="ab-learning-stage-card__top">
                   <span className="ab-learning-stage-card__ribbon">{stage.title}</span>
                   <span className="ab-learning-stage-card__number">{stage.number}</span>
-                  <div className="ab-learning-stage-card__geometry" aria-hidden="true">
-                    <span className="ab-learning-stage-card__shape ab-learning-stage-card__shape--ring" />
-                    <span className="ab-learning-stage-card__shape ab-learning-stage-card__shape--square" />
-                    <span className="ab-learning-stage-card__shape ab-learning-stage-card__shape--dots" />
-                  </div>
+                  <img src={stage.image} alt="" aria-hidden="true" className="ab-learning-stage-card__image" loading="lazy" decoding="async" />
                 </div>
                 <div className="ab-learning-stage-card__detail">
                   <p>{stage.description}</p>
