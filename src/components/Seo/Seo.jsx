@@ -3,6 +3,22 @@ import { useLocation } from 'react-router-dom';
 import { useLayout } from '../../contexts/LayoutContext';
 
 const PAGE_METADATA = [
+  { match: /^\/onboarding\/services(?:\/|$)/, title: 'Choose your services', description: 'Choose the AliverBiopharm services you want to use.' },
+  { match: /^\/onboarding\/learn(?:\/|$)/, title: 'Choose your learning programme', description: 'Select your level, class or programme so we can show the right learning materials.' },
+  { match: /^\/onboarding(?:\/|$)/, title: 'Set up your account', description: 'Create your AliverBiopharm account and choose how you want to use the platform.' },
+  { match: /^\/referrals\/how-it-works(?:\/|$)/, title: 'How referrals work', description: 'See how the AliverBiopharm referral programme works and how rewards are earned.' },
+  { match: /^\/referrals\/activity(?:\/|$)/, title: 'Your referral activity', description: 'Review your referrals, progress and available rewards.' },
+  { match: /^\/tutor\/apply(?:\/|$)/, title: 'Apply to become a tutor', description: 'Share your experience and apply to support learners as an AliverBiopharm tutor.' },
+  { match: /^\/tutor\/dashboard(?:\/|$)/, title: 'Tutor dashboard', description: 'Manage your tutor profile, availability and learner activity.' },
+  { match: /^\/tutor\/[^/]+(?:\/|$)/, title: 'Tutor profile', description: 'View a tutor’s subjects, experience and teaching details.' },
+  { match: /^\/learning\/explanation(?:\/|$)/, title: 'Lesson explanation', description: 'Work through a clear explanation of the lesson you are studying.' },
+  { match: /^\/notes\/read(?:\/|$)/, title: 'Reading a study note', description: 'Read your study note and follow its linked revision and practice activities.' },
+  { match: /^\/quiz\/review(?:\/|$)/, title: 'Review your answers', description: 'Review your answers, check explanations and see what to revisit.' },
+  { match: /^\/quiz\/attempt(?:\/|$)/, title: 'Quiz results', description: 'Review your quiz result and see which topics need more practice.' },
+  { match: /^\/terms(?:\/|$)/, title: 'Terms of service', description: 'Read the terms that apply when you use AliverBiopharm.' },
+  { match: /^\/privacy(?:\/|$)/, title: 'Privacy policy', description: 'Find out how AliverBiopharm handles and protects your information.' },
+  { match: /^\/advertise\/create(?:\/|$)/, title: 'Create an advert', description: 'Prepare an advert for review and publication on AliverBiopharm.' },
+  { match: /^\/advertise\/payment(?:\/|$)/, title: 'Complete advert payment', description: 'Review and complete payment for your advertising campaign.' },
   { match: /^\/$/, title: 'Learn biology and pharmacy', description: 'Clear study notes, revision tools and exam practice for biology and pharmacy learners.' },
   { match: /^\/resources/, title: 'Learning resources', description: 'Find study notes, flashcards, question banks, past papers and reference materials for your course.' },
   { match: /^\/notes(?:\/|$)/, title: 'Study notes', description: 'Read clear, curriculum-linked notes and build your understanding one topic at a time.' },
