@@ -9,8 +9,8 @@ import {
 
 test('extractPlainText preserves paragraph boundaries and decodes named and numeric entities', () => {
   assert.equal(
-    extractPlainText('<h2>Cell structure</h2><p>The cell &amp; its membrane &#945; &#x03B2;.</p>'),
-    'Cell structure\nThe cell & its membrane α β.'
+    extractPlainText('<h2>Cell structure</h2><p>The cell &amp; its membrane &#945; &#x03B2; &alpha; &rarr; transport.</p>'),
+    'Cell structure\nThe cell & its membrane α β α → transport.'
   );
   assert.equal(extractPlainText('<p>Invalid entity &#99999999; remains safe.</p>'), 'Invalid entity remains safe.');
 });
