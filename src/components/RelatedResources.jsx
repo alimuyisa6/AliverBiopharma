@@ -25,7 +25,7 @@ const RESOURCE_PRESENTATION = {
   past_papers: { label: 'Past papers', icon: 'file-lines' }
 };
 
-export default function RelatedResources({ unitId, currentType, title = 'You may also need' }) {
+export default function RelatedResources({ unitId, currentType, title = 'More to explore' }) {
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(false);
   const [openingResource, setOpeningResource] = useState(null);
@@ -80,9 +80,9 @@ export default function RelatedResources({ unitId, currentType, title = 'You may
       <div className="mx-auto w-full">
         <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p className="font-editorial text-xl italic leading-none text-primary-ink">Keep exploring</p>
+            <p className="font-editorial text-xl italic leading-none text-primary-ink">A little more to help you learn</p>
             <h2 id="related-resources-heading" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">{title}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">Explore other published learning materials linked to this same curriculum area.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">Find other notes, PDFs and practice materials for this part of your course.</p>
           </div>
           {!loading && <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-white px-3 py-2 text-xs font-bold text-primary-900">{visibleResources.length} {visibleResources.length === 1 ? 'resource' : 'resources'}</span>}
         </header>
@@ -94,7 +94,7 @@ export default function RelatedResources({ unitId, currentType, title = 'You may
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visibleResources.map((resource) => {
-              const presentation = RESOURCE_PRESENTATION[resource.type] || { label: 'Learning resource', icon: 'book-open' };
+              const presentation = RESOURCE_PRESENTATION[resource.type] || { label: 'More to explore', icon: 'book-open' };
               return (
                 <button key={`${resource.type}-${resource.id}`} type="button" onClick={() => openResource(resource)} disabled={Boolean(openingResource)} aria-busy={openingResource === `${resource.type}-${resource.id}`} className="group flex min-w-0 w-full flex-col overflow-hidden rounded-xl bg-white text-left text-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-wait disabled:opacity-70">
                   <span className="block aspect-[16/9] w-full overflow-hidden bg-primary-100">
