@@ -129,7 +129,7 @@ function mapPastPapers(raw) {
 
 export default function Home() {
   const { user } = useAuth();
-  const { level, groups } = useLayout();
+  const { level, groups, activeGroupId } = useLayout();
   const navigate = useNavigate();
   const { registerChatOpener } = useChat();
   const chatBodyRef = useRef(null);
@@ -159,8 +159,6 @@ export default function Home() {
   const [chatDeletingId, setChatDeletingId] = useState(null);
 
   const currentYear = new Date().getFullYear();
-  const activeGroupId = user?.profile?.active_group_id || null;
-
   const activeGroupName = useMemo(() => {
     if (!activeGroupId || !groups?.length) return null;
     const found = groups.find((group) => group.id === activeGroupId);
