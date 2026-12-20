@@ -42,8 +42,10 @@ function applyUIPreferences(preferences) {
 export function LayoutProvider({ children }) {
   const { user, loading: authLoading, refresh } = useAuth();
 
-  const effectiveLevel = user?.profile?.active_level_id || user?.profile?.track || null;
-  const activeGroupId = user?.profile?.active_group_id || null;
+  const [guestLevelId, setGuestLevelId] = useState(null);
+  const [guestActiveGroupId, setGuestActiveGroupId] = useState(null);
+  const effectiveLevel = user?.profile?.active_level_id || user?.profile?.track || guestLevelId || null;
+  const activeGroupId = user?.profile?.active_group_id || guestActiveGroupId || null;
 
   const [bootstrap, setBootstrap] = useState(() => {
     return getCachedStale(`bootstrap_${effectiveLevel || 'undefined'}`);
@@ -144,6 +146,14 @@ export function LayoutProvider({ children }) {
   }, [user]);
 
   const handleSwitchClass = useCallback(async (groupId) => {
+    if (!user) {
+      const selectedGroup = (bootstrap?.switch_groups || bootstrap?.groups || []).find((group) => group.id === groupId);
+      if (!selectedGroup) throw new Error('That class or programme is not available.');
+      setGuestActiveGroupId(selectedGroup.id);
+      setGuestLevelId(selectedGroup.level_id);
+      return;
+    }
+
     setSwitching(true);
 
     try {
@@ -155,7 +165,7 @@ export function LayoutProvider({ children }) {
     } finally {
       setSwitching(false);
     }
-  }, [refresh]);
+  }, [refresh, user, bootstrap]);
 
   const value = useMemo(() => {
     const platformConfig = bootstrap?.platform || null;
