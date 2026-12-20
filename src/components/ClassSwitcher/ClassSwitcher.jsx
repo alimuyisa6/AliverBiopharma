@@ -33,7 +33,7 @@ function SwitchGlyph() {
 }
 
 export default function ClassSwitcher({ className = '' }) {
-  const { switchGroups, level, switchClass, switching, activeGroupId } = useLayout();
+  const { switchGroups, level, switchClass, switching, activeGroupId, isAuthenticated } = useLayout();
   const [open, setOpen] = useState(false);
   const toast = useToast();
 
@@ -42,7 +42,12 @@ export default function ClassSwitcher({ className = '' }) {
 
   const current = availableGroups.find((group) => group.id === activeGroupId) || availableGroups[0];
   const isPharmacy = /pharmacy/i.test(`${level?.display_name || ''} ${level?.name || ''}`);
-  const label = 'Switch Class or Program';
+  const heading = !isAuthenticated
+    ? 'Switch your class or program'
+    : isPharmacy
+      ? 'Switch your program'
+      : 'Switch your class';
+  const label = heading;
 
   const handleSelect = async (groupId) => {
     if (groupId === activeGroupId) {
@@ -64,6 +69,10 @@ export default function ClassSwitcher({ className = '' }) {
 
   return (
     <div className={`relative z-30 w-full min-w-0 max-w-full sm:w-auto sm:max-w-[15rem] ${safeClassName}`.trim()}>
+      <div className="mb-2.5">
+        <h2 className="text-lg font-extrabold leading-tight text-primary-950 sm:text-xl">{heading}</h2>
+        <p className="mt-1 text-sm leading-5 text-slate-600">Choose where you want to study.</p>
+      </div>
       <button
         type="button"
         className="flex min-h-10 w-full min-w-0 max-w-full items-center gap-2 rounded-xl border border-primary-100 bg-white px-3 py-2 text-left text-sm font-semibold leading-5 text-primary-900 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait"
