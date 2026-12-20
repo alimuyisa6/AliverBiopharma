@@ -9,6 +9,13 @@ import { UI } from '../../design-system';
 
 const journeyCache = new Map();
 
+const STAGE_ACTION_LABELS = {
+  notes: 'Read note',
+  flashcards: 'Review cards',
+  recall: 'Start recall',
+  quiz: 'Try questions'
+};
+
 const STAGE_IMAGES = {
   notes: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85',
   reading: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85',
@@ -196,7 +203,7 @@ export default function LearningJourney({
                       <span className="inline-flex shrink-0 items-center gap-2 text-xs font-bold text-primary-800">
                         {item.action
                           ? downloadId === item.action + '-' + item.id ? 'Opening…' : item.action === 'pdf' ? 'Open PDF' : 'Download paper'
-                          : 'Open'}
+                          : (STAGE_ACTION_LABELS[stage.key] || 'Open')}
                         <Icon name="arrow-right" />
                       </span>
                     </>
