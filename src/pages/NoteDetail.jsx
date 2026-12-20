@@ -113,9 +113,13 @@ export default function NoteDetail() {
     const rect = range.getBoundingClientRect();
     const width = 190;
     const left = Math.min(Math.max(12, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - 12);
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const top = isMobile
+      ? Math.min(window.innerHeight - 68, Math.max(72, rect.bottom + 12))
+      : Math.max(12, rect.bottom + 12);
     setSelectedContent({ html, text });
     setPdfError('');
-    setSelectionToolbar({ top: Math.max(12, rect.top - 58), left });
+    setSelectionToolbar({ top, left });
   }, []);
 
   useEffect(() => {
@@ -628,7 +632,7 @@ export default function NoteDetail() {
       {toc.length > 0 && (
         <>
           <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-sm xl:block">
-            <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900"><i className="fa-solid fa-list"></i> Contents</h4>
+            <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg> Contents</h4>
             <ul className="m-0 grid list-none gap-2 p-0">
               {toc.map((item, index) => (
                 <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
@@ -645,17 +649,35 @@ export default function NoteDetail() {
           </aside>
 
           <button
-            className="fixed bottom-5 left-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-700 text-white shadow-lg xl:hidden"
-            onClick={() => setTocOpen(!tocOpen)}
-            aria-label="Toggle table of contents"
+            type="button"
+            className="fixed bottom-5 left-5 z-[110] inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-700 px-4 text-white shadow-lg transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 xl:hidden"
+            onClick={() => setTocOpen((open) => !open)}
+            aria-label={tocOpen ? 'Close table of contents' : 'Open table of contents'}
+            aria-expanded={tocOpen}
           >
-            <i className={`fa-solid ${tocOpen ? 'fa-xmark' : 'fa-list'} text-white`}></i>
+            {tocOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="m18 6-12 12M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+            <span className="text-sm font-semibold">Contents</span>
           </button>
 
-          {tocOpen && (
-            <div className="fixed inset-0 z-50 bg-slate-950/50 p-4 xl:hidden" onClick={() => setTocOpen(false)}>
-              <div className="mx-auto mt-12 max-h-[75vh] max-w-lg overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
-                <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900">Contents</h4>
+          {tocOpen && createPortal(
+            <div className="fixed inset-0 z-[120] bg-slate-950/60 p-4 xl:hidden" onClick={() => setTocOpen(false)}>
+              <div className="mx-auto mt-12 max-h-[75vh] max-w-lg overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-xl" role="dialog" aria-modal="true" aria-label="Table of contents" onClick={(e) => e.stopPropagation()}>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h4 className="flex items-center gap-2 text-base font-bold text-primary-900">Contents</h4>
+                  <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-background" aria-label="Close table of contents" onClick={() => setTocOpen(false)}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <path d="m18 6-12 12M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
                 <ul className="m-0 grid list-none gap-2 p-0">
                   {toc.map((item, index) => (
                     <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
@@ -670,13 +692,14 @@ export default function NoteDetail() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </div>,
+            document.body
           )}
         </>
       )}
 
       {selectionToolbar && selectedContent && createPortal(
-        <div className="fixed z-[90] flex items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-xl" style={{ top: selectionToolbar.top, left: selectionToolbar.left }} role="toolbar" aria-label="Selected note actions" onMouseDown={(event) => event.preventDefault()}>
+        <div className="fixed z-[130] flex items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-xl" style={{ top: selectionToolbar.top, left: selectionToolbar.left }} role="toolbar" aria-label="Selected note actions" onMouseDown={(event) => event.preventDefault()}>
           <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-primary-800 disabled:cursor-wait disabled:opacity-60" onClick={handleCreateSelectionPdf} disabled={pdfGenerating}>
             <i className="fa-solid fa-file-pdf" aria-hidden="true"></i>
             {pdfGenerating ? 'Preparing…' : 'Create PDF'}

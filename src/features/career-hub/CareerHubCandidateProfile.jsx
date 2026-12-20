@@ -98,7 +98,13 @@ export default function CareerHubCandidateProfile() {
   const completeness = useMemo(() => profile.completeness_score ?? 0, [profile.completeness_score]);
 
   function updateProfile(key, value) {
-    setProfile(current => ({ ...current, [key]: value }));
+    setProfile(current => {
+      const next = { ...current, [key]: value };
+      if (key === 'allow_employer_discovery') {
+        next.profile_visibility = value ? 'discoverable' : 'private';
+      }
+      return next;
+    });
   }
 
   function updatePreferences(key, value) {
