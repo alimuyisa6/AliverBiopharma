@@ -51,8 +51,8 @@ function AnimatedNumber({ target, label, icon, accent }) {
 export default function StatsGrid({ stats = {} }) {
   return (
     <section className={`${UI.container} py-10 sm:py-14`}>
-      <h2 className={UI.sectionHeadingTitle}>Trusted by Learners Across Levels</h2>
-      <p className={`${UI.sectionHeadingDescription} max-w-2xl`}>Every number represents a student who chose to study smarter.</p>
+      <h2 className={UI.sectionHeadingTitle}>Learners across our programmes</h2>
+      <p className={`${UI.sectionHeadingDescription} max-w-2xl`}>These figures show how learners are using AliverBiopharm.</p>
       <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {ITEMS.map((item) => (
           <AnimatedNumber key={item.key} target={stats[item.key] || 0} label={item.label} icon={item.icon} accent={item.accent} />
