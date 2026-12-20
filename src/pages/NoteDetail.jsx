@@ -639,7 +639,16 @@ export default function NoteDetail() {
                   <a
                     href={`#${item.anchor}`}
                     className="block rounded-lg px-3 py-2 text-sm leading-5 text-muted no-underline transition hover:bg-primary-50 hover:text-primary-800"
-                    onClick={(e) => handleToc          <button
+                    onClick={(e) => handleTocLinkClick(e, item.anchor)}
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <button
             type="button"
             className="fixed bottom-5 left-5 z-[110] inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-700 px-4 text-white shadow-lg transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 xl:hidden"
             onClick={() => setTocOpen((open) => !open)}
@@ -685,13 +694,6 @@ export default function NoteDetail() {
               </div>
             </div>,
             document.body
-          )}                   {item.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
           )}
         </>
       )}
