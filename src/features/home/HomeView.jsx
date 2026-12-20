@@ -252,6 +252,11 @@ export default function HomeView(props) {
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
+      <section className="w-full bg-primary-50 px-5 py-6 sm:px-8 sm:py-8 lg:px-12" aria-label="Choose your learning class or programme.">
+        <div className="mx-auto w-full max-w-7xl">
+          <Suspense fallback={null}><ClassSwitcher className="!w-full !max-w-2xl home-scope-switcher" /></Suspense>
+        </div>
+      </section>
 
       <DeferredHomeContent className="min-h-12"><Suspense fallback={null}><DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" /></Suspense></DeferredHomeContent>
 
@@ -261,7 +266,6 @@ export default function HomeView(props) {
 
       {user && activeGroupId && (
         <section className="w-full ab-section-surface-primary px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
-          {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
             <Suspense fallback={null}><MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} /></Suspense>
