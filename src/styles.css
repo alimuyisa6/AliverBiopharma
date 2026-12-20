@@ -1034,27 +1034,13 @@ html {
     overflow: hidden;
     background: var(--color-surface);
   }
-  .ab-learning-stage-card__top::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 76%;
-    height: 3.5rem;
-    border-radius: 0 0 2.5rem 0;
-    background: var(--color-primary);
-    content: "";
-    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
-  }
-  .ab-learning-stage-card__top::after {
-    position: absolute;
-    right: -2.5rem;
-    bottom: -4.2rem;
-    width: 76%;
-    height: 8rem;
-    border-radius: 55% 0 0 0;
-    background: var(--color-primary-900);
-    content: "";
-    transform: rotate(-13deg);
+  .ab-learning-stage-card__image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 12.5rem;
+    object-fit: cover;
   }
   .ab-learning-stage-card__ribbon {
     position: absolute;
@@ -1081,15 +1067,6 @@ html {
     color: var(--color-primary-ink);
     font-size: .75rem;
     font-weight: 900;
-  }
-  .ab-learning-stage-card__image {
-    position: relative;
-    z-index: 1;
-    width: 8.5rem;
-    height: 7.5rem;
-    margin-top: 1.8rem;
-    object-fit: contain;
-    filter: drop-shadow(0 7px 10px color-mix(in srgb, var(--color-primary) 10%, transparent));
   }
   .ab-learning-stage-card__detail {
     position: relative;

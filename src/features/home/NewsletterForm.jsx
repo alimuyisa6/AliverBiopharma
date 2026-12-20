@@ -8,12 +8,13 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
         <div className="mx-auto w-full max-w-3xl">
           <div className="mx-auto w-full max-w-[14rem] sm:max-w-[17rem]">
             <img
-              src="/images/newsletter-envelope.svg"
-              alt="An open envelope with a newsletter and a paper plane"
+              src="/images/illustrations/Email-campaign_Artboard-1.svg"
+              alt="Illustration of an email campaign with a person and newsletter envelopes"
               className="block h-auto w-full object-contain"
               loading="lazy"
               decoding="async"
             />
+            <a href="https://storyset.com/illustration/email-campaign/rafiki" target="_blank" rel="noopener noreferrer" className="mt-1 block text-center text-xs font-medium text-muted underline-offset-2 hover:underline">Illustration by Storyset</a>
           </div>
           <div className="mx-auto mt-2 max-w-2xl text-center">
             <h2 id="lernwick-newsletter-title" className="ab-section-title">Subscribe</h2>
