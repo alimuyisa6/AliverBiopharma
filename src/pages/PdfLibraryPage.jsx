@@ -218,7 +218,7 @@ export default function PdfLibraryPage() {
           <div className="mt-8 grid items-center gap-5 border-b border-border pb-6 sm:grid-cols-[minmax(0,1fr)_minmax(220px,34%)]">
             <PageHeader
               title="PDF library"
-              subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to browse its PDFs.'}
+              subtitle={selectedCurriculumNode ? `Published PDF documents connected to ${selectedCurriculumNode.name}.` : 'Choose a topic or course unit to find the available PDFs.'}
               className="bg-background px-0 py-3"
             />
             <img
@@ -240,8 +240,8 @@ export default function PdfLibraryPage() {
               <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="font-editorial text-2xl italic leading-none text-primary-ink">Find a PDF</p>
-                  <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Browse by topic or course unit</h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose a topic or course unit to find its PDFs.</p>
+                  <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Find PDFs by topic or course unit</h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose a topic or course unit to see the documents available.</p>
                 </div>
                 <span className="w-fit rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-900 shadow-sm">{totalAvailablePdfs} available PDFs</span>
               </div>
@@ -278,19 +278,19 @@ export default function PdfLibraryPage() {
                   })}
                 </div>
               ) : (
-                <EmptyState image={getEmptyStateImage('pdfs')} title="No PDF resources are available yet" description="PDFs will appear here when they're published for your programme." />
+                <EmptyState image={getEmptyStateImage('pdfs')} title="No PDFs have been added yet" description="Published PDFs for your programme will appear here." />
               )}
             </section>
           ) : (
             <>
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 bg-primary-900 px-5 py-5 text-white sm:px-6">
-                <div><h2 className="text-xl font-bold text-white">{selectedCurriculumNode?.name || 'Selected curriculum area'}</h2><p className="mt-1 text-sm leading-6 text-primary-100">Browse the PDFs available for this part of your curriculum.</p></div>
+                <div><h2 className="text-xl font-bold text-white">{selectedCurriculumNode?.name || 'Selected curriculum area'}</h2><p className="mt-1 text-sm leading-6 text-primary-100">Find the PDFs linked to this part of your curriculum.</p></div>
                 <Button variant="secondary" onClick={() => navigate('/pdfs')}><Icon name="arrow-left" /> All PDF topics</Button>
               </div>
               <section className="mt-5 flex flex-wrap items-center justify-between gap-4 bg-secondary-50 px-5 py-4 sm:px-6" aria-labelledby="pdf-library-controls-title">
                 <div className="max-w-xl">
-                  <h2 id="pdf-library-controls-title" className="text-xl font-bold text-primary-900">Find a document</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted">Sort by title, author or size.</p>
+                  <h2 id="pdf-library-controls-title" className="text-xl font-bold text-primary-900">Find the document you need</h2>
+                  <p className="mt-2 text-sm leading-6 text-muted">Narrow the list by title, author or file size.</p>
                 </div>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   <div className="inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-primary-900 shadow-sm" aria-live="polite">
