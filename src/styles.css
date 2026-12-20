@@ -1082,14 +1082,42 @@ html {
     font-size: .75rem;
     font-weight: 900;
   }
-  .ab-learning-stage-card__image {
-    position: relative;
-    z-index: 1;
-    width: 8.5rem;
+  .ab-learning-stage-card__geometry {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .ab-learning-stage-card__shape {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+  .ab-learning-stage-card__shape--ring {
+    top: 2.7rem;
+    left: 24%;
+    width: 7.5rem;
     height: 7.5rem;
-    margin-top: 1.8rem;
-    object-fit: contain;
-    filter: drop-shadow(0 7px 10px color-mix(in srgb, var(--color-primary) 10%, transparent));
+    border: 1.15rem solid color-mix(in srgb, var(--color-primary) 24%, var(--color-surface));
+    border-radius: 50%;
+  }
+  .ab-learning-stage-card__shape--square {
+    right: 18%;
+    bottom: 1.15rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    border: .9rem solid color-mix(in srgb, var(--color-accent) 38%, var(--color-surface));
+    border-radius: 1rem;
+    transform: rotate(18deg);
+  }
+  .ab-learning-stage-card__shape--dots {
+    top: 5.2rem;
+    right: 13%;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--color-primary-900);
+    box-shadow: 1.1rem 0 var(--color-primary-900), 2.2rem 0 var(--color-primary-900), 0 1.1rem var(--color-primary-900), 1.1rem 1.1rem var(--color-primary-900), 2.2rem 1.1rem var(--color-primary-900), 0 2.2rem var(--color-primary-900), 1.1rem 2.2rem var(--color-primary-900), 2.2rem 2.2rem var(--color-primary-900);
   }
   .ab-learning-stage-card__detail {
     position: relative;
