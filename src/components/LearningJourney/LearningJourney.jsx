@@ -150,8 +150,8 @@ export default function LearningJourney({
     return (
       <section className={`${UI.container} mt-12 border-t border-border py-10 lg:px-8`} aria-live="polite">
         <div className={`${UI.sectionHeading} max-w-3xl`}>
-          <h2 className={UI.sectionHeadingTitle}>Finding your next steps</h2>
-          <p>Connecting the reading, revision and practice materials for this learning area.</p>
+          <h2 className={UI.sectionHeadingTitle}>Putting your next steps together</h2>
+          <p>Bringing together notes, revision tools and practice for this part of your course.</p>
         </div>
       </section>
     );
@@ -162,8 +162,8 @@ export default function LearningJourney({
   return (
     <section className="mt-8" aria-labelledby="learning-journey-title">
       <header className={UI.sectionHeading}>
-        <h2 id="learning-journey-title" className={UI.sectionHeadingTitle}>Continue exploring{nodeName ? ' ' + nodeName : ''}</h2>
-        <p className={UI.sectionHeadingDescription}>These materials are connected to the same curriculum area, so you can move naturally from reading to revision and exam practice.</p>
+        <h2 id="learning-journey-title" className={UI.sectionHeadingTitle}>{nodeName ? `More ways to study ${nodeName}` : 'More ways to study'}</h2>
+        <p className={UI.sectionHeadingDescription}>Pick up where you left off, review key ideas or try some questions. Everything here follows the same part of your curriculum.</p>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -196,7 +196,7 @@ export default function LearningJourney({
                       <span className="inline-flex shrink-0 items-center gap-2 text-xs font-bold text-primary-800">
                         {item.action
                           ? downloadId === item.action + '-' + item.id ? 'Opening…' : item.action === 'pdf' ? 'Open PDF' : 'Download paper'
-                          : 'Continue'}
+                          : 'Open'}
                         <Icon name="arrow-right" />
                       </span>
                     </>
