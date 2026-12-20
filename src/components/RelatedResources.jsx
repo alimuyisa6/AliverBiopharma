@@ -94,7 +94,7 @@ export default function RelatedResources({ unitId, currentType, title = 'More to
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visibleResources.map((resource) => {
-              const presentation = RESOURCE_PRESENTATION[resource.type] || { label: 'More to explore', icon: 'book-open' };
+              const presentation = RESOURCE_PRESENTATION[resource.type] || { label: 'Learning material', icon: 'book-open' };
               return (
                 <button key={`${resource.type}-${resource.id}`} type="button" onClick={() => openResource(resource)} disabled={Boolean(openingResource)} aria-busy={openingResource === `${resource.type}-${resource.id}`} className="group flex min-w-0 w-full flex-col overflow-hidden rounded-xl bg-white text-left text-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-wait disabled:opacity-70">
                   <span className="block aspect-[16/9] w-full overflow-hidden bg-primary-100">
