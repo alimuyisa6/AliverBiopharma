@@ -8,7 +8,7 @@ export function NewsletterForm({ email, status, loading = false, onChange, onSub
         <div className="mx-auto w-full max-w-3xl">
           <div className="mx-auto w-full max-w-[14rem] sm:max-w-[17rem]">
             <img
-              src="https://stories.freepiklabs.com/storage/15956/Email-campaign_Artboard-1.svg"
+              src="/images/illustrations/Email-campaign_Artboard-1.svg"
               alt="Illustration of an email campaign with a person and newsletter envelopes"
               className="block h-auto w-full object-contain"
               loading="lazy"
