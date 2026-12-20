@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+<rect width="640" height="420" fill="#EBEBF5"/>
+<path d="M0 0h220v210H0z" fill="#00B2FF" opacity=".82"/>
+<path d="M220 0h210v210H220z" fill="#fff"/>
+<path d="M430 0h210v210H430z" fill="#889922" opacity=".72"/>
+<path d="M0 210h220v210H0z" fill="#fff"/>
+<path d="M220 210h210v210H220z" fill="#F37F29" opacity=".82"/>
+<path d="M430 210h210v210H430z" fill="#fff"/>
+<path d="M0 0h220v210H0z" fill="#00B2FF" opacity=".14"/>
+<path d="M220 0a105 105 0 0 1 210 0v210H220z" fill="#EBEBF5"/>
+<path d="M430 210a105 105 0 0 1 210 0v210H430z" fill="#00B2FF" opacity=".2"/>
+<path d="M0 210h110a110 110 0 0 1-110 110z" fill="#F37F29"/>
+<circle cx="325" cy="105" r="54" fill="#00B2FF" opacity=".78"/>
+<circle cx="325" cy="105" r="22" fill="#fff"/>
+<path d="M110 280h110v110H110z" fill="#889922" opacity=".7"/>
+<path d="M485 55h100v100H485z" fill="#F37F29"/>
+<path d="M485 55h50v50h-50z" fill="#fff" opacity=".75"/>
+<circle cx="540" cy="315" r="25" fill="#F37F29"/>
+</svg>
