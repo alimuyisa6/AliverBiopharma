@@ -236,14 +236,6 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
 }
 
 export default function HomeView(props) {
-  const [isDesktopViewport, setIsDesktopViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 769px)').matches);
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 769px)');
-    const updateViewport = (event) => setIsDesktopViewport(event.matches);
-    setIsDesktopViewport(media.matches);
-    media.addEventListener('change', updateViewport);
-    return () => media.removeEventListener('change', updateViewport);
-  }, []);
   const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
