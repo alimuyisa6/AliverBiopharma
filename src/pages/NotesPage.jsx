@@ -19,6 +19,12 @@ import RelatedResources from '../components/RelatedResources';
 import { getCachedStale, setCache } from '../utils/cache';
 import { normalizeCurriculumResponse, buildCurriculumPath, formatResourceCount } from '../utils/notesPage';
 
+function punctuatePreview(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  return /[.!?…][”’\"')\]]*$/.test(text) ? text : `${text}.`;
+}
+
 const notesPageCache = new Map();
 const notesContextCache = new Map();
 
@@ -305,10 +311,10 @@ export default function NotesPage() {
                     {note.is_premium && <span className="rounded-full border border-secondary-200 bg-secondary-50 px-2.5 py-1 text-secondary-800">Premium</span>}
                   </div>
                   <h3 className="mt-3 text-xl font-bold leading-snug text-primary-900">{note.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{note.content_preview || 'Open this note to read more.'}</p>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{punctuatePreview(note.content_preview || 'Open this note to read more')}</p>
                   <div className="mt-5 border-t border-border pt-4">
                     <Link to={`/notes/read?id=${encodeURIComponent(note.id)}`} className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-                      Read note <Icon name="arrow-right" className="h-4 w-4" />
+                      Read note
                     </Link>
                   </div>
                 </div>
