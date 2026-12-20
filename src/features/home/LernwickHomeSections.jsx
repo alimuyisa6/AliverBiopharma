@@ -15,8 +15,8 @@ const pathways = [
   {
     id: 'a-level',
     label: 'A-Level Biology',
-    title: 'Think across biological systems',
-    description: 'Explore advanced ideas and apply Biology to new problems.',
+    title: 'Understand how living systems work',
+    description: 'Study advanced Biology and use what you learn to solve problems.',
     focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used to study cells and biological structures'
@@ -24,8 +24,8 @@ const pathways = [
   {
     id: 'pharmacy',
     label: 'Pharmacy',
-    title: 'Connect science with medicines',
-    description: 'Study medicines and how they are used in patient care.',
+    title: 'Understand medicines and patient care',
+    description: 'Learn how medicines work and how they support patient care.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Pharmaceutical medicines arranged for study'
@@ -41,15 +41,15 @@ const studios = {
     imageAlt: 'Biology laboratory glassware and equipment'
   },
   alevel: {
-    title: 'Connect biological concepts. Think critically.',
-    description: 'Study advanced topics and put your knowledge to work.',
+    title: 'Explore advanced Biology. Think critically.',
+    description: 'Explore advanced topics and use what you know to solve problems.',
     focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
     image: '/images/illustrations/knowledge-structure.svg',
     imageAlt: 'Microscope used for advanced biological study'
   },
   pharmacy: {
-    title: 'Understand medicines. Apply pharmaceutical science.',
-    description: 'Choose a course unit and start studying.',
+    title: 'Understand medicines. Use science in patient care.',
+    description: 'Choose a course unit and build your knowledge step by step.',
     focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
     image: '/images/illustrations/learning-resources.svg',
     imageAlt: 'Medicines and pharmaceutical supplies'
@@ -76,7 +76,7 @@ function PublicPathways() {
             What are you studying?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
-            Choose your programme and get started.
+            Choose your programme to see what you can study.
           </p>
         </header>
 
@@ -222,8 +222,8 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
           
-          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Get better.</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class guide each step." : "Choose a programme, then explore the tools."}</p>
+          <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Improve.</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class shape what you study at each step." : "Choose a programme to see the learning tools available."}</p>
         </div>
         <ol className="ab-learning-stage-grid" aria-label="Learning stages">
           {stages.map((stage) => (

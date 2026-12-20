@@ -31,7 +31,7 @@ test('authentication returns visitors to the selected resource after sign-in or 
 test('guest resource catalogue links to the selected resource route', () => {
   assert.match(resourcesView, /resources\/preview\/\$\{previewType\}/);
   assert.match(resourcesView, /if \(user\) return type\.route;/);
-  assert.match(resourcesView, /What would you like to study\?/);
+  assert.match(resourcesView, /What would you like to work on\?/);
   assert.match(resourcesView, /learning tools to explore/);
 });
 

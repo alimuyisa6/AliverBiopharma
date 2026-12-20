@@ -562,7 +562,7 @@ export default function Dashboard() {
             </div>
             <div className={panelBody}>
               <p className={sectionIntro}>
-                Explore your selected class or programme from {curriculumRootLabel.toLowerCase()} through to sub-levels, themes and lessons. Open a lesson to see its available learning materials.
+                Start with {curriculumRootLabel.toLowerCase()}, then work through its topics, themes and lessons. Open any lesson to see the notes and practice materials available.
               </p>
               {curriculumLoading ? (
                 <div className="rounded-xl border border-border bg-white p-4 text-sm text-muted" role="status">Loading your learning pathway…</div>
@@ -1261,8 +1261,8 @@ export default function Dashboard() {
                 <h3 className={panelTitle} id="learning-community-title">Learning community</h3>
               </div>
               <div className={panelBody}>
-                <p className={sectionIntro}>See how many learners are studying in each programme.</p>
-                <DashboardSectionAside>Choose a resource for your programme.</DashboardSectionAside>
+                <p className={sectionIntro}>See how many learners are part of each programme.</p>
+                <DashboardSectionAside>Explore the learning materials available in your programme.</DashboardSectionAside>
                 {levelUserCounts.available ? (
                   <>
                     <div className="flex flex-col rounded-xl border border-border bg-white p-4">
@@ -1308,7 +1308,7 @@ export default function Dashboard() {
                   </div>
                 ) : (
                   <div className="space-y-3 rounded-xl border border-dashed border-border bg-white p-4 text-sm text-muted">
-                    <p>There are no live or upcoming classrooms for your class or programme right now.</p>
+                    <p>There are no live or upcoming classroom sessions for your class or programme right now.</p>
                     <Link to="/classroom" className={sectionLink}>View classroom schedule</Link>
                   </div>
                 )}
@@ -1323,7 +1323,7 @@ export default function Dashboard() {
                   </h3>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>Use these topics to decide what to revise next. Finding a difficult area is a useful first step.</p>
+                  <p className={sectionIntro}>Use these topics to plan your next revision session. Knowing what needs work is a good place to start.</p>
                   <DashboardSectionAside>Start with one topic. Read the lesson, then try a few questions.</DashboardSectionAside>
                   {weakAreaChart.some((item) => item.value > 0) && (
                     <div className={insightChart}>
@@ -1357,7 +1357,7 @@ export default function Dashboard() {
                   </h3>
                 </div>
                 <div className={panelBody}>
-                  <p className={sectionIntro}>Review your recent learning and choose what you'd like to do next.</p>
+                  <p className={sectionIntro}>Take a look at what you have worked on recently and decide what to do next.</p>
                   <DashboardSectionAside>Return to a recent activity or choose one small task.</DashboardSectionAside>
                   {Array.isArray(flashcards.recent_sessions) && flashcards.recent_sessions.length > 0 && (
                     <div className={insightChart}>

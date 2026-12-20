@@ -1,32 +1,32 @@
 const STAGE_META = {
   notes: {
-    title: 'Continue reading',
-    description: 'Move into the next connected explanation.',
+    title: 'Read another note',
+    description: 'Keep building your understanding with related notes.',
     icon: 'book-open'
   },
   pdfs: {
-    title: 'Explore reference material',
-    description: 'Deepen the topic with supporting documents.',
+    title: 'Read around the topic',
+    description: 'Use these documents to add detail and see the topic from another angle.',
     icon: 'file-pdf'
   },
   recall: {
-    title: 'Recall what you know',
-    description: 'Bring important ideas back to mind without looking at your notes.',
+    title: 'Test your memory',
+    description: 'Try to remember the key ideas before checking your notes.',
     icon: 'brain'
   },
   flashcards: {
-    title: 'Reinforce key ideas',
-    description: 'Strengthen definitions, facts and important relationships.',
+    title: 'Review with flashcards',
+    description: 'Go over important terms, facts and how they fit together.',
     icon: 'layer-group'
   },
   quiz: {
-    title: 'Check your understanding',
-    description: 'Apply what you have learned to structured questions.',
+    title: 'Try a few questions',
+    description: 'See what you understand and where you may need another look.',
     icon: 'clipboard-check'
   },
   papers: {
-    title: 'Apply it in examinations',
-    description: 'Practise with examination papers connected to this learning area.',
+    title: 'Practise with past papers',
+    description: 'Put your knowledge to work with questions from past examinations.',
     icon: 'file-lines'
   }
 };
