@@ -236,14 +236,6 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
 }
 
 export default function HomeView(props) {
-  const [isDesktopViewport, setIsDesktopViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 769px)').matches);
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 769px)');
-    const updateViewport = (event) => setIsDesktopViewport(event.matches);
-    setIsDesktopViewport(media.matches);
-    media.addEventListener('change', updateViewport);
-    return () => media.removeEventListener('change', updateViewport);
-  }, []);
   const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, subscriptionPlans, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
@@ -251,6 +243,11 @@ export default function HomeView(props) {
     <div className="ab-home-page min-h-screen w-full min-w-0 max-w-full overflow-x-clip bg-background text-foreground">
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
+      </section>
+      <section className="w-full bg-primary-50 px-5 py-6 sm:px-8 sm:py-8 lg:px-12" aria-label="Choose your learning class or programme.">
+        <div className="mx-auto w-full max-w-7xl">
+          <Suspense fallback={null}><ClassSwitcher className="!w-full !max-w-2xl home-scope-switcher" /></Suspense>
+        </div>
       </section>
 
       <DeferredHomeContent className="min-h-12"><Suspense fallback={null}><DynamicActions pageId="home" className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8" /></Suspense></DeferredHomeContent>
@@ -261,7 +258,6 @@ export default function HomeView(props) {
 
       {user && activeGroupId && (
         <section className="w-full ab-section-surface-primary px-5 py-12 sm:px-8 lg:px-12" id="dashboard">
-          {!isDesktopViewport && <Suspense fallback={null}><ClassSwitcher className="mx-auto mb-4 w-full max-w-xs sm:ml-0 sm:mr-0" /></Suspense>}
           <Suspense fallback={null}><HomeDashboardCard /></Suspense>
           <div className="mt-7 grid items-center gap-5 rounded-xl border border-secondary-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-5">
             <Suspense fallback={null}><MoodCheckSection moodSelected={moodSelected} moodMessage={moodMessage} moodSubmitted={moodSubmitted} onMoodSelect={onMoodSelect} onMessageChange={onMoodMessageChange} onSubmit={onMoodSubmit} submitting={moodSubmitting} /></Suspense>
