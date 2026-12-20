@@ -536,6 +536,28 @@ options
 );
 }
 
+export async function downloadNoteSelectionPdf(noteId, selectedHtml, selectedText) {
+  const headers = {
+    'Content-Type': 'application/json',
+    'X-App-Route': typeof window !== 'undefined' ? window.location.pathname || '/notes/read' : '/notes/read'
+  };
+  if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
+  const response = await fetch(API_BASE + '?module=notes&path=export_selection_pdf', {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+    body: JSON.stringify({ note_id: noteId, selected_html: selectedHtml, selected_text: selectedText })
+  });
+  if (!response.ok) {
+    let message = 'We could not create your PDF. Please try again.';
+    try { const data = await response.json(); message = data?.error || data?.message || message; } catch {}
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
+  return response.blob();
+}
+
 export async function getNoteDetail(id) {
 return getRequest('notes', 'detail', {
 id

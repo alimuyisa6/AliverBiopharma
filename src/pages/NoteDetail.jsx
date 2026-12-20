@@ -16,7 +16,8 @@ import {
   getNoteInternalLinks,
   createNoteLearningThread,
   getNoteTrialQuestions,
-  checkNoteTrialAnswer
+  checkNoteTrialAnswer,
+  downloadNoteSelectionPdf
 } from '../api/client';
 import Card from '../components/Card/Card';
 import EmptyState from '../components/EmptyState/EmptyState';
@@ -88,10 +89,67 @@ export default function NoteDetail() {
   const [commentSubmitting, setCommentSubmitting] = useState(false);
 
   const contentRef = useRef(null);
+  const selectionRef = useRef(null);
+  const [selectedContent, setSelectedContent] = useState(null);
+  const [selectionToolbar, setSelectionToolbar] = useState(null);
+  const [pdfGenerating, setPdfGenerating] = useState(false);
+  const [pdfError, setPdfError] = useState('');
   const progressTimer = useRef(null);
   const startTime = useRef(Date.now());
   const previewTimer = useRef(null);
   const progressBarObserver = useRef(null);
+
+  const captureNoteSelection = useCallback(() => {
+    const selection = window.getSelection();
+    const root = selectionRef.current;
+    if (!selection || selection.isCollapsed || !root || !selection.rangeCount) { setSelectionToolbar(null); return; }
+    const range = selection.getRangeAt(0);
+    if (!root.contains(range.startContainer) || !root.contains(range.endContainer)) { setSelectionToolbar(null); return; }
+    const text = selection.toString().trim();
+    if (text.length < 12) { setSelectionToolbar(null); return; }
+    const fragment = document.createElement('div');
+    fragment.appendChild(range.cloneContents());
+    const html = DOMPurify.sanitize(fragment.innerHTML, { USE_PROFILES: { html: true } });
+    const rect = range.getBoundingClientRect();
+    const width = 190;
+    const left = Math.min(Math.max(12, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - 12);
+    setSelectedContent({ html, text });
+    setPdfError('');
+    setSelectionToolbar({ top: Math.max(12, rect.top - 58), left });
+  }, []);
+
+  useEffect(() => {
+    let frame = null;
+    const handleSelectionChange = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(captureNoteSelection);
+    };
+    document.addEventListener('selectionchange', handleSelectionChange);
+    return () => { document.removeEventListener('selectionchange', handleSelectionChange); if (frame) window.cancelAnimationFrame(frame); };
+  }, [captureNoteSelection]);
+
+  async function handleCreateSelectionPdf() {
+    if (!selectedContent || !note?.id || pdfGenerating) return;
+    setPdfGenerating(true);
+    setPdfError('');
+    try {
+      const blob = await downloadNoteSelectionPdf(note.id, selectedContent.html, selectedContent.text);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      const safeTitle = String(note.title || 'AliverBiopharm-notes').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'AliverBiopharm-notes';
+      anchor.href = url;
+      anchor.download = safeTitle + '-selection.pdf';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setSelectionToolbar(null);
+      setSelectedContent(null);
+      window.getSelection()?.removeAllRanges();
+    } catch (error) {
+      setPdfError(error?.message || 'We could not create your PDF. Please try again.');
+    } finally { setPdfGenerating(false); }
+  }
 
   function getEmptyStateImage(key) {
     const uiComponents = bootstrap?.ui_components || [];
@@ -617,6 +675,19 @@ export default function NoteDetail() {
         </>
       )}
 
+      {selectionToolbar && selectedContent && createPortal(
+        <div className="fixed z-[90] flex items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-xl" style={{ top: selectionToolbar.top, left: selectionToolbar.left }} role="toolbar" aria-label="Selected note actions" onMouseDown={(event) => event.preventDefault()}>
+          <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-primary-800 disabled:cursor-wait disabled:opacity-60" onClick={handleCreateSelectionPdf} disabled={pdfGenerating}>
+            <i className="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            {pdfGenerating ? 'Preparing…' : 'Create PDF'}
+          </button>
+          <button type="button" className="inline-flex min-h-10 items-center justify-center rounded-lg px-2 text-sm font-semibold text-muted hover:bg-background" aria-label="Close selection actions" onClick={() => { setSelectionToolbar(null); setSelectedContent(null); window.getSelection()?.removeAllRanges(); }}>
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>,
+        document.body
+      )}
+      {pdfError && <div className="fixed bottom-5 left-1/2 z-[95] w-[min(92vw,28rem)] -translate-x-1/2 rounded-xl border border-danger-border bg-white px-4 py-3 text-sm font-medium text-danger shadow-lg" role="alert">{pdfError}</div>}
       <main className="min-h-screen w-full bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-7xl">
         <Breadcrumb items={breadcrumb} className="mb-6" />
 
@@ -644,7 +715,11 @@ export default function NoteDetail() {
           </header>
 
           <div
+            ref={selectionRef}
             className={`${UI.readingContent} text-foreground [&_p]:mb-5 [&_p]:text-base [&_p]:leading-8 [&_h2]:mt-10 [&_h2]:text-primary-950 [&_h2]:text-2xl [&_h3]:mt-8 [&_h3]:text-primary-900 [&_h3]:text-xl [&_li]:text-foreground [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_strong]:text-slate-950`}
+            onMouseUp={captureNoteSelection}
+            onTouchEnd={() => window.setTimeout(captureNoteSelection, 80)}
+            onKeyUp={captureNoteSelection}
             dangerouslySetInnerHTML={{ __html: finalContent || '<p>Content not available.</p>' }}
           />
         </article>

@@ -40,6 +40,8 @@ jobs:
           node --check lib/admin-trusted-devices.js
           node --check lib/admin-session-reference.js
           node --check lib/security-middleware.js
+          node --check lib/notes.js
+          node --check lib/note-pdf.js
           node --check lib/profile.js
           node --check lib/career-hub.js
           node --check lib/career-hub-admin.js
