@@ -105,10 +105,10 @@ export default function ResourcesView({ navigate, user }) {
     : filteredTypes.length;
   const isPharmacy = /pharmacy/i.test(String(levelName));
   const subtitle = !user
-    ? 'Explore the study tools available on AliverBiopharm. Create an account to open your learning pathway and continue with your selected level.'
+    ? 'Have a look at the study tools. Create an account to follow your learning pathway and open materials for your class or programme.'
     : isPharmacy
-      ? 'Learn pharmaceutical science, practise key concepts, apply your knowledge and review what needs strengthening.'
-      : 'Learn core Biology concepts, practise questions, apply your knowledge and review what needs strengthening.';
+      ? 'Study pharmaceutical science, practise what you have learned and see which ideas need another look.'
+      : 'Build your Biology knowledge, practise with questions and see which topics deserve another look.';
 
   function getBrowseHref(type) {
     if (user) return type.route;
@@ -126,7 +126,7 @@ export default function ResourcesView({ navigate, user }) {
 
         <header className="mt-8 grid grid-cols-1 items-center gap-7 rounded-3xl bg-primary-50 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:gap-10 lg:p-10">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">What would you like to study?</h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">What would you like to work on?</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
             <div className="mt-6 inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
               <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
@@ -153,13 +153,13 @@ export default function ResourcesView({ navigate, user }) {
         {user && activeGroupId && (
           <section className="mt-8 flex flex-col gap-5 rounded-2xl bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="resources-curriculum-heading">
             <div className="max-w-2xl">
-                            <h2 id="resources-curriculum-heading" className="text-2xl font-bold text-primary-900 sm:text-3xl">Find your topics</h2>
+                            <h2 id="resources-curriculum-heading" className="text-2xl font-bold text-primary-900 sm:text-3xl">Find your place in the curriculum</h2>
               <p className="mt-2 text-sm leading-6 text-primary-800 sm:text-base">
-                {isPharmacy ? 'Choose a course unit to see its lessons.' : 'Choose a topic to see its lessons.'}
+                {isPharmacy ? 'Choose a course unit to see the lessons and materials available.' : 'Choose a topic to see the lessons and materials available.'}
               </p>
             </div>
             <Button size="sm" variant="primary" onClick={() => navigate(`/curriculum/${encodeURIComponent(activeGroupId)}`)}>
-              Browse curriculum <Icon name="arrow-right" />
+              View your curriculum <Icon name="arrow-right" />
             </Button>
           </section>
         )}
@@ -201,8 +201,8 @@ export default function ResourcesView({ navigate, user }) {
         <section className="mt-10 w-full bg-primary-50 px-4 py-7 sm:px-6 sm:py-9" aria-labelledby="resources-grid-heading">
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Learn · Practise · Apply · Review</span>
-              <h2 id="resources-grid-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Pick a study tool</h2>
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-700">Read · Practise · Review</span>
+              <h2 id="resources-grid-heading" className="mt-2 text-2xl font-bold text-primary-900 sm:text-3xl">Choose how you want to study</h2>
             </div>
             <span className="text-sm font-semibold text-muted">{filteredTypes.length} {filteredTypes.length === 1 ? 'resource' : 'resources'}</span>
           </div>
@@ -235,7 +235,7 @@ export default function ResourcesView({ navigate, user }) {
                     </div>
                     <h3 className="mt-5 text-xl font-bold text-primary-900">{type.label}</h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{type.description}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{!user ? 'Take a look' : countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'No published items yet'}</p>
+                    <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{!user ? 'Take a look' : countsLoading ? 'Checking availability…' : getResourceCount(type, resourceCounts) > 0 ? `${getResourceCount(type, resourceCounts)} ${getResourceCountLabel(type, getResourceCount(type, resourceCounts))} available` : 'Nothing published here yet'}</p>
                   </div>
 
                   <div className="mt-6 pt-2">
@@ -256,10 +256,10 @@ export default function ResourcesView({ navigate, user }) {
           ) : (
             <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
               <SearchEmptyIllustration />
-              <h3 className="mt-5 text-xl font-bold text-primary-900">No matching resources</h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Try another search or choose a different category.</p>
+              <h3 className="mt-5 text-xl font-bold text-primary-900">Nothing matches that search</h3>
+              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Try a different search or choose another category.</p>
               <Button variant="secondary" size="sm" className="mt-5" onClick={() => { setQuery(''); setFilter('all'); }}>
-                <Icon name="refresh" /> Reset search and filters
+                <Icon name="refresh" /> Clear search and filters
               </Button>
             </div>
           )}
