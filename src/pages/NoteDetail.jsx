@@ -932,9 +932,7 @@ export default function NoteDetail() {
             </button>
           )}
           <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800" onClick={handleBack}>
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none">
-              <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="arrowLeft" size="sm" />
             <span>Back to study notes</span>
           </button>
         </nav>
