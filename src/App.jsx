@@ -1,3 +1,4 @@
+import Icon from './components/Icon/Icon';
  import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
