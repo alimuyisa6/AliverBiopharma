@@ -610,9 +610,15 @@ export default function Auth() {
     <div className="auth-page auth-page-shell grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
       {introVisible && (
         <div className="auth-intro-overlay" aria-hidden="true">
-          <div className="auth-intro-brand">
-            <span>AliverBiopharm</span>
-          </div>
+          <img
+            className="auth-intro-logo"
+            src="/images/logo.svg"
+            alt="AliverBiopharm"
+            width="320"
+            height="111"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       )}
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-primary-900 px-10 py-12 text-white lg:flex xl:px-16">
