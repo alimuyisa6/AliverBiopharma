@@ -21,7 +21,7 @@ export function FlashcardSection({ headingTitle, headingSubtitle, onStartStudy, 
             </article>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-3"><Button onClick={onStartStudy}><i className="fa-solid fa-layer-group" aria-hidden="true" />{user ? 'Start Studying' : 'Login to Study'}</Button>{user && <Button variant="secondary" className="min-w-36" onClick={onBrowseDecks}><i className="fa-solid fa-arrow-right" aria-hidden="true" /> Browse Decks</Button>}</div>
+        <div className="flex flex-wrap items-center gap-3"><Button onClick={onStartStudy}><Icon name="layers" size="sm" />{user ? 'Start Studying' : 'Login to Study'}</Button>{user && <Button variant="secondary" className="min-w-36" onClick={onBrowseDecks}><Icon name="arrowRight" size="sm" /> Browse Decks</Button>}</div>
       </div>
     </section>
   );
