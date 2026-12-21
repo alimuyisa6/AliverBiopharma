@@ -4,7 +4,7 @@
  * layout can remain local. Tailwind v4 scans these literal class strings.
  */
 import {
-  ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, Check, X, Menu, Search, Home, BookOpen,
+  ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, ArrowLeftRight, Check, X, Menu, Search, Home, BookOpen,
   GraduationCap, FlaskConical, Heart, User, Settings, Bell, Calendar,
   Clock, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, AlertCircle,
   Info, CircleHelp, Loader2, Eye, EyeOff, Mail, Phone, MapPin, Star,
@@ -40,7 +40,7 @@ export const ICONS = Object.freeze({
   emailBrand: FaEnvelope, locationPin: FaLocationDot, linkedinBrand: FaLinkedinIn,
   xBrand: FaXTwitter, instagramBrand: FaInstagram, websiteBrand: FaGlobe,
   facebookBrand: FaFacebook, youtubeBrand: FaYoutube, whatsappBrand: FaWhatsapp,
-  arrowLeft: ArrowLeft, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, thumbsUp: ThumbsUp, audio: Volume2, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
+  arrowLeft: ArrowLeft, switch: ArrowLeftRight, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, thumbsUp: ThumbsUp, audio: Volume2, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
   medal: Medal, clipboardCheck: ClipboardCheck, listChecks: ListChecks, grid: Grid2X2,
   users: Users, list: List, userPen: UserPen, message: MessageSquare, chartLine: ChartLine,
   chartPie: ChartPie, mailCheck: MailCheck, bitcoin: Bitcoin, smartphone: Smartphone,
