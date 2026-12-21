@@ -1,6 +1,7 @@
  // pages/ClassroomOnboarding.jsx
 import React, { useState, useEffect } from 'react';
 import { getClassroomLevels, getClassroomTopics } from '../../api/cachedClient';
+import Icon from '../../components/Icon/Icon';
 
 export function ClassroomOnboarding({ onComplete }) {
   const [step, setStep] = useState(1);
@@ -62,7 +63,7 @@ export function ClassroomOnboarding({ onComplete }) {
   };
 
   if (loadingLevels) {
-    return <div className="flex min-h-40 items-center justify-center text-primary-700"><i className="fa-solid fa-spinner fa-spin"></i></div>;
+    return <div className="flex min-h-40 items-center justify-center text-primary-700"><Icon name="loading" size="lg" className="animate-spin" /></div>;
   }
 
   return (
@@ -94,7 +95,7 @@ export function ClassroomOnboarding({ onComplete }) {
                   </div>
                 )}
                 <div className="flex min-h-24 items-center gap-3 p-4 text-base font-bold text-primary-950">
-                  <i className={`fa-solid ${lvl.icon}`}></i>
+                  <Icon name={lvl.icon} size="lg" />
                   <span>{lvl.key}</span>
                 </div>
                 <button type="button" className="m-4 mt-0 min-h-10 rounded-lg bg-primary-700 px-4 py-2 text-sm font-bold text-white hover:bg-primary-800" onClick={() => handleLevelSelect(lvl)}>Select level</button>
@@ -107,7 +108,7 @@ export function ClassroomOnboarding({ onComplete }) {
       {step === 2 && selectedLevel && (
         <div className="grid gap-5">
           <button type="button" className="inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-border bg-white px-4 py-2 text-sm font-semibold text-primary-800 hover:bg-primary-50" onClick={handleBack}>
-            <i className="fa-solid fa-arrow-left"></i> Back
+            <Icon name="arrowLeft" size="sm" /> Back
           </button>
           <h3 className="text-2xl font-extrabold text-primary-900">Select Your Class</h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +128,7 @@ export function ClassroomOnboarding({ onComplete }) {
                     </div>
                   )}
                   <div className="flex min-h-24 items-center gap-3 p-4 text-base font-bold text-primary-950">
-                    <i className={`fa-solid ${isObj ? cls.icon || 'fa-mortar-pestle' : selectedLevel.icon}`}></i>
+                    <Icon name={isObj ? cls.icon || "fa-mortar-pestle" : selectedLevel.icon} size="lg" />
                     <span>{label}</span>
                   </div>
                   <button type="button" className="m-4 mt-0 min-h-10 rounded-xl bg-primary-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-800" onClick={() => handleClassSelect(cls)}>Select class</button>
@@ -145,7 +146,7 @@ export function ClassroomOnboarding({ onComplete }) {
           </button>
           <h3 className="text-2xl font-extrabold text-primary-900">Select a Topic</h3>
           {loadingTopics ? (
-            <div className="flex min-h-40 items-center justify-center text-primary-700"><i className="fa-solid fa-spinner fa-spin text-2xl" aria-hidden="true" /></div>
+            <div className="flex min-h-40 items-center justify-center text-primary-700"><Icon name="loading" size="xl" className="animate-spin" /></div>
           ) : topics.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-primary-200 bg-primary-50 p-6 text-center text-sm text-muted">No topics available for this class.</div>
           ) : (
@@ -157,9 +158,9 @@ export function ClassroomOnboarding({ onComplete }) {
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {topic.is_hard_topic ? (
-                      <i className="fa-solid fa-triangle-exclamation text-warning"></i>
+                      <Icon name="warning" size="sm" className="text-warning" />
                     ) : (
-                      <i className="fa-solid fa-book-open text-primary-700"></i>
+                      <Icon name="book" size="sm" className="text-primary-700" />
                     )}
                     <span className="min-w-0 text-sm font-bold text-primary-950">{topic.topic_name}</span>
                     {topic.is_hard_topic && <span className="shrink-0 rounded-full bg-warning-soft px-2 py-1 text-xs font-bold text-text">Hard Topic</span>}
@@ -177,7 +178,7 @@ export function ClassroomOnboarding({ onComplete }) {
       {selectedTopic && (
         <div className="mt-6 flex justify-end">
           <button className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800" onClick={handleJoin}>
-            <i className="fa-solid fa-door-open"></i> Find Classrooms
+            <Icon name="external" size="sm" /> Find Classrooms
           </button>
         </div>
       )}
