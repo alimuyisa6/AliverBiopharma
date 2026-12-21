@@ -5,31 +5,7 @@ import { useToast } from '../Toast/Toast';
 import Icon from '../Icon/Icon';
 
 function SwitchGlyph() {
-  return (
-    <svg
-      className="h-5 w-5 shrink-0 text-primary-700"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M19 7H5m0 0 3-3M5 7l3 3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M5 17h14m0 0-3-3m3 3-3 3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <Icon name="switch" size="sm" className="shrink-0 text-primary-700" />;
 }
 
 export default function ClassSwitcher({ className = '' }) {
@@ -114,7 +90,7 @@ export default function ClassSwitcher({ className = '' }) {
             <div className="my-2 border-t border-slate-100" />
             <div className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-950">
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 text-amber-700" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 19 6v5.3c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6l7-2.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+                <Icon name="security" size="sm" />
               </span>
               <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">Changing to another curriculum level requires administrator approval.</small></span>
             </div>
