@@ -2773,14 +2773,12 @@ html {
   clip-path: circle(150% at 50% 50%);
 }
 
-.auth-intro-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .85rem;
-  font-size: clamp(1.2rem, 4vw, 1.75rem);
-  font-weight: 800;
-  letter-spacing: -.035em;
-  animation: auth-intro-brand-arrive 520ms cubic-bezier(.2,.8,.2,1) both;
+.auth-intro-logo {
+  display: block;
+  width: min(72vw, 20rem);
+  height: auto;
+  object-fit: contain;
+  animation: auth-intro-logo-arrive 560ms cubic-bezier(.2,.8,.2,1) both;
 }
 
 @keyframes auth-intro-reveal {
@@ -2788,9 +2786,9 @@ html {
   100% { opacity: 0; clip-path: circle(0% at 50% 50%); visibility: hidden; }
 }
 
-@keyframes auth-intro-brand-arrive {
-  from { opacity: 0; transform: translateY(12px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes auth-intro-logo-arrive {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes auth-panel-enter {
@@ -2808,7 +2806,7 @@ html {
   .auth-page-shell > aside,
   .auth-page-shell > main,
   .auth-intro-overlay,
-  .auth-intro-brand {
+  .auth-intro-logo {
     animation: none !important;
     transition: none !important;
   }
