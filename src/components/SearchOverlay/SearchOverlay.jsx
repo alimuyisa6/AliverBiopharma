@@ -130,7 +130,7 @@ export default function SearchOverlay({ open, onClose }) {
           transition={{ duration: 0.2 }}
         >
           <div className="flex w-full items-center gap-2 rounded-2xl border border-border bg-background p-2 shadow-inner">
-            <svg className="h-5 w-5 shrink-0 text-muted" viewBox="0 0 24 24" aria-hidden="true" ><circle cx="10.8" cy="10.8" r="5.8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m15.2 15.2 4.4 4.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            <Icon name="search" size="sm" className="shrink-0 text-muted" />
             <input
               ref={inputRef}
               type="text"
@@ -140,7 +140,7 @@ export default function SearchOverlay({ open, onClose }) {
               onChange={handleChange}
             />
             <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-text transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={onClose} aria-label="Close search" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="block h-5 w-5"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+              <Icon name="close" size="sm" />
             </button>
           </div>
 
