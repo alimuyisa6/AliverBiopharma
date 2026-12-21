@@ -1,3 +1,4 @@
+import Icon from '../components/Icon/Icon';
  /* contexts/AuthContext.jsx */
 
 import {
@@ -372,11 +373,7 @@ export function ProtectedRoute({ children }) {
       <main className="mx-auto flex min-h-[55vh] w-full max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <section className="w-full max-w-2xl rounded-3xl border border-primary-100 bg-white p-7 text-center shadow-sm sm:p-10" aria-labelledby="guest-access-heading">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-800">
-            <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 10V7a5 5 0 0 1 9.8-1.5" />
-              <rect x="4" y="10" width="16" height="11" rx="2" />
-              <path d="M12 14v3" />
-            </svg>
+            <Icon name="lock" size="xl" />
           </div>
           <h1 id="guest-access-heading" className="mt-6 text-2xl font-bold leading-tight text-primary-900 sm:text-3xl">Continue to your learning resources</h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
