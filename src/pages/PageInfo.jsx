@@ -194,7 +194,7 @@ export default function InfoPage() {
           </div>
           <nav className="flex justify-start border-t border-border pt-5">
             <Link to="/" className={UI.primaryButton}>
-              <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+              <Icon name="arrowLeft" size="sm" />
               All Resources
             </Link>
           </nav>
