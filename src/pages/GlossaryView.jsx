@@ -16,7 +16,7 @@ function RelatedResourceGroup({ title, icon, items, to, getTitle, getMeta, iconT
       <div className="grid gap-3 sm:grid-cols-2">
         {items.map((item) => (
           <Link key={item.id || item.slug || item.subtopic_id || getTitle(item)} to={to(item)} className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white p-4 text-primary-900 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-sm">
-            <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconTone}`}><i className={`fa-solid ${icon}`} aria-hidden="true" /></span>
+            <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconTone}`}><Icon name={icon} size="md" /></span>
             <span className="flex min-w-0 flex-1 flex-col gap-1"><strong className="text-sm font-bold leading-5">{getTitle(item)}</strong><small className="text-xs leading-5 text-muted">{getMeta(item)}</small></span>
             <Icon name="arrowRight" size="sm" className="shrink-0 text-primary-500 transition group-hover:translate-x-1" />
           </Link>
