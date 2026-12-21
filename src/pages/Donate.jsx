@@ -124,7 +124,7 @@ export default function Donate() {
       </section>
 
       <div className="mx-auto grid w-full max-w-5xl gap-5 px-4 pt-7 sm:px-6 sm:pt-10">
-        <section className="rounded-2xl border border-primary-100 bg-white p-4 shadow-sm sm:p-6" aria-label="Monthly donation progress">
+        <section className="rounded-2xl border border-primary-100 bg-white p-4 sm:p-6" aria-label="Monthly donation progress">
           <div className="flex flex-wrap items-center justify-between gap-3 font-semibold text-primary-900">
             <span>Monthly support goal</span><strong>{percentage}%</strong>
           </div>
@@ -134,7 +134,7 @@ export default function Donate() {
           </div>
         </section>
 
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-white p-2 shadow-sm" role="tablist" aria-label="Donation methods">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-white p-2" role="tablist" aria-label="Donation methods">
           <button type="button" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold transition ${tab === 'crypto' ? 'bg-primary-800 text-white shadow-sm' : 'text-slate-600 hover:bg-primary-50 hover:text-primary-800'}`} onClick={() => setTab('crypto')} role="tab" aria-selected={tab === 'crypto'}>
             <Icon name="bitcoin" /> Cryptocurrency
           </button>
@@ -144,7 +144,7 @@ export default function Donate() {
         </div>
 
         {tab === 'crypto' && (
-          <section className="grid gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6" aria-labelledby="crypto-title">
+          <section className="grid gap-4 rounded-2xl border border-border bg-white p-4 sm:p-6" aria-labelledby="crypto-title">
             <div className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
               <Icon name="bitcoin" className="h-8 w-8 rounded-xl bg-primary-50 p-1.5 text-primary-700" />
               <h2 id="crypto-title" className="text-xl font-bold text-primary-900">Donate with crypto</h2>
@@ -166,7 +166,7 @@ export default function Donate() {
         )}
 
         {tab === 'momo' && (
-          <section className="grid gap-5 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6" aria-labelledby="momo-title">
+          <section className="grid gap-5 rounded-2xl border border-border bg-white p-4 sm:p-6" aria-labelledby="momo-title">
             <div className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
               <Icon name="mobile-money" className="h-8 w-8 rounded-xl bg-primary-50 p-1.5 text-primary-700" />
               <h2 id="momo-title" className="text-xl font-bold text-primary-900">Mobile Money</h2>
@@ -213,7 +213,7 @@ export default function Donate() {
           </section>
         )}
 
-        <section className="grid gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6">
+        <section className="grid gap-4 rounded-2xl border border-border bg-white p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
             <Icon name="heart" className="h-8 w-8 rounded-xl bg-primary-50 p-1.5 text-primary-700" />
             <h2 className="text-xl font-bold text-primary-900">Recent supporters</h2>
