@@ -58,7 +58,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
         {availablePlans.length ? (
           <div className="grid grid-cols-1 items-stretch gap-2 md:grid-cols-2 xl:grid-cols-3">
             {availablePlans.map((plan) => (
-              <article key={plan.id} className="flex h-full flex-col border-t border-slate-200 bg-transparent py-5 transition-colors first:border-t-0 md:first:border-t md:nth-[2]:border-t-0 xl:nth-[2]:border-t">
+              <article key={plan.id} className="flex h-full flex-col border-t border-slate-200 bg-transparent py-5 transition-colors first:border-t-0 md:first:border-t [&:nth-child(-n+2)]:border-t-0 xl:[&:nth-child(-n+3)]:border-t-0">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h3 className="m-0 text-xl font-bold text-primary-900">{plan.name}</h3>
                   {planBadges[plan.slug] && <span className="rounded-full bg-secondary-100 px-3 py-1 text-xs font-bold text-secondary-800">{planBadges[plan.slug]}</span>}
