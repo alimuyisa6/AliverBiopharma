@@ -107,7 +107,6 @@ export const ICON_ALIASES = Object.freeze({
   comment: 'chat',
   comments: 'message',
   'paper-plane': 'send',
-  'arrow-up-right': 'arrowUpRight',
   'right-from-bracket': 'logout',
   'refresh-cw': 'refresh',
   'rotate-right': 'refresh',
