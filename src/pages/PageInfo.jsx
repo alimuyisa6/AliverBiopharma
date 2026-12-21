@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { getInfoSection, getAllSiteSections } from '../api/client';
 import Spinner from '../components/Spinner/Spinner';
 import { UI } from '../design-system';
+import Icon from '../components/Icon/Icon';
 import { useLayout } from '../contexts/LayoutContext';
 
 const pageVariants = {
@@ -98,8 +99,8 @@ export default function InfoPage() {
         </Link>
         <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-5">{navLinks.map((link) => <li key={link.href}>{link.href.startsWith('#') || link.href.startsWith('http') ? <a className="text-sm font-semibold text-white/90 no-underline transition hover:text-white/80" href={link.href}>{link.label}</a> : <Link className="text-sm font-semibold text-white/90 no-underline transition hover:text-white/80" to={link.href}>{link.label}</Link>}</li>)}</ul></nav>
         <div className="flex items-center gap-2">
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15" onClick={toggleTheme} aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" /></button>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><i className="fa-solid fa-bars" aria-hidden="true" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15" onClick={toggleTheme} aria-label="Toggle dark mode"><Icon name={theme === 'dark' ? 'sun' : 'moon'} size="sm" /></button>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/15 lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Open menu" aria-expanded={mobileMenuOpen}><Icon name="menu" size="sm" /></button>
         </div>
       </div>
     </header>
@@ -109,7 +110,7 @@ export default function InfoPage() {
     <div className={`fixed inset-0 z-50 lg:hidden ${mobileMenuOpen ? 'visible' : 'invisible pointer-events-none'}`} aria-hidden={!mobileMenuOpen}>
       <button type="button" className={`absolute inset-0 h-full w-full bg-slate-950/50 transition-opacity ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setMobileMenuOpen(false)} aria-label="Close navigation" />
       <aside className={`absolute right-0 top-0 flex h-full w-[min(88vw,360px)] flex-col bg-white p-5 shadow-2xl transition-transform ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="flex items-center justify-between border-b border-border pb-4"><strong className="text-lg font-extrabold text-primary-900">Navigation</strong><button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary-800 hover:bg-primary-50" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu"><i className="fa-solid fa-xmark" aria-hidden="true" /></button></div>
+        <div className="flex items-center justify-between border-b border-border pb-4"><strong className="text-lg font-extrabold text-primary-900">Navigation</strong><button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary-800 hover:bg-primary-50" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu"><Icon name="close" size="sm" /></button></div>
         <nav className="grid content-start gap-2 py-5" aria-label="Mobile navigation">{navLinks.map((link) => link.href.startsWith('#') || link.href.startsWith('http') ? <a key={link.href} className="rounded-xl px-4 py-3 text-sm font-semibold text-primary-900 no-underline hover:bg-primary-50" href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}</a> : <Link key={link.href} className="rounded-xl px-4 py-3 text-sm font-semibold text-primary-900 no-underline hover:bg-primary-50" to={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}</Link>)}</nav>
       </aside>
     </div>
@@ -142,7 +143,7 @@ export default function InfoPage() {
       >
         {header}
         {mobileNav}
-        <main className="grid min-h-[60vh] justify-items-center content-center gap-4 bg-primary-50 px-4 py-16 text-center"><i className="fa-solid fa-file-circle-question text-4xl text-primary-700" aria-hidden="true" /><h2 className="text-2xl font-extrabold text-primary-900">Section Not Found</h2><p className="text-sm leading-7 text-muted">This page doesn't exist or has been moved.</p><Link to="/" className={UI.primaryButton}><i className="fa-solid fa-house" aria-hidden="true" /> Back to Home</Link></main>
+        <main className="grid min-h-[60vh] justify-items-center content-center gap-4 bg-primary-50 px-4 py-16 text-center"><Icon name="help" size="xl" className="text-primary-700" /><h2 className="text-2xl font-extrabold text-primary-900">Section Not Found</h2><p className="text-sm leading-7 text-muted">This page doesn't exist or has been moved.</p><Link to="/" className={UI.primaryButton}><Icon name="home" size="sm" /> Back to Home</Link></main>
       </motion.div>
     );
   }
@@ -159,7 +160,7 @@ export default function InfoPage() {
       >
         {header}
         {mobileNav}
-        <main className="grid min-h-[60vh] justify-items-center content-center gap-4 bg-primary-50 px-4 py-16 text-center"><i className="fa-solid fa-circle-exclamation text-4xl text-red-700" aria-hidden="true" /><h2 className="text-2xl font-extrabold text-primary-900">Something Went Wrong</h2><p className="text-sm leading-7 text-muted">Please try refreshing the page or come back later.</p><Link to="/" className={UI.primaryButton}><i className="fa-solid fa-rotate-right" aria-hidden="true" /> Try Again</Link></main>
+        <main className="grid min-h-[60vh] justify-items-center content-center gap-4 bg-primary-50 px-4 py-16 text-center"><Icon name="alert" size="xl" className="text-red-700" /><h2 className="text-2xl font-extrabold text-primary-900">Something Went Wrong</h2><p className="text-sm leading-7 text-muted">Please try refreshing the page or come back later.</p><Link to="/" className={UI.primaryButton}><Icon name="refresh" size="sm" /> Try Again</Link></main>
       </motion.div>
     );
   }
@@ -178,7 +179,7 @@ export default function InfoPage() {
       <article className="w-full bg-primary-50">
         <div className="mx-auto grid w-full max-w-5xl gap-7 px-4 py-8 sm:px-6 sm:py-12">
           <Link to="/" className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-bold text-primary-800 no-underline hover:text-primary-950" aria-label="Back to home">
-            <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+            <Icon name="arrowLeft" size="sm" />
             Back to Home
           </Link>
           <header className="grid gap-4 border-b border-border pb-7">
@@ -207,7 +208,7 @@ function ContentBlocks({ blocks }) {
   if (!blocks || !blocks.length) {
     return (
       <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-primary-200 bg-primary-50 px-5 py-10 text-center">
-        <i className="fa-solid fa-file-lines text-2xl text-primary-700" aria-hidden="true" />
+        <Icon name="document" size="lg" className="text-primary-700" />
         <p>We're preparing this page. Please check back soon.</p>
       </div>
     );
@@ -239,7 +240,7 @@ function ContentBlocks({ blocks }) {
         const iconMap = { tip: 'fa-lightbulb', warning: 'fa-triangle-exclamation', info: 'fa-circle-info', danger: 'fa-skull', success: 'fa-circle-info' };
         return (
           <div key={i} className={`flex items-start gap-3 rounded-xl border p-4 ${variant === 'warning' ? 'border-warning-border bg-warning-soft text-text' : variant === 'danger' ? 'border-danger-border bg-danger-soft text-danger' : variant === 'success' ? 'border-success-border bg-success-soft text-secondary-800' : variant === 'tip' ? 'border-secondary-200 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'}`}>
-            <i className={`fa-solid ${iconMap[variant] || 'fa-circle-info'} mt-0.5 shrink-0`} aria-hidden="true" />
+            <Icon name={iconMap[variant] || 'fa-circle-info'} size="sm" className="mt-0.5 shrink-0" />
             <div>
               {block.heading && <strong>{escapeHtml(block.heading)}</strong>}
               <p>{escapeHtml(block.body || '')}</p>
@@ -252,7 +253,7 @@ function ContentBlocks({ blocks }) {
         return (
           <ul key={i} className="grid gap-3">
             {(block.items || []).map((item, j) => (
-              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><i className="fa-solid fa-circle mt-2 shrink-0 text-[7px] text-primary-800" aria-hidden="true" /><span>{escapeHtml(item)}</span></li>
+              <li key={j} className="flex items-start gap-3 text-sm leading-7 text-foreground"><Icon name="circle" size={7} className="mt-2 shrink-0 text-primary-800" /><span>{escapeHtml(item)}</span></li>
             ))}
           </ul>
         );
