@@ -1,4 +1,6 @@
 
+import Icon from '../Icon/Icon';
+
 export default function PremiumAccessButton({ loading = false, onClick, children = 'Premium download', disabled = false }) {
   return (
     <button
@@ -8,13 +10,7 @@ export default function PremiumAccessButton({ loading = false, onClick, children
       disabled={disabled || loading}
       aria-busy={loading || undefined}
     >
-      <span className="inline-flex h-5 w-5 shrink-0" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path className="fill-none stroke-current stroke-[1.8] transition-transform group-hover:-translate-y-0.5" d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" />
-          <rect x="5" y="10" width="14" height="11" rx="2.2" className="fill-current opacity-15 stroke-current" strokeWidth="1.8" />
-          <path className="fill-none stroke-current stroke-[2] stroke-linecap-round" d="M12 14.2v2.8" />
-        </svg>
-      </span>
+      <Icon name="lock" size="sm" className="shrink-0" />
       <span>{loading ? 'Checking access…' : children}</span>
     </button>
   );

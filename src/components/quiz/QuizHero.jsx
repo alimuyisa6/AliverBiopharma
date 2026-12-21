@@ -4,6 +4,7 @@ import { getPlatformStats } from '../../api/client';
 import { listQuizTopics } from '../../api/cachedClient';
 import Skeleton from '../../components/Skeleton/Skeleton';
 import { UI } from '../../design-system';
+import Icon from '../Icon/Icon';
 
 export default function QuizHero({ level, class_name, groupId, isPharmacy = false, onBack, onNext }) {
   const [stats, setStats] = useState(null);
@@ -101,14 +102,10 @@ export default function QuizHero({ level, class_name, groupId, isPharmacy = fals
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5" aria-label="Quiz navigation">
           <button type="button" className={`${UI.buttonBase} h-12 w-12 px-0 border border-primary-200 bg-white text-primary-800 shadow-sm hover:border-primary-700 hover:bg-primary-700 hover:text-white`} aria-label="Back to resources" onClick={onBack}>
-            <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="chevronLeft" size="lg" />
           </button>
           <button type="button" className={`${UI.buttonBase} h-12 w-12 px-0 border border-primary-200 bg-white text-primary-800 shadow-sm hover:border-primary-700 hover:bg-primary-700 hover:text-white`} aria-label="View quiz cards" onClick={onNext}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="chevronRight" size="lg" />
           </button>
         </div>
 

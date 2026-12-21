@@ -14,7 +14,7 @@ const Icon = memo(function Icon({
       size={size ?? 'md'}
       className={className}
       style={style}
-      aria-hidden={props['aria-hidden'] ?? true}
+      aria-hidden={props['aria-hidden'] ?? (props['aria-label'] ? undefined : true)}
       focusable="false"
       {...props}
     />

@@ -28,6 +28,7 @@ import LearningJourney from '../components/LearningJourney/LearningJourney';
 import RelatedResources from '../components/RelatedResources';
 import { isPremiumAccessError, redirectToSubscription } from '../utils/subscriptionNavigation';
 import { UI } from '../design-system';
+import Icon from '../components/Icon/Icon';
 import { normalizeNoteReactions, calculateReadingPercentage, isReadingProgressComplete } from '../utils/noteReading';
 
 const noteDetailContentCache = new Map();
@@ -599,7 +600,7 @@ export default function NoteDetail() {
 
       {user && (
         <div className="fixed bottom-4 right-4 z-40 rounded-full border border-border bg-white px-3 py-2 font-mono text-xs font-semibold text-foreground shadow-lg">
-          <i className={`fa-solid fa-circle ${progressSaved ? 'text-secondary-700' : 'text-primary-600'}`}></i>
+          <Icon name="circle" size="xs" className={progressSaved ? "text-secondary-700" : "text-primary-600"} />
           {readProgress}% read {progressSaved && '· saved'}
         </div>
       )}
@@ -632,7 +633,7 @@ export default function NoteDetail() {
       {toc.length > 0 && (
         <>
           <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-sm xl:block">
-            <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg> Contents</h4>
+            <h4 className="mb-4 flex items-center gap-2 text-base font-bold text-primary-900"><Icon name="list" size="sm" /> Contents</h4>
             <ul className="m-0 grid list-none gap-2 p-0">
               {toc.map((item, index) => (
                 <li key={index} className={`m-0 list-none ab-note-toc-level-${Math.min(8, Math.max(2, Number(item.level) || 2))}`}>
@@ -656,13 +657,9 @@ export default function NoteDetail() {
             aria-expanded={tocOpen}
           >
             {tocOpen ? (
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="m18 6-12 12M6 6l12 12" />
-              </svg>
+              <Icon name="close" size="sm" />
             ) : (
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              <Icon name="list" size="sm" />
             )}
             <span className="text-sm font-semibold">Contents</span>
           </button>
@@ -673,9 +670,7 @@ export default function NoteDetail() {
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <h4 className="flex items-center gap-2 text-base font-bold text-primary-900">Contents</h4>
                   <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-background" aria-label="Close table of contents" onClick={() => setTocOpen(false)}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="m18 6-12 12M6 6l12 12" />
-                    </svg>
+                    <Icon name="close" size="sm" />
                   </button>
                 </div>
                 <ul className="m-0 grid list-none gap-2 p-0">
@@ -701,11 +696,11 @@ export default function NoteDetail() {
       {selectionToolbar && selectedContent && createPortal(
         <div className="fixed z-[130] flex items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-xl" style={{ top: selectionToolbar.top, left: selectionToolbar.left }} role="toolbar" aria-label="Selected note actions" onMouseDown={(event) => event.preventDefault()}>
           <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-primary-800 disabled:cursor-wait disabled:opacity-60" onClick={handleCreateSelectionPdf} disabled={pdfGenerating}>
-            <i className="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <Icon name="document" size="sm" />
             {pdfGenerating ? 'Preparing…' : 'Create PDF'}
           </button>
           <button type="button" className="inline-flex min-h-10 items-center justify-center rounded-lg px-2 text-sm font-semibold text-muted hover:bg-background" aria-label="Close selection actions" onClick={() => { setSelectionToolbar(null); setSelectedContent(null); window.getSelection()?.removeAllRanges(); }}>
-            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+            <Icon name="close" size="sm" />
           </button>
         </div>,
         document.body
@@ -872,10 +867,8 @@ export default function NoteDetail() {
                 aria-label={`${label}: ${reactions.counts?.[type] || 0} reactions`}
               >
                 {type === 'like' ? (
-                  <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 21s-1.45-.86-2.7-1.72C5.4 16.55 2 13.15 2 8.9 2 5.9 4.3 3.5 7.25 3.5c1.9 0 3.6 1 4.75 2.55A5.8 5.8 0 0 1 16.75 3.5C19.7 3.5 22 5.9 22 8.9c0 4.25-3.4 7.65-7.3 10.38C13.45 20.14 12 21 12 21Z" />
-                  </svg>
-                ) : <i className={`fa-regular ${icon}`} aria-hidden="true" />}
+                  <Icon name="heart" size="sm" />
+                ) : <Icon name={icon} size="sm" />}
                 <span className="text-sm font-semibold">{label}</span>
                 <span className="font-mono text-xs text-muted">{reactions.counts?.[type] || 0}</span>
               </button>
@@ -885,7 +878,7 @@ export default function NoteDetail() {
 
         <section className="mt-8 border-t border-border pt-6" aria-labelledby="note-discussion-title">
           <h3 id="note-discussion-title" className="mb-5 flex items-center gap-2 text-xl font-bold text-primary-900">
-            <i className="fa-regular fa-comments"></i>
+            <Icon name="message" size="sm" />
             Discussion {comments.length > 0 && `(${comments.length})`}
           </h3>
 
@@ -929,23 +922,17 @@ export default function NoteDetail() {
         <nav className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6" aria-label="Note navigation">
           {returnToLesson ? (
             <Link to={returnToLesson} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary-200 bg-white px-4 py-2.5 text-sm font-bold text-primary-800 no-underline hover:bg-primary-50">
-              <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none">
-                <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Icon name="arrowLeft" size="sm" />
               <span>Back to the lesson</span>
             </Link>
           ) : (
             <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary-200 bg-white px-4 py-2.5 text-sm font-bold text-primary-800 no-underline hover:bg-primary-50" onClick={() => navigate(-1)}>
-              <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none">
-                <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Icon name="arrowLeft" size="sm" />
               <span>Back to the lesson</span>
             </button>
           )}
           <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-primary-800" onClick={handleBack}>
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none">
-              <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="arrowLeft" size="sm" />
             <span>Back to study notes</span>
           </button>
         </nav>

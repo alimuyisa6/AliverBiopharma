@@ -1,3 +1,4 @@
+import Icon from '../Icon/Icon';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
@@ -160,9 +161,9 @@ export default function SlideToConfirmButton({
           {loading ? (
             <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
           ) : confirmed ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7" /></svg>
+            <Icon name="check" size="sm" />
           ) : (
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+            <Icon name="arrowRight" size="sm" />
           )}
         </button>
       </div>

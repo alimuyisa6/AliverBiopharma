@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Icon from '../Icon/Icon';
 
 const FIRST_LABEL = 'Start Free';
 const SECOND_LABEL = 'Join Now';
@@ -9,7 +10,7 @@ export default function AnimatedJoinButton() {
       <span className="relative inline-flex items-center gap-3">
         <span className="transition-transform duration-200 group-hover:-translate-y-0.5">{FIRST_LABEL}</span>
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <Icon name="arrowRight" size="sm" />
         <span className="sr-only">{SECOND_LABEL}</span>
         </span>
       </span>

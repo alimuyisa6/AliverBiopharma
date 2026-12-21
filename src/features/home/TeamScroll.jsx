@@ -1,4 +1,5 @@
  /* features/home/TeamScroll.jsx */
+import Icon from '../../components/Icon/Icon';
 import { useRef, useEffect, useCallback } from 'react';
 
 const AUTO_SCROLL_SPEED = 0.6;
@@ -66,24 +67,24 @@ export function TeamScroll({ members }) {
           <span className="text-sm text-muted">Our educators and contributors</span>
         </header>
         <div className="relative min-w-0">
-          <button type="button" className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 shadow-md transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(-1)} aria-label="Scroll faculty left"><i className="fa-solid fa-chevron-left" aria-hidden="true" /></button>
+          <button type="button" className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 shadow-md transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(-1)} aria-label="Scroll faculty left"><Icon name="chevronLeft" size="sm" /></button>
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-4 sm:px-8" ref={trackRef} onMouseEnter={pause} onMouseLeave={scheduleResume} onTouchStart={pause} onTouchEnd={scheduleResume} onPointerDown={pause} onPointerUp={scheduleResume}>
             {loopMembers.map((member, index) => (
               <article key={`${member.name}-${index}`} className="flex w-[min(82vw,280px)] shrink-0 snap-start flex-col items-center rounded-2xl border border-border bg-white p-5 text-center shadow-sm">
                 <div className="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-primary-100 text-primary-700">
-                  {member.avatar_url ? <img src={member.avatar_url} alt={member.name} className="h-full w-full object-cover" loading="lazy" /> : <i className="fa-solid fa-user-tie text-3xl" aria-hidden="true" />}
+                  {member.avatar_url ? <img src={member.avatar_url} alt={member.name} className="h-full w-full object-cover" loading="lazy" /> : <Icon name="userRound" size="xl" />}
                 </div>
                 <h3 className="text-lg font-extrabold text-primary-900">{member.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-muted">{member.title || 'Faculty Member'}</p>
                 {member.bio && <p className="mt-3 line-clamp-4 text-sm leading-6 text-muted">{member.bio}</p>}
                 <div className="mt-auto flex gap-2 pt-4">
-                  {member.linkedin && <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary-700 hover:bg-primary-50"><i className="fa-brands fa-linkedin-in" aria-hidden="true" /></a>}
-                  {member.twitter && <a href={member.twitter} target="_blank" rel="noreferrer" aria-label={`${member.name} on X`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary-700 hover:bg-primary-50"><i className="fa-brands fa-x-twitter" aria-hidden="true" /></a>}
+                  {member.linkedin && <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary-700 hover:bg-primary-50"><Icon name="linkedinBrand" size="sm" /></a>}
+                  {member.twitter && <a href={member.twitter} target="_blank" rel="noreferrer" aria-label={`${member.name} on X`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary-700 hover:bg-primary-50"><Icon name="xBrand" size="sm" /></a>}
                 </div>
               </article>
             ))}
           </div>
-          <button type="button" className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 shadow-md transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(1)} aria-label="Scroll faculty right"><i className="fa-solid fa-chevron-right" aria-hidden="true" /></button>
+          <button type="button" className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 shadow-md transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(1)} aria-label="Scroll faculty right"><Icon name="chevronRight" size="sm" /></button>
         </div>
       </div>
     </section>

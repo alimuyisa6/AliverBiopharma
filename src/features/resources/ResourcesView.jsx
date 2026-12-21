@@ -245,9 +245,7 @@ export default function ResourcesView({ navigate, user }) {
                       aria-label={user ? `Explore ${type.label} in your learning pathway` : `View access options for ${type.label}`}
                     >
                       {user ? 'Open' : 'Open'}
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" focusable="false">
-                        <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      <Icon name="arrowRight" size="sm" />
                     </Link>
                   </div>
                 </article>

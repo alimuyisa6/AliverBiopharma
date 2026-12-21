@@ -688,9 +688,7 @@ export default function Quiz() {
       <main className="min-h-screen bg-background text-foreground">
         <div className={`${UI.container} py-8 lg:px-8`}>
           <button type="button" className={`${UI.secondaryButton} mb-6`} onClick={() => navigate('/quiz/blocks')} aria-label="Back to quiz cards">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="chevronLeft" size="lg" />
           </button>
           <PageHeader title={currentTopic} className="max-w-4xl border-b border-border pb-6" />
           <div className={UI.quizTopicGrid}>
@@ -768,9 +766,7 @@ export default function Quiz() {
             onClick={() => navigate('/quiz')}
             aria-label="Back to the quiz overview"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="chevronLeft" size="lg" />
           </button>
           <div className="mb-8 border-b border-border pb-6">
             <h1 className={UI.pageTitleHeading}>{isPharmacy ? 'Course Units' : 'Quiz Topics'}</h1>

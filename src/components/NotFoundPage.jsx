@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import lottie from 'lottie-web';
+import Icon from './Icon/Icon';
 
 export default function NotFoundPage() {
   const animationRef = useRef(null);
@@ -58,10 +59,7 @@ export default function NotFoundPage() {
             to="/"
             className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-primary-700 px-7 py-3 font-bold text-white no-underline shadow-lg shadow-primary-900/15 transition hover:-translate-y-0.5 hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m3 10 9-7 9 7" />
-              <path d="M5 9v11h14V9M9 20v-6h6v6" />
-            </svg>
+            <Icon name="home" size="sm" />
             Back to home
           </Link>
         </div>

@@ -25,15 +25,6 @@ function notificationBody(body) {
   return String(body || '').replace(/<br\s*\/?>(\s*)/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function BellIcon({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
-      <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 21h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function NotificationCenter() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -115,7 +106,7 @@ export default function NotificationCenter() {
         aria-expanded={open}
         aria-haspopup="dialog"
       >
-        <BellIcon className="h-5 w-5" />
+        <Icon name="bell" size="md" />
         {unreadCount > 0 && <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-red-600 px-1 text-[10px] font-extrabold leading-none text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
       </button>
 
@@ -143,7 +134,7 @@ export default function NotificationCenter() {
                 </div>
               ) : notifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 px-5 py-8 text-center text-sm text-muted">
-                  <BellIcon className="h-7 w-7 text-muted" />
+                  <Icon name="bell" size="lg" className="text-muted" />
                   <span>{loading ? 'Loading your notifications…' : unreadCount > 0 ? 'We found ' + unreadCount + ' unread updates, but could not display them. Refresh to try again.' : "You're all caught up. No new notifications."}</span>
                 </div>
               ) : (
@@ -171,7 +162,7 @@ export default function NotificationCenter() {
                         <div className="mt-1.5 text-xs font-medium text-muted">{formatNotificationTime(notification.created_at)}</div>
                       </div>
                       <button type="button" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted transition hover:bg-background hover:text-text" onClick={(event) => handleDismiss(event, notification.id)} aria-label="Dismiss notification">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" /></svg>
+                        <Icon name="close" size="xs" />
                       </button>
                     </div>
                   </div>

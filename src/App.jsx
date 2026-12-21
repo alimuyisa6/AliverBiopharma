@@ -1,3 +1,4 @@
+import Icon from './components/Icon/Icon';
  import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
@@ -133,7 +134,7 @@ function FeatureRoute({ feature, children }) {
     return (
       <section className="flex min-h-[60vh] w-full items-center justify-center bg-primary-50 px-4 py-12">
         <div className="grid w-full max-w-xl justify-items-center gap-4 rounded-2xl border border-border bg-white p-7 text-center shadow-sm sm:p-9">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary-100 text-secondary-800"><i className="fa-solid fa-lock text-2xl" aria-hidden="true" /></span>
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary-100 text-secondary-800"><Icon name="lock" size="xl" /></span>
           <h2 className="text-2xl font-extrabold text-primary-900">Feature Unavailable</h2>
           <p className="text-sm leading-7 text-muted">This feature is not currently available for your level. Please check back later.</p>
         </div>
@@ -320,10 +321,7 @@ function AppRoutes() {
             aria-label="Open AliverBiopharm AI Tutor"
           >
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 4a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 11.5a3.5 3.5 0 0 0 2.5 6A3 3 0 0 0 12 20V4Zm0 0a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 11.5a3.5 3.5 0 0 1-2.5 6A3 3 0 0 0 12 20" />
-                <path d="M8 8h2m4 0h2M7 13h3m4 0h3M9 17h2m2-9v3m0 4v2" />
-              </svg>
+              <Icon name="brain" size="lg" />
             </span>
             <span>AI Tutor</span>
           </button>
