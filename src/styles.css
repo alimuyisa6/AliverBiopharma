@@ -2759,11 +2759,6 @@ html {
   animation: auth-content-enter 560ms cubic-bezier(.2,.75,.25,1) 90ms both;
 }
 
-.auth-brand-mark {
-  transform-origin: center;
-  animation: auth-brand-arrive 760ms cubic-bezier(.2,.8,.2,1) both;
-}
-
 .auth-intro-overlay {
   position: fixed;
   inset: 0;
@@ -2788,22 +2783,6 @@ html {
   animation: auth-intro-brand-arrive 520ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-.auth-intro-mark {
-  display: inline-grid;
-  width: 3.25rem;
-  height: 3.25rem;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / .28);
-  border-radius: 1rem;
-  background: rgb(255 255 255 / .12);
-  animation: auth-intro-mark-arrive 620ms cubic-bezier(.2,.8,.2,1) both;
-}
-
-.auth-intro-mark svg {
-  width: 1.65rem;
-  height: 1.65rem;
-}
-
 @keyframes auth-intro-reveal {
   0%, 58% { opacity: 1; clip-path: circle(150% at 50% 50%); }
   100% { opacity: 0; clip-path: circle(0% at 50% 50%); visibility: hidden; }
@@ -2812,16 +2791,6 @@ html {
 @keyframes auth-intro-brand-arrive {
   from { opacity: 0; transform: translateY(12px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes auth-intro-mark-arrive {
-  from { opacity: 0; transform: scale(.72) rotate(-8deg); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
-}
-
-@keyframes auth-brand-arrive {
-  from { opacity: 0; transform: scale(.88); }
-  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes auth-panel-enter {
@@ -2838,12 +2807,8 @@ html {
   html { scroll-behavior: auto; }
   .auth-page-shell > aside,
   .auth-page-shell > main,
-  .auth-brand-mark,
   .auth-intro-overlay,
   .auth-intro-brand,
-  .auth-intro-mark {
-    animation: none !important;
-    transition: none !important;
   }
   .auth-intro-overlay { display: none; }
 }
