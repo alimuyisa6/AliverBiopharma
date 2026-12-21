@@ -1,6 +1,6 @@
  /* pages/Auth.jsx */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformLearningPath } from '../api/client';
@@ -79,7 +79,7 @@ export default function Auth() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [introVisible, setIntroVisible] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return undefined;
 
