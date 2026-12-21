@@ -498,7 +498,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen w-full bg-primary-100"><Container>
       <div className={pageWrap}>
-        <section className="rounded-3xl border border-primary-100 bg-primary-900 p-5 text-white shadow-xl sm:p-8" aria-labelledby="welcome-title">
+        <section className="rounded-3xl border border-primary-100 bg-primary-900 p-5 text-white  sm:p-8" aria-labelledby="welcome-title">
           <div>
             <h1 id="welcome-title" className="text-3xl text-white sm:text-4xl lg:text-5xl">
               Welcome back{userName ? `, ${userName}` : ''}
@@ -588,7 +588,7 @@ export default function Dashboard() {
                         { label: 'Past papers', value: Number(resourceCounts.past_papers || 0) }
                       ].filter((resource) => resource.value > 0);
                       return (
-                        <Link key={item.id} to={detailPath} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg sm:p-5">
+                        <Link key={item.id} to={detailPath} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-white p-4 text-primary-900 no-underline  transition  hover:border-primary-300 hover: sm:p-5">
                           <span className="flex items-center justify-between gap-2">
                             <span className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{curriculumRootLabel}</span>
                             {item.is_premium && <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent">Premium</span>}
@@ -681,7 +681,7 @@ export default function Dashboard() {
                       blue: 'border-primary-100 bg-primary-50 text-primary-700'
                     }[stat.tone];
                     return (
-                      <div key={stat.key} className="group flex min-h-32 flex-col items-center gap-2 rounded-2xl border border-border bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                      <div key={stat.key} className="group flex min-h-32 flex-col items-center gap-2 rounded-2xl border border-border bg-white p-4 text-center  transition  hover:">
                         <span className={`flex h-12 w-12 items-center justify-center rounded-xl border ${tone}`}>
                           <Icon name={stat.icon} size="xl" />
                         </span>
@@ -814,7 +814,7 @@ export default function Dashboard() {
                         key={range}
                         type="button"
                         className={activityRange === range
-                          ? 'min-h-9 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-primary-900 shadow-sm transition'
+                          ? 'min-h-9 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-primary-900  transition'
                           : 'min-h-9 rounded-lg px-3 py-1.5 text-sm font-semibold text-muted transition hover:text-primary-800'}
                         aria-pressed={activityRange === range}
                         onClick={() => setActivityRange(range)}
@@ -1034,7 +1034,7 @@ export default function Dashboard() {
                         <Link
                           key={item.note_id}
                           to={`/notes/read?id=${item.note_id}`}
-                          className="flex items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 no-underline transition hover:border-primary-300 hover:shadow-md"
+                          className="flex items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 no-underline transition hover:border-primary-300 hover:"
                         >
                           <div className="min-w-0">
                             <h4 className="break-words text-base font-bold text-primary-900">{item.title}</h4>
@@ -1078,7 +1078,7 @@ export default function Dashboard() {
                           : 'Flashcards';
 
                       return (
-                        <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+                        <Link key={index} to={link} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 no-underline transition  hover:border-primary-300 hover:">
                           <span className="w-fit rounded-full bg-primary-50 px-2.5 py-1 text-xs font-bold text-primary-800">{typeLabel}</span>
                           <h4 className="text-base font-bold text-primary-900">{item.title}</h4>
                           <p className="text-sm text-muted">{item.reason}</p>
