@@ -49,7 +49,6 @@ import Spinner from '../components/Spinner/Spinner';
 import TurnstileWidget from '../components/TurnstileWidget';
 import Skeleton from '../components/Skeleton/Skeleton';
 import Card from '../components/Card/Card';
-import Icon from '../components/Icon/Icon';
 import { useToast } from '../components/Toast/Toast';
 
 import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button';
