@@ -237,7 +237,7 @@ function ContentBlocks({ blocks }) {
 
       case 'callout': {
         const variant = block.variant || 'info';
-        const iconMap = { tip: 'fa-lightbulb', warning: 'fa-triangle-exclamation', info: 'fa-circle-info', danger: 'fa-skull', success: 'fa-circle-info' };
+        const iconMap = { tip: 'fa-lightbulb', warning: 'fa-triangle-exclamation', info: 'fa-circle-info', danger: 'fa-circle-exclamation', success: 'fa-circle-check' };
         return (
           <div key={i} className={`flex items-start gap-3 rounded-xl border p-4 ${variant === 'warning' ? 'border-warning-border bg-warning-soft text-text' : variant === 'danger' ? 'border-danger-border bg-danger-soft text-danger' : variant === 'success' ? 'border-success-border bg-success-soft text-secondary-800' : variant === 'tip' ? 'border-secondary-200 bg-secondary-50 text-secondary-900' : 'border-primary-200 bg-primary-50 text-primary-900'}`}>
             <Icon name={iconMap[variant] || 'fa-circle-info'} size="sm" className="mt-0.5 shrink-0" />
