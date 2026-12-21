@@ -4,7 +4,7 @@ import Icon from '../Icon/Icon';
 export default function AdsHomeSection() {
   return (
     <section className="w-full overflow-hidden bg-secondary-50 px-5 py-14 text-primary-900 sm:px-8 sm:py-20 lg:px-12" aria-labelledby="ads-home-title">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 rounded-[2rem] border border-secondary-200 bg-white p-6 shadow-sm sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:p-12">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 rounded-[2rem] border border-secondary-200 bg-white p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:p-12">
         <div className="min-w-0">
           
           <h2 id="ads-home-title" className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
@@ -16,10 +16,10 @@ export default function AdsHomeSection() {
           </div>
         </div>
         <div className="flex w-full min-w-0 flex-col items-start gap-3 lg:w-auto lg:items-end">
-          <div className="w-full max-w-[360px] overflow-hidden rounded-2xl bg-secondary-100 shadow-lg">
+          <div className="w-full max-w-[360px] overflow-hidden rounded-2xl bg-secondary-100">
             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Education team planning an advertising campaign" className="aspect-[5/4] w-full object-cover" loading="lazy" />
           </div>
-          <Link to="/advertise" className="ab-home-action ab-btn-primary inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border px-6 py-3 text-sm font-extrabold shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
+          <Link to="/advertise" className="ab-home-action ab-btn-primary inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border px-6 py-3 text-sm font-extrabold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 sm:w-auto">
             <span>Place your ad</span><Icon name="arrow-right" className="h-5 w-5" />
           </Link>
           <span className="mt-8 block text-xs text-slate-500">Put your message where it matters.</span>
