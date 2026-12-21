@@ -261,7 +261,7 @@ export const UI = Object.freeze({
     multiple_choice: 'border-border bg-background text-text',
     structure_identification: 'border-primary-200 bg-primary-50 text-primary-900',
   },
-  flashcardPrompt: 'rounded-2xl border p-5 shadow-sm',
+  flashcardPrompt: 'rounded-2xl border p-5',
   flashcardFace: 'absolute inset-0 flex min-h-[18rem] flex-col items-start gap-4 rounded-2xl border p-5 [backface-visibility:hidden] sm:p-8',
   flashcardFaceBack: 'absolute inset-0 flex min-h-[18rem] flex-col items-start gap-4 rounded-2xl border p-5 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8',
   flashcardQuestionBadge: 'inline-flex items-center gap-2 rounded-full bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground',
