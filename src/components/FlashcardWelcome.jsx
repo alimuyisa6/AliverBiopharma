@@ -30,7 +30,7 @@ export default function FlashcardWelcome({ user, level, discipline, cls, onDone 
         <div className="relative mx-auto mt-8 w-full max-w-lg [perspective:1000px]">
           <div className={`relative grid min-h-64 [transform-style:preserve-3d] transition-transform duration-700 ${flipped ? '[transform:rotateY(180deg)]' : ''}`}>
             <div className={UI.flashcardWelcomeFront}>
-              <span className={UI.flashcardWelcomeIcon} aria-hidden="true"><Icon name="hand" plain /></span>
+              <span className={UI.flashcardWelcomeIcon} aria-hidden="true"><Icon name="hand" /></span>
               <h3 className="text-xl font-bold leading-7">Welcome, {displayName}</h3>
               <p className="text-sm leading-6 text-slate-600">
                 Get ready for your {level} {discipline} flashcards.
