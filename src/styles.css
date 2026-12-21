@@ -785,12 +785,12 @@ html {
   line-height: 1.35;
   white-space: normal;
   text-align: center;
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-primary) 5%, transparent);
+  box-shadow: none;
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .auth-onboarding-card .auth-options > button:hover:not(:disabled) {
   transform: none;
-  box-shadow: 0 9px 20px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  box-shadow: none;
 }
 .auth-onboarding-card .auth-options > button:focus-visible {
   outline: 3px solid var(--color-primary);
@@ -2346,7 +2346,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.2rem;
   background: var(--color-surface);
-  box-shadow: 0 8px 28px rgb(46 32 32 / 4%);
+  box-shadow: none;
 }
 
 .platform-onboarding__field {
