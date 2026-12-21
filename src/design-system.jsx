@@ -18,7 +18,7 @@ import {
   Bitcoin, Smartphone, CalendarClock, Layers, Expand, RotateCcw, IdCard, Pencil,
   KeyRound, Fingerprint, Laptop, SlidersHorizontal, Gift, CreditCard, Award, Terminal,
   Webhook, Filter, Flag, Mic, MicOff, Video, VideoOff, MonitorUp, Hand, Shapes,
-  Palette, Undo2, Redo2, Eraser, FileDown, Radio, UserRound, Building2, Monitor
+  Palette, Undo2, Redo2, Eraser, FileDown, Radio, UserRound, Building2, Monitor, ThumbsUp
 } from 'lucide-react';
 import { FaEnvelope, FaLocationDot, FaLinkedinIn, FaXTwitter, FaInstagram, FaGlobe, FaFacebook, FaYoutube, FaWhatsapp } from 'react-icons/fa6';
 
@@ -40,7 +40,7 @@ export const ICONS = Object.freeze({
   emailBrand: FaEnvelope, locationPin: FaLocationDot, linkedinBrand: FaLinkedinIn,
   xBrand: FaXTwitter, instagramBrand: FaInstagram, websiteBrand: FaGlobe,
   facebookBrand: FaFacebook, youtubeBrand: FaYoutube, whatsappBrand: FaWhatsapp,
-  arrowLeft: ArrowLeft, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
+  arrowLeft: ArrowLeft, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, thumbsUp: ThumbsUp, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
   medal: Medal, clipboardCheck: ClipboardCheck, listChecks: ListChecks, grid: Grid2X2,
   users: Users, list: List, userPen: UserPen, message: MessageSquare, chartLine: ChartLine,
   chartPie: ChartPie, mailCheck: MailCheck, bitcoin: Bitcoin, smartphone: Smartphone,
@@ -78,13 +78,14 @@ export const ICON_ALIASES = Object.freeze({
   'file-pdf': 'document', 'comment-dots': 'message', 'pen-fancy': 'pencil',
   'right-from-bracket': 'logout', 'file-export': 'fileDown', 'refresh-cw': 'refresh',
   'capsules': 'pharmacy', 'lock': 'lock', 'plus': 'add', 'calendar': 'calendar',
-  'circle': 'circle', 'flag': 'flag'
+  'circle': 'circle', 'flag': 'flag', 'sun': 'sun', 'moon': 'moon', 'bars': 'menu', 'file-circle-question': 'help', 'house': 'home', 'circle-exclamation': 'alert', 'rotate-right': 'refresh', 'arrow-left': 'arrowLeft', 'file-lines': 'document', 'circle-info': 'info', 'lightbulb': 'idea', 'triangle-exclamation': 'warning', 'book-open': 'book', 'magnifying-glass': 'search', 'volume-high': 'audio', 'language': 'book', 'mortar-pestle': 'pharmacy', 'door-open': 'external', 'spinner': 'loading', 'chevron-right': 'chevronRight', 'chevron-left': 'chevronLeft', 'user-tie': 'userRound', 'file-pdf': 'document', 'thumbs-up': 'thumbsUp', 'comments': 'message'
 });
 
 export const ICON_SIZE = Object.freeze({ xs: 14, sm: 16, md: 20, lg: 24, xl: 32 });
 
 export function Icon({ name, size = 'md', className = '', strokeWidth = 2, ...props }) {
-  const Component = ICONS[ICON_ALIASES[name] || name] || CircleHelp;
+  const normalizedName = String(name || '').trim().split(/\\s+/).pop().replace(/^fa-/, '');
+  const Component = ICONS[ICON_ALIASES[normalizedName] || normalizedName] || CircleHelp;
   const resolvedSize = typeof size === 'number' ? size : (ICON_SIZE[size] || ICON_SIZE.md);
   return <Component size={resolvedSize} strokeWidth={strokeWidth} className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />;
 }
