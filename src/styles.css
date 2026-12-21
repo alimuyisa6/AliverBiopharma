@@ -73,9 +73,9 @@
   --color-section-orange: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
   --color-section-deep: #231718;
 
-  --shadow-card: 0 1px 2px rgb(46 32 32 / 0.035), 0 3px 10px rgb(46 32 32 / 0.035);
-  --shadow-card-hover: 0 2px 5px rgb(46 32 32 / 0.055);
-  --shadow-panel: 0 4px 14px rgb(46 32 32 / 0.045);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-panel: none;
 
   --animate-shimmer: shimmer 1.4s ease-in-out infinite;
 
@@ -282,13 +282,13 @@ html {
 
   
   .ab-card {
-    @apply min-w-0 rounded-card border border-border bg-surface p-4 shadow-card sm:p-6;
+    @apply min-w-0 rounded-card border border-border bg-surface p-4 sm:p-6;
   }
   .ab-card-muted {
     @apply min-w-0 rounded-card border border-border bg-background p-4 sm:p-6;
   }
   .ab-card-interactive {
-    @apply transition duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover;
+    @apply transition-colors hover:border-primary-300;
   }
   .ab-card-header {
     @apply mb-4 flex min-w-0 flex-wrap items-start justify-between gap-3 border-b border-border pb-4;
@@ -482,7 +482,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.75rem;
   background: var(--color-section-ivory);
-  box-shadow: 0 18px 50px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  box-shadow: none;
   text-align: center;
 }
 .quiz-result-hero::before,
@@ -505,7 +505,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.5rem;
   background: var(--color-surface);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  box-shadow: none;
 }
 .quiz-result-artwork { display: block; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; }
 .quiz-result-hero h2 {
@@ -524,7 +524,7 @@ html {
   padding: 1rem 1.6rem;
   border: 1px solid;
   border-radius: 1.25rem;
-  box-shadow: 0 8px 22px rgb(46 32 32 / 6%);
+  box-shadow: none;
 }
 .quiz-result-score strong { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 900; line-height: 1; }
 .quiz-result-score span { font-size: .85rem; font-weight: 800; }
@@ -572,7 +572,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   background: var(--color-surface);
-  box-shadow: 0 7px 22px color-mix(in srgb, var(--color-primary) 5%, transparent);
+  box-shadow: none;
 }
 .quiz-result-question-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .quiz-result-status {
@@ -668,7 +668,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.75rem;
   background: var(--color-surface);
-  box-shadow: 0 24px 70px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  box-shadow: none;
 }
 .auth-onboarding-heading {
   padding: clamp(1.35rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem) .25rem;
@@ -703,7 +703,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.35rem;
   background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 6%, transparent);
+  box-shadow: none;
 }
 .auth-onboarding-card-heading {
   display: flex;
@@ -785,12 +785,12 @@ html {
   line-height: 1.35;
   white-space: normal;
   text-align: center;
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-primary) 5%, transparent);
+  box-shadow: none;
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .auth-onboarding-card .auth-options > button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 9px 20px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  transform: none;
+  box-shadow: none;
 }
 .auth-onboarding-card .auth-options > button:focus-visible {
   outline: 3px solid var(--color-primary);
@@ -891,14 +891,14 @@ html {
     border: 1px solid var(--color-border);
     border-radius: 1.35rem 1.35rem .3rem .3rem;
     background: var(--color-surface);
-    box-shadow: 0 5px 18px color-mix(in srgb, var(--color-primary) 7%, transparent);
+    box-shadow: none;
     text-align: left;
     transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
   }
   .ab-illustrated-card:hover,
   .ab-illustrated-card:focus-visible {
     border-color: var(--color-primary-ink);
-    box-shadow: 0 12px 26px color-mix(in srgb, var(--color-primary) 13%, transparent);
+    box-shadow: none;
   }
   .ab-illustrated-card:focus-visible {
     outline: 3px solid var(--color-primary);
@@ -906,7 +906,7 @@ html {
   }
   .ab-illustrated-card.is-selected {
     border-color: var(--color-primary-ink);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 14%, transparent), 0 10px 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 14%, transparent);
   }
   .ab-illustrated-card__art {
     position: relative;
@@ -1023,7 +1023,7 @@ html {
     border: 1px solid var(--color-border);
     border-radius: 1.55rem;
     background: var(--color-surface);
-    box-shadow: 0 14px 34px color-mix(in srgb, var(--color-primary) 10%, transparent);
+    box-shadow: none;
   }
   .ab-learning-stage-card__top {
     position: relative;
@@ -1451,7 +1451,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.35rem;
   background: var(--color-surface);
-  box-shadow: 0 18px 45px rgb(46 32 32 / 10%);
+  box-shadow: none;
 }
 .ab-referral-status {
   padding: .35rem .65rem;
@@ -1510,7 +1510,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow: 0 12px 28px rgb(46 32 32 / 10%);
+  box-shadow: none;
 }
 .ab-referral-mini-card strong { display: block; color: var(--color-text); font-size: .75rem; font-weight: 850; }
 .ab-referral-mini-card small { display: block; margin-top: .2rem; color: var(--color-muted); font-size: .63rem; }
@@ -1579,7 +1579,7 @@ html {
 .ab-referral-intro p{margin:1rem 0 1.5rem;color:var(--color-muted);font-size:1rem;line-height:1.75}
 .ab-referral-intro .ab-btn-primary,.ab-referral-steps-action .ab-btn-primary,.ab-referral-activity-inner .ab-btn-primary{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:.8rem;font-weight:800;text-decoration:none}
 .ab-referral-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows: minmax(9.25rem,1fr) minmax(9.25rem,1fr);gap:.85rem;min-width:0}
-.ab-referral-tile{display:flex;position:relative;min-width:0;min-height:9.25rem;align-items:stretch;gap:.8rem;overflow:hidden;padding:.85rem;border:1px solid rgb(80 79 85 / 7%);border-radius:1.1rem;background:var(--color-surface);box-shadow:0 8px 24px rgb(80 79 85 / 4%);animation:ab-referral-tile-drift 6.8s ease-in-out infinite}
+.ab-referral-tile{display:flex;position:relative;min-width:0;min-height:9.25rem;align-items:stretch;gap:.8rem;overflow:hidden;padding:.85rem;border:1px solid rgb(80 79 85 / 7%);border-radius:1.1rem;background:var(--color-surface);animation:ab-referral-tile-drift 6.8s ease-in-out infinite}
 .ab-referral-tile--share{grid-column:span 4;background:var(--color-background);animation-delay:-.8s}
 .ab-referral-tile--join{grid-column:span 2;flex-direction:column;background:var(--color-warning-soft);animation:ab-referral-tile-drift-reverse 7.4s ease-in-out infinite;animation-delay:-2.1s}
 .ab-referral-tile--learn{grid-column:span 2;flex-direction:column;background:var(--color-background);animation:ab-referral-tile-drift-reverse 8s ease-in-out infinite;animation-delay:-1.2s}
@@ -1789,7 +1789,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: .9rem;
   background: var(--color-surface);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 4%, transparent);
+  box-shadow: none;
 }
 .career-hub label { display: block; margin-bottom: .4rem; color: var(--color-foreground); font-size: .875rem; font-weight: 650; }
 .career-hub input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -1964,7 +1964,7 @@ html {
   display: grid;
   gap: 1rem;
   border-color: var(--color-border);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary) 4%, transparent);
+  box-shadow: none;
 }
 .career-hub .career-hub-match-score {
   color: var(--color-primary-ink);
@@ -2109,14 +2109,14 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   background: var(--color-surface);
-  box-shadow: 0 8px 28px rgb(46 32 32 / 4%);
+  box-shadow: none;
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 .platform-onboarding__option:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
-  box-shadow: 0 14px 34px rgb(46 32 32 / 8%);
+  box-shadow: none;
 }
 
 .platform-onboarding__art {
@@ -2346,7 +2346,7 @@ html {
   border: 1px solid var(--color-border);
   border-radius: 1.2rem;
   background: var(--color-surface);
-  box-shadow: 0 8px 28px rgb(46 32 32 / 4%);
+  box-shadow: none;
 }
 
 .platform-onboarding__field {
