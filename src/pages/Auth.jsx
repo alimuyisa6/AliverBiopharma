@@ -77,6 +77,16 @@ export default function Auth() {
   const [passkeyMfaToken, setPasskeyMfaToken] = useState('');
   const [passkeySubmitting, setPasskeySubmitting] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [introVisible, setIntroVisible] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return undefined;
+
+    setIntroVisible(true);
+    const timer = window.setTimeout(() => setIntroVisible(false), 720);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const { login, loginWithPasskey, refresh } = useAuth();
   const { t } = useI18n();
@@ -597,7 +607,19 @@ export default function Auth() {
   }
 
   return (
-    <div className="grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
+    <div className="auth-page auth-page-shell grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
+      {introVisible && (
+        <div className="auth-intro-overlay" aria-hidden="true">
+          <div className="auth-intro-brand">
+            <span className="auth-intro-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <span>AliverBiopharm</span>
+          </div>
+        </div>
+      )}
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-primary-900 px-10 py-12 text-white lg:flex xl:px-16">
         <div className="auth-brand-top">
           <div className="auth-brand-logo" aria-label="AliverBiopharm">
