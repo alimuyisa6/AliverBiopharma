@@ -2114,7 +2114,7 @@ html {
 }
 
 .platform-onboarding__option:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
   box-shadow: none;
 }
