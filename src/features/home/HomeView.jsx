@@ -180,7 +180,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           <p className={`${UI.sectionHeadingDescription} mt-3`}>{description}</p>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl rounded-lg border border-secondary-100 bg-white p-3 sm:p-4">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <Breadcrumb
             className="flex-1"
