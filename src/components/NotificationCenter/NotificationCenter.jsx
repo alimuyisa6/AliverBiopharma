@@ -134,7 +134,7 @@ export default function NotificationCenter() {
                 </div>
               ) : notifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 px-5 py-8 text-center text-sm text-muted">
-                  <BellIcon className="h-7 w-7 text-muted" />
+                  <Icon name="bell" size="lg" className="text-muted" />
                   <span>{loading ? 'Loading your notifications…' : unreadCount > 0 ? 'We found ' + unreadCount + ' unread updates, but could not display them. Refresh to try again.' : "You're all caught up. No new notifications."}</span>
                 </div>
               ) : (
