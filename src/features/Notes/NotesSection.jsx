@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../../components/Icon/Icon';
 import { highlightBiologyTerms } from '../../utils/highlightBiologyTerms';
 import EmptyState from '../../components/EmptyState/EmptyState';
 import { UI } from '../../design-system';
@@ -87,7 +88,7 @@ export function NotesSection({
             className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-primary-200 bg-white px-4 py-2.5 text-sm font-bold text-primary-800 transition hover:bg-primary-50"
             onClick={() => onReadNote(null)}
           >
-            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back to Notes
+            <Icon name="arrowLeft" size="sm" /> Back to Notes
           </button>
 
           <article className={UI.readingSurface}>
@@ -108,7 +109,7 @@ export function NotesSection({
               className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${notesReactions?.user_reaction === 'like' ? 'border-primary-400 bg-primary-50 text-primary-900' : 'border-border bg-white text-slate-700 hover:bg-slate-50'}`}
               onClick={() => onReaction(notesContent.subtopicId, 'like')}
             >
-              <i className="fa-regular fa-thumbs-up" aria-hidden="true" />
+              <Icon name="thumbsUp" size="sm" />
               <span className="text-xs font-mono font-bold">{notesReactions?.counts?.like || 0}</span>
             </button>
             <button
@@ -116,7 +117,7 @@ export function NotesSection({
               className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${notesReactions?.user_reaction === 'love' ? 'border-primary-400 bg-primary-50 text-primary-900' : 'border-border bg-white text-slate-700 hover:bg-slate-50'}`}
               onClick={() => onReaction(notesContent.subtopicId, 'love')}
             >
-              <i className="fa-regular fa-heart" aria-hidden="true" />
+              <Icon name="heart" size="sm" />
               <span>{notesReactions?.counts?.love || 0}</span>
             </button>
             <button
@@ -124,7 +125,7 @@ export function NotesSection({
               className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${notesReactions?.user_reaction === 'helpful' ? 'border-primary-400 bg-primary-50 text-primary-900' : 'border-border bg-white text-slate-700 hover:bg-slate-50'}`}
               onClick={() => onReaction(notesContent.subtopicId, 'helpful')}
             >
-              <i className="fa-regular fa-lightbulb" aria-hidden="true" />
+              <Icon name="idea" size="sm" />
               <span>{notesReactions?.counts?.helpful || 0}</span>
             </button>
           </div>
