@@ -2808,7 +2808,9 @@ html {
   .auth-page-shell > aside,
   .auth-page-shell > main,
   .auth-intro-overlay,
-  .auth-intro-brand,
+  .auth-intro-brand {
+    animation: none !important;
+    transition: none !important;
   }
   .auth-intro-overlay { display: none; }
 }
