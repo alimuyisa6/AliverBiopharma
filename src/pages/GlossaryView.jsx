@@ -15,7 +15,7 @@ function RelatedResourceGroup({ title, icon, items, to, getTitle, getMeta, iconT
       </header>
       <div className="grid gap-3 sm:grid-cols-2">
         {items.map((item) => (
-          <Link key={item.id || item.slug || item.subtopic_id || getTitle(item)} to={to(item)} className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white p-4 text-primary-900 no-underline transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-sm">
+          <Link key={item.id || item.slug || item.subtopic_id || getTitle(item)} to={to(item)} className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white p-4 text-primary-900 no-underline transition  hover:border-primary-300 hover:">
             <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconTone}`}><Icon name={icon} size="md" /></span>
             <span className="flex min-w-0 flex-1 flex-col gap-1"><strong className="text-sm font-bold leading-5">{getTitle(item)}</strong><small className="text-xs leading-5 text-muted">{getMeta(item)}</small></span>
             <Icon name="arrowRight" size="sm" className="shrink-0 text-primary-500 transition group-hover:translate-x-1" />
@@ -32,7 +32,7 @@ export default function GlossaryView({
   onCategoryChange, onSearchChange, onTermClick, onToggleSidebar, onClearSearch
 }) {
   if (loading && terms.length === 0) {
-    return <main className="flex min-h-[60vh] items-center justify-center bg-primary-50 px-4 py-16" aria-busy="true"><div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-primary-800 shadow-sm" role="status" aria-live="polite"><Spinner size="lg" />Loading glossary terms…</div></main>;
+    return <main className="flex min-h-[60vh] items-center justify-center bg-primary-50 px-4 py-16" aria-busy="true"><div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-primary-800 " role="status" aria-live="polite"><Spinner size="lg" />Loading glossary terms…</div></main>;
   }
 
   const related = termContent?.content || {};
@@ -99,7 +99,7 @@ export default function GlossaryView({
               <div className="flex min-h-64 items-center justify-center gap-3 rounded-2xl border border-border bg-white p-8 text-sm font-semibold text-muted" role="status"><Spinner size="lg" />Loading {activeTerm.term}…</div>
             ) : termContent ? (
               <div className="grid min-w-0 gap-7">
-                <article className="grid gap-5 rounded-3xl bg-primary-900 p-5 text-white shadow-sm sm:p-7 lg:p-9">
+                <article className="grid gap-5 rounded-3xl bg-primary-900 p-5 text-white  sm:p-7 lg:p-9">
                   <div className="flex flex-wrap items-center gap-3 text-sm"><span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white">{term.category}</span>{term.pronunciation && <span className="inline-flex items-center gap-2 text-primary-100"><Icon name="audio" size="sm" />{term.pronunciation}</span>}</div>
                   <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{term.term}</h2>
                   <div className="grid gap-4">

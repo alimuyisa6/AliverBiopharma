@@ -54,14 +54,14 @@ export default function Advertise() {
                         <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">Reach Biology and Pharmacy learners.</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-blue-100">Show your organisation to Biology and Pharmacy learners.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#start" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start your campaign <Icon name="arrow-right" /></a>
+              <a href="#start" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-700 px-6 py-3 font-bold text-white  transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start your campaign <Icon name="arrow-right" /></a>
               <a href="#how-it-works" className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/50 underline-offset-4 transition hover:text-secondary-100">See how it works</a>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-xl">
             <div className="absolute -inset-3 rounded-[2rem] bg-accent/20" aria-hidden="true" />
-            <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover shadow-2xl" src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }} />
-            <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900 shadow-xl sm:left-8 sm:right-8">
+            <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover " src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }} />
+            <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900  sm:left-8 sm:right-8">
               <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name="audience" size={24} /></span><div><strong className="block text-sm font-bold">A focused learning audience</strong><span className="text-xs text-slate-600">Biology and Pharmacy learners</span></div></div>
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function Advertise() {
             <p className="mt-4 text-base text-slate-600">Pick the learners you want to reach.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {PROGRAMMES.map((programme,index)=><article className="flex gap-4 rounded-2xl border border-border bg-white p-6 transition hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg" key={programme.title}>
+            {PROGRAMMES.map((programme,index)=><article className="flex gap-4 rounded-2xl border border-border bg-white p-6 transition  hover:border-primary-300 hover:" key={programme.title}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-900 text-sm font-extrabold text-white">{String(index+1).padStart(2,'0')}</span>
               <div><h3 className="text-lg font-bold text-primary-900">{programme.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{programme.description}</p></div>
             </article>)}
@@ -90,7 +90,7 @@ export default function Advertise() {
             <p className="mt-4 text-base text-slate-600">Share opportunities that fit what learners study.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {BENEFITS.map(benefit=><article className="rounded-2xl border border-border bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" key={benefit.title}>
+            {BENEFITS.map(benefit=><article className="rounded-2xl border border-border bg-white p-7  transition  hover:" key={benefit.title}>
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon} size={28} /></div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">{benefit.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{benefit.description}</p>
@@ -104,9 +104,9 @@ export default function Advertise() {
           <div className="max-w-2xl">
                         <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Ready to advertise?</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Choose your audience, write your advert and send it for review.</p>
-            <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-secondary-600">Create campaign <Icon name="arrow-right" /></Link>
+            <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white  transition hover:bg-secondary-600">Create campaign <Icon name="arrow-right" /></Link>
           </div>
-          <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
+          <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 ">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name="review" size={34} /></span>
             <div><h3 className="text-lg font-bold text-primary-900">Checked before it goes live</h3><p className="mt-2 text-sm leading-7 text-slate-700">We check every advert before it appears on Aliver.</p></div>
           </div>

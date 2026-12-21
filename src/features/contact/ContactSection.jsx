@@ -38,7 +38,7 @@ export function ContactSection({
   return (
     <section className="mx-auto w-full max-w-6xl min-w-0">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:items-start">
-        <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-8">
           <form className="space-y-6" onSubmit={onSubmit}>
             <Input
               label="Full Name"
@@ -113,12 +113,12 @@ export function ContactSection({
         </div>
 
         <aside className="space-y-6">
-          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <div className="rounded-3xl bg-white p-6 ring-1 ring-slate-200">
             <h2 className="text-xl font-bold text-slate-900">Before you send</h2>
             <p className="mt-3 leading-7 text-slate-600">Tell us which page you're having trouble with and what you expected. Never share your password or payment details.</p>
           </div>
 
-          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <div className="rounded-3xl bg-white p-6 ring-1 ring-slate-200">
             <h2 className="text-xl font-bold text-slate-900">Contact form questions</h2>
             <div className="mt-4 divide-y divide-slate-200">
               {contactFaqs.map((item) => (
@@ -126,7 +126,7 @@ export function ContactSection({
                   <summary className="cursor-pointer list-none font-semibold text-slate-800 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 [&::-webkit-details-marker]:hidden">
                     <span className="flex items-center justify-between gap-3">
                       {item.question}
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-700 text-3xl font-medium leading-none text-white shadow-md transition-transform group-open:rotate-45 group-open:bg-primary-800" aria-hidden="true">+</span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-700 text-3xl font-medium leading-none text-white transition-transform group-open:rotate-45 group-open:bg-primary-800" aria-hidden="true">+</span>
                     </span>
                   </summary>
                   <p className="mt-3 text-sm leading-6 text-slate-600">{item.answer}</p>

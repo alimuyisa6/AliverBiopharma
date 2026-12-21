@@ -128,7 +128,7 @@ export default function ResourcesView({ navigate, user }) {
           <div className="max-w-3xl">
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-primary-900 sm:text-5xl">What would you like to work on?</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{subtitle}</p>
-            <div className="mt-6 inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 shadow-sm">
+            <div className="mt-6 inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-800 ">
               <span className="mr-2 text-xl font-bold">{countsLoading ? '…' : availableTypeCount}</span> {user ? 'resource types available' : 'learning tools to explore'}
             </div>
           </div>
@@ -173,7 +173,7 @@ export default function ResourcesView({ navigate, user }) {
                   <button
                     key={item.key}
                     type="button"
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-700 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-primary-50 hover:text-primary-800'}`}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${active ? 'bg-primary-700 text-white ' : 'bg-white text-slate-700 hover:bg-primary-50 hover:text-primary-800'}`}
                     onClick={() => setFilter(item.key)}
                     aria-pressed={active}
                   >
@@ -183,7 +183,7 @@ export default function ResourcesView({ navigate, user }) {
               })}
             </div>
 
-            <label className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-white px-4 shadow-sm transition focus-within:ring-2 focus-within:ring-primary-200 lg:max-w-sm">
+            <label className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-white px-4  transition focus-within:ring-2 focus-within:ring-primary-200 lg:max-w-sm">
               <Icon name="search" className="shrink-0 text-muted" />
               <span className="sr-only">Search resources</span>
               <input
@@ -210,7 +210,7 @@ export default function ResourcesView({ navigate, user }) {
           {filteredTypes.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filteredTypes.map((type) => (
-                <article key={type.key} className="group flex min-h-[390px] flex-col rounded-2xl bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
+                <article key={type.key} className="group flex min-h-[390px] flex-col rounded-2xl bg-white p-5  transition duration-200  hover: sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${RESOURCE_CATEGORY_PRESENTATION[type.category].badge}`}>
                       {RESOURCE_CATEGORIES.find((category) => category.key === type.category)?.label}
@@ -252,7 +252,7 @@ export default function ResourcesView({ navigate, user }) {
               ))}
             </div>
           ) : (
-            <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
+            <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-6 py-12 text-center ">
               <SearchEmptyIllustration />
               <h3 className="mt-5 text-xl font-bold text-primary-900">Nothing matches that search</h3>
               <p className="mt-2 max-w-md text-sm leading-6 text-muted">Try a different search or choose another category.</p>

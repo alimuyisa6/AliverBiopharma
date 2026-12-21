@@ -634,14 +634,14 @@ export default function PastPapers() {
         />
 
         {activeTab === 'all' && (
-          <div className="my-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm">
+          <div className="my-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-white p-4">
             <div className="relative min-w-[min(100%,18rem)] flex-1">
               <input
                 type="search"
                 placeholder="Search past papers…"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                className="block min-h-12 w-full min-w-0 rounded-xl border border-border bg-white px-4 py-3 pr-11 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-slate-400 hover:border-primary-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className="block min-h-12 w-full min-w-0 rounded-xl border border-border bg-white px-4 py-3 pr-11 text-sm leading-6 text-foreground outline-none transition placeholder:text-slate-400 hover:border-primary-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
                 aria-label="Search past papers"
               />
               <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500">
@@ -695,7 +695,7 @@ export default function PastPapers() {
         )}
 
         {showPresets && activeTab === 'all' && user && (
-          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm">
+          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-white p-4">
             {presets.length === 0 ? (
               <p className="text-sm text-muted">No saved filters yet. Save one to use it again.</p>
             ) : (
@@ -981,7 +981,7 @@ export default function PastPapers() {
 
       {selectedPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-3 sm:p-6" onClick={handleCloseModal}>
-          <div className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
+          <div className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-white" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 border-b border-border bg-primary-50 p-5 sm:p-6">
               <div>
                 <h2 className="text-xl font-extrabold text-primary-900 sm:text-2xl">{selectedPaper.title}</h2>
