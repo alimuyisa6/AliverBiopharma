@@ -1122,21 +1122,7 @@ export default function Dashboard() {
                   onClick={() => document.getElementById('learning-activity-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 >
                   Full {activityRange} stats
-                  <svg
-                    className="h-4 w-4 shrink-0"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Icon name="arrowRight" size="sm" className="shrink-0" />
                 </button>
               </div>
 
