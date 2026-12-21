@@ -1,3 +1,4 @@
+import Icon from '../../components/Icon/Icon';
 import { useNavigate } from 'react-router-dom';
 
 function formatPrice(plan) {
@@ -71,7 +72,7 @@ export function PricingCards({ plans = [], user = null, activeLevelName = "", ac
                 <ul className="my-3 grid flex-1 grid-cols-1 gap-x-3 gap-y-2 p-0 sm:grid-cols-2">
                   {planFeatures(plan.features).map((feature, index) => (
                     <li key={`${plan.id}-feature-${index}`} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                      <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary-700 text-white"><svg viewBox="0 0 20 20" fill="none" className="block h-3 w-3"><path d="M4 10.2 8 14l8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                      <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary-700 text-white"><Icon name="check" size={12} /></span>
                       <span>{String(feature)}</span>
                     </li>
                   ))}
