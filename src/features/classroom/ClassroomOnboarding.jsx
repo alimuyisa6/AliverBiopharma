@@ -142,7 +142,7 @@ export function ClassroomOnboarding({ onComplete }) {
       {step === 3 && (
         <div className="grid gap-5">
           <button type="button" className="inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-border bg-white px-4 py-2 text-sm font-semibold text-primary-800 hover:bg-primary-50" onClick={handleBack}>
-            <i className="fa-solid fa-arrow-left"></i> Back
+            <Icon name="arrowLeft" size="sm" /> Back
           </button>
           <h3 className="text-2xl font-extrabold text-primary-900">Select a Topic</h3>
           {loadingTopics ? (
