@@ -4,7 +4,7 @@
  * layout can remain local. Tailwind v4 scans these literal class strings.
  */
 import {
-  ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, ArrowLeftRight, Check, X, Menu, Search, Home, BookOpen,
+  ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, ArrowLeftRight, Keyboard, Check, X, Menu, Search, Home, BookOpen,
   GraduationCap, FlaskConical, Heart, User, Settings, Bell, Calendar,
   Clock, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, AlertCircle,
   Info, CircleHelp, Loader2, Eye, EyeOff, Mail, Phone, MapPin, Star,
@@ -40,7 +40,7 @@ export const ICONS = Object.freeze({
   emailBrand: FaEnvelope, locationPin: FaLocationDot, linkedinBrand: FaLinkedinIn,
   xBrand: FaXTwitter, instagramBrand: FaInstagram, websiteBrand: FaGlobe,
   facebookBrand: FaFacebook, youtubeBrand: FaYoutube, whatsappBrand: FaWhatsapp,
-  arrowLeft: ArrowLeft, switch: ArrowLeftRight, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, thumbsUp: ThumbsUp, audio: Volume2, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
+  arrowLeft: ArrowLeft, switch: ArrowLeftRight, keyboard: Keyboard, circle: Circle, route: Route, rocket: Rocket, flame: Flame, building: Building2, monitor: Monitor, microphone: Mic, microphoneOff: MicOff, thumbsUp: ThumbsUp, audio: Volume2, video: Video, videoOff: VideoOff, hand: Hand, radio: Radio, userRound: UserRound, shapes: Shapes, palette: Palette, undo: Undo2, redo: Redo2, eraser: Eraser, fileDown: FileDown,
   medal: Medal, clipboardCheck: ClipboardCheck, listChecks: ListChecks, grid: Grid2X2,
   users: Users, list: List, userPen: UserPen, message: MessageSquare, chartLine: ChartLine,
   chartPie: ChartPie, mailCheck: MailCheck, bitcoin: Bitcoin, smartphone: Smartphone,
@@ -78,7 +78,7 @@ export const ICON_ALIASES = Object.freeze({
   'file-pdf': 'document', 'comment-dots': 'message', 'pen-fancy': 'pencil',
   'right-from-bracket': 'logout', 'file-export': 'fileDown', 'refresh-cw': 'refresh',
   'capsules': 'pharmacy', 'lock': 'lock', 'plus': 'add', 'calendar': 'calendar',
-  'circle': 'circle', 'flag': 'flag', 'sun': 'sun', 'moon': 'moon', 'bars': 'menu', 'file-circle-question': 'help', 'house': 'home', 'circle-exclamation': 'alert', 'rotate-right': 'refresh', 'arrow-left': 'arrowLeft', 'file-lines': 'document', 'circle-info': 'info', 'lightbulb': 'idea', 'triangle-exclamation': 'warning', 'book-open': 'book', 'magnifying-glass': 'search', 'volume-high': 'audio', 'language': 'book', 'mortar-pestle': 'pharmacy', 'door-open': 'external', 'spinner': 'loading', 'chevron-right': 'chevronRight', 'chevron-left': 'chevronLeft', 'user-tie': 'userRound', 'file-pdf': 'document', 'thumbs-up': 'thumbsUp', 'comments': 'message', 'circle-question': 'help', 'arrow-up-right-from-square': 'external', 'plus': 'add', 'minus': 'remove', 'link': 'external', 'graduation-cap': 'graduation', 'message-circle': 'chat', 'file-text': 'document', 'shield-check': 'security'
+  'circle': 'circle', 'flag': 'flag', 'sun': 'sun', 'moon': 'moon', 'bars': 'menu', 'file-circle-question': 'help', 'house': 'home', 'circle-exclamation': 'alert', 'rotate-right': 'refresh', 'arrow-left': 'arrowLeft', 'file-lines': 'document', 'circle-info': 'info', 'lightbulb': 'idea', 'triangle-exclamation': 'warning', 'book-open': 'book', 'magnifying-glass': 'search', 'volume-high': 'audio', 'language': 'book', 'mortar-pestle': 'pharmacy', 'door-open': 'external', 'spinner': 'loading', 'chevron-right': 'chevronRight', 'chevron-left': 'chevronLeft', 'user-tie': 'userRound', 'file-pdf': 'document', 'thumbs-up': 'thumbsUp', 'comments': 'message', 'circle-question': 'help', 'arrow-up-right-from-square': 'external', 'plus': 'add', 'minus': 'remove', 'link': 'external', 'graduation-cap': 'graduation', 'message-circle': 'chat', 'file-text': 'document', 'shield-check': 'security', 'list-check': 'listChecks'
 });
 
 export const ICON_SIZE = Object.freeze({ xs: 14, sm: 16, md: 20, lg: 24, xl: 32 });
