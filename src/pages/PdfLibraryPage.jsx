@@ -243,7 +243,7 @@ export default function PdfLibraryPage() {
                   <h2 id="pdf-curriculum-heading" className="mt-3 text-2xl font-bold text-primary-900 sm:text-3xl">Find PDFs by topic or course unit</h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Choose a topic or course unit to see the documents available.</p>
                 </div>
-                <span className="w-fit rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-900 shadow-sm">{totalAvailablePdfs} available PDFs</span>
+                <span className="w-fit rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary-900">{totalAvailablePdfs} available PDFs</span>
               </div>
               {curriculumLoading ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><Skeleton height={220} /><Skeleton height={220} /><Skeleton height={220} /></div>
@@ -252,7 +252,7 @@ export default function PdfLibraryPage() {
                   {rootCurriculumNodes.map((node) => {
                     const image = getCurriculumImage(node);
                     return (
-                      <button key={node.id} type="button" onClick={() => navigate(`/pdfs?unit_id=${encodeURIComponent(node.id)}`)} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                      <button key={node.id} type="button" onClick={() => navigate(`/pdfs?unit_id=${encodeURIComponent(node.id)}`)} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white text-left transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                         <span className="relative block aspect-[16/9] w-full overflow-hidden bg-primary-100">
                           <img
                             src={image.src}
@@ -264,7 +264,7 @@ export default function PdfLibraryPage() {
                             decoding="async"
                             onError={(event) => { event.currentTarget.src = curriculumImageFallback; }}
                           />
-                          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary-900 shadow-sm">{node.resource_counts.pdf_resources} PDFs</span>
+                          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary-900">{node.resource_counts.pdf_resources} PDFs</span>
                         </span>
                         <span className="flex flex-1 items-center justify-between gap-3 p-5 sm:p-6">
                           <span className="min-w-0">
@@ -293,7 +293,7 @@ export default function PdfLibraryPage() {
                   <p className="mt-2 text-sm leading-6 text-muted">Narrow the list by title, author or file size.</p>
                 </div>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <div className="inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-primary-900 shadow-sm" aria-live="polite">
+                  <div className="inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-primary-900" aria-live="polite">
                     <span className="font-semibold">PDFs available</span><strong className="text-lg">{pdfs.length}</strong><span>{pdfs.length === 1 ? 'PDF' : 'PDFs'}</span>
                   </div>
                   <label className="flex w-full flex-col gap-2 text-sm font-semibold text-primary-900 sm:w-auto sm:flex-row sm:items-center" htmlFor="sortSelect">
@@ -320,7 +320,7 @@ export default function PdfLibraryPage() {
                 ) : (
                   <div className="grid grid-cols-1 gap-5 py-6 sm:grid-cols-2 xl:grid-cols-3">
                     {sortedPdfs.map((pdf) => (
-                      <article key={pdf.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                      <article key={pdf.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white transition duration-200">
                         <span className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-bold ${pdf.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-secondary-100 text-secondary-900'}`} aria-label={pdf.is_premium ? 'Premium PDF' : 'Free PDF'}>{pdf.is_premium ? 'Premium' : 'Free'}</span>
                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
                           <img className="h-full w-full object-cover" src={pdf.cover_image_url || pdf.thumbnail_url || pdf.image_url || 'https://images.pexels.com/photos/7972795/pexels-photo-7972795.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'} alt={pdf.title} loading="lazy" width="900" height="600" onError={(event) => { event.currentTarget.src = curriculumImageFallback; }} />
