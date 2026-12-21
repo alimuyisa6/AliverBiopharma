@@ -269,9 +269,7 @@ export default function NoteLearningExplanation() {
           to={'/notes/read?id=' + encodeURIComponent(thread.note_id) + (returnToLesson ? '&return_to=' + encodeURIComponent(returnToLesson) : '')}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary-200 bg-white px-4 py-2.5 text-sm font-bold text-primary-800 no-underline transition hover:bg-primary-50"
         >
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none">
-            <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Icon name="arrowLeft" size="sm" />
           <span>Back to note</span>
         </Link>
       </nav>
