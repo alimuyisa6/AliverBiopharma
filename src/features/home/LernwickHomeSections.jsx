@@ -80,7 +80,7 @@ function PublicPathways() {
           </p>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-2xl bg-primary-100 shadow-sm">
+        <div className="mt-8 overflow-hidden bg-primary-100">
           <img
             src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85"
             alt="Students working together in a learning environment"
@@ -120,7 +120,7 @@ function PublicPathways() {
           })}
         </div>
 
-        <div className="mt-5 grid gap-5 rounded-2xl border border-secondary-200 bg-white p-5 shadow-sm sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="mt-8 grid gap-6 border-y border-secondary-200 py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div>
             <h3 className="text-2xl font-extrabold text-primary-900">{selected.title}</h3>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{selected.description}</p>
