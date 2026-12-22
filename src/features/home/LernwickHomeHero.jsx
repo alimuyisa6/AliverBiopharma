@@ -105,17 +105,18 @@ export default function LernwickHomeHero({
         {user && activeGroupId && continueItem?.title && <p className="mt-3 text-sm font-semibold text-white/90">Pick up where you left off: <span className="text-white">{continueItem.title}</span></p>}
 
         <div
-          className="mt-10 grid max-w-5xl grid-cols-2 gap-4 border-t border-white/35 pt-6 sm:grid-cols-4 sm:gap-5"
+          className="mt-10 grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 border-t border-white/35 pt-6 sm:grid-cols-4 sm:gap-x-6"
           aria-label="Learning benefits"
         >
-          {benefits.map((benefit, index) => {
-            return (
-              <div className="flex min-w-0 flex-col items-center rounded-2xl border border-white/20 bg-slate-950/45 p-3 text-center sm:p-4" key={benefit.id || benefit.title || index}>
-                <strong className="block text-sm font-extrabold leading-5 text-white">{benefit.title}</strong>
-                <span className="mt-2 block text-xs leading-5 text-white/85">{benefit.detail}</span>
-              </div>
-            );
-          })}
+          {benefits.map((benefit, index) => (
+            <div
+              className="flex min-w-0 flex-col border-t border-white/30 pt-3 text-left first:border-t-0 first:pt-0 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0 sm:first:border-l-0 sm:first:pl-0"
+              key={benefit.id || benefit.title || index}
+            >
+              <strong className="block text-sm font-extrabold leading-5 text-white sm:text-base">{benefit.title}</strong>
+              <span className="mt-2 block text-sm leading-6 text-white/85">{benefit.detail}</span>
+            </div>
+          ))}
         </div>
 
         {learningPath && (
