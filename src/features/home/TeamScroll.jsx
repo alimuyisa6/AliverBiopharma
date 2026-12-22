@@ -67,10 +67,10 @@ export function TeamScroll({ members }) {
           <span className="text-sm text-muted">Our educators and contributors</span>
         </header>
         <div className="relative min-w-0">
-          <button type="button" className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 shadow-md transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(-1)} aria-label="Scroll faculty left"><Icon name="chevronLeft" size="sm" /></button>
+          <button type="button" className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-primary-800 transition hover:bg-primary-50 sm:inline-flex" onClick={() => scrollByStep(-1)} aria-label="Scroll faculty left"><Icon name="chevronLeft" size="sm" /></button>
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-4 sm:px-8" ref={trackRef} onMouseEnter={pause} onMouseLeave={scheduleResume} onTouchStart={pause} onTouchEnd={scheduleResume} onPointerDown={pause} onPointerUp={scheduleResume}>
             {loopMembers.map((member, index) => (
-              <article key={`${member.name}-${index}`} className="flex w-[min(82vw,280px)] shrink-0 snap-start flex-col items-center rounded-2xl border border-border bg-white p-5 text-center shadow-sm">
+              <article key={`${member.name}-${index}`} className="flex w-[min(82vw,280px)] shrink-0 snap-start flex-col items-center rounded-2xl border border-border bg-white p-5 text-center">
                 <div className="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-primary-100 text-primary-700">
                   {member.avatar_url ? <img src={member.avatar_url} alt={member.name} className="h-full w-full object-cover" loading="lazy" /> : <Icon name="userRound" size="xl" />}
                 </div>
