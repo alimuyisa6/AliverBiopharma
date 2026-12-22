@@ -72,6 +72,7 @@ function PublicPathways() {
     <section className="ab-home-card-section w-full overflow-hidden ab-section-surface-accent py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
+          <p className="ab-eyebrow justify-center">Choose your direction</p>
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
             What are you studying?
           </h2>
@@ -217,7 +218,7 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
     <section className="w-full ab-section-surface-primary py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
-          
+          <p className="ab-eyebrow">A clear way forward</p>
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Improve.</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class shape what you study at each step." : "Choose a programme to see the learning tools available."}</p>
         </div>

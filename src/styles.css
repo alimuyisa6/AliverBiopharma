@@ -83,7 +83,7 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0.55; }
   }
-}
+
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -130,6 +130,7 @@
     --color-section-deep: #120909;
   }
 }
+
 :root {
   --ab-focus-color: var(--color-primary-ink);
   --ab-text-on-secondary: #FFFFFF;
@@ -2737,3 +2738,91 @@ html {
     --color-section-orange: color-mix(in srgb, var(--color-warning) 14%, var(--color-background));
     --color-section-deep: #120909;
   }
+
+
+
+/* Editorial visual language: restrained accents, clear hierarchy and flat section composition. */
+@layer components {
+  .ab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .ab-eyebrow::before {
+    width: 1.35rem;
+    height: 2px;
+    flex: 0 0 auto;
+    background: var(--color-accent);
+    content: "";
+  }
+
+  .ab-accent-rule {
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    border: 0;
+    background: var(--color-accent);
+  }
+
+  .ab-editorial-heading {
+    max-width: 18ch;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .ab-editorial-copy {
+    max-width: 66ch;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .ab-flat-section {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-surface);
+  }
+
+  .ab-flat-section--soft {
+    background: var(--color-background);
+  }
+
+  .ab-media-copy {
+    display: grid;
+    min-width: 0;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ab-media-copy > :is(img, picture, figure) {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 767px) {
+  .ab-media-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-media-copy,
+  .ab-flat-section {
+    scroll-behavior: auto;
+  }
+}
