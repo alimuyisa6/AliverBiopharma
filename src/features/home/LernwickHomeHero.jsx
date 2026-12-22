@@ -75,9 +75,12 @@ export default function LernwickHomeHero({
           </p>
         )}
 
+        <p className="ab-eyebrow mb-5 text-white/85 before:bg-accent">
+          Science-led learning
+        </p>
         <h1
           id="ab-home-hero-title"
-          className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+          className="ab-editorial-heading max-w-4xl text-4xl text-white sm:text-5xl lg:text-6xl xl:text-7xl"
         >
           {headingLead}
           <span className="mt-2 block text-accent">{headingAccent}</span>
@@ -110,9 +113,9 @@ export default function LernwickHomeHero({
         >
           {benefits.map((benefit, index) => {
             return (
-              <div className="flex min-w-0 flex-col items-center rounded-2xl border border-white/20 bg-slate-950/45 p-3 text-center sm:p-4" key={benefit.id || benefit.title || index}>
-                <strong className="block text-sm font-extrabold leading-5 text-white">{benefit.title}</strong>
-                <span className="mt-2 block text-xs leading-5 text-white/85">{benefit.detail}</span>
+              <div className="flex min-w-0 flex-col items-start gap-2 border-l-2 border-accent pl-3 text-left" key={benefit.id || benefit.title || index}>
+                <strong className="block text-sm font-bold leading-5 text-white">{benefit.title}</strong>
+                <span className="block text-xs leading-5 text-white/80">{benefit.detail}</span>
               </div>
             );
           })}
