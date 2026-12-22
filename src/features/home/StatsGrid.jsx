@@ -2,18 +2,11 @@ function formatNumber(value) {
   return Math.round(Number(value) || 0).toLocaleString();
 }
 
-const CARD_STYLES = [
-  'border-border bg-surface text-foreground',
-  'border-border bg-section-blue text-foreground',
-  'border-border bg-section-orange text-foreground',
-  'border-border bg-section-cyan text-foreground'
-];
-
-function MetricCard({ item, index }) {
+function MetricCard({ item }) {
   return (
-    <article className={`flex min-h-[5.35rem] min-w-0 flex-col justify-between rounded-card border p-3 shadow-card sm:min-h-[5.7rem] sm:p-4 ${CARD_STYLES[index % CARD_STYLES.length]}`}>
-      <span className="truncate text-[9px] font-semibold uppercase tracking-[0.08em] text-muted">{item.label}</span>
-      <strong className="mt-2 block truncate text-xl font-bold leading-none tracking-tight tabular-nums text-primary-900 sm:text-[1.35rem]">{formatNumber(item.value)}</strong>
+    <article className="flex min-h-[5.35rem] min-w-0 flex-col justify-between border-t border-border py-3 sm:min-h-[5.7rem] sm:py-4">
+      <span className="text-sm font-medium leading-5 text-muted">{item.label}</span>
+      <strong className="mt-2 block truncate text-2xl font-bold leading-none tracking-tight tabular-nums text-primary-900 sm:text-3xl">{formatNumber(item.value)}</strong>
     </article>
   );
 }
@@ -52,8 +45,8 @@ export function StatsGrid({ stats = {}, scopeLabel = 'All learning levels' }) {
           <h2 id="platform-impact-title" className="text-xl font-bold tracking-tight text-primary-900 sm:text-2xl">Learning statistics</h2>
           <p className="text-xs leading-5 text-muted sm:text-sm">A snapshot of activity across {scopeLabel}.</p>
         </header>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5" aria-label="Learning activity statistics">
-          {counters.map((item, index) => <MetricCard key={item.label} item={item} index={index} />)}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4 sm:gap-x-7" aria-label="Learning activity statistics">
+          {counters.map((item) => <MetricCard key={item.label} item={item} />)}
         </div>
       </div>
     </section>
