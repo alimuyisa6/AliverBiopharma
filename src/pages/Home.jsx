@@ -5,7 +5,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { useLayout } from '../contexts/LayoutContext';
 import {
   getPublicStats,
-  getSubscriptionPlans,
   subscribeNewsletter,
   requestChat,
   getChatMessages,
@@ -136,7 +135,6 @@ export default function Home() {
 
   const [sections, setSections] = useState({});
   const [publicStats, setPublicStats] = useState(null);
-  const [subscriptionPlans, setSubscriptionPlans] = useState([]);
   const [chatRoomId, setChatRoomId] = useState(null);
   const [chatMessages, setChatMessages] = useState([]);
   const [chatOpen, setChatOpen] = useState(false);
@@ -181,17 +179,7 @@ export default function Home() {
     return () => { cancelled = true; };
   }, [activeGroupId, user]);
 
-  useEffect(() => {
-    let cancelled = false;
-    const cachedPlans = getCachedStale('subscription_plans');
-    if (Array.isArray(cachedPlans)) setSubscriptionPlans(cachedPlans);
-    getSubscriptionPlans().then((plans) => {
-      if (!cancelled) setSubscriptionPlans(Array.isArray(plans) ? plans : []);
-    }).catch(() => {
-      if (!cancelled) setSubscriptionPlans([]);
-    });
-    return () => { cancelled = true; };
-  }, []);
+;
 
   useEffect(() => {
     let cancelled = false;
@@ -375,7 +363,6 @@ export default function Home() {
       activeGroupName={activeGroupName}
       activeGroupId={activeGroupId}
       publicStats={publicStats}
-      subscriptionPlans={subscriptionPlans}
       chatRoomId={chatRoomId}
       chatMessages={chatMessages}
       chatOpen={chatOpen}
