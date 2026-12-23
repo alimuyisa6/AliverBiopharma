@@ -1,10 +1,10 @@
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
+import UpgradeBanner from '../../components/ui/upgrade-banner';
 const ClassSwitcher = lazy(() => import('../../components/ClassSwitcher/ClassSwitcher'));
 const StatsGrid = lazy(() => import('./StatsGrid').then((module) => ({ default: module.StatsGrid })));
 const InteractiveMaterialRankings = lazy(() => import('./StatsGrid').then((module) => ({ default: module.InteractiveMaterialRankings })));
-import UpgradeBanner from '../../components/ui/upgrade-banner';
 const TestimonialSlider = lazy(() => import('./TestimonialSlider').then((module) => ({ default: module.TestimonialSlider })));
 const ChatWidget = lazy(() => import('../chat/ChatWidget').then((module) => ({ default: module.ChatWidget })));
 const NewsletterForm = lazy(() => import('./NewsletterForm').then((module) => ({ default: module.NewsletterForm })));
