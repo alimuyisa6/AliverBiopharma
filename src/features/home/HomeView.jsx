@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
-import UpgradeBanner from '../../components/ui/upgrade-banner';
 const ClassSwitcher = lazy(() => import('../../components/ClassSwitcher/ClassSwitcher'));
 const StatsGrid = lazy(() => import('./StatsGrid').then((module) => ({ default: module.StatsGrid })));
 const InteractiveMaterialRankings = lazy(() => import('./StatsGrid').then((module) => ({ default: module.InteractiveMaterialRankings })));
@@ -280,7 +279,6 @@ export default function HomeView(props) {
 
       {(!user || activeGroupId) && <DeferredHomeContent className="min-h-[24rem]"><Suspense fallback={null}><InteractiveMaterialRankings stats={publicStats || {}} /></Suspense></DeferredHomeContent>}
 
-      <section className="w-full bg-background px-5 py-10 sm:px-8 lg:px-12" aria-label="Subscription plans"><div className="mx-auto max-w-7xl"><UpgradeBanner buttonText="View subscription plans" description="Explore plans for full learning access" onClick={() => navigate("/subscriptions")} className="w-full" /></div></section>
       <DeferredHomeContent className="min-h-[36rem]"><Suspense fallback={null}><ReferralProgramme user={user} /></Suspense></DeferredHomeContent>
       <section className="w-full" id="newsletter"><DeferredHomeContent className="min-h-[38rem]"><Suspense fallback={null}><NewsletterForm activeLevelName={activeLevelName} activeGroupName={activeGroupName} email={newsletterEmail} status={newsletterStatus} loading={newsletterLoading} onChange={(event) => setNewsletterEmail(event.target.value)} onSubmit={handleNewsletterSubmit} /></Suspense></DeferredHomeContent></section>
       <Suspense fallback={null}><ChatWidget chatOpen={chatOpen} chatMessages={chatMessages} chatInput={chatInput} adminOnline={adminOnline} onToggle={() => setChatOpen(!chatOpen)} onSend={sendChat} onInputChange={setChatInput} onDeleteMsg={deleteChatMsg} sending={chatSending} deletingId={chatDeletingId} requestLoading={chatRequestLoading} chatBodyRef={chatBodyRef} /></Suspense>
