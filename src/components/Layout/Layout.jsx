@@ -77,7 +77,7 @@ export default function Layout({ children }) {
       return true;
     }),
   }));
-  return <div className="min-h-screen flex flex-col bg-background text-text">
+  return <div className="min-h-screen flex flex-col text-text">
     <Suspense fallback={null}><NetworkStatus /></Suspense>
     {!hideHeader && <header className={`sticky top-0 z-40 w-full border-b border-primary-800 bg-primary text-white transition-shadow ${scrolled ? 'shadow-lg shadow-primary/20' : ''}`}><div className="mx-auto flex min-h-[68px] w-full max-w-7xl min-w-0 items-center gap-2 px-3 sm:min-h-[76px] sm:gap-4 sm:px-6 lg:gap-6">
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
