@@ -4,6 +4,7 @@ import Icon from '../Icon/Icon';
 import { useLayout } from '../../contexts/LayoutContext';
 import { useI18n } from '../../contexts/I18nContext';
 import { signout } from '../../api/client';
+import UpgradeBanner from '../ui/upgrade-banner';
 const SearchOverlay = lazy(() => import('../SearchOverlay/SearchOverlay'));
 const AdminLauncher = lazy(() => import('../AdminLauncher'));
 const NetworkStatus = lazy(() => import('../NetworkStatus/NetworkStatus'));
@@ -28,7 +29,7 @@ function AccountMenuIcon({ name, size = '2rem' }) {
 
 
 export default function Layout({ children }) {
-  const [mobileOpen, setMobileOpen] = useState(false), [searchOpen, setSearchOpen] = useState(false), [scrolled, setScrolled] = useState(false), [signingOut, setSigningOut] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false), [searchOpen, setSearchOpen] = useState(false), [scrolled, setScrolled] = useState(false), [signingOut, setSigningOut] = useState(false), [upgradeBannerDismissed, setUpgradeBannerDismissed] = useState(false);
   const location = useLocation(), navigate = useNavigate();
   const { logo, siteName, footer, theme, toggleTheme, isAuthenticated, refreshUser, uiMap } = useLayout();
   const { t } = useI18n();
@@ -79,6 +80,7 @@ export default function Layout({ children }) {
   }));
   return <div className="min-h-screen flex flex-col text-text">
     <Suspense fallback={null}><NetworkStatus /></Suspense>
+    {!hideHeader && location.pathname === '/' && !upgradeBannerDismissed && <UpgradeBanner onClick={() => navigate('/subscriptions')} onClose={() => setUpgradeBannerDismissed(true)} />}
     {!hideHeader && <header className={`sticky top-0 z-40 w-full border-b border-primary-800 bg-primary text-white transition-shadow ${scrolled ? 'shadow-lg shadow-primary/20' : ''}`}><div className="mx-auto flex min-h-[68px] w-full max-w-7xl min-w-0 items-center gap-2 px-3 sm:min-h-[76px] sm:gap-4 sm:px-6 lg:gap-6">
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
       <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end gap-1.5 sm:gap-2">
