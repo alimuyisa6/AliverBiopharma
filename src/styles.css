@@ -163,15 +163,7 @@
     min-height: 100vh;
     margin: 0;
     background-color: var(--color-background);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27 viewBox%3D%270 0 228 200%27%3E%3Cdefs%3E%3ClinearGradient id%3D%27h%27 x1%3D%270%27 y1%3D%270%27 x2%3D%270%27 y2%3D%271%27%3E%3Cstop offset%3D%270%27 stop-color%3D%27%23ffd45a%27%2F%3E%3Cstop offset%3D%27.48%27 stop-color%3D%27%23ffc13b%27%2F%3E%3Cstop offset%3D%271%27 stop-color%3D%27%23ffdb70%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient id%3D%27shine%27 x1%3D%270%27 y1%3D%270%27 x2%3D%271%27 y2%3D%270%27%3E%3Cstop offset%3D%270%27 stop-color%3D%27%23fff2a8%27 stop-opacity%3D%27.22%27%2F%3E%3Cstop offset%3D%27.5%27 stop-color%3D%27%23fff%27 stop-opacity%3D%27.08%27%2F%3E%3Cstop offset%3D%271%27 stop-color%3D%27%239b6500%27 stop-opacity%3D%27.12%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter id%3D%27shadow%27 x%3D%27-20%25%27 y%3D%27-20%25%27 width%3D%27140%25%27 height%3D%27140%25%27%3E%3CfeGaussianBlur stdDeviation%3D%272.2%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg fill%3D%27none%27 stroke%3D%27%23332b16%27 stroke-width%3D%276%27 stroke-linejoin%3D%27round%27%3E%3Cpath d%3D%27M57 -1 112 27 112 73 57 101 2 73 2 27Z%27 fill%3D%27%238b641e%27 opacity%3D%27.3%27 filter%3D%27url(%23shadow)%27%2F%3E%3Cpath d%3D%27M57 -1 112 27 112 73 57 101 2 73 2 27Z%27 fill%3D%27url(%23h)%27%2F%3E%3Cpath d%3D%27M57 -1 112 27 112 73 57 101 2 73 2 27Z%27 fill%3D%27url(%23shine)%27%2F%3E%3Cpath d%3D%27M171 -1 226 27 226 73 171 101 116 73 116 27Z%27 fill%3D%27url(%23h)%27%2F%3E%3Cpath d%3D%27M171 -1 226 27 226 73 171 101 116 73 116 27Z%27 fill%3D%27url(%23shine)%27%2F%3E%3Cpath d%3D%27M0 99 55 127 55 173 0 201 -55 173 -55 127Z%27 fill%3D%27url(%23h)%27%2F%3E%3Cpath d%3D%27M114 99 169 127 169 173 114 201 59 173 59 127Z%27 fill%3D%27url(%23h)%27%2F%3E%3Cpath d%3D%27M228 99 283 127 283 173 228 201 173 173 173 127Z%27 fill%3D%27url(%23h)%27%2F%3E%3C%2Fg%3E%3Cg fill%3D%27none%27 stroke%3D%27%23fff0a0%27 stroke-opacity%3D%27.38%27 stroke-width%3D%272%27%3E%3Cpath d%3D%27M8 29 57 4 106 29M122 29 171 4 220 29M65 129 114 104 163 129%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-    background-repeat: repeat;
-    background-size: 228px 200px;
-    background-blend-mode: normal;
     color: var(--color-foreground);
-  }
-
-  main.bg-background {
-    background-color: transparent;
   }
 
   h1,
