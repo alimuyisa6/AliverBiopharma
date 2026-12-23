@@ -170,6 +170,10 @@
     color: var(--color-foreground);
   }
 
+  main.bg-background {
+    background-color: transparent;
+  }
+
   h1,
   h2,
   h3,
