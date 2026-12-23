@@ -97,7 +97,7 @@ export function UpgradeBanner({
                 aria-label="Dismiss upgrade banner"
                 className="m-0 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-0 bg-transparent p-0  hover:bg-primary-100"
               >
-                <X size={16} aria-hidden="true" className=" dark:" />
+                <X size={16} aria-hidden="true" className="text-primary-700" />
               </button>
             )}
           </div>
