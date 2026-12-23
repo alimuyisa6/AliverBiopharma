@@ -241,11 +241,6 @@ export default function HomeView(props) {
 
   return (
     <div className="ab-home-page min-h-screen w-full min-w-0 max-w-full overflow-x-clip bg-background text-foreground">
-      <section className="w-full px-4 pt-2 pb-1 sm:px-6" aria-label="Subscription plans">
-        <div className="mx-auto max-w-7xl">
-          <UpgradeBanner buttonText="View plans" description="" onClick={() => navigate("/subscriptions")} className="w-fit" />
-        </div>
-      </section>
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
