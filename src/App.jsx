@@ -44,6 +44,7 @@ const PlatformOnboarding = lazyLoad(() => import('./features/onboarding/Platform
 const PlatformServiceSelection = lazyLoad(() => import('./features/onboarding/PlatformServiceSelection'));
 const PlatformLearningSelection = lazyLoad(() => import('./features/onboarding/PlatformLearningSelection'));
 const Home = lazyLoad(() => import('./pages/Home'));
+const SubscriptionPlans = lazyLoad(() => import('./pages/SubscriptionPlans'));
 const ReferralHowItWorks = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralHowItWorks })));
 const ReferralActivity = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralActivity })));
 const AIAssistant = lazyLoad(() => import('./features/chat/AIAssistant'));
@@ -218,6 +219,7 @@ function AppRoutes() {
             >
           <Routes location={renderedLocation}>
             <Route path="/" element={<Home />} />
+            <Route path="/subscriptions" element={<SubscriptionPlans />} />
             <Route path="/onboarding" element={<PlatformOnboarding />} />
             <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
             <Route path="/onboarding/learn" element={<PlatformLearningSelection />} />
