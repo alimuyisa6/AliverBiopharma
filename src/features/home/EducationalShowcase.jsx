@@ -37,7 +37,7 @@ export default function EducationalShowcase() {
     <section className="w-full bg-primary-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="edu-showcase-title">
       <div className="mx-auto grid w-full max-w-7xl gap-7">
         <header className="max-w-3xl"><h2 id="edu-showcase-title" className={UI.sectionHeadingTitle}>Learn it. Try it. Remember it.</h2><p className={`${UI.sectionHeadingDescription} mt-4`}>Choose a pathway, explore a lesson, and try a question.</p></header>
-        <div className="grid min-w-0 gap-5 overflow-hidden rounded-3xl border border-border bg-white p-4 shadow-sm sm:p-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8 lg:p-8">
+        <div className="grid min-w-0 gap-5 overflow-hidden border-y border-border bg-white py-5 sm:py-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8 lg:py-8">
           <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1 lg:content-start" aria-label="Learning tour">
             {screens.map((item, index) => <button key={item.label} type="button" aria-current={screen === index ? 'step' : undefined} onClick={() => change(index)} className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${screen === index ? 'border-primary-300 bg-primary-50 text-primary-900' : 'border-transparent bg-background text-muted hover:border-primary-200 hover:bg-primary-50'}`}><span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${screen === index ? 'bg-primary-800 text-white' : 'bg-white text-primary-700'}`}>{String(index + 1).padStart(2, '0')}</span><span>{item.label}</span></button>)}
           </nav>

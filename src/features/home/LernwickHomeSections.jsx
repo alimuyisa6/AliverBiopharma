@@ -80,7 +80,7 @@ function PublicPathways() {
           </p>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-2xl bg-primary-100 shadow-sm">
+        <div className="mt-8 overflow-hidden bg-primary-100">
           <img
             src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85"
             alt="Students working together in a learning environment"
@@ -120,7 +120,7 @@ function PublicPathways() {
           })}
         </div>
 
-        <div className="mt-5 grid gap-5 rounded-2xl border border-secondary-200 bg-white p-5 shadow-sm sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="mt-8 grid gap-6 border-y border-secondary-200 py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div>
             <h3 className="text-2xl font-extrabold text-primary-900">{selected.title}</h3>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{selected.description}</p>
@@ -152,7 +152,7 @@ function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
             <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
           </div>
-          <img src={studio.image} alt={studio.imageAlt} className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-64 lg:h-72" width="1000" height="700" loading="eager" decoding="async" />
+          <img src={studio.image} alt={studio.imageAlt} className="h-56 w-full object-cover sm:h-64 lg:h-72" width="1000" height="700" loading="eager" decoding="async" />
         </div>
         <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
         <div className="mt-4">
@@ -221,24 +221,21 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Improve.</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class shape what you study at each step." : "Choose a programme to see the learning tools available."}</p>
         </div>
-        <ol className="ab-learning-stage-grid" aria-label="Learning stages">
+        <ol className="grid grid-cols-1 gap-x-7 sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning stages">
           {stages.map((stage) => (
-            <li key={stage.number} className="min-w-0">
-              <article className="ab-learning-stage-card">
-                <div className="ab-learning-stage-card__top">
-                  <span className="ab-learning-stage-card__ribbon">{stage.title}</span>
-                  <span className="ab-learning-stage-card__number">{stage.number}</span>
-                  <img src={stage.image} alt="" aria-hidden="true" className="ab-learning-stage-card__image" loading="lazy" decoding="async" />
+            <li key={stage.number} className="min-w-0 border-t border-secondary-200 py-5">
+              <article className="flex h-full flex-col">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="text-sm font-semibold tabular-nums text-muted">{stage.number}</span>
+                    <h3 className="mt-2 text-xl font-extrabold text-primary-900">{stage.title}</h3>
+                  </div>
+                  <img src={stage.image} alt="" aria-hidden="true" className="h-16 w-16 shrink-0 object-contain" loading="lazy" decoding="async" />
                 </div>
-                <div className="ab-learning-stage-card__detail">
-                  <p>{stage.description}</p>
-                  <Link to={stage.destination} className="ab-learning-stage-card__action ab-home-action">
-                    {stage.action}<span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
-                <div className="ab-learning-stage-card__footer" aria-hidden="true">
-                  <span>ALIVER BIOPHARMA</span><span>{stage.number} / 04</span>
-                </div>
+                <p className="mt-4 text-sm leading-6 text-slate-700">{stage.description}</p>
+                <Link to={stage.destination} className="ab-home-action mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold">
+                  {stage.action}<span aria-hidden="true">↗</span>
+                </Link>
               </article>
             </li>
           ))}
@@ -254,7 +251,7 @@ export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGro
     if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} activeGroupName={activeGroupName} />;
     return (
       <section className="w-full bg-primary-50 px-5 py-8 sm:px-8 lg:px-12" id="pathways">
-        <div className="mx-auto max-w-7xl rounded-lg border border-secondary-200 bg-white p-4 sm:p-5">
+        <div className="mx-auto max-w-7xl border-y border-secondary-200 py-5 sm:py-6">
           <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
           <Link to="/settings/scope" className="ab-home-action ab-btn-primary mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold">Review learning assignment</Link>
