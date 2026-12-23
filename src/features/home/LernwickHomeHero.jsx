@@ -26,10 +26,10 @@ export default function LernwickHomeHero({
   const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
   const isOLevel = /o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(scope);
   const hasAssignedScope = Boolean(activeGroupId);
-  const headingLead = heroContent.headingLead || (isPharmacy ? 'Study Pharmacy with confidence.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build a strong Biology foundation.' : user && !hasAssignedScope ? 'Let’s set up your learning.' : 'Find your place to begin.');
-  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Understand medicines and their uses.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your class will guide what you study.' : 'Choose where to begin.');
+  const headingLead = heroContent.headingLead || (isPharmacy ? 'Study Pharmacy with confidence.' : isALevel ? 'Explore advanced Biology.' : isOLevel ? 'Build a strong Biology foundation.' : user && !hasAssignedScope ? 'Let’s set up your learning.' : 'Find the right place to start.');
+  const headingAccent = heroContent.headingAccent || (isPharmacy ? 'Understand medicines and their uses.' : isALevel ? 'Think beyond the syllabus.' : isOLevel ? 'Grow your confidence.' : user && !hasAssignedScope ? 'Your class will guide what you study.' : '');
   const description = heroContent.description
-    || (isPharmacy ? 'Study Pharmacy course units, understand medicines and practise what you learn.' : isALevel ? 'Explore advanced Biology, test your understanding and prepare for exams.' : isOLevel ? 'Build your Biology knowledge, one topic and question at a time.' : user ? 'Your class determines the topics and study tools shown here.' : 'Choose a programme to see where to begin.');
+    || (isPharmacy ? 'Study Pharmacy course units, understand medicines and practise what you learn.' : isALevel ? 'Explore advanced Biology, test your understanding and prepare for exams.' : isOLevel ? 'Build your Biology knowledge, one topic and question at a time.' : user ? 'Your class determines the topics and study tools shown here.' : 'Explore our programmes and choose the learning path that suits you.');
   const hasCustomBenefits = Array.isArray(heroContent.benefits) && heroContent.benefits.length > 0;
   const benefits = hasCustomBenefits
     ? heroContent.benefits
@@ -80,7 +80,7 @@ export default function LernwickHomeHero({
           className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl xl:text-7xl"
         >
           {headingLead}
-          <span className="mt-2 block text-accent">{headingAccent}</span>
+          {headingAccent && <span className="mt-2 block text-accent">{headingAccent}</span>}
         </h1>
 
         <p className="mt-6 max-w-3xl text-base leading-8 text-white/90 sm:text-lg">
