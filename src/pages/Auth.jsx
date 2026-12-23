@@ -1,6 +1,6 @@
  /* pages/Auth.jsx */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformLearningPath } from '../api/client';
@@ -77,6 +77,16 @@ export default function Auth() {
   const [passkeyMfaToken, setPasskeyMfaToken] = useState('');
   const [passkeySubmitting, setPasskeySubmitting] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [introVisible, setIntroVisible] = useState(false);
+
+  useLayoutEffect(() => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return undefined;
+
+    setIntroVisible(true);
+    const timer = window.setTimeout(() => setIntroVisible(false), 2800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const { login, loginWithPasskey, refresh } = useAuth();
   const { t } = useI18n();
@@ -597,7 +607,23 @@ export default function Auth() {
   }
 
   return (
-    <div className="grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
+    <div className="auth-page auth-page-shell grid min-h-screen w-full bg-background lg:grid-cols-[minmax(320px,0.9fr)_minmax(0,1.1fr)]">
+      {introVisible && (
+        <div className="auth-intro-overlay" aria-hidden="true">
+          <div className="auth-intro-logo-wrap">
+            <img
+              className="auth-intro-logo"
+              src="/images/logo.svg"
+              alt="AliverBiopharm"
+              width="320"
+              height="111"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <span className="auth-intro-logo-sheen" />
+          </div>
+        </div>
+      )}
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-primary-900 px-10 py-12 text-white lg:flex xl:px-16">
         <div className="auth-brand-top">
           <div className="auth-brand-logo" aria-label="AliverBiopharm">
