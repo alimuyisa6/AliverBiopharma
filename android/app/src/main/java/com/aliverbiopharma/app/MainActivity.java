@@ -6,6 +6,10 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
+import android.webkit.JavascriptInterface;
+import org.json.JSONException;
+import org.json.JSONObject;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
@@ -42,6 +46,7 @@ public class MainActivity extends Activity {
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(webView, true);
 
+        webView.addJavascriptInterface(new NativeDeviceInfo(), "AliverNativeDevice");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new AppWebViewClient());
 
@@ -75,13 +80,27 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static class NativeDeviceInfo {
+        @JavascriptInterface
+        public String getMetadata() {
+            JSONObject metadata = new JSONObject();
+            try {
+                metadata.put("platform", "Android");
+                metadata.put("platformVersion", Build.VERSION.RELEASE);
+                metadata.put("model", (Build.MANUFACTURER + " " + Build.MODEL).trim());
+            } catch (JSONException ignored) {
+            }
+            return metadata.toString();
+        }
+    }
+
     private static class AppWebViewClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String host = uri.getHost();
 
-            if (host != null && (host.equals("aliver-biopharma.vercel.app") || host.endsWith(".vercel.app"))) {
+            if (host != null && (host.equals("aliver-biopharma.vercel.app"))) {
                 return false;
             }
 
