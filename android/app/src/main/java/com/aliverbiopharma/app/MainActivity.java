@@ -7,7 +7,6 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
-import android.webkit.JavascriptInterface;
 import org.json.JSONException;
 import org.json.JSONObject;
 import android.view.View;
@@ -46,7 +45,6 @@ public class MainActivity extends Activity {
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(webView, true);
 
-        webView.addJavascriptInterface(new NativeDeviceInfo(), "AliverNativeDevice");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new AppWebViewClient());
 
@@ -80,9 +78,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    private static class NativeDeviceInfo {
-        @JavascriptInterface
-        public String getMetadata() {
+    private static class AppWebViewClient extends WebViewClient {
+        private static String nativeMetadataScript() {
             JSONObject metadata = new JSONObject();
             try {
                 metadata.put("platform", "Android");
@@ -90,11 +87,8 @@ public class MainActivity extends Activity {
                 metadata.put("model", (Build.MANUFACTURER + " " + Build.MODEL).trim());
             } catch (JSONException ignored) {
             }
-            return metadata.toString();
+            return "window.__ALIVER_NATIVE_DEVICE__ = " + metadata.toString() + ";";
         }
-    }
-
-    private static class AppWebViewClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
@@ -115,7 +109,17 @@ public class MainActivity extends Activity {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             view.setVisibility(View.VISIBLE);
+            view.evaluateJavascript("window.__ALIVER_NATIVE_DEVICE__ = null;", null);
             super.onPageStarted(view, url, favicon);
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            Uri uri = Uri.parse(url);
+            if ("https".equalsIgnoreCase(uri.getScheme()) && "aliver-biopharma.vercel.app".equals(uri.getHost())) {
+                view.evaluateJavascript(nativeMetadataScript(), null);
+            }
+            super.onPageFinished(view, url);
         }
     }
 }
