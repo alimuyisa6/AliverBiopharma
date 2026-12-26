@@ -77,20 +77,19 @@ function collectBrowserDeviceMetadata() {
     deviceId = null;
   }
 
-  const uaString = navigator.userAgent || '';
-  const manufacturerMatch = uaString.match(
-    /(?:Linux;\\s*Android[^;]*;\\s*)([A-Za-z][A-Za-z0-9._-]*)\\s+([A-Za-z0-9._-]+)/i
-  );
-  const legacyDeviceName = manufacturerMatch
-    ? `${manufacturerMatch[1]} ${manufacturerMatch[2]}`
-    : null;
+  let nativeMetadata = {};
+  try {
+    const nativeValue = window.AliverNativeDevice?.getMetadata?.();
+    if (typeof nativeValue === 'string') nativeMetadata = JSON.parse(nativeValue);
+  } catch {
+    nativeMetadata = {};
+  }
 
   const fallback = {
     deviceId,
-    model: legacyDeviceName,
-
-    platform: uaData?.platform || null,
-    platformVersion: null,
+    model: nativeMetadata.model || null,
+    platform: nativeMetadata.platform || uaData?.platform || null,
+    platformVersion: nativeMetadata.platformVersion || null,
     browser: null,
     browserVersion: null
   };
@@ -113,9 +112,9 @@ function collectBrowserDeviceMetadata() {
 
     return {
       ...fallback,
-      model: high.model || null,
-      platform: high.platform || fallback.platform,
-      platformVersion: high.platformVersion || null,
+      model: fallback.model || high.model || null,
+      platform: fallback.platform || high.platform || null,
+      platformVersion: fallback.platformVersion || high.platformVersion || null,
       browser: browser?.brand || null,
       browserVersion: browser?.version || null
     };
