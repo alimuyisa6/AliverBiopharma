@@ -127,6 +127,23 @@ export function AuthProvider({ children }) {
     checkAuth();
   }, [checkAuth]);
 
+  useEffect(() => {
+    if (!user?.id) return;
+
+    let active = true;
+    const syncDeviceMetadata = async () => {
+      try {
+        const metadata = await collectSessionDeviceMetadata();
+        if (active && metadata) await updateDeviceMetadata(metadata);
+      } catch {}
+    };
+
+    syncDeviceMetadata();
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
   /*
    * Keep the authenticated session refreshed while
    * the user is active.
