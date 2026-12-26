@@ -56,46 +56,6 @@ import { UI } from '../design-system';
 
 
 
-function collectBrowserDeviceMetadata() {
-  if (typeof window === 'undefined') return null;
-
-  const uaData = navigator.userAgentData;
-  const nativeMetadata = window.__ALIVER_NATIVE_DEVICE__ || {};
-
-  const fallback = {
-    model: nativeMetadata.model || null,
-    platform: nativeMetadata.platform || uaData?.platform || null,
-    platformVersion: nativeMetadata.platformVersion || null,
-    browser: null,
-    browserVersion: null
-  };
-
-  if (!uaData?.getHighEntropyValues) {
-    return Promise.resolve(fallback);
-  }
-
-  return uaData.getHighEntropyValues([
-    'model',
-    'platform',
-    'platformVersion',
-    'fullVersionList'
-  ]).then((high) => {
-    const browser = Array.isArray(high.fullVersionList)
-      ? high.fullVersionList.find(
-          (item) => !/Chromium|Not.?A.?Brand/i.test(item.brand)
-        ) || high.fullVersionList[0]
-      : null;
-
-    return {
-      ...fallback,
-      model: fallback.model || high.model || null,
-      platform: fallback.platform || high.platform || null,
-      platformVersion: fallback.platformVersion || high.platformVersion || null,
-      browser: browser?.brand || null,
-      browserVersion: browser?.version || null
-    };
-  }).catch(() => fallback);
-}
 
 const SECTIONS = [
   { id: 'overview', key: 'profileOverview' },
@@ -408,8 +368,6 @@ export default function Profile() {
           if (!Array.isArray(data)) throw new Error(`Notifications request returned invalid data: ${JSON.stringify(data)}`);
           setNotifPrefs(data);
         } else if (id === 'devices') {
-          const device = await collectBrowserDeviceMetadata();
-          if (device) await updateDeviceMetadata(device);
           data = await getDevices();
           if (!Array.isArray(data)) throw new Error(`Devices request returned invalid data: ${JSON.stringify(data)}`);
           setDevices(data);
