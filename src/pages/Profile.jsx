@@ -16,7 +16,6 @@ import {
   getProfileNotificationPreferences,
   updateProfileNotificationPreference,
   getDevices,
-  updateDeviceMetadata,
   revokeDevice,
   getBillingSummary,
   createSubscriptionCryptoInvoice,
@@ -56,71 +55,6 @@ import { UI } from '../design-system';
 
 
 
-function collectBrowserDeviceMetadata() {
-  if (typeof window === 'undefined') return null;
-
-  const uaData = navigator.userAgentData;
-  let deviceId = null;
-
-  try {
-    deviceId = localStorage.getItem('aliver_device_id');
-
-    if (!deviceId) {
-      const randomId =
-        globalThis.crypto?.randomUUID?.() ||
-        `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-
-      deviceId = `ALV-${randomId}`;
-      localStorage.setItem('aliver_device_id', deviceId);
-    }
-  } catch {
-    deviceId = null;
-  }
-
-  const uaString = navigator.userAgent || '';
-  const manufacturerMatch = uaString.match(
-    /(?:Linux;\\s*Android[^;]*;\\s*)([A-Za-z][A-Za-z0-9._-]*)\\s+([A-Za-z0-9._-]+)/i
-  );
-  const legacyDeviceName = manufacturerMatch
-    ? `${manufacturerMatch[1]} ${manufacturerMatch[2]}`
-    : null;
-
-  const fallback = {
-    deviceId,
-    model: legacyDeviceName,
-
-    platform: uaData?.platform || null,
-    platformVersion: null,
-    browser: null,
-    browserVersion: null
-  };
-
-  if (!uaData?.getHighEntropyValues) {
-    return Promise.resolve(fallback);
-  }
-
-  return uaData.getHighEntropyValues([
-    'model',
-    'platform',
-    'platformVersion',
-    'fullVersionList'
-  ]).then((high) => {
-    const browser = Array.isArray(high.fullVersionList)
-      ? high.fullVersionList.find(
-          (item) => !/Chromium|Not.?A.?Brand/i.test(item.brand)
-        ) || high.fullVersionList[0]
-      : null;
-
-    return {
-      ...fallback,
-      model: high.model || null,
-      platform: high.platform || fallback.platform,
-      platformVersion: high.platformVersion || null,
-      browser: browser?.brand || null,
-      browserVersion: browser?.version || null
-    };
-  }).catch(() => fallback);
-}
 
 const SECTIONS = [
   { id: 'overview', key: 'profileOverview' },
@@ -433,8 +367,6 @@ export default function Profile() {
           if (!Array.isArray(data)) throw new Error(`Notifications request returned invalid data: ${JSON.stringify(data)}`);
           setNotifPrefs(data);
         } else if (id === 'devices') {
-          const device = await collectBrowserDeviceMetadata();
-          if (device) await updateDeviceMetadata(device);
           data = await getDevices();
           if (!Array.isArray(data)) throw new Error(`Devices request returned invalid data: ${JSON.stringify(data)}`);
           setDevices(data);
