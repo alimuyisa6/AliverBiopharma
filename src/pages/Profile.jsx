@@ -16,7 +16,6 @@ import {
   getProfileNotificationPreferences,
   updateProfileNotificationPreference,
   getDevices,
-  updateDeviceMetadata,
   revokeDevice,
   getBillingSummary,
   createSubscriptionCryptoInvoice,
