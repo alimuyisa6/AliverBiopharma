@@ -60,7 +60,7 @@ async function collectSessionDeviceMetadata() {
       ]);
       metadata.platform = high.platform || metadata.platform;
       metadata.model = high.model || null;
-      if (metadata.platform === 'Android' && /^\\d+(?:\\.\\d+){0,3}$/.test(high.platformVersion || '')) {
+      if (metadata.platform === 'Android' && /^\d+(?:\.\d+){0,3}$/.test(high.platformVersion || '')) {
         metadata.platformVersion = high.platformVersion;
       }
       const browser = Array.isArray(high.fullVersionList)
