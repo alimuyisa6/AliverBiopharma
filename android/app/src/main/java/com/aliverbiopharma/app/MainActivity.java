@@ -89,12 +89,13 @@ public class MainActivity extends Activity {
             }
             return "window.__ALIVER_NATIVE_DEVICE__ = " + metadata.toString() + ";";
         }
+
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String host = uri.getHost();
 
-            if (host != null && (host.equals("aliver-biopharma.vercel.app"))) {
+            if (host != null && host.equals("aliver-biopharma.vercel.app")) {
                 return false;
             }
 
