@@ -60,33 +60,9 @@ function collectBrowserDeviceMetadata() {
   if (typeof window === 'undefined') return null;
 
   const uaData = navigator.userAgentData;
-  let deviceId = null;
-
-  try {
-    deviceId = localStorage.getItem('aliver_device_id');
-
-    if (!deviceId) {
-      const randomId =
-        globalThis.crypto?.randomUUID?.() ||
-        `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-
-      deviceId = `ALV-${randomId}`;
-      localStorage.setItem('aliver_device_id', deviceId);
-    }
-  } catch {
-    deviceId = null;
-  }
-
-  let nativeMetadata = {};
-  try {
-    const nativeValue = window.AliverNativeDevice?.getMetadata?.();
-    if (typeof nativeValue === 'string') nativeMetadata = JSON.parse(nativeValue);
-  } catch {
-    nativeMetadata = {};
-  }
+  const nativeMetadata = window.__ALIVER_NATIVE_DEVICE__ || {};
 
   const fallback = {
-    deviceId,
     model: nativeMetadata.model || null,
     platform: nativeMetadata.platform || uaData?.platform || null,
     platformVersion: nativeMetadata.platformVersion || null,
