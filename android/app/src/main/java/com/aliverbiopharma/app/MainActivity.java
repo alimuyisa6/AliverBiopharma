@@ -6,9 +6,6 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Build;
-import org.json.JSONException;
-import org.json.JSONObject;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
@@ -79,23 +76,12 @@ public class MainActivity extends Activity {
     }
 
     private static class AppWebViewClient extends WebViewClient {
-        private static String nativeMetadataScript() {
-            JSONObject metadata = new JSONObject();
-            try {
-                metadata.put("platform", "Android");
-                metadata.put("platformVersion", Build.VERSION.RELEASE);
-                metadata.put("model", (Build.MANUFACTURER + " " + Build.MODEL).trim());
-            } catch (JSONException ignored) {
-            }
-            return "window.__ALIVER_NATIVE_DEVICE__ = " + metadata.toString() + ";";
-        }
-
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String host = uri.getHost();
 
-            if (host != null && host.equals("aliver-biopharma.vercel.app")) {
+            if (host != null && (host.equals("aliver-biopharma.vercel.app") || host.endsWith(".vercel.app"))) {
                 return false;
             }
 
@@ -110,17 +96,7 @@ public class MainActivity extends Activity {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             view.setVisibility(View.VISIBLE);
-            view.evaluateJavascript("window.__ALIVER_NATIVE_DEVICE__ = null;", null);
             super.onPageStarted(view, url, favicon);
-        }
-
-        @Override
-        public void onPageFinished(WebView view, String url) {
-            Uri uri = Uri.parse(url);
-            if ("https".equalsIgnoreCase(uri.getScheme()) && "aliver-biopharma.vercel.app".equals(uri.getHost())) {
-                view.evaluateJavascript(nativeMetadataScript(), null);
-            }
-            super.onPageFinished(view, url);
         }
     }
 }
