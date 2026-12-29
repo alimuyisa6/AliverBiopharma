@@ -131,4 +131,9 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   assert.match(publicApi, /await consumeRateLimit/);
   assert.match(securityMiddleware, /process\.env\.NODE_ENV === 'production'/);
   assert.match(securityMiddleware, /unavailable:\s*true/);
+  assert.match(threatShield, /await bumpReputation/);
+  assert.match(threatShield, /getDistributedCache/);
+  assert.match(threatShield, /setDistributedCache/);
+  assert.doesNotMatch(threatShield, /ipReputation|blockCache/);
+  assert.doesNotMatch(analytics, /consentCache/);
 });
