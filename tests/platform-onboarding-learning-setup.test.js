@@ -14,6 +14,7 @@ test('learner registration does not require curriculum or country selection duri
   assert.match(auth, /const isLearningJourney = journey === 'learn'/);
   assert.match(auth, /if \(!isIndependentServiceJourney && !isLearningJourney\)/);
   assert.match(auth, /nextPath = '\/learning\/setup'/);
+  assert.match(auth, /onboarding_completed: true/);
   assert.match(authPage, /Create your learner account/);
   assert.match(authPage, /result\.next_path \|\| '\/learning\/setup'/);
 });
