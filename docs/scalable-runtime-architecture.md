@@ -1,0 +1,81 @@
+# AliverBiopharm Scalable Runtime Architecture
+
+## Current verified architecture
+
+This repository is deployed as a Vite static frontend and a Vercel Node.js serverless API.
+
+- Static frontend assets are served by Vercel's global delivery network and receive immutable caching when fingerprinted under `/assets/`.
+- API requests matching `/api/*` are routed to `api/server.js`.
+- `api/server.js` dispatches requests to feature modules under `lib/`; modules are loaded dynamically.
+- Vercel's configured function region is `dub1`.
+- The connected Supabase project is in `eu-west-1`, so the application function and primary database are both in the Dublin region.
+- Server-side Supabase clients are created at module scope in `lib/core.js`, allowing warm function instances to reuse the client.
+- Supabase requests have a bounded timeout. Request and database latency telemetry are emitted to platform logs.
+- Production rate limiting requires Upstash Redis credentials. The rate limiter uses shared Redis counters when configured; the in-memory implementation is a development fallback.
+- Selected public GET routes have explicit shared-cache TTLs. Other API responses default to `no-store`.
+
+## Scaling model
+
+Do not provision or operate a separate load balancer or manually managed server fleet for the current application.
+
+Vercel routes requests to available serverless function instances and scales function execution capacity according to platform availability and project limits. Its CDN handles static asset delivery. Supabase remains the managed persistent database and authentication layer. Upstash Redis provides shared, cross-instance rate-limit state.
+
+The API is currently one serverless function entry point with module-based dispatch. This is not one permanently running server. Multiple function instances can serve requests concurrently, while durable business state must remain in shared managed services.
+
+## Required invariants
+
+1. Never store authoritative business, authorization, subscription, curriculum, payment, or user state in process memory.
+2. Any state used to make security decisions across requests must be persisted in a shared store or database transaction/RPC. A local cache may accelerate reads only when the authoritative source remains shared and cache invalidation is defined.
+3. Keep rate limiting backed by Upstash Redis in production. Do not silently allow production to fall back to per-instance memory counters.
+4. Keep server-only Supabase service credentials inside server runtime environment variables. Never expose them through Vite client variables or browser bundles.
+5. Keep database access scoped, validated, and protected by the existing authorization and RLS model. Scaling must not move sensitive decisions into React.
+6. Preserve regional proximity between Vercel functions and Supabase unless measured traffic or a deliberate multi-region database design justifies a change.
+7. Cache only explicitly reviewed public GET responses. Never shared-cache authenticated, personalized, private, or mutation responses.
+8. Keep function handlers stateless between invocations. Do not depend on a particular instance receiving a user's next request.
+9. Use idempotency and database uniqueness/transactions for payment callbacks, retries, and other operations that may execute more than once.
+10. Do not split the API into separate services until measured bottlenecks or independent release/security boundaries justify the added operational complexity.
+
+## Verified scaling gap
+
+The security gateway in `lib/gateman.js` maintains `userIncidentCounters` in a process-local Map and uses it when deciding whether repeated incidents reach the automatic account-suspension threshold. That count is not shared between serverless instances and can reset when an instance is recycled. Before relying on this threshold as a globally consistent security control at higher concurrency, move the counter to an atomic shared database operation or another durable shared counter with defined window and concurrency semantics. Do not replace it with a non-atomic read-then-write sequence.
+
+The process-local blocked-IP Map in `lib/threat-shield.js` is a short-lived cache of database-backed block records; it must remain an optimization only, never the source of truth.
+
+## Staged implementation plan
+
+### Stage 1 — retain the managed serverless architecture
+
+- Keep the current Vercel function region aligned with Supabase `eu-west-1`.
+- Keep the existing API gateway and feature-module boundaries.
+- Verify the production environment contains the required Supabase server credentials, session fingerprint salt, and Upstash Redis REST URL/token. Check variable names and environment availability without printing secret values.
+- Confirm Vercel's current plan limits, function duration, memory, concurrency, and deployment limits before changing function resource settings.
+- Do not add a manually managed load balancer or a second always-on API server.
+
+### Stage 2 — make security state fully multi-instance safe
+
+- Replace the gateway's process-local user incident counter with an atomic shared operation.
+- Audit every Map, Set, module-level mutable object, and timer in server modules. Classify each as immutable configuration, disposable cache, or authoritative state.
+- Keep rate-limit enforcement on shared Redis in production and verify outage behavior is explicit and observable.
+- Test concurrent requests against shared counters, including threshold boundaries and expiry.
+
+### Stage 3 — measure before scaling resources
+
+Track request volume, p50/p95/p99 latency, 4xx/5xx rates, cold starts, function duration, Supabase query latency, database connection pressure, Redis latency/errors, and cache hit ratio.
+
+Use these measurements to decide whether to:
+- adjust function memory or maximum duration;
+- optimize slow database queries and indexes;
+- add caching for reviewed public reads;
+- move long-running non-request work to a durable queue/workflow;
+- split a high-volume or independently governed module into a separately deployed service.
+
+### Stage 4 — validate resilience
+
+- Load-test anonymous and authenticated traffic separately.
+- Test concurrent writes, retries, duplicate webhook delivery, Redis unavailability, Supabase timeouts, and function instance recycling.
+- Confirm no user-facing or security-critical behavior depends on instance affinity.
+- Review logs and alerts for request IDs and traceable failures.
+
+## Deployment and change-control status
+
+This document records the current architecture and the required scale-readiness sequence. It does not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until the shared security-state gap is addressed and full test, security, and performance checks have passed.
