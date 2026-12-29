@@ -137,3 +137,27 @@ test('tutors can only create classrooms for groups mapped to their selected lear
   assert.match(createHandler, /allowedGroupIds\.includes\(group\.id\)/);
   assert.match(createHandler, /!isFullyAuthorizedAdmin\(ctx\)/);
 });
+
+test('classroom messages and participant reads enforce authenticated country scope', () => {
+  const messagesRoute = classroom.match(/case 'messages':[\s\S]*?break;/)?.[0] || classroom.match(/case 'messages':[\s\S]*?case 'participants'/)?.[0];
+  const participantsRoute = classroom.match(/case 'participants':[\s\S]*?case 'whiteboard_config'/)?.[0];
+  assert.ok(messagesRoute);
+  assert.ok(participantsRoute);
+  assert.match(messagesRoute, /requireAuth\(ctx\)/);
+  assert.match(messagesRoute, /getMessages\(req, res, ctx\)/);
+  assert.match(participantsRoute, /requireAuth\(ctx\)/);
+  assert.match(participantsRoute, /getParticipants\(req, res, ctx\)/);
+  assert.match(classroom, /async function getMessages\(req, res, ctx\)[\s\S]*?assertRoomInLearnerScope\(room, ctx\)/);
+  assert.match(classroom, /async function getParticipants\(req, res, ctx\)[\s\S]*?assertRoomInLearnerScope\(room, ctx\)/);
+});
+
+test('classroom participant mutations and tutor whiteboard access revalidate country scope', () => {
+  for (const name of ['sendMessage', 'raiseHand', 'toggleMute', 'shareResource']) {
+    const handler = classroom.match(new RegExp('async function ' + name + '\\([^]*?\\n\\}'))?.[0];
+    assert.ok(handler, name);
+    assert.match(handler, /assertRoomInLearnerScope\(room, ctx\)/, name);
+  }
+  const whiteboard = classroom.match(/async function getWhiteboardParticipant\(roomId, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(whiteboard);
+  assert.match(whiteboard, /if \(!isFullyAuthorizedAdmin\(ctx\)\) await assertRoomInLearnerScope\(room, ctx\)/);
+});
