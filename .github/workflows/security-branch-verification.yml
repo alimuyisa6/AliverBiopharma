@@ -51,6 +51,30 @@ jobs:
           node --check lib/career-hub-employer-documents.js
           node --check lib/notifications.js
           node --check lib/subscriptions.js
+          node --check lib/authorization.js
+          node --check lib/challenge-engine.js
+          node --check lib/community.js
+          node --check lib/content.js
+          node --check lib/curriculum-country.js
+          node --check lib/curriculum-navigation.js
+          node --check lib/curriculum.js
+          node --check lib/engagement.js
+          node --check lib/flashcards.js
+          node --check lib/glossary.js
+          node --check lib/interactions.js
+          node --check lib/note-learning.js
+          node --check lib/premium.js
+          node --check lib/quiz/answers.js
+          node --check lib/quiz/integrity.js
+          node --check lib/quiz/question-bank.js
+          node --check lib/quiz/review.js
+          node --check lib/quiz/session.js
+          node --check lib/recall.js
+          node --check lib/resources.js
+          node --check lib/tutors.js
+          node --check lib/weakAreas.js
+          node --check tests/custom-test-scope.test.js
+          node --check tests/guest-access-protection.test.js
           node --check tests/career-hub-api.test.js
           node --check tests/career-hub-documents.test.js
           node --check tests/career-hub-employer-api.test.js
