@@ -156,14 +156,15 @@ export default function LearningSetup() {
                 setCatalogue({ levels: [], groups: [], studies: [] });
                 setError('');
                 if (!nextCountry) return;
-                if (isAuthenticated) {
-                  setCountrySaving(true);
-                  try {
-                    await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
-                  } catch (saveError) {
-                    setError(saveError?.message || 'We could not save your learning country.');
-                    setCountryCode('');
-                  } finally { setCountrySaving(false); }
+                setCountrySaving(true);
+                try {
+                  await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
+                } catch (saveError) {
+                  setError(saveError?.message || 'We could not save your learning country.');
+                  setCountryCode('');
+                  return;
+                } finally {
+                  setCountrySaving(false);
                 }
                 setLoading(true);
                 getRequest('onboarding', 'learning_options', { country_code: nextCountry })
@@ -209,7 +210,7 @@ export default function LearningSetup() {
 
             <div className="platform-onboarding__learning-actions">
               <button className="platform-onboarding__action" type="button" disabled={!countryCode || !levelId || !groupId || !studyId || loading || countrySaving || authLoading || submitting} onClick={saveLearningSetup}>
-                {authLoading ? 'Preparing your next step…' : isAuthenticated ? 'Continue to study' : 'Continue'} <Icon name="arrow-right" size="sm" />
+                {authLoading ? 'Preparing your next step…' : 'Continue to study'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
           </section>
