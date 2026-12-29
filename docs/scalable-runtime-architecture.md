@@ -11,7 +11,10 @@ This repository is deployed as a Vite static frontend and a Vercel Node.js serve
 - The connected Supabase project is in `eu-west-1`, so the application function and primary database are both in the Dublin region.
 - Server-side Supabase clients are created at module scope in `lib/core.js`, allowing warm function instances to reuse the client.
 - Supabase requests have a bounded timeout. Request and database latency telemetry are emitted to platform logs.
-- Production rate limiting requires Upstash Redis credentials. The rate limiter uses shared Redis counters when configured; the in-memory implementation is a development fallback.
+- Production rate limiting requires Upstash Redis credentials. Production rate-limit checks fail closed with HTTP 503 when Redis is unavailable; the in-memory implementation is a development fallback.
+- Gateman user-incident counts, IP reputation scores, and public API-key rate limits use shared atomic Redis increments with fixed-window expiry.
+- Blocked-IP lookup caching uses Redis so instances share cached decisions; explicit block/unblock actions refresh the shared cache.
+- Analytics consent is checked against PostgreSQL for each tracking request rather than relying on a per-instance consent cache.
 - Selected public GET routes have explicit shared-cache TTLs. Other API responses default to `no-store`.
 
 ## Scaling model
@@ -53,9 +56,10 @@ The process-local blocked-IP Map in `lib/threat-shield.js` is a short-lived cach
 
 ### Stage 2 — make security state fully multi-instance safe
 
-- Replace the gateway's process-local user incident counter with an atomic shared operation.
-- Audit every Map, Set, module-level mutable object, and timer in server modules. Classify each as immutable configuration, disposable cache, or authoritative state.
-- Keep rate-limit enforcement on shared Redis in production and verify outage behavior is explicit and observable.
+- Keep Gateman incident counts, IP reputation, blocked-IP decisions, and public API rate limits on shared Redis.
+- Keep production rate-limit enforcement fail-closed when Redis is unavailable and alert on the dependency failure.
+- Convert or remove the remaining 10-second process-local curriculum-country authorization cache.
+- Continue classifying each server-side Map, Set, module-level mutable object, and timer as request-local aggregation, disposable cache, or authoritative state.
 - Test concurrent requests against shared counters, including threshold boundaries and expiry.
 
 ### Stage 3 — measure before scaling resources
@@ -78,4 +82,4 @@ Use these measurements to decide whether to:
 
 ## Deployment and change-control status
 
-This document records the current architecture and the required scale-readiness sequence. It does not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until the shared security-state gap is addressed and full test, security, and performance checks have passed.
+The code changes in this branch move the identified security counters and block cache to shared Redis and remove stale per-instance analytics-consent caching. They do not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until automated tests, the remaining authorization-cache review, security review, and performance checks have passed.
