@@ -6,7 +6,7 @@ const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.ur
 const auth = await readFile(new URL('../lib/auth.js', import.meta.url), 'utf8');
 const authPage = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
-const learningSetup = await readFile(new URL('../src/features/onboarding/PlatformLearningSelection.jsx', import.meta.url), 'utf8');
+const learningSetup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
 
 test('learner registration does not require curriculum or country selection during onboarding', () => {
   assert.match(onboarding, /journey === 'learn'[\s\S]*?mode: 'learning'[\s\S]*?destination/);
@@ -19,7 +19,7 @@ test('learner registration does not require curriculum or country selection duri
 });
 
 test('country and curriculum selection are handled after sign-in in the protected learning setup', () => {
-  assert.match(app, /path="\/learning\/setup" element=\{<ProtectedRoute><PlatformLearningSelection \/><\/ProtectedRoute>\}/);
+  assert.match(app, /path="\/learning\/setup" element=\{<ProtectedRoute><LearningSetup \/><\/ProtectedRoute>\}/);
   assert.match(app, /path="\/onboarding\/learn" element=\{<Navigate to="\/learning\/setup" replace \/>\}/);
   assert.match(learningSetup, /learning-country/);
   assert.match(learningSetup, /select_learning_country/);
