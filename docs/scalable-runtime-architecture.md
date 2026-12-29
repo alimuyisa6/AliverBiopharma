@@ -58,7 +58,6 @@ The process-local blocked-IP Map in `lib/threat-shield.js` is a short-lived cach
 
 - Keep Gateman incident counts, IP reputation, blocked-IP decisions, and public API rate limits on shared Redis.
 - Keep production rate-limit enforcement fail-closed when Redis is unavailable and alert on the dependency failure.
-- Convert or remove the remaining 10-second process-local curriculum-country authorization cache.
 - Continue classifying each server-side Map, Set, module-level mutable object, and timer as request-local aggregation, disposable cache, or authoritative state.
 - Test concurrent requests against shared counters, including threshold boundaries and expiry.
 
