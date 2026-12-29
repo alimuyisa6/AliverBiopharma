@@ -124,6 +124,7 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   const countryScope = readFileSync(new URL('../lib/curriculum-country.js', import.meta.url), 'utf8');
   const curriculum = readFileSync(new URL('../lib/curriculum.js', import.meta.url), 'utf8');
   const onboarding = readFileSync(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
+  const profile = readFileSync(new URL('../lib/profile.js', import.meta.url), 'utf8');
 
   assert.match(gateman, /incrementSharedCounter/);
   assert.doesNotMatch(gateman, /userIncidentCounters|bumpUserIncident|setInterval/);
@@ -151,4 +152,5 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   assert.match(curriculum, /deleteDistributedCache/);
   assert.doesNotMatch(curriculum, /const scopeCache\s*=\s*new Map/);
   assert.match(onboarding, /await invalidateUserScopeCache\(ctx\.userId\)/);
+  assert.match(profile, /await invalidateUserScopeCache\(ctx\.userId\)/);
 });
