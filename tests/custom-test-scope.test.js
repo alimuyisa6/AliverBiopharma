@@ -7,6 +7,8 @@ const weakAreas = await readFile(new URL('../lib/weakAreas.js', import.meta.url)
 const recall = await readFile(new URL('../lib/recall.js', import.meta.url), 'utf8');
 const gateman = await readFile(new URL('../lib/gateman.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../supabase/migrations/20261128031438_fix_custom_test_attempt_rpc_scope.sql', import.meta.url), 'utf8');
+const integrity = await readFile(new URL('../lib/quiz/integrity.js', import.meta.url), 'utf8');
+const review = await readFile(new URL('../lib/quiz/review.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -39,4 +41,17 @@ test('API handlers preserve authentication and authorization status codes', () =
 test('expected authorization denials do not use error-level logging', () => {
   assert.match(gateman, /err\.statusCode === 401 \|\| err\.statusCode === 403 \? console\.info/);
   assert.match(handler, /err\.statusCode === 401 \|\| err\.statusCode === 403 \? console\.info/);
+});
+
+
+test('quiz integrity events remain inside the learner country curriculum', () => {
+  assert.match(integrity, /getLearningCountryGroupIds/);
+  assert.match(integrity, /allowedGroupIds\.includes\(scope\.active_group_id\)/);
+  assert.match(integrity, /This quiz is outside your selected learning country/);
+});
+
+test('essay review queue and grading remain restricted to current country-approved units', () => {
+  assert.match(review, /getLearningCountryGroupIds/);
+  assert.match(review, /assignedUnits/);
+  assert.match(review, /scope\.unitIds\.includes\(attempt\.unit_id\)/);
 });
