@@ -24,6 +24,7 @@ test('country and curriculum selection are handled after sign-in in the protecte
   assert.match(app, /function LearningSetupEntryRedirect/);
   assert.ok(app.includes("return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;"));
   assert.match(learningSetup, /learning-country/);
+  assert.doesNotMatch(learningSetup, /isAuthenticated/);
   assert.match(learningSetup, /select_learning_country/);
   assert.match(learningSetup, /select_learning_path/);
   assert.match(onboarding, /requireAuth\(ctx\)/);
