@@ -14,6 +14,8 @@ const classroom = await readFile(new URL('../lib/classroom.js', import.meta.url)
 const engagement = await readFile(new URL('../lib/engagement.js', import.meta.url), 'utf8');
 const interactions = await readFile(new URL('../lib/interactions.js', import.meta.url), 'utf8');
 const premium = await readFile(new URL('../lib/premium.js', import.meta.url), 'utf8');
+const authorization = await readFile(new URL('../lib/authorization.js', import.meta.url), 'utf8');
+const curriculumNavigation = await readFile(new URL('../lib/curriculum-navigation.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -178,4 +180,16 @@ test('premium content without a curriculum group mapping is denied', () => {
   assert.ok(scopeGuard);
   assert.match(scopeGuard, /if \(!contentGroupId\)\s*\{\s*throw new SecurityError/);
   assert.doesNotMatch(scopeGuard, /if \(!contentGroupId\) return/);
+});
+
+test('dynamic content action authorization validates the saved learning country', () => {
+  const resolver = authorization.match(/export async function resolveActionAccess\(ctx, \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(resolver);
+  assert.match(authorization, /await assertLearningCountryGroupAccess\(ctx\.userId, scope\.active_group_id\)/);
+});
+
+test('related curriculum resources validate the unit group against the selected country', () => {
+  const handler = curriculumNavigation.match(/async function getRelatedResources\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(handler);
+  assert.match(handler, /assertLearningCountryGroupAccess\(ctx\.userId, unit\.group_id\)/);
 });
