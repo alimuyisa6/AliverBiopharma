@@ -104,7 +104,11 @@ export default function Auth() {
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
   async function resolvePostLoginDestination() {
-    if (isLearningJourney) return returnTo || registrationContext?.destination || '/learning/setup';
+    if (isLearningJourney) {
+      return registrationContext?.destination === '/dashboard'
+        ? returnTo || '/dashboard'
+        : '/learning/setup';
+    }
     return redirectTo;
   }
 
