@@ -6,7 +6,7 @@ import { Icon } from '../../design-system';
 
 export default function LearningSetup() {
   const navigate = useNavigate();
-  const { loading: authLoading } = useAuth();
+  const { loading: authLoading, refresh } = useAuth();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [countries, setCountries] = useState([]);
   const [countryCode, setCountryCode] = useState('');
@@ -115,6 +115,7 @@ export default function LearningSetup() {
     setError('');
     try {
       const result = await apiCall('onboarding', 'select_learning_path', selection, 'POST');
+      await refresh();
       navigate(result.destination || '/dashboard', { replace: true });
     } catch (selectionError) {
       setError(selectionError?.message || 'Your learning selection could not be saved. Please try again.');
@@ -129,7 +130,7 @@ export default function LearningSetup() {
     <main className="platform-onboarding" aria-labelledby="learning-setup-title">
       <div className="platform-onboarding__inner platform-onboarding__learning-inner">
         <header className="platform-onboarding__intro">
-          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/dashboard', { replace: true })}>
+          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/', { replace: true })}>
             <Icon name="arrow-left" size="sm" />
             Back
           </button>
