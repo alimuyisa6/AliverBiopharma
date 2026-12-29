@@ -121,7 +121,6 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   const securityMiddleware = readFileSync(new URL('../lib/security-middleware.js', import.meta.url), 'utf8');
   const threatShield = readFileSync(new URL('../lib/threat-shield.js', import.meta.url), 'utf8');
   const analytics = readFileSync(new URL('../lib/analytics.js', import.meta.url), 'utf8');
-  const publicApi = readFileSync(new URL('../lib/public-api.js', import.meta.url), 'utf8');
   const countryScope = readFileSync(new URL('../lib/curriculum-country.js', import.meta.url), 'utf8');
   const onboarding = readFileSync(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
 
