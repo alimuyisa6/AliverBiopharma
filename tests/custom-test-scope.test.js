@@ -103,3 +103,16 @@ test('classroom discovery requires authenticated country context', () => {
   assert.match(listHandler, /requireAuth\(ctx\)/);
   assert.match(feedHandler, /requireAuth\(ctx\)/);
 });
+
+
+test('classroom curriculum levels and topics are limited to active country catalogue groups', () => {
+  const levelsHandler = classroom.match(/async function getLevels\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  const topicsHandler = classroom.match(/async function getTopics\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(levelsHandler);
+  assert.ok(topicsHandler);
+  assert.match(levelsHandler, /requireAuth\(ctx\)/);
+  assert.match(levelsHandler, /\.in\('id', allowedGroupIds\)/);
+  assert.match(topicsHandler, /requireAuth\(ctx\)/);
+  assert.match(topicsHandler, /allowedGroupIds\.includes\(group_id\)/);
+  assert.match(topicsHandler, /\.in\('id', allowedGroupIds\)/);
+});
