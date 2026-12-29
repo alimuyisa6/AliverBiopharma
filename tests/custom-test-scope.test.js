@@ -55,3 +55,16 @@ test('essay review queue and grading remain restricted to current country-approv
   assert.match(review, /assignedUnits/);
   assert.match(review, /scope\.unitIds\.includes\(attempt\.unit_id\)/);
 });
+
+
+test('broad reviewer content access remains limited to active units in the selected country', () => {
+  const content = readFile(new URL('../lib/content.js', import.meta.url), 'utf8');
+  return content.then((source) => {
+    assert.match(source, /scope\.showAll \? allowedGroupIds : \[scope\.active_group_id\]/);
+    assert.match(source, /if \(!unitId \|\| !allowedUnitIds\.includes\(unitId\)\)/);
+  });
+});
+
+test('reviewer unit scopes exclude inactive curriculum units', () => {
+  assert.match(review, /\.eq\('is_active', true\)/);
+});
