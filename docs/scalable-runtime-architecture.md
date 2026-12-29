@@ -40,9 +40,9 @@ The API is currently one serverless function entry point with module-based dispa
 
 ## Verified scaling gap
 
-The security gateway in `lib/gateman.js` maintains `userIncidentCounters` in a process-local Map and uses it when deciding whether repeated incidents reach the automatic account-suspension threshold. That count is not shared between serverless instances and can reset when an instance is recycled. Before relying on this threshold as a globally consistent security control at higher concurrency, move the counter to an atomic shared database operation or another durable shared counter with defined window and concurrency semantics. Do not replace it with a non-atomic read-then-write sequence.
+The process-local user incident counter, IP reputation score, blocked-IP cache, and public API rate-limit buckets have been replaced with shared Redis operations. Redis `INCR` and `INCRBY` provide atomic increments, while `EXPIRE ... NX` establishes a fixed window without extending it on every request. Automatic suspension now uses insert-if-absent upsert semantics against the unique `user_restrictions.user_id` key so concurrent threshold crossings do not overwrite an existing restriction or emit duplicate suspension actions.
 
-The process-local blocked-IP Map in `lib/threat-shield.js` is a short-lived cache of database-backed block records; it must remain an optimization only, never the source of truth.
+The curriculum-country authorization-scope cache now uses shared Redis with a 10-second TTL and is explicitly invalidated after onboarding country changes. Analytics consent is read from PostgreSQL for each tracking request. The remaining process-local Maps/Sets in server modules are request-local aggregation/index structures, in-flight request deduplication, development-only rate-limit fallback state, or short-lived response/configuration caches. They are not authoritative business or authorization state.
 
 ## Staged implementation plan
 
@@ -57,7 +57,7 @@ The process-local blocked-IP Map in `lib/threat-shield.js` is a short-lived cach
 ### Stage 2 — make security state fully multi-instance safe
 
 - Keep Gateman incident counts, IP reputation, blocked-IP decisions, and public API rate limits on shared Redis.
-- Keep production rate-limit enforcement fail-closed when Redis is unavailable and alert on the dependency failure.
+- Keep production rate-limit enforcement fail-closed with an HTTP 503 response when Redis is unavailable, and retain structured error logs for diagnosis.
 - Continue classifying each server-side Map, Set, module-level mutable object, and timer as request-local aggregation, disposable cache, or authoritative state.
 - Test concurrent requests against shared counters, including threshold boundaries and expiry.
 
@@ -81,4 +81,4 @@ Use these measurements to decide whether to:
 
 ## Deployment and change-control status
 
-The code changes in this branch move the identified security counters and block cache to shared Redis and remove stale per-instance analytics-consent caching. They do not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until automated tests, the remaining authorization-cache review, security review, and performance checks have passed.
+The code changes in this branch move security counters, blocked-IP decisions, and curriculum-country authorization caching to shared Redis, and remove stale per-instance analytics-consent caching. They do not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until automated tests, security review, and performance checks have passed.
