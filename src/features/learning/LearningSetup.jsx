@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { getRequest, apiCall } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
 import { Icon } from '../../design-system';
 
-export default function PlatformLearningSelection() {
+export default function LearningSetup() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { isAuthenticated, loading: authLoading } = useAuth();
+  const { loading: authLoading } = useAuth();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [countries, setCountries] = useState([]);
   const [countryCode, setCountryCode] = useState('');
@@ -102,7 +101,7 @@ export default function PlatformLearningSelection() {
     };
   }, [levelId, groupId, countryCode]);
 
-  async function continueToRegistration() {
+  async function saveLearningSetup() {
     const selectedStudy = catalogue.studies.find((study) => study.id === studyId);
     const selection = {
       country_code: countryCode,
@@ -112,47 +111,32 @@ export default function PlatformLearningSelection() {
       study_slug: selectedStudy?.slug || ''
     };
 
-    if (isAuthenticated) {
-      setSubmitting(true);
-      setError('');
-      try {
-        const result = await apiCall('onboarding', 'select_learning_path', selection, 'POST');
-        const returnTo = location.state?.from
-          ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
-          : result.destination;
-        navigate(returnTo, { replace: true });
-      } catch (selectionError) {
-        setError(selectionError?.message || 'Your learning selection could not be saved. Please try again.');
-      } finally {
-        setSubmitting(false);
-      }
-      return;
+    setSubmitting(true);
+    setError('');
+    try {
+      const result = await apiCall('onboarding', 'select_learning_path', selection, 'POST');
+      navigate(result.destination || '/dashboard', { replace: true });
+    } catch (selectionError) {
+      setError(selectionError?.message || 'Your learning selection could not be saved. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
-
-    const params = new URLSearchParams({
-      journey: 'learn',
-      ...selection,
-      ...(new URLSearchParams(location.search).get('ref') || location.state?.referralCode
-        ? { ref: new URLSearchParams(location.search).get('ref') || location.state.referralCode }
-        : {})
-    });
-    navigate(`/register?${params.toString()}`, { state: location.state });
   }
   const selectedLevel = catalogue.levels.find((level) => level.id === levelId);
   const selectedGroup = catalogue.groups.find((group) => group.id === groupId);
 
   return (
-    <main className="platform-onboarding" aria-labelledby="platform-learning-title">
+    <main className="platform-onboarding" aria-labelledby="learning-setup-title">
       <div className="platform-onboarding__inner platform-onboarding__learning-inner">
         <header className="platform-onboarding__intro">
-          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding', { state: location.state })}>
+          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/dashboard', { replace: true })}>
             <Icon name="arrow-left" size="sm" />
             Back
           </button>
           <img className="platform-onboarding__learning-art" src="/images/onboarding/learning-path.svg" alt="" aria-hidden="true" width="240" height="180" />
-          <h1 className="platform-onboarding__title" id="platform-learning-title">Choose what you want to study</h1>
+          <h1 className="platform-onboarding__title" id="learning-setup-title">Set up your learning</h1>
           <p className="platform-onboarding__description">
-            Choose your programme and class or qualification, then select the subject or course unit you want to study.
+            Choose the country whose curriculum you follow, then select your programme, class or qualification, and subject or course unit.
           </p>
         </header>
 
@@ -172,14 +156,15 @@ export default function PlatformLearningSelection() {
                 setCatalogue({ levels: [], groups: [], studies: [] });
                 setError('');
                 if (!nextCountry) return;
-                if (isAuthenticated) {
-                  setCountrySaving(true);
-                  try {
-                    await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
-                  } catch (saveError) {
-                    setError(saveError?.message || 'We could not save your learning country.');
-                    setCountryCode('');
-                  } finally { setCountrySaving(false); }
+                setCountrySaving(true);
+                try {
+                  await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
+                } catch (saveError) {
+                  setError(saveError?.message || 'We could not save your learning country.');
+                  setCountryCode('');
+                  return;
+                } finally {
+                  setCountrySaving(false);
                 }
                 setLoading(true);
                 getRequest('onboarding', 'learning_options', { country_code: nextCountry })
@@ -224,8 +209,8 @@ export default function PlatformLearningSelection() {
             )}
 
             <div className="platform-onboarding__learning-actions">
-              <button className="platform-onboarding__action" type="button" disabled={!countryCode || !levelId || !groupId || !studyId || loading || countrySaving || authLoading || submitting} onClick={continueToRegistration}>
-                {authLoading ? 'Preparing your next step…' : isAuthenticated ? 'Continue to study' : 'Continue'} <Icon name="arrow-right" size="sm" />
+              <button className="platform-onboarding__action" type="button" disabled={!countryCode || !levelId || !groupId || !studyId || loading || countrySaving || authLoading || submitting} onClick={saveLearningSetup}>
+                {authLoading ? 'Preparing your next step…' : 'Continue to study'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
           </section>

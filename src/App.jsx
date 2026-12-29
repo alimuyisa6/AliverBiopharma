@@ -1,5 +1,5 @@
 import Icon from './components/Icon/Icon';
- import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
+ import { Routes, Route, Navigate, useLocation, useParams, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
@@ -42,7 +42,7 @@ const CareerHubAdminWorkspace = lazyLoad(() => import('./features/career-hub/Car
 
 const PlatformOnboarding = lazyLoad(() => import('./features/onboarding/PlatformOnboarding'));
 const PlatformServiceSelection = lazyLoad(() => import('./features/onboarding/PlatformServiceSelection'));
-const PlatformLearningSelection = lazyLoad(() => import('./features/onboarding/PlatformLearningSelection'));
+const LearningSetup = lazyLoad(() => import('./features/learning/LearningSetup'));
 const Home = lazyLoad(() => import('./pages/Home'));
 const SubscriptionPlans = lazyLoad(() => import('./pages/SubscriptionPlans'));
 const ReferralHowItWorks = lazyLoad(() => import('./features/home/ReferralProgramme').then((mod) => ({ default: mod.ReferralHowItWorks })));
@@ -126,6 +126,14 @@ import CookieConsent from './components/CookieConsent/CookieConsent';
 import MaintenanceGate, { MaintenanceBoundary } from './components/Maintenance/MaintenanceGate';
 
 const NotFoundPage = lazyLoad(() => import('./components/NotFoundPage'));
+
+function LearningSetupEntryRedirect() {
+  const { user, loading } = useAuth();
+
+  if (loading) return <PageSkeleton variant="compact" />;
+
+  return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;
+}
 
 function FeatureRoute({ feature, children }) {
   const { features } = useLayout();
@@ -222,7 +230,8 @@ function AppRoutes() {
             <Route path="/subscriptions" element={<SubscriptionPlans />} />
             <Route path="/onboarding" element={<PlatformOnboarding />} />
             <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
-            <Route path="/onboarding/learn" element={<PlatformLearningSelection />} />
+            <Route path="/onboarding/learn" element={<LearningSetupEntryRedirect />} />
+            <Route path="/learning/setup" element={<ProtectedRoute><LearningSetup /></ProtectedRoute>} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
             <Route path="/c/:token" element={<ProtectedRoute><SecureNavigationResolver /></ProtectedRoute>} />

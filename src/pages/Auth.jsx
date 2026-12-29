@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformLearningPath } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -94,16 +94,6 @@ export default function Auth() {
   const isLearningJourney = registrationContext?.mode === 'learning';
   const isTeacherJourney = registrationContext?.mode === 'teacher';
   const isIndependentServiceJourney = registrationContext?.mode === 'service';
-  const learningSelection = {
-    levelId: registrationContext?.learning_selection?.level_id || '',
-    groupId: registrationContext?.learning_selection?.group_id || '',
-    unitId: registrationContext?.learning_selection?.unit_id || '',
-    studySlug: registrationContext?.learning_selection?.study_slug || '',
-    levelLabel: registrationContext?.learning_selection?.level_label || '',
-    groupLabel: registrationContext?.learning_selection?.group_label || '',
-    studyLabel: registrationContext?.learning_selection?.study_label || ''
-  };
-
   const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : null;
@@ -114,17 +104,12 @@ export default function Auth() {
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
   async function resolvePostLoginDestination() {
-    if (!isLearningJourney) return redirectTo;
-
-    const result = await selectPlatformLearningPath({
-      level_id: learningSelection.levelId,
-      group_id: learningSelection.groupId,
-      unit_id: learningSelection.unitId,
-      study_slug: learningSelection.studySlug,
-      country_code: onboardingParams.get('country_code') || ''
-    });
-
-    return returnTo || result.destination;
+    if (isLearningJourney) {
+      return registrationContext?.destination === '/dashboard'
+        ? returnTo || '/dashboard'
+        : '/learning/setup';
+    }
+    return redirectTo;
   }
 
   useEffect(() => {
@@ -507,10 +492,6 @@ export default function Auth() {
     }
 
     if (isLearningJourney) {
-      if (!learningSelection.levelId || !learningSelection.groupId || !learningSelection.unitId || !learningSelection.studySlug) {
-        navigate('/onboarding/learn', { replace: true, state: location.state });
-        return;
-      }
       setRole(registrationContext.default_role);
       setOnboardingStep(2);
       return;
@@ -534,7 +515,7 @@ export default function Auth() {
   async function handleOnboardingFinish(selectedRole, selectedLevel) {
     setError('');
 
-    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney)) {
+    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -554,19 +535,13 @@ export default function Auth() {
         role: selectedRole || registrationContext?.default_role,
         level: selectedLevel || null,
         journey,
-        ...(isLearningJourney ? {
-          level_id: learningSelection.levelId,
-          group_id: learningSelection.groupId,
-          unit_id: learningSelection.unitId,
-          study_slug: learningSelection.studySlug
-        } : {}),
         referral_code: referralCode
       });
 
       if (result?.user) {
         await refresh();
         setSuccess(true);
-        const postSignupDestination = isLearningJourney && returnTo ? returnTo : result.next_path || redirectTo;
+        const postSignupDestination = isLearningJourney ? result.next_path || '/learning/setup' : result.next_path || redirectTo;
 
         setTimeout(() => {
           navigate(postSignupDestination, { replace: true });
@@ -813,13 +788,8 @@ export default function Auth() {
               {onboardingStep === 2 && (
                 isLearningJourney ? (
                   <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Check your study choices</h3>
-                    <p className="auth-step-description">We'll set up your account for this programme.</p>
-                    <div className="auth-learning-selection-summary">
-                      <strong>{learningSelection.levelLabel || learningSelection.levelId}</strong>
-                      <span>{learningSelection.groupLabel}</span>
-                      <span>{learningSelection.studyLabel}</span>
-                    </div>
+                    <h3 className="auth-step-title">Create your learner account</h3>
+                    <p className="auth-step-description">Your account comes first. You will choose the country and curriculum for your studies in the learning setup after registration.</p>
                     <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                     <Button
@@ -829,7 +799,7 @@ export default function Auth() {
                       loading={submitting}
                       loadingContext="brand"
                       disabled={submitting}
-                      onClick={() => handleOnboardingFinish(registrationContext.default_role, learningSelection.levelId)}
+                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
                     >
                       Create my account
                     </Button>
