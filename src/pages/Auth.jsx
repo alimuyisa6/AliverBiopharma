@@ -94,16 +94,6 @@ export default function Auth() {
   const isLearningJourney = registrationContext?.mode === 'learning';
   const isTeacherJourney = registrationContext?.mode === 'teacher';
   const isIndependentServiceJourney = registrationContext?.mode === 'service';
-  const learningSelection = {
-    levelId: registrationContext?.learning_selection?.level_id || '',
-    groupId: registrationContext?.learning_selection?.group_id || '',
-    unitId: registrationContext?.learning_selection?.unit_id || '',
-    studySlug: registrationContext?.learning_selection?.study_slug || '',
-    levelLabel: registrationContext?.learning_selection?.level_label || '',
-    groupLabel: registrationContext?.learning_selection?.group_label || '',
-    studyLabel: registrationContext?.learning_selection?.study_label || ''
-  };
-
   const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : null;
