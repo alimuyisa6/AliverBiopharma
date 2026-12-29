@@ -52,6 +52,7 @@ import Card from '../components/Card/Card';
 import { useToast } from '../components/Toast/Toast';
 
 import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button';
+import { RoundedTab } from '../components/ShapeLibrary';
 import { UI } from '../design-system';
 
 
@@ -1162,7 +1163,9 @@ export default function Profile() {
                   aria-selected={activeSection === section.id}
                   tabIndex={activeSection === section.id ? 0 : -1}
                 >
-                  <span>{t(`profile.${section.key}`)}</span>
+                  <RoundedTab as="span" className="w-full px-2 text-xs sm:w-auto sm:px-3 sm:text-sm" aria-selected={activeSection === section.id}>
+                    {t(`profile.${section.key}`)}
+                  </RoundedTab>
                 </label>
               </div>
             ))}
