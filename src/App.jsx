@@ -127,6 +127,14 @@ import MaintenanceGate, { MaintenanceBoundary } from './components/Maintenance/M
 
 const NotFoundPage = lazyLoad(() => import('./components/NotFoundPage'));
 
+function LearningSetupEntryRedirect() {
+  const { user, loading } = useAuth();
+
+  if (loading) return <PageSkeleton variant="compact" />;
+
+  return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;
+}
+
 function FeatureRoute({ feature, children }) {
   const { features } = useLayout();
   const enabled = features[feature] ?? true;
@@ -222,7 +230,7 @@ function AppRoutes() {
             <Route path="/subscriptions" element={<SubscriptionPlans />} />
             <Route path="/onboarding" element={<PlatformOnboarding />} />
             <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
-            <Route path="/onboarding/learn" element={<Navigate to="/learning/setup" replace />} />
+            <Route path="/onboarding/learn" element={<LearningSetupEntryRedirect />} />
             <Route path="/learning/setup" element={<ProtectedRoute><LearningSetup /></ProtectedRoute>} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
