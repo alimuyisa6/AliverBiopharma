@@ -12,6 +12,7 @@ const review = await readFile(new URL('../lib/quiz/review.js', import.meta.url),
 const session = await readFile(new URL('../lib/quiz/session.js', import.meta.url), 'utf8');
 const classroom = await readFile(new URL('../lib/classroom.js', import.meta.url), 'utf8');
 const engagement = await readFile(new URL('../lib/engagement.js', import.meta.url), 'utf8');
+const interactions = await readFile(new URL('../lib/interactions.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -115,4 +116,16 @@ test('classroom curriculum levels and topics are limited to active country catal
   assert.match(topicsHandler, /requireAuth\(ctx\)/);
   assert.match(topicsHandler, /allowedGroupIds\.includes\(group_id\)/);
   assert.match(topicsHandler, /\.in\('id', allowedGroupIds\)/);
+});
+
+
+test('curriculum interaction reads require authorization for guests and signed-in users', () => {
+  const reactionsHandler = interactions.match(/async function getReactions\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  const commentsHandler = interactions.match(/async function getComments\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(reactionsHandler);
+  assert.ok(commentsHandler);
+  assert.match(reactionsHandler, /await assertCurriculumInteractionAccess\(ctx, content_type, content_id\)/);
+  assert.match(commentsHandler, /await assertCurriculumInteractionAccess\(ctx, content_type, content_id\)/);
+  assert.doesNotMatch(reactionsHandler, /if \(ctx\.authenticated\)/);
+  assert.doesNotMatch(commentsHandler, /if \(ctx\.authenticated\)/);
 });
