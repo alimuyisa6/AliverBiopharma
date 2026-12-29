@@ -2745,3 +2745,238 @@ html {
     --color-section-orange: color-mix(in srgb, var(--color-warning) 14%, var(--color-background));
     --color-section-deep: #120909;
   }
+
+
+@layer components {
+  .ab-shape-ribbon {
+    --shape-ribbon-color: var(--color-primary);
+    --shape-ribbon-ink: var(--color-on-primary);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: .45rem 1rem;
+    background: var(--shape-ribbon-color);
+    color: var(--shape-ribbon-ink);
+    font-size: .75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .025em;
+    isolation: isolate;
+  }
+
+  .ab-shape-ribbon-horizontal {
+    padding-inline: 1.25rem;
+    clip-path: polygon(.55rem 0, 100% 0, calc(100% - .55rem) 50%, 100% 100%, .55rem 100%, 0 50%);
+  }
+
+  .ab-shape-ribbon-side {
+    position: absolute;
+    top: 1.25rem;
+    left: 0;
+    min-width: 5.5rem;
+    padding: .55rem .9rem .7rem 1rem;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+    transform: translateX(-.2rem);
+  }
+
+  .ab-shape-ribbon-bottom {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0;
+    min-width: 5.5rem;
+    padding: .7rem .9rem .85rem;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  }
+
+  .ab-shape-ribbon-corner {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    right: -2.1rem;
+    width: 8.5rem;
+    min-height: 2rem;
+    padding: .55rem .5rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: rotate(45deg);
+    transform-origin: center;
+    text-align: center;
+  }
+
+  .ab-shape-ribbon-pointed {
+    padding: .55rem 1.25rem .55rem .85rem;
+    clip-path: polygon(0 0, calc(100% - .9rem) 0, 100% 50%, calc(100% - .9rem) 100%, 0 100%);
+  }
+
+  .ab-shape-ribbon-notched {
+    padding: .55rem 1rem .55rem 1.25rem;
+    clip-path: polygon(.8rem 0, 100% 0, 100% 100%, .8rem 100%, 0 50%);
+  }
+
+  .ab-shape-inverted-panel {
+    --shape-cutout: clamp(1.1rem, 3vw, 2.5rem);
+    --shape-radius: clamp(1.1rem, 3vw, 2.25rem);
+    position: relative;
+    isolation: isolate;
+    background: var(--color-surface);
+    border-radius: var(--shape-radius);
+    mask:
+      radial-gradient(var(--shape-cutout) at 0 0, transparent 98%, #000 101%) 0 0 / 100% 100%,
+      linear-gradient(#000 0 0);
+    mask-composite: add;
+  }
+
+  .ab-shape-thunder {
+    display: inline-flex;
+    width: 1.35em;
+    aspect-ratio: .72;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-warning);
+    color: var(--color-on-warning);
+    clip-path: polygon(48% 0, 100% 0, 67% 42%, 94% 42%, 24% 100%, 39% 56%, 8% 56%);
+    vertical-align: -.12em;
+  }
+
+  .ab-shape-cloud {
+    --shape-cloud-color: var(--color-primary-soft);
+    display: block;
+    padding: 1.5rem 1.75rem;
+    background: var(--shape-cloud-color);
+    border-radius: 2rem;
+    mask:
+      radial-gradient(1.15rem at 18% 100%, transparent 98%, #000 101%) 0 0 / 2.8rem 100%,
+      radial-gradient(1.35rem at 50% 0, transparent 98%, #000 101%) 0 0 / 3.2rem 100%,
+      linear-gradient(#000 0 0);
+    mask-composite: intersect;
+  }
+
+  .ab-shape-tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    outline: none;
+  }
+
+  .ab-shape-tooltip-trigger {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ab-shape-tooltip,
+  .ab-shape-tooltip-rounded {
+    position: absolute;
+    z-index: 30;
+    bottom: calc(100% + .65rem);
+    left: 50%;
+    width: max-content;
+    max-width: min(18rem, calc(100vw - 2rem));
+    padding: .6rem .8rem;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.45;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, .25rem);
+    transition: opacity .16s ease, transform .16s ease;
+  }
+
+  .ab-shape-tooltip {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - .55rem), 56% calc(100% - .55rem), 50% 100%, 44% calc(100% - .55rem), 0 calc(100% - .55rem));
+    padding-bottom: 1rem;
+  }
+
+  .ab-shape-tooltip-rounded {
+    border-radius: .85rem;
+    background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 72%, var(--color-accent)));
+  }
+
+  .ab-shape-tooltip-rounded::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: .75rem;
+    height: .5rem;
+    background: var(--color-primary);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .ab-shape-tooltip-wrap:hover .ab-shape-tooltip,
+  .ab-shape-tooltip-wrap:hover .ab-shape-tooltip-rounded,
+  .ab-shape-tooltip-wrap:focus-visible .ab-shape-tooltip,
+  .ab-shape-tooltip-wrap:focus-visible .ab-shape-tooltip-rounded,
+  .ab-shape-tooltip-wrap:focus-within .ab-shape-tooltip,
+  .ab-shape-tooltip-wrap:focus-within .ab-shape-tooltip-rounded {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .ab-shape-rounded-tab {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: .65rem 1.2rem .85rem;
+    border: 0;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-ink);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 750;
+    line-height: 1;
+    cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 88% 82%, 82% 100%, 76% 82%, 24% 82%, 18% 100%, 12% 82%, 0 82%);
+    transition: background-color .16s ease, color .16s ease;
+  }
+
+  .ab-shape-rounded-tab:hover,
+  .ab-shape-rounded-tab[aria-selected="true"],
+  .ab-shape-rounded-tab[aria-current="page"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .ab-shape-signal {
+    display: inline-flex;
+    height: 2rem;
+    align-items: end;
+    gap: .2rem;
+    vertical-align: middle;
+  }
+
+  .ab-shape-signal > span {
+    display: block;
+    width: .28rem;
+    height: calc(.35rem + var(--signal-level, .5) * 1.55rem);
+    min-height: .35rem;
+    border-radius: .2rem .2rem 0 0;
+    background: var(--color-primary);
+    opacity: calc(.45 + var(--signal-level, .5) * .55);
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-shape-ribbon-corner {
+    top: .8rem;
+    right: -2.35rem;
+  }
+
+  .ab-shape-tooltip,
+  .ab-shape-tooltip-rounded {
+    max-width: min(15rem, calc(100vw - 2rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-shape-tooltip,
+  .ab-shape-tooltip-rounded,
+  .ab-shape-rounded-tab {
+    transition: none;
+  }
+}
