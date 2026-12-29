@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon/Icon';
+import { RoundedTab } from '../components/ShapeLibrary';
 import Button from '../components/Button/Button';
 import { UI } from '../design-system';
 import StorysetIllustration from '../components/StorysetIllustration';
@@ -135,12 +136,12 @@ export default function Donate() {
         </section>
 
         <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-white p-2" role="tablist" aria-label="Donation methods">
-          <button type="button" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold transition ${tab === 'crypto' ? 'bg-primary-800 text-white shadow-sm' : 'text-slate-600 hover:bg-primary-50 hover:text-primary-800'}`} onClick={() => setTab('crypto')} role="tab" aria-selected={tab === 'crypto'}>
+          <RoundedTab type="button" className="min-h-12 w-full gap-2 rounded-xl px-3 py-3 text-sm" onClick={() => setTab('crypto')} role="tab" aria-selected={tab === 'crypto'}>
             <Icon name="bitcoin" /> Cryptocurrency
-          </button>
-          <button type="button" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold transition ${tab === 'momo' ? 'bg-primary-800 text-white shadow-sm' : 'text-slate-600 hover:bg-primary-50 hover:text-primary-800'}`} onClick={() => setTab('momo')} role="tab" aria-selected={tab === 'momo'}>
+          </RoundedTab>
+          <RoundedTab type="button" className="min-h-12 w-full gap-2 rounded-xl px-3 py-3 text-sm" onClick={() => setTab('momo')} role="tab" aria-selected={tab === 'momo'}>
             <Icon name="mobile-money" /> Mobile Money
-          </button>
+          </RoundedTab>
         </div>
 
         {tab === 'crypto' && (
