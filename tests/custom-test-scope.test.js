@@ -161,3 +161,13 @@ test('classroom participant mutations and tutor whiteboard access revalidate cou
   assert.ok(whiteboard);
   assert.match(whiteboard, /if \(!isFullyAuthorizedAdmin\(ctx\)\) await assertRoomInLearnerScope\(room, ctx\)/);
 });
+
+test('classroom room details and tutor room lists are limited to authenticated country scope', () => {
+  const roomRoute = classroom.match(/case 'room':[\s\S]*?case 'messages'/)?.[0];
+  assert.ok(roomRoute);
+  assert.match(roomRoute, /requireAuth\(ctx\)/);
+  const tutorRooms = classroom.match(/async function getTutorRooms\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(tutorRooms);
+  assert.match(tutorRooms, /getLearnerAllowedUnitIds\(ctx\)/);
+  assert.match(tutorRooms, /\.in\('unit_id', allowedUnitIds\)/);
+});
