@@ -12,6 +12,7 @@ import {
 
 import {
   Link,
+  Navigate,
   useLocation,
   useNavigate
 } from 'react-router-dom';
@@ -401,6 +402,10 @@ export function ProtectedRoute({ children }) {
         </section>
       </main>
     );
+  }
+
+  if (location.pathname === '/dashboard' && user.profile?.learning_setup_required === true) {
+    return <Navigate to="/learning/setup" replace state={{ from: location }} />;
   }
 
   return children;
