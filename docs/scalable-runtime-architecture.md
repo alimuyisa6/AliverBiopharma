@@ -79,6 +79,18 @@ Use these measurements to decide whether to:
 - Confirm no user-facing or security-critical behavior depends on instance affinity.
 - Review logs and alerts for request IDs and traceable failures.
 
+## Database performance audit baseline
+
+The current Supabase performance advisor reports:
+
+- Two RLS initialization-plan warnings on Supabase-managed `realtime.messages` policies. The Realtime schema is platform-managed and should not be modified as part of this application change.
+- Four duplicate-index pairs across `ad_campaign_placements`, `curriculum_unit_blocks`, `recall_sessions`, and `user_subscriptions`.
+- 193 multiple-permissive-policy findings across public tables. These require table-by-table policy review; removing policies globally could change access semantics.
+
+The duplicate-index inspection found that some duplicate indexes are backing unique constraints, and the `recall_sessions.session_id` index is referenced by foreign keys. These are not safe candidates for blind `DROP INDEX` operations. Any cleanup must preserve the intended uniqueness guarantees and foreign-key dependencies in a reviewed migration.
+
+No database indexes or RLS policies were changed in this branch. The available log sample is not sufficient to establish a database bottleneck or justify increasing Vercel function memory, duration, or concurrency. Continue collecting p95/p99 request and query latency, connection pressure, and cache metrics before changing resource settings.
+
 ## Deployment and change-control status
 
 The code changes in this branch move security counters, blocked-IP decisions, and curriculum-country authorization caching to shared Redis, and remove stale per-instance analytics-consent caching. They do not change production configuration, database schema, secrets, function limits, or deployment state. No production deployment should be made until automated tests, security review, and performance checks have passed.
