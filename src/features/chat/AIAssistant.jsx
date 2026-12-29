@@ -6,6 +6,7 @@ import { useLayout } from '../../contexts/LayoutContext';
 import { useChat } from '../../contexts/ChatContext';
 import Icon from '../../components/Icon/Icon';
 import { UI } from '../../design-system';
+import { RoundedTab } from '../../components/ShapeLibrary';
 
 
 const MODES = [
@@ -192,10 +193,9 @@ export default function AIAssistant({ initialOpen = false }) {
 
           <div className="grid grid-cols-4 gap-1 border-b border-border bg-slate-50 p-2" role="tablist" aria-label="AI tutor mode">
             {MODES.map((item) => (
-              <button
+              <RoundedTab
                 key={item.key}
-                type="button"
-                className={`inline-flex min-h-10 min-w-0 items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold transition disabled:opacity-50 ${mode === item.key ? 'bg-primary-700 text-white shadow-sm' : 'text-muted hover:bg-white hover:text-primary-700'}`}
+                className="w-full min-w-0 gap-1 px-2 text-xs disabled:opacity-50"
                 onClick={() => handleModeChange(item.key)}
                 role="tab"
                 aria-selected={mode === item.key}
@@ -203,7 +203,7 @@ export default function AIAssistant({ initialOpen = false }) {
               >
                 <Icon name={item.icon} className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
-              </button>
+              </RoundedTab>
             ))}
           </div>
 

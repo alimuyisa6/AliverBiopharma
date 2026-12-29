@@ -17,6 +17,7 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
 const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
+import { Ribbon, ShapeTooltip } from '../../components/ShapeLibrary';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
 
@@ -208,7 +209,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
           
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><span>{labels[challengeType] || 'Challenge'}</span><span>+{challenge.reward_xp} XP</span></div>
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><Ribbon variant="pointed">{labels[challengeType] || 'Challenge'}</Ribbon><ShapeTooltip content="XP means experience points. Earn them by completing learning activities."><span className="cursor-help underline decoration-dotted underline-offset-4">+{challenge.reward_xp} XP</span></ShapeTooltip></div>
           <div className="mt-5"><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
         </div>
         <StorysetIllustration name="onlineTest" alt="Learner taking a knowledge challenge" className="mx-auto hidden w-36 shrink-0 object-contain lg:block" />
