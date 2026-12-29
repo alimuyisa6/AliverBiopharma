@@ -93,3 +93,13 @@ test('engagement authorization fails closed for missing curriculum mappings', ()
   assert.match(engagement, /contentType === 'curriculum_group'[\s\S]*?assertLearningCountryGroupAccess\(ctx\.userId, contentId\)/);
   assert.match(engagement, /if \(allowedUnitsError\) throw new SecurityError/);
 });
+
+
+test('classroom discovery requires authenticated country context', () => {
+  const listHandler = classroom.match(/async function listClassrooms\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  const feedHandler = classroom.match(/async function getLiveFeed\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(listHandler);
+  assert.ok(feedHandler);
+  assert.match(listHandler, /requireAuth\(ctx\)/);
+  assert.match(feedHandler, /requireAuth\(ctx\)/);
+});
