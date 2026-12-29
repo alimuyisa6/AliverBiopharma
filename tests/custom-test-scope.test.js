@@ -11,6 +11,7 @@ const integrity = await readFile(new URL('../lib/quiz/integrity.js', import.meta
 const review = await readFile(new URL('../lib/quiz/review.js', import.meta.url), 'utf8');
 const session = await readFile(new URL('../lib/quiz/session.js', import.meta.url), 'utf8');
 const classroom = await readFile(new URL('../lib/classroom.js', import.meta.url), 'utf8');
+const engagement = await readFile(new URL('../lib/engagement.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -83,4 +84,12 @@ test('classroom live feed validates the selected learning-country group', () => 
   assert.ok(feedHandler);
   assert.match(feedHandler, /getLearningCountryGroupIds\(ctx\.userId\)/);
   assert.match(feedHandler, /allowedGroupIds\.includes\(scope\.active_group_id\)/);
+});
+
+
+test('engagement authorization fails closed for missing curriculum mappings', () => {
+  assert.match(engagement, /if \(error\) throw new SecurityError\('Unable to verify content curriculum access\.'/);
+  assert.match(engagement, /if \(!unitId\) throw new SecurityError\('Content is not mapped to an active curriculum unit\.'/);
+  assert.match(engagement, /contentType === 'curriculum_group'[\s\S]*?assertLearningCountryGroupAccess\(ctx\.userId, contentId\)/);
+  assert.match(engagement, /if \(allowedUnitsError\) throw new SecurityError/);
 });
