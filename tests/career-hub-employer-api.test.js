@@ -37,7 +37,7 @@ function request(method, body) {
   const payload = Buffer.from(JSON.stringify(body ?? {}));
   return {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'user-agent': 'AliverBiopharm-test' },
     query: {},
     socket: { remoteAddress: '127.0.0.1' },
     on(event, callback) {
