@@ -40,6 +40,10 @@ jobs:
           node --check lib/admin-trusted-devices.js
           node --check lib/admin-session-reference.js
           node --check lib/security-middleware.js
+          node --check lib/gateman.js
+          node --check lib/public-api.js
+          node --check lib/shared-counters.js
+          node --check lib/threat-shield.js
           node --check lib/notes.js
           node --check lib/note-pdf.js
           node --check lib/profile.js
