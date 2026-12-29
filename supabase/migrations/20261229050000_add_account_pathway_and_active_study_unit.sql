@@ -36,3 +36,9 @@ alter table public.user_profiles
 
 create index if not exists user_profiles_account_pathway_idx
   on public.user_profiles (account_pathway, role);
+
+alter table public.user_profiles
+  add constraint user_profiles_active_study_unit_id_fkey
+  foreign key (active_study_unit_id)
+  references public.curriculum_units(id)
+  on delete set null;
