@@ -133,6 +133,7 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   assert.match(publicApi, /await consumeRateLimit/);
   assert.match(securityMiddleware, /process\.env\.NODE_ENV === 'production'/);
   assert.match(securityMiddleware, /unavailable:\s*true/);
+  assert.match(securityMiddleware, /throw new SecurityError\('Security checks are temporarily unavailable\. Please retry later\.', 503\)/);
   assert.match(threatShield, /await bumpReputation/);
   assert.match(threatShield, /getDistributedCache/);
   assert.match(threatShield, /setDistributedCache/);
