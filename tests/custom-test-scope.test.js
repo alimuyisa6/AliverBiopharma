@@ -129,3 +129,11 @@ test('curriculum interaction reads require authorization for guests and signed-i
   assert.doesNotMatch(reactionsHandler, /if \(ctx\.authenticated\)/);
   assert.doesNotMatch(commentsHandler, /if \(ctx\.authenticated\)/);
 });
+
+test('tutors can only create classrooms for groups mapped to their selected learning country', () => {
+  const createHandler = classroom.match(/async function createRoom\(body, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(createHandler);
+  assert.match(createHandler, /getLearningCountryGroupIds\(ctx\.userId\)/);
+  assert.match(createHandler, /allowedGroupIds\.includes\(group\.id\)/);
+  assert.match(createHandler, /!isFullyAuthorizedAdmin\(ctx\)/);
+});
