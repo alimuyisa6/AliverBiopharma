@@ -34,6 +34,8 @@ const INACTIVITY_TIMEOUT = 30 * 60 * 1000;
 
 const DEFAULT_PROFILE = {
   role: 'student',
+  account_pathway: 'learn',
+  learning_setup_required: true,
   track: null,
   class_name: null,
   onboarding_completed: false,
@@ -404,7 +406,7 @@ export function ProtectedRoute({ children }) {
     );
   }
 
-  if (location.pathname === '/dashboard' && user.profile?.learning_setup_required === true) {
+  if (location.pathname !== '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === true) {
     return <Navigate to="/learning/setup" replace state={{ from: location }} />;
   }
 
