@@ -1,5 +1,5 @@
 import Icon from './components/Icon/Icon';
- import { Routes, Route, useLocation, useParams, useNavigationType } from 'react-router-dom';
+ import { Routes, Route, Navigate, useLocation, useParams, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { ProtectedRoute, useAuth } from './contexts/AuthContext';
 import { LayoutProvider, useLayout } from './contexts/LayoutContext';
@@ -222,7 +222,8 @@ function AppRoutes() {
             <Route path="/subscriptions" element={<SubscriptionPlans />} />
             <Route path="/onboarding" element={<PlatformOnboarding />} />
             <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
-            <Route path="/onboarding/learn" element={<PlatformLearningSelection />} />
+            <Route path="/onboarding/learn" element={<Navigate to="/learning/setup" replace />} />
+            <Route path="/learning/setup" element={<ProtectedRoute><PlatformLearningSelection /></ProtectedRoute>} />
             <Route path="/referrals/how-it-works" element={<ReferralHowItWorks />} />
             <Route path="/referrals/activity" element={<ReferralActivity />} />
             <Route path="/c/:token" element={<ProtectedRoute><SecureNavigationResolver /></ProtectedRoute>} />
