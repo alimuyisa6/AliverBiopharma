@@ -11,9 +11,10 @@ function createRedisMock() {
   const fetchImpl = async (url, options) => {
     requests.push({ url, options });
     const commands = JSON.parse(options.body);
-    const results = commands.map(([command, key]) => {
-      if (command === 'INCR') {
-        const next = (counts.get(key) || 0) + 1;
+    const results = commands.map(([command, key, amount]) => {
+      if (command === 'INCR' || command === 'INCRBY') {
+        const increment = command === 'INCR' ? 1 : Number(amount);
+        const next = (counts.get(key) || 0) + increment;
         counts.set(key, next);
         return { result: next };
       }
@@ -60,6 +61,21 @@ test('shared Redis counter increments atomically across concurrent calls and set
   ]);
 });
 
+test('shared counter supports atomic weighted increments', async () => {
+  const redis = createRedisMock();
+  const increment = createSharedCounterClient({
+    url: 'https://redis.example',
+    token: 'test-token',
+    fetchImpl: redis.fetchImpl
+  });
+
+  assert.equal(await increment('security:ip-reputation:v1:hash', 900, 6), 6);
+  assert.deepEqual(JSON.parse(redis.requests[0].options.body), [
+    ['INCRBY', 'security:ip-reputation:v1:hash', '6'],
+    ['EXPIRE', 'security:ip-reputation:v1:hash', '900', 'NX']
+  ]);
+});
+
 test('shared counter rejects missing Redis credentials', async () => {
   const increment = createSharedCounterClient({ url: '', token: '', fetchImpl: async () => ({}) });
   await assert.rejects(() => increment('counter:test', 60), /configuration is unavailable/);
@@ -75,6 +91,7 @@ test('shared counter rejects invalid keys and expiry windows', async () => {
 
   await assert.rejects(() => increment('', 60), /valid shared counter key/);
   await assert.rejects(() => increment('counter:test', 0), /between 1 and 86400/);
+  await assert.rejects(() => increment('counter:test', 60, 0), /between 1 and 1000000/);
   assert.equal(redis.requests.length, 0);
 });
 
@@ -102,6 +119,8 @@ test('security-sensitive rate limits and incident thresholds do not depend on in
   const gateman = readFileSync(new URL('../lib/gateman.js', import.meta.url), 'utf8');
   const publicApi = readFileSync(new URL('../lib/public-api.js', import.meta.url), 'utf8');
   const securityMiddleware = readFileSync(new URL('../lib/security-middleware.js', import.meta.url), 'utf8');
+  const threatShield = readFileSync(new URL('../lib/threat-shield.js', import.meta.url), 'utf8');
+  const analytics = readFileSync(new URL('../lib/analytics.js', import.meta.url), 'utf8');
 
   assert.match(gateman, /incrementSharedCounter/);
   assert.doesNotMatch(gateman, /userIncidentCounters|bumpUserIncident|setInterval/);
