@@ -13,6 +13,7 @@ const session = await readFile(new URL('../lib/quiz/session.js', import.meta.url
 const classroom = await readFile(new URL('../lib/classroom.js', import.meta.url), 'utf8');
 const engagement = await readFile(new URL('../lib/engagement.js', import.meta.url), 'utf8');
 const interactions = await readFile(new URL('../lib/interactions.js', import.meta.url), 'utf8');
+const premium = await readFile(new URL('../lib/premium.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -170,4 +171,11 @@ test('classroom room details and tutor room lists are limited to authenticated c
   assert.ok(tutorRooms);
   assert.match(tutorRooms, /getLearnerAllowedUnitIds\(ctx\)/);
   assert.match(tutorRooms, /\.in\('unit_id', allowedUnitIds\)/);
+});
+
+test('premium content without a curriculum group mapping is denied', () => {
+  const scopeGuard = premium.match(/async function ensureContentInUserScope\(ctx, contentType, contentId\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(scopeGuard);
+  assert.match(scopeGuard, /if \(!contentGroupId\)\s*\{\s*throw new SecurityError/);
+  assert.doesNotMatch(scopeGuard, /if \(!contentGroupId\) return/);
 });
