@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Ribbon } from '../../components/ShapeLibrary';
 
 const defaultBenefits = [
   { title: 'Learn with clarity', detail: 'Clear lessons, notes and study guides.', icon: 'learn' },
@@ -74,6 +75,8 @@ export default function LernwickHomeHero({
             Welcome back, {name}
           </p>
         )}
+
+        <Ribbon variant="horizontal" className="mb-5 self-start">LEARN · PRACTISE · PROGRESS</Ribbon>
 
         <h1
           id="ab-home-hero-title"
