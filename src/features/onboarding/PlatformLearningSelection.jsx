@@ -145,14 +145,14 @@ export default function PlatformLearningSelection() {
     <main className="platform-onboarding" aria-labelledby="platform-learning-title">
       <div className="platform-onboarding__inner platform-onboarding__learning-inner">
         <header className="platform-onboarding__intro">
-          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/onboarding', { state: location.state })}>
+          <button className="platform-onboarding__back" type="button" onClick={() => navigate('/dashboard', { replace: true })}>
             <Icon name="arrow-left" size="sm" />
             Back
           </button>
           <img className="platform-onboarding__learning-art" src="/images/onboarding/learning-path.svg" alt="" aria-hidden="true" width="240" height="180" />
-          <h1 className="platform-onboarding__title" id="platform-learning-title">Choose what you want to study</h1>
+          <h1 className="platform-onboarding__title" id="platform-learning-title">Set up your learning</h1>
           <p className="platform-onboarding__description">
-            Choose your programme and class or qualification, then select the subject or course unit you want to study.
+            Choose the country whose curriculum you follow, then select your programme, class or qualification, and subject or course unit.
           </p>
         </header>
 
