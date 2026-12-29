@@ -13,6 +13,7 @@ const [auth, onboarding, context, setup, migration] = await Promise.all([
 
 test('existing accounts receive a durable account pathway without converting service accounts into learners', () => {
   assert.match(migration, /add column if not exists account_pathway text/i);
+  assert.match(migration, /foreign key \(active_study_unit_id\)[\s\S]*references public\.curriculum_units\(id\)/i);
   assert.match(migration, /metadata ->> 'journey'/i);
   assert.match(migration, /career_hub_candidate_profiles/i);
   assert.match(migration, /career_hub_employer_members/i);
