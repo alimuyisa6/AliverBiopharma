@@ -48,7 +48,7 @@ test('curriculum node endpoints require authentication and active curriculum sco
 });
 
 test('public curriculum tree remains available as metadata for guest discovery', () => {
-  assert.match(curriculumNavigation, /case 'tree':\s*return getTree\(req, res\)/);
+  assert.match(curriculumNavigation, /case 'tree':\s*return getTree\(req, res, ctx\)/);
   assert.match(curriculumNavigation, /async function getTree\(req, res\)/);
 });
 
