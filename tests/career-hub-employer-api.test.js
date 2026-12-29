@@ -37,7 +37,7 @@ function request(method, body) {
   const payload = Buffer.from(JSON.stringify(body ?? {}));
   return {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'user-agent': 'AliverBiopharm-test' },
     query: {},
     socket: { remoteAddress: '127.0.0.1' },
     on(event, callback) {
@@ -46,6 +46,21 @@ function request(method, body) {
       return this;
     },
     destroy() {}
+  };
+}
+
+function mockUnblockedIpLookup() {
+  const originalFrom = supabase.from;
+  supabase.from = function (table) {
+    if (table !== 'blocked_ips') return originalFrom.call(this, table);
+    return {
+      select() { return this; },
+      eq() { return this; },
+      maybeSingle: async () => ({ data: null, error: null })
+    };
+  };
+  return () => {
+    supabase.from = originalFrom;
   };
 }
 
@@ -58,6 +73,7 @@ const userContext = {
 test('employer terms acceptance rejects malformed identifiers before database access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
+  const restoreIpLookup = mockUnblockedIpLookup();
   let called = false;
   supabase.rpc = async () => { called = true; throw new Error('RPC should not run'); };
   rateLimiter.check = async () => true;
@@ -68,6 +84,7 @@ test('employer terms acceptance rejects malformed identifiers before database ac
     );
     assert.equal(called, false);
   } finally {
+    restoreIpLookup();
     supabase.rpc = originalRpc;
     rateLimiter.check = originalCheck;
   }
@@ -76,6 +93,7 @@ test('employer terms acceptance rejects malformed identifiers before database ac
 test('employer verification uploads reject unsupported file types before storage access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
+  const restoreIpLookup = mockUnblockedIpLookup();
   let called = false;
   supabase.rpc = async () => { called = true; throw new Error('RPC should not run'); };
   rateLimiter.check = async () => true;
@@ -92,6 +110,7 @@ test('employer verification uploads reject unsupported file types before storage
     );
     assert.equal(called, false);
   } finally {
+    restoreIpLookup();
     supabase.rpc = originalRpc;
     rateLimiter.check = originalCheck;
   }
@@ -100,6 +119,7 @@ test('employer verification uploads reject unsupported file types before storage
 test('opportunity draft requests reject unexpected fields before database access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
+  const restoreIpLookup = mockUnblockedIpLookup();
   let called = false;
   supabase.rpc = async () => { called = true; throw new Error('RPC should not run'); };
   rateLimiter.check = async () => true;
@@ -113,6 +133,7 @@ test('opportunity draft requests reject unexpected fields before database access
     );
     assert.equal(called, false);
   } finally {
+    restoreIpLookup();
     supabase.rpc = originalRpc;
     rateLimiter.check = originalCheck;
   }
@@ -121,6 +142,7 @@ test('opportunity draft requests reject unexpected fields before database access
 test('candidate introduction withdrawal rejects malformed references before database access', async () => {
   const originalRpc = supabase.rpc;
   const originalCheck = rateLimiter.check;
+  const restoreIpLookup = mockUnblockedIpLookup();
   let called = false;
   supabase.rpc = async () => { called = true; throw new Error('RPC should not run'); };
   rateLimiter.check = async () => true;
@@ -131,6 +153,7 @@ test('candidate introduction withdrawal rejects malformed references before data
     );
     assert.equal(called, false);
   } finally {
+    restoreIpLookup();
     supabase.rpc = originalRpc;
     rateLimiter.check = originalCheck;
   }
