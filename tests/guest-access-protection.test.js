@@ -47,9 +47,12 @@ test('curriculum node endpoints require authentication and active curriculum sco
   assert.match(pathHandler, /assertCurriculumGroupAccess\(group_id, ctx\)/);
 });
 
-test('public curriculum tree remains available as metadata for guest discovery', () => {
-  assert.match(curriculumNavigation, /case 'tree':\s*return getTree\(req, res\)/);
-  assert.match(curriculumNavigation, /async function getTree\(req, res\)/);
+test('curriculum tree requests preserve country authorization context', () => {
+  assert.match(curriculumNavigation, /case 'tree':\s*return getTree\(req, res, ctx\)/);
+  assert.match(curriculumNavigation, /async function getTree\(req, res, ctx\)/);
+  const treeHandler = curriculumNavigation.match(/async function getTree\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(treeHandler);
+  assert.match(treeHandler, /assertCurriculumGroupAccess\(group_id, ctx\)/);
 });
 
 

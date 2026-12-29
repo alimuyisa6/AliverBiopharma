@@ -120,7 +120,8 @@ export default function Auth() {
       level_id: learningSelection.levelId,
       group_id: learningSelection.groupId,
       unit_id: learningSelection.unitId,
-      study_slug: learningSelection.studySlug
+      study_slug: learningSelection.studySlug,
+      country_code: onboardingParams.get('country_code') || ''
     });
 
     return returnTo || result.destination;
@@ -143,7 +144,8 @@ export default function Auth() {
       level_id: onboardingParams.get('level_id') || '',
       group_id: onboardingParams.get('group_id') || '',
       unit_id: onboardingParams.get('unit_id') || '',
-      study_slug: onboardingParams.get('study_slug') || ''
+      study_slug: onboardingParams.get('study_slug') || '',
+      country_code: onboardingParams.get('country_code') || ''
     })
       .then((context) => {
         if (active) setRegistrationContext(context);
