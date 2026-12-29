@@ -9,6 +9,8 @@ const gateman = await readFile(new URL('../lib/gateman.js', import.meta.url), 'u
 const migration = await readFile(new URL('../supabase/migrations/20261128031438_fix_custom_test_attempt_rpc_scope.sql', import.meta.url), 'utf8');
 const integrity = await readFile(new URL('../lib/quiz/integrity.js', import.meta.url), 'utf8');
 const review = await readFile(new URL('../lib/quiz/review.js', import.meta.url), 'utf8');
+const session = await readFile(new URL('../lib/quiz/session.js', import.meta.url), 'utf8');
+const classroom = await readFile(new URL('../lib/classroom.js', import.meta.url), 'utf8');
 const customTestScope = /^custom_test:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 test('custom test activity scopes accept UUID-backed run identifiers only', () => {
@@ -67,4 +69,18 @@ test('broad reviewer content access remains limited to active units in the selec
 
 test('reviewer unit scopes exclude inactive curriculum units', () => {
   assert.match(review, /\.eq\('is_active', true\)/);
+});
+
+
+test('broad quiz-session restoration validates the saved learning-country group', () => {
+  const statusHandler = session.match(/export async function getSessionStatus\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(statusHandler);
+  assert.match(statusHandler, /assertLearningCountryGroupAccess\(ctx\.userId, scope\.active_group_id\)/);
+});
+
+test('classroom live feed validates the selected learning-country group', () => {
+  const feedHandler = classroom.match(/async function getLiveFeed\(req, res, ctx\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(feedHandler);
+  assert.match(feedHandler, /getLearningCountryGroupIds\(ctx\.userId\)/);
+  assert.match(feedHandler, /allowedGroupIds\.includes\(scope\.active_group_id\)/);
 });
