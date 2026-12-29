@@ -22,7 +22,7 @@ test('learner registration does not require curriculum or country selection duri
 test('country and curriculum selection are handled after sign-in in the protected learning setup', () => {
   assert.match(app, /path="\/learning\/setup" element=\{<ProtectedRoute><LearningSetup \/><\/ProtectedRoute>\}/);
   assert.match(app, /function LearningSetupEntryRedirect/);
-  assert.match(app, /user \\? '\\/learning\\/setup' : '\\/register\\?journey=learn'/);
+  assert.ok(app.includes("return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;"));
   assert.match(learningSetup, /learning-country/);
   assert.match(learningSetup, /select_learning_country/);
   assert.match(learningSetup, /select_learning_path/);
