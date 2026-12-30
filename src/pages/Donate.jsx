@@ -107,14 +107,14 @@ export default function Donate() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-primary-50">
+      <main className="min-h-screen bg-transparent">
         <div className="flex min-h-[55vh] items-center justify-center"><Spinner size="lg" /></div>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-primary-50 pb-10">
+    <main className="min-h-screen bg-transparent pb-10">
       <section className="ab-donation-hero relative isolate overflow-hidden bg-primary-900 px-5 py-14 text-white sm:py-20">
         <img className="absolute inset-0 -z-20 h-full w-full object-cover" src={config?.background_image || "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6"} alt="" aria-hidden="true" /><div className="absolute inset-0 -z-0 bg-primary-900/85" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid max-w-4xl justify-items-center gap-4 text-center">
