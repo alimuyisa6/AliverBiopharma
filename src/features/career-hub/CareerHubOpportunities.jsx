@@ -60,9 +60,9 @@ export default function CareerHubOpportunities() {
         </div>
       </form>
       {error && <p className="mt-5 text-sm font-semibold text-red-700" role="alert">{error}</p>}
-      {loading && <p className="mt-5 text-sm text-muted">Loading jobs…</p>}
+      {loading && <p className="mt-5 text-sm text-muted" role="status">Loading jobs…</p>}
       {!loading && !error && opportunities.length === 0 && <p className="mt-6 border-l-4 border-primary-600 bg-primary-50 px-5 py-4 text-sm leading-6 text-foreground">No jobs found. Try changing your filters.</p>}
-      <div className="divide-y divide-slate-200">
+      <div className="divide-y divide-slate-200" aria-busy={loading}>
         {opportunities.map(item => (
           <article key={item.id} className="career-hub-record-card grid gap-3 py-6 sm:grid-cols-[1fr_auto]">
             <div>
