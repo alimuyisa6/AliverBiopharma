@@ -23,7 +23,7 @@ export default function Accordion({ items = [] }) {
               <span>{item.title}</span>
               <Icon name="plus" className={`h-5 w-5 shrink-0 text-primary-700 transition-transform ${expanded ? 'rotate-45' : ''}`} />
             </button>
-            <div id={accordionId + '-panel-' + idx} className={`grid transition-[grid-template-rows,opacity] duration-200 ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+            <div id={accordionId + '-panel-' + idx} aria-hidden={!expanded} inert={!expanded ? '' : undefined} className={`grid transition-[grid-template-rows,opacity] duration-200 ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
               <div className="overflow-hidden">
                 <div className="px-4 pb-4 text-sm leading-6 text-muted sm:px-5">{item.content}</div>
               </div>
