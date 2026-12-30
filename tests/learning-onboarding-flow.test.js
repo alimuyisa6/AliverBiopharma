@@ -7,6 +7,9 @@ const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.ur
 const setup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
 const cards = await readFile(new URL('../src/features/home/LernwickHomeSections.jsx', import.meta.url), 'utf8');
 const auth = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
+const authContext = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
+const layout = await readFile(new URL('../src/components/Layout/Layout.jsx', import.meta.url), 'utf8');
+const home = await readFile(new URL('../src/features/home/HomeView.jsx', import.meta.url), 'utf8');
 const assignmentGuard = await readFile(new URL('../supabase/migrations/20261230120000_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
 
 test('learning programme changes are validated against the selected country on the server', () => {
@@ -30,6 +33,9 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.match(cards, /level_id=\$\{encodeURIComponent\(levelId\)\}/);
   assert.match(auth, /learning\/setup\?level_id=/);
   assert.match(setup, /requestedLevelId/);
+  assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
+  assert.doesNotMatch(layout, /ClassSwitcher/);
+  assert.doesNotMatch(home, /ClassSwitcher/);
 });
 
 test('learning setup completion and resource selection remain server-submitted', () => {
