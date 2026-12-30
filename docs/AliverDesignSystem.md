@@ -264,3 +264,10 @@ No production deployment is part of this initial design-system foundation change
 - Result buttons use stable data-derived keys where available, with a deterministic category/index fallback.
 - Search entrance and exit motion now respect the operating system's reduced-motion preference.
 - Search endpoints, query parameters, category destinations, and result content sanitization remain unchanged.
+
+
+### Onboarding workflow deduplication
+
+- The initial platform onboarding and service-selection screens now share one option-loading hook and one referral-preserving navigation helper.
+- Each screen retains its own backend option source, copy, route behaviour, and layout. The shared hook preserves cancellation on unmount and the existing loading, empty, and error states.
+- No second onboarding component, stylesheet, or dependency was introduced; the two screens no longer maintain separate copies of the same fetch and referral-navigation logic.
