@@ -246,3 +246,12 @@ No production deployment is part of this initial design-system foundation change
 - Input, Select, and Textarea now use the existing semantic danger colour roles for invalid borders, focus treatment, validation messages, and required-field indicators instead of hard-coded red utility shades.
 - The form controls retain their existing labels, generated IDs, hint/error associations, native disabled behaviour, and component APIs. No palette value, stylesheet, dependency, route, or validation/business rule was changed.
 - This is a token-consistency correction; rendered contrast and focus-ring behaviour still require browser verification against the full theme and supported browser matrix.
+
+
+### Shared modal accessibility and lifecycle correction
+
+- The shared Modal now exposes dialog semantics, a programmatic title association, and a stable accessible name when no title is supplied.
+- Focus moves into the open dialog, remains within it during Tab navigation, and returns to the previously focused element after close.
+- Escape closes the dialog, background scrolling is locked while open, and the exact prior inline overflow value is restored on cleanup.
+- The close callback is kept current without restarting the focus lifecycle on every parent render.
+- Existing modal consumers in Quiz and Recall retain their public props and content. Browser and assistive-technology verification remains outstanding.
