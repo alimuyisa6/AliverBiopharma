@@ -172,7 +172,12 @@ export default function LearningSetup() {
                 setLoading(true);
                 getRequest('onboarding', 'learning_options', { country_code: nextCountry })
                   .then((result) => {
-                    setCatalogue(result || { levels: [], groups: [], studies: [] });
+                    setCatalogue((current) => ({
+                      ...current,
+                      country: result?.country,
+                      levels: result?.levels || [],
+                      ...(!levelId ? { groups: [], studies: [] } : {}),
+                    }));
                     if (!result?.levels?.some((level) => level.id === levelId)) {
                       setLevelId('');
                       setGroupId('');
