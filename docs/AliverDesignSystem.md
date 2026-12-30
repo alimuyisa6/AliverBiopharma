@@ -255,3 +255,12 @@ No production deployment is part of this initial design-system foundation change
 - Escape closes the dialog, background scrolling is locked while open, and the exact prior inline overflow value is restored on cleanup.
 - The close callback is kept current without restarting the focus lifecycle on every parent render.
 - Existing modal consumers in Quiz and Recall retain their public props and content. Browser and assistive-technology verification remains outstanding.
+
+
+### Search overlay reliability and accessibility correction
+
+- Search requests now use a monotonically increasing request identifier so a slower earlier response cannot replace results for a newer query or a search panel that has been closed.
+- Search controls expose a programmatic search name, and loading and empty-result feedback are announced as status content.
+- Result buttons use stable data-derived keys where available, with a deterministic category/index fallback.
+- Search entrance and exit motion now respect the operating system's reduced-motion preference.
+- Search endpoints, query parameters, category destinations, and result content sanitization remain unchanged.
