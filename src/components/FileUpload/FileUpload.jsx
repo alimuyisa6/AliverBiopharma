@@ -7,6 +7,8 @@ export default function FileUpload({ category, onUploadComplete }) {
   const [uploading, setUploading] = useState(false);
   const [files, setFiles] = useState([]);
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [deletingId, setDeletingId] = useState(null);
   const fileInputRef = useRef(null);
 
   async function handleUpload(event) {
@@ -25,12 +27,16 @@ export default function FileUpload({ category, onUploadComplete }) {
 
     setUploading(true);
     setError('');
+    setMessage('');
 
     try {
       const result = await uploadFile(formData);
       if (result.success) {
         setFiles((prev) => [result.file, ...prev]);
         onUploadComplete?.(result.file);
+        setMessage(`${file.name} uploaded successfully.`);
+      } else {
+        setError('The file could not be uploaded. Please try again.');
       }
     } catch (err) {
       setError(err.message || 'Upload failed');
@@ -42,11 +48,16 @@ export default function FileUpload({ category, onUploadComplete }) {
 
   async function handleDelete(fileId) {
     setError('');
+    setMessage('');
+    setDeletingId(fileId);
     try {
       await deleteUserFile(fileId);
       setFiles((prev) => prev.filter((file) => file.id !== fileId));
+      setMessage('File removed successfully.');
     } catch {
       setError('Failed to delete file');
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -89,6 +100,7 @@ export default function FileUpload({ category, onUploadComplete }) {
       </div>
 
       {error && <p className="m-0 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert">{error}</p>}
+      {message && <p className="m-0 rounded-xl border border-success-border bg-success-soft px-4 py-3 text-sm font-medium text-secondary-800" role="status">{message}</p>}
 
       {files.length > 0 && (
         <ul className="m-0 grid list-none gap-2 p-0" aria-label="Uploaded files">
@@ -102,7 +114,9 @@ export default function FileUpload({ category, onUploadComplete }) {
               <Button
                 variant="ghost"
                 size="sm"
-                icon
+                loading={deletingId === file.id}
+                loadingLabel="Removing…"
+                disabled={deletingId !== null}
                 aria-label={`Delete ${file.file_name}`}
                 onClick={() => handleDelete(file.id)}
               >
