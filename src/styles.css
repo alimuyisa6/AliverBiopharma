@@ -136,7 +136,8 @@
   --ab-link-color: var(--color-primary-ink);
   --ab-secondary-ink: var(--color-secondary-800);
   color-scheme: light;
-  font-family: var(--font-body);
+  font-family: var(--ui-font-family, var(--font-body));
+  font-size: calc(16px * var(--ui-font-scale, 1));
   background: var(--color-background);
   color: var(--color-foreground);
   font-synthesis: none;
@@ -158,7 +159,8 @@
   a:not([class*="text-"]) { color: var(--ab-link-color); }
 
   body {
-    @apply font-sans text-foreground antialiased;
+    @apply text-foreground antialiased;
+    font-family: var(--ui-font-family, var(--font-body));
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
