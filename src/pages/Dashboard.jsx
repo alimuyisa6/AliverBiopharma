@@ -300,7 +300,7 @@ export default function Dashboard() {
 
   if (!access.canAccess) {
     return (
-      <div className="min-h-screen w-full bg-primary-100"><Container>
+      <div className="min-h-screen w-full bg-transparent"><Container>
         <div className={pageWrap}>
           <EmptyState
             image={getEmptyStateImage('dashboard')}
@@ -314,7 +314,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen w-full bg-primary-100"><Container>
+      <div className="min-h-screen w-full bg-transparent"><Container>
         <div className={pageWrap}>
           <div className="space-y-6" role="status" aria-label="Loading your dashboard">
             <div className="space-y-3">
@@ -335,7 +335,7 @@ export default function Dashboard() {
 
   if (locked) {
     return (
-      <div className="min-h-screen w-full bg-primary-100"><Container>
+      <div className="min-h-screen w-full bg-transparent"><Container>
         <div className={pageWrap}>
           <EmptyState
             icon="lock"
@@ -349,7 +349,7 @@ export default function Dashboard() {
 
   if (error || !summary) {
     return (
-      <div className="min-h-screen w-full bg-primary-100"><Container>
+      <div className="min-h-screen w-full bg-transparent"><Container>
         <div className={pageWrap}>
           <EmptyState
             image={getEmptyStateImage('error')}
@@ -496,7 +496,7 @@ export default function Dashboard() {
   const activityPeriodLabel = activityRange === 'day' ? 'Daily' : activityRange === 'month' ? 'Monthly' : 'Weekly';
 
   return (
-    <div className="min-h-screen w-full bg-primary-100"><Container>
+    <div className="min-h-screen w-full bg-transparent"><Container>
       <div className={pageWrap}>
         <section className="rounded-3xl border border-primary-100 bg-primary-900 p-5 text-white  sm:p-8" aria-labelledby="welcome-title">
           <div>
