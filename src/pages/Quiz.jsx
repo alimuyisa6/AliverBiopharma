@@ -699,7 +699,7 @@ export default function Quiz() {
               const retryLocked = topicData?.locked_blocks?.includes(index);
               const retryLabel = formatQuizRetryTime(topicData?.retry_after?.[index]);
               return (
-                <button
+                <button type="button"
                   key={index}
                   className={`${UI.quizBlockButton} ${passed ? UI.quizBlockButtonPassed : pendingReview ? UI.quizBlockButtonPending : failed ? UI.quizBlockButtonFailed : UI.quizBlockButtonDefault}`}
                   disabled={passed || retryLocked || locked}
@@ -1024,7 +1024,7 @@ export default function Quiz() {
                 const tone = idx === currentIndex ? UI.quizNavPillCurrent : markedQuestions.includes(quizQuestions[idx].id) ? UI.quizNavPillWrong : answered ? UI.quizNavPillAnswered : UI.quizNavPillDefault;
 
                 return (
-                  <button
+                  <button type="button"
                     key={idx}
                     className={`${UI.quizNavPill} ${tone}`}
                     onClick={() => {
@@ -1159,7 +1159,7 @@ export default function Quiz() {
 
                 const blockTone = passed ? UI.quizBlockButtonPassed : pendingReview ? UI.quizBlockButtonPending : failed ? UI.quizBlockButtonFailed : UI.quizBlockButtonDefault;
                 return (
-                  <button
+                  <button type="button"
                     key={index}
                     className={`${UI.quizBlockButton} ${blockTone}`}
                     disabled={passed || retryLocked || locked}
