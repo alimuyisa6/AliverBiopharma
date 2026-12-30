@@ -26,7 +26,9 @@ test('country and curriculum selection are handled after sign-in in the protecte
   assert.match(onboarding, /country\.code === 'UG' && level\.id === 'O Level'/);
   assert.match(learningSetup, /result\.default_group_id/);
   assert.match(app, /function LearningSetupEntryRedirect/);
-  assert.ok(app.includes("return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;"));
+  assert.match(app, /user\.profile\?\.learning_setup_required/);
+  assert.match(app, /: '\/dashboard'/);
+  assert.match(context, /location\.pathname === '\/learning\/setup'[\s\S]*learning_setup_required === false[\s\S]*Navigate to="\/dashboard"/);
   assert.match(learningSetup, /learning-country/);
   assert.doesNotMatch(learningSetup, /isAuthenticated/);
   assert.match(learningSetup, /select_learning_country/);
