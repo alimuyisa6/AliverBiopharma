@@ -1,0 +1,158 @@
+create table if not exists public.curriculum_authorities (
+  id uuid primary key default gen_random_uuid(),
+  country_code character(2) not null references public.career_hub_countries(code),
+  authority_name text not null,
+  authority_type text not null,
+  official_url text,
+  scope text not null default '',
+  is_primary boolean not null default false,
+  verification_status text not null default 'unverified',
+  verified_at timestamptz,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint curriculum_authorities_type_check check (authority_type in ('curriculum', 'examination', 'higher_education', 'professional_regulator', 'accreditation', 'other')),
+  constraint curriculum_authorities_verification_check check (verification_status in ('unverified', 'discovered', 'reviewed', 'verified', 'inactive')),
+  constraint curriculum_authorities_country_name_key unique (country_code, authority_name)
+);
+
+create table if not exists public.curriculum_source_documents (
+  id uuid primary key default gen_random_uuid(),
+  catalog_id uuid references public.curriculum_catalogs(id) on delete cascade,
+  authority_id uuid references public.curriculum_authorities(id) on delete restrict,
+  document_title text not null,
+  document_type text not null,
+  source_url text not null,
+  language_code text not null default 'en',
+  document_version text,
+  publication_date date,
+  effective_from date,
+  effective_to date,
+  source_checksum text,
+  verification_status text not null default 'discovered',
+  verified_at timestamptz,
+  verified_by uuid references auth.users(id) on delete set null,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint curriculum_source_documents_type_check check (document_type in ('framework', 'syllabus', 'assessment_guideline', 'teacher_guide', 'learner_material', 'qualification_standard', 'regulatory_standard', 'other')),
+  constraint curriculum_source_documents_status_check check (verification_status in ('discovered', 'retrieved', 'reviewed', 'verified', 'rejected', 'superseded')),
+  constraint curriculum_source_documents_dates_check check (effective_to is null or effective_from is null or effective_to >= effective_from)
+);
+
+alter table public.curriculum_catalogs
+  add column if not exists language_code text not null default 'en',
+  add column if not exists education_structure jsonb not null default '{}'::jsonb,
+  add column if not exists qualification_metadata jsonb not null default '{}'::jsonb;
+
+alter table public.curriculum_catalog_groups
+  add column if not exists education_stage text,
+  add column if not exists year_label text,
+  add column if not exists sequence_order integer,
+  add column if not exists academic_period_type text,
+  add column if not exists metadata jsonb not null default '{}'::jsonb;
+
+create table if not exists public.curriculum_unit_outcomes (
+  id uuid primary key default gen_random_uuid(),
+  curriculum_unit_id uuid not null references public.curriculum_units(id) on delete cascade,
+  source_document_id uuid references public.curriculum_source_documents(id) on delete set null,
+  outcome_code text,
+  outcome_text text not null,
+  outcome_type text not null default 'learning',
+  display_order integer not null default 0,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  constraint curriculum_unit_outcomes_type_check check (outcome_type in ('learning', 'competency', 'knowledge', 'skill', 'attitude'))
+);
+
+create table if not exists public.curriculum_practical_activities (
+  id uuid primary key default gen_random_uuid(),
+  curriculum_unit_id uuid not null references public.curriculum_units(id) on delete cascade,
+  source_document_id uuid references public.curriculum_source_documents(id) on delete set null,
+  title text not null,
+  activity_type text not null default 'investigation',
+  purpose text,
+  materials jsonb not null default '[]'::jsonb,
+  procedure jsonb not null default '[]'::jsonb,
+  expected_observations jsonb not null default '[]'::jsonb,
+  safety_requirements jsonb not null default '[]'::jsonb,
+  display_order integer not null default 0,
+  verification_status text not null default 'draft',
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint curriculum_practical_activities_type_check check (activity_type in ('investigation', 'experiment', 'fieldwork', 'demonstration', 'simulation', 'clinical', 'laboratory', 'other')),
+  constraint curriculum_practical_activities_status_check check (verification_status in ('draft', 'reviewed', 'verified', 'superseded'))
+);
+
+create table if not exists public.curriculum_assessment_requirements (
+  id uuid primary key default gen_random_uuid(),
+  curriculum_unit_id uuid not null references public.curriculum_units(id) on delete cascade,
+  source_document_id uuid references public.curriculum_source_documents(id) on delete set null,
+  assessment_type text not null,
+  requirement_text text not null,
+  weighting numeric(6,3),
+  duration_minutes integer,
+  display_order integer not null default 0,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  constraint curriculum_assessment_requirements_type_check check (assessment_type in ('formative', 'summative', 'practical', 'project', 'written_exam', 'oral', 'clinical', 'other')),
+  constraint curriculum_assessment_requirements_weight_check check (weighting is null or (weighting >= 0 and weighting <= 100)),
+  constraint curriculum_assessment_requirements_duration_check check (duration_minutes is null or duration_minutes > 0)
+);
+
+create table if not exists public.curriculum_catalog_verification (
+  id uuid primary key default gen_random_uuid(),
+  catalog_id uuid not null references public.curriculum_catalogs(id) on delete cascade,
+  verification_stage text not null default 'discovered',
+  syllabus_coverage numeric(5,2) not null default 0,
+  source_coverage numeric(5,2) not null default 0,
+  structure_reviewed boolean not null default false,
+  outcomes_reviewed boolean not null default false,
+  practicals_reviewed boolean not null default false,
+  assessment_reviewed boolean not null default false,
+  verified_by uuid references auth.users(id) on delete set null,
+  verified_at timestamptz,
+  review_notes text,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint curriculum_catalog_verification_stage_check check (verification_stage in ('discovered', 'sourced', 'structured', 'reviewed', 'verified', 'superseded')),
+  constraint curriculum_catalog_verification_syllabus_check check (syllabus_coverage >= 0 and syllabus_coverage <= 100),
+  constraint curriculum_catalog_verification_source_check check (source_coverage >= 0 and source_coverage <= 100),
+  constraint curriculum_catalog_verification_catalog_key unique (catalog_id),
+  constraint curriculum_catalog_verification_verified_check check (
+    verification_stage <> 'verified'
+    or (
+      syllabus_coverage = 100
+      and source_coverage = 100
+      and structure_reviewed
+      and outcomes_reviewed
+      and practicals_reviewed
+      and assessment_reviewed
+      and verified_by is not null
+      and verified_at is not null
+    )
+  )
+);
+
+create index if not exists curriculum_authorities_country_idx on public.curriculum_authorities(country_code, authority_type);
+create index if not exists curriculum_source_documents_catalog_idx on public.curriculum_source_documents(catalog_id, verification_status);
+create index if not exists curriculum_unit_outcomes_unit_idx on public.curriculum_unit_outcomes(curriculum_unit_id, display_order);
+create index if not exists curriculum_practical_activities_unit_idx on public.curriculum_practical_activities(curriculum_unit_id, display_order);
+create index if not exists curriculum_assessment_requirements_unit_idx on public.curriculum_assessment_requirements(curriculum_unit_id, display_order);
+create index if not exists curriculum_catalog_verification_stage_idx on public.curriculum_catalog_verification(verification_stage);
+
+alter table public.curriculum_authorities enable row level security;
+alter table public.curriculum_source_documents enable row level security;
+alter table public.curriculum_unit_outcomes enable row level security;
+alter table public.curriculum_practical_activities enable row level security;
+alter table public.curriculum_assessment_requirements enable row level security;
+alter table public.curriculum_catalog_verification enable row level security;
+
+revoke all on public.curriculum_authorities from anon, authenticated;
+revoke all on public.curriculum_source_documents from anon, authenticated;
+revoke all on public.curriculum_unit_outcomes from anon, authenticated;
+revoke all on public.curriculum_practical_activities from anon, authenticated;
+revoke all on public.curriculum_assessment_requirements from anon, authenticated;
+revoke all on public.curriculum_catalog_verification from anon, authenticated;
