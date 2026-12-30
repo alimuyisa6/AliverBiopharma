@@ -16,7 +16,7 @@ export default function TutorProfile() {
   }, [profileId]);
 
   return (
-    <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen w-full bg-transparent px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto grid w-full max-w-4xl gap-6">
         <Link to="/tutors" className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-bold text-primary-800 no-underline hover:text-primary-950"><Icon name="arrow-left" /> Back to tutor listings</Link>
         {error ? <section className={`${UI.card} grid gap-3 p-6 sm:p-8`} role="alert"><h1 className="text-2xl font-extrabold text-primary-900">This tutor profile is unavailable</h1><p className="text-sm leading-7 text-muted">{error}</p></section> : !tutor ? <section className={`${UI.card} flex min-h-40 items-center justify-center p-6`} aria-busy="true"><p className="text-sm font-semibold text-muted">Loading tutor profile…</p></section> : (
