@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useId, useState } from 'react';
 import Icon from '../Icon/Icon';
 import { UI } from '../../design-system';
 
@@ -6,10 +6,11 @@ const Input = forwardRef(function Input(
   { label, hint, error, icon, type = 'text', className = '', id, ...props },
   ref
 ) {
+  const generatedId = useId();
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === 'password';
   const inputType = isPassword && showPassword ? 'text' : type;
-  const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const inputId = id || (label ? `${label.toLowerCase().replace(/\s+/g, '-')}-${generatedId}` : undefined);
   const hintId = inputId ? `${inputId}-hint` : undefined;
   const errorId = inputId ? `${inputId}-error` : undefined;
   const safeIcon = icon === 'dna' ? 'microscope' : icon;
@@ -45,7 +46,7 @@ const Input = forwardRef(function Input(
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}
           >
-            <Icon name={showPassword ? 'eye-slash' : 'eye'} className="h-5 w-5" />
+            <Icon name={showPassword ? 'eyeOff' : 'eye'} className="h-5 w-5" />
           </button>
         )}
       </div>
