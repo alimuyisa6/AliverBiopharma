@@ -407,6 +407,10 @@ export function ProtectedRoute({ children }) {
     );
   }
 
+  if (location.pathname === '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === false) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   if (location.pathname !== '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === true) {
     return <Navigate to="/learning/setup" replace state={{ from: location }} />;
   }
