@@ -2784,7 +2784,7 @@ html {
 
   :is(.ab-shape-ribbon, .ab-shape-inverted-panel, .ab-shape-thunder, .ab-shape-cloud, .ab-shape-tooltip-wrap, .ab-shape-rounded-tab, .ab-shape-signal)[data-tone="cyan"] {
     --shape-fill: #0292D3;
-    --shape-ink: #FFFFFF;
+    --shape-ink: #222132;
     --shape-soft: #E7F6FC;
     --shape-border: #B8E2F2;
   }
