@@ -180,7 +180,7 @@ export default function TutorDashboard() {
   const levelName = displayName || '';
 
   return (
-    <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen w-full bg-transparent px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto grid w-full max-w-7xl gap-8">
         <PageHeader label="Tutor workspace" title={`Tutor dashboard${levelName ? ` · ${levelName}` : ''}`} subtitle="Create classrooms, manage sessions and track your teaching." />
 
