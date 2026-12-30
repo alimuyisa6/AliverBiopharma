@@ -6,7 +6,7 @@ export default function RadarChart({ data = [], labels = [], label = 'Mastery', 
   const theme = useChartTheme();
   const rows = data.map((value, index) => ({ label: labels[index] || String(index + 1), value: Number(value) || 0 }));
   const chart = (
-    <div className="ab-chart-frame w-full min-w-0 overflow-hidden" data-chart-height={height}>
+    <div className="ab-chart-frame w-full min-w-0 overflow-hidden" data-chart-height={height} role="img" aria-label={label + " radar chart comparing " + rows.length + " areas."}>
       <ResponsiveContainer width="100%" height="100%">
         <RechartsRadarChart data={rows} outerRadius="72%">
           <PolarGrid stroke={theme.subtleBorder} />
