@@ -391,3 +391,23 @@ No production deployment is part of this initial design-system foundation change
 - The shared ErrorState exposes its message through alert semantics.
 - Accordion triggers now reference their corresponding panel IDs with `aria-controls`, complementing the existing native-button and expanded-state behaviour.
 - The shared Card's interactive consumer was inspected: the current programme selector supplies button role, tab focus, pressed state, and Enter/Space handling at the call site. The generic Card API was not changed because most consumers use it as a non-interactive content container.
+
+### Website-wide typography integration and extended coverage pass
+
+- The global font stack now consumes the existing account-level reading-font preference through `--ui-font-family`. The same preference is exposed through Tailwind's global `font-sans` token, so pages and components using `font-sans` do not silently revert to DM Sans when a user selects System Sans, Serif, or Monospace.
+- The existing account-level text-size preference now scales the root rem basis through `--ui-font-scale`. This preserves the existing 90%, 100%, 110%, and 120% options across utility-sized text and spacing rather than setting a preference variable that no rendered typography consumed.
+- Heading typography remains tied to the established DM Serif Display heading token. Body and control typography use the selected reading font. The default preference remains DM Sans.
+- Removed the remaining one-off Open Sans and Outfit utility usage in Recall so that the page follows the same body-font preference as the rest of the platform.
+- Audited the main page inventory across public pages, authentication, dashboard/profile, learning notes, quiz, flashcards, Recall, tutor marketplace, classroom, advertising, donations, community, content pages, and Career Hub. High-confidence missing button types were corrected in quiz navigation, past-paper controls, shared layout controls, and classroom onboarding.
+- Classroom onboarding now announces level/topic loading, distinguishes topic-fetch errors from an empty topic list, exposes a visible initial-load error with a refresh action, and identifies the current step. The selected level/class/topic sequence and API contract are unchanged.
+- Shared chart visuals now expose concise accessible text alternatives. Chart sections no longer point `aria-labelledby` at a missing title when a title is omitted; chart export actions use ordinary group semantics instead of claiming an incomplete ARIA menu interaction.
+- Notification panel loading, empty and error states now have announcement semantics. Notification actions use native buttons instead of a clickable `div` with a nested dismiss button, and the trigger references its panel with `aria-controls`.
+- The generic toggle's fallback accessible name is now neutral rather than incorrectly assuming every use controls the theme.
+
+### Audit evidence and release boundary
+
+- Source inventory at this branch: 44 page files, 49 feature files, and 107 component files (200 JSX/TSX files total).
+- The inventory was statically screened for missing button types, missing image alt attributes, one-off font-family utilities, form presence, and existing live-region semantics. High-confidence findings were followed up in the affected files; static screening does not replace manual review of every rendered state.
+- The single global stylesheet remains `src/styles.css`, imported once from `src/main.jsx`. No duplicate stylesheet or framework was added.
+- Global typography tokens and preferences have been connected, but the full visual audit is not yet certified. Remaining release checks include rendered typography at all breakpoints, dark/light theme contrast, text resizing at 90–120%, keyboard-only and screen-reader checks, full test suite, production build, and responsive browser review.
+- The design branch is one commit behind `main` at the last comparison. Reconcile that change and repeat the diff review before merge.
