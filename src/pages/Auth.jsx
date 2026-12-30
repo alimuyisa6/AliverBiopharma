@@ -655,7 +655,7 @@ export default function Auth() {
               </div>
 
               {mfaError && (
-                <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
+                <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                   <Icon name="exclamation-triangle" />
                   <span>{mfaError}</span>
                 </div>
@@ -664,6 +664,7 @@ export default function Auth() {
               <form onSubmit={handleMfaSubmit}>
                 {mfaRequired && (
                   <Input
+                    label={t('auth.enterMfaCode')}
                     type="text"
                     inputMode="numeric"
                     autoComplete="one-time-code"
@@ -682,6 +683,7 @@ export default function Auth() {
 
                 {deviceApprovalRequired && (
                   <Input
+                    label="Device approval code"
                     type="password"
                     autoComplete="off"
                     inputMode="numeric"
@@ -702,7 +704,7 @@ export default function Auth() {
 
                 {!passkeyMfaToken && (
                   <>
-                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                   </>
                 )}
@@ -751,7 +753,7 @@ export default function Auth() {
               </div>
 
               {error && (
-                <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
+                <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                   <Icon name="exclamation-triangle" />
                   <span>{error}</span>
                 </div>
@@ -790,7 +792,7 @@ export default function Auth() {
                   <div className="auth-onboarding-step">
                     <h3 className="auth-step-title">Create your learner account</h3>
                     <p className="auth-step-description">Your account comes first. You will choose the country and curriculum for your studies in the learning setup after registration.</p>
-                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                     <Button
                       type="button"
@@ -810,7 +812,7 @@ export default function Auth() {
                     <p className="auth-step-description">
                       Your account is ready for the service you chose. Some services may need extra checks.
                     </p>
-                    <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                     <Button
                       type="button"
@@ -841,7 +843,7 @@ export default function Auth() {
                   
                                     {!levelsLoading && !levelsError && (
                                       <>
-                                        <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                                        <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                                     {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                                         <div className="auth-options auth-level-options">
                                         {levels.map((lvl) => {
@@ -914,7 +916,7 @@ export default function Auth() {
                 </div>
   
                 {error && (
-                  <div className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
+                  <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                     <Icon name="exclamation-triangle" />
                     <span>{error}</span>
                   </div>
@@ -1013,7 +1015,7 @@ export default function Auth() {
   
                   {onboardingStep === 0 && (
                     <>
-                      <div ref={setCaptchaSlot} className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                      <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
                       {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
                     </>
                   )}
@@ -1025,7 +1027,7 @@ export default function Auth() {
                         checked={termsAccepted}
                         onChange={(event) => setTermsAccepted(event.target.checked)}
                         disabled={submitting}
-                       className="h-4 w-4 shrink-0 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" />
+                       className="h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" />
                       <span className="!text-foreground text-sm font-semibold leading-6">
                         I agree to the{' '}
                         <a href="/terms" className="!text-primary-800 font-bold underline decoration-2 underline-offset-2">Terms of Service</a>{' '}
