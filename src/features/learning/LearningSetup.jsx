@@ -151,8 +151,7 @@ export default function LearningSetup() {
         {error && <div className="platform-onboarding__status platform-onboarding__status--error" role="alert">{error}</div>}
         {loading && <div className="platform-onboarding__status" role="status">Loading learning choices…</div>}
 
-        {!error && (
-          <section className="platform-onboarding__learning-panel" aria-label="Programme or level selection">
+        <section className="platform-onboarding__learning-panel" aria-label="Programme or level selection">
             <div className="platform-onboarding__field">
               <label htmlFor="learning-country">Country whose curriculum you want to follow</label>
               <select id="learning-country" value={countryCode} disabled={countryLoading || countrySaving} onChange={async (event) => {
@@ -180,7 +179,7 @@ export default function LearningSetup() {
                       levels: result?.levels || [],
                       ...(!levelId ? { groups: [], studies: [] } : {}),
                     }));
-                    if (!result?.levels?.some((level) => level.id === levelId)) {
+                    if (!result?.levels?.some((level) => level.id === levelId) && !requestedLevelId) {
                       setLevelId('');
                       setGroupId('');
                       setStudyId('');
@@ -237,7 +236,15 @@ export default function LearningSetup() {
                 {authLoading ? 'Preparing your next step…' : 'Continue to study'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
-          </section>
+        </section>
+        {submitting && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/35 px-5" role="status" aria-live="polite">
+            <div className="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl">
+              <span className="mx-auto block h-10 w-10 animate-spin rounded-full border-4 border-primary-100 border-t-primary-700" aria-hidden="true" />
+              <h2 className="mt-5 text-lg font-extrabold text-primary-900">Preparing your learning resources</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Please wait while we organise your curriculum and learning resources.</p>
+            </div>
+          </div>
         )}
       </div>
     </main>
