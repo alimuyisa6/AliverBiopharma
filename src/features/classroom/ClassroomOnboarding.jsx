@@ -158,7 +158,7 @@ export function ClassroomOnboarding({ onComplete }) {
           {loadingTopics ? (
             <div className="flex min-h-40 items-center justify-center text-primary-700" role="status" aria-label="Loading classroom topics"><Icon name="loading" size="xl" className="animate-spin" /></div>
           ) : topics.length === 0 ? (
-            {topicsError ? <p className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-center text-sm text-danger-text" role="alert">{topicsError}</p> : <p className="rounded-2xl border border-dashed border-primary-200 bg-primary-50 p-6 text-center text-sm text-muted" role="status">No topics available for this class.</p>}
+            topicsError ? <p className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-center text-sm text-danger-text" role="alert">{topicsError}</p> : <p className="rounded-2xl border border-dashed border-primary-200 bg-primary-50 p-6 text-center text-sm text-muted" role="status">No topics available for this class.</p>
           ) : (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {topics.map((topic) => (
