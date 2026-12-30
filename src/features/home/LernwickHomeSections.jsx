@@ -216,19 +216,6 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
   );
 }
 
-export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGroupId, user }) {
-  const studio = resolveStudio(activeLevelName, activeGroupName);
-  if (user) {
-    if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} activeGroupName={activeGroupName} />;
-    return (
-      <section className="w-full bg-primary-50 px-5 py-8 sm:px-8 lg:px-12" id="pathways">
-        <div className="mx-auto max-w-7xl border-y border-secondary-200 py-5 sm:py-6">
-          <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
-          <Link to="/settings/scope" className="ab-home-action ab-btn-primary mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold">Review learning assignment</Link>
-        </div>
-      </section>
-    );
-  }
+export function ProgrammeDiscovery({ user }) {
   return <PublicPathways user={user} />;
 }
