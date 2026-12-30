@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Icon } from '../../design-system';
 import { getPlatformEntryOptions } from '../../api/client';
 import { navigateToPlatformOption, usePlatformOptions } from './usePlatformOptions';
+import PlatformOptionGrid from './PlatformOptionGrid';
 
 export default function PlatformOnboarding() {
   const navigate = useNavigate();
@@ -43,32 +43,7 @@ export default function PlatformOnboarding() {
         )}
 
         {!loading && !error && options.length > 0 && (
-          <section className="platform-onboarding__grid" aria-label="Ways to use Aliver">
-            {options.map((option) => (
-              <article className="platform-onboarding__option" key={option.option_key}>
-                <img
-                  className="platform-onboarding__art"
-                  src={option.illustration_path}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="platform-onboarding__copy">
-                  <h2 className="platform-onboarding__option-title">{option.title}</h2>
-                  <p className="platform-onboarding__option-description">{option.description}</p>
-                  <button
-                    className="platform-onboarding__action"
-                    type="button"
-                    onClick={() => navigateToOption(option)}
-                  >
-                    {option.action_label}
-                    <Icon name="arrow-right" size="sm" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </section>
+          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="" optionClassName="" ariaLabel="Ways to use Aliver" />
         )}
 
         <p className="platform-onboarding__footer">
