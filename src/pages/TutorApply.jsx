@@ -140,7 +140,7 @@ export default function TutorApply() {
     const statusTone = { warning: 'bg-amber-100 text-amber-900', primary: 'bg-primary-100 text-primary-900', secondary: 'bg-primary-100 text-primary-900', success: 'bg-emerald-100 text-emerald-900', error: 'bg-red-100 text-red-900' }[status.tone];
 
     return (
-      <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="min-h-screen w-full bg-transparent px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto grid w-full max-w-3xl gap-7">
           <PageHeader label="Tutor application" title="Application status" subtitle="See where your application stands." />
           <section className={`${UI.card} mx-auto grid w-full max-w-xl justify-items-center gap-5 p-6 text-center sm:p-8`}>
@@ -166,7 +166,7 @@ export default function TutorApply() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-primary-50 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen w-full bg-transparent px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto grid w-full max-w-6xl gap-8">
         <header className="grid items-center gap-5 border-b border-border pb-7 sm:grid-cols-[minmax(0,1fr)_150px]">
           <PageHeader label="Tutor application" title="Apply to become a tutor" subtitle="Share what you know. Complete the steps below to apply." />
