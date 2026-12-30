@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from '../Icon/Icon';
 import { useNotifications } from '../../contexts/NotificationContext';
@@ -33,6 +33,7 @@ export default function NotificationCenter() {
   const [hasNewNotification, setHasNewNotification] = useState(false);
   const rootRef = useRef(null);
   const latestNotificationRef = useRef(null);
+  const panelId = useId();
 
   useEffect(() => {
     latestNotificationRef.current = null;
@@ -105,14 +106,15 @@ export default function NotificationCenter() {
         aria-label={unreadCount ? 'Notifications, ' + unreadCount + ' unread' : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
+        aria-controls={panelId}
       >
         <Icon name="bell" size="md" />
         {unreadCount > 0 && <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-red-600 px-1 text-[10px] font-extrabold leading-none text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
       </button>
 
       {open && (
-        <Suspense fallback={<div className="fixed left-3 right-3 top-[5.25rem] z-[100] mx-auto w-full max-w-[27rem] rounded-2xl border border-border bg-surface p-5 text-sm text-muted shadow-2xl">Loading notifications…</div>}>
-          <MotionDiv className="fixed left-3 right-3 top-[5.25rem] z-[100] mx-auto w-full max-w-[27rem] overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-slate-900/20" role="dialog" aria-label="Notifications" initial={{ opacity: 0, y: -18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.99 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
+        <Suspense fallback={<div className="fixed left-3 right-3 top-[5.25rem] z-[100] mx-auto w-full max-w-[27rem] rounded-2xl border border-border bg-surface p-5 text-sm text-muted shadow-2xl" role="status">Loading notifications…</div>}>
+          <MotionDiv className="fixed left-3 right-3 top-[5.25rem] z-[100] mx-auto w-full max-w-[27rem] overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-slate-900/20" role="dialog" aria-label="Notifications" id={panelId} initial={{ opacity: 0, y: -18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.99 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
             <div className="flex items-center justify-between gap-3 border-b border-border bg-background px-4 py-3">
               <div>
                 <span className="block text-sm font-bold text-text">Notifications</span>
@@ -127,13 +129,13 @@ export default function NotificationCenter() {
             </div>
             <div className="max-h-[min(72vh,38rem)] overflow-y-auto">
               {error ? (
-                <div className="flex flex-col items-center gap-3 px-5 py-8 text-center">
+                <div className="flex flex-col items-center gap-3 px-5 py-8 text-center" role="alert">
                   <span className="text-sm font-semibold text-text">Notifications are temporarily unavailable.</span>
                   <span className="text-xs leading-5 text-muted">{error}</span>
                   <button type="button" onClick={refreshNotifications} className="rounded-lg bg-primary-700 px-4 py-2 text-xs font-bold text-white hover:bg-primary-800">Try again</button>
                 </div>
               ) : notifications.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-3 px-5 py-8 text-center text-sm text-muted">
+                <div className="flex flex-col items-center justify-center gap-3 px-5 py-8 text-center text-sm text-muted" role="status">
                   <Icon name="bell" size="lg" className="text-muted" />
                   <span>{loading ? 'Loading your notifications…' : unreadCount > 0 ? 'We found ' + unreadCount + ' unread updates, but could not display them. Refresh to try again.' : "You're all caught up. No new notifications."}</span>
                 </div>
