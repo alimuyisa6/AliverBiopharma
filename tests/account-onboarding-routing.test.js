@@ -3,12 +3,14 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [auth, onboarding, context, setup, migration] = await Promise.all([
+const [auth, onboarding, context, setup, migration, learningMigration, app] = await Promise.all([
   read('../lib/auth.js'),
   read('../lib/onboarding.js'),
   read('../src/contexts/AuthContext.jsx'),
   read('../src/features/learning/LearningSetup.jsx'),
-  read('../supabase/migrations/20261229050000_add_account_pathway_and_active_study_unit.sql')
+  read('../supabase/migrations/20261229050000_add_account_pathway_and_active_study_unit.sql'),
+  read('../supabase/migrations/20261230100000_separate_learning_setup_completion.sql'),
+  read('../src/App.jsx')
 ]);
 
 test('existing accounts receive a durable account pathway without converting service accounts into learners', () => {
@@ -25,21 +27,32 @@ test('existing accounts receive a durable account pathway without converting ser
   assert.match(auth, /account_pathway: role === 'teacher' \? 'teach' : 'learn'/);
 });
 
-test('learner completion requires country, active curriculum group, selected study unit and completed onboarding', () => {
+test('learning setup completion is persisted separately from account onboarding and verified against the selected country curriculum', () => {
   assert.match(auth, /active_study_unit_id/);
-  assert.match(auth, /profile\.learning_country_code && profile\.active_level_id && profile\.active_group_id && profile\.active_study_unit_id && profile\.onboarding_completed/);
+  assert.match(auth, /profile\.learning_country_code && profile\.active_level_id && profile\.active_group_id && profile\.active_study_unit_id && profile\.learning_setup_completed/);
+  assert.doesNotMatch(auth, /profile\.learning_country_code && profile\.active_level_id && profile\.active_group_id && profile\.active_study_unit_id && profile\.onboarding_completed/);
+  assert.match(learningMigration, /add column if not exists learning_setup_completed boolean not null default false/i);
+  assert.match(learningMigration, /curriculum_catalog_groups[\s\S]*curriculum_units[\s\S]*learning_setup_completed = true/i);
+  assert.match(onboarding, /learning_setup_completed: true/);
+  assert.doesNotMatch(onboarding, /onboarding_completed: true/);
   assert.match(auth, /\.eq\('status', 'active'\)/);
   assert.match(auth, /\.eq\('is_active', true\)/);
   assert.match(onboarding, /active_study_unit_id: study\.id/);
 });
 
-test('incomplete learner setup is enforced on every protected route except the setup route itself', () => {
+test('incomplete learner setup is enforced on protected routes but initial account onboarding is not reopened for authenticated users', () => {
   assert.match(context, /location\.pathname !== '\/learning\/setup'/);
   assert.match(context, /user\.profile\?\.account_pathway === 'learn'/);
   assert.match(context, /Navigate to="\/learning\/setup"/);
+  assert.match(app, /function PlatformOnboardingEntry\(\)/);
+  assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>\} \/>/);
 });
 
 test('saving learning setup refreshes the authenticated profile before navigating', () => {
   assert.match(setup, /await refresh\(\);\s*navigate\(result\.destination/);
   assert.match(setup, /navigate\('\/'/);
+  assert.match(setup, /user\?\.profile\?\.active_level_id/);
+  assert.match(setup, /user\?\.profile\?\.active_group_id/);
+  assert.match(setup, /result\.default_group_id/);
+  assert.match(onboarding, /country\.code === 'UG' && level\.id === 'O Level'/);
 });
