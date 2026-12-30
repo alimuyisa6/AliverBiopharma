@@ -215,7 +215,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
   const cardColor = UI.flashcardModeColors[mode] || UI.flashcardModeColors.flip;
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
+    <div className="min-h-screen w-full bg-transparent text-foreground">
       <div className={UI.studyContainer}>
         <div className="mx-auto w-full max-w-5xl">
         <div className="mb-4">
