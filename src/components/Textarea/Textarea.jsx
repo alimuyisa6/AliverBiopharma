@@ -15,7 +15,7 @@ const Textarea = forwardRef(function Textarea(
       {label && (
         <label className={UI.fieldLabel} htmlFor={textareaId}>
           {label}
-          {props.required && <span className="ml-1 text-red-700" aria-hidden="true">*</span>}
+          {props.required && <span className="ml-1 text-danger-text" aria-hidden="true">*</span>}
         </label>
       )}
       <textarea
