@@ -35,6 +35,9 @@ export default function TutorApply() {
   const [submitted, setSubmitted] = useState(false);
   const [existingApplication, setExistingApplication] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [topicsLoading, setTopicsLoading] = useState(false);
+  const [topicsError, setTopicsError] = useState('');
 
   useEffect(() => {
     async function load() {
@@ -48,6 +51,7 @@ export default function TutorApply() {
 
         if (statusRes?.application) setExistingApplication(statusRes.application);
       } catch {
+        setLoadError('We couldn’t load the tutor application information. Please refresh the page and try again.');
       } finally {
         setLoading(false);
       }
@@ -79,13 +83,17 @@ export default function TutorApply() {
 
     setSelectedClass(classObj);
     setSelectedTopics([]);
+    setTopicsError('');
+    setTopicsLoading(true);
 
     try {
       const data = await getClassroomTopics(classObj.id, selectedLevel.key);
-
       setTopics(data || []);
     } catch {
       setTopics([]);
+      setTopicsError('We couldn’t load the topics for this class. Go back and choose the class again to retry.');
+    } finally {
+      setTopicsLoading(false);
     }
 
     setStep(3);
@@ -127,6 +135,8 @@ export default function TutorApply() {
   }
 
   if (loading) return <main className="flex min-h-[60vh] items-center justify-center bg-primary-50" aria-busy="true"><Spinner size="lg" /></main>;
+
+  if (loadError) return <main className="flex min-h-[60vh] items-center justify-center bg-primary-50 px-4 py-12"><section className="grid max-w-xl gap-4 rounded-2xl border border-border bg-white p-6" role="alert"><h1 className="text-2xl font-bold">Application information unavailable</h1><p className="text-sm leading-6 text-muted">{loadError}</p><Button onClick={() => window.location.reload()}>Refresh page</Button></section></main>;
 
   if (existingApplication) {
     const statusLabels = {
@@ -174,7 +184,7 @@ export default function TutorApply() {
         </header>
 
         <nav className="flex flex-wrap items-center justify-center gap-5 sm:gap-8" aria-label="Application steps">
-          {[1, 2, 3].map((number) => <div key={number} className="flex items-center gap-3"><span className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold ${step >= number ? 'bg-primary-800 text-white' : 'bg-slate-200 text-slate-600'}`}>{number}</span><span className={`text-sm font-semibold ${step >= number ? 'text-primary-900' : 'text-muted'}`}>{number === 1 ? 'Level' : number === 2 ? 'Class' : 'Subjects'}</span></div>)}
+          {[1, 2, 3].map((number) => <div key={number} className="flex items-center gap-3" aria-current={step === number ? 'step' : undefined}><span className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold ${step >= number ? 'bg-primary-800 text-white' : 'bg-slate-200 text-slate-600'}`}>{number}</span><span className={`text-sm font-semibold ${step >= number ? 'text-primary-900' : 'text-muted'}`}>{number === 1 ? 'Level' : number === 2 ? 'Class' : 'Subjects'}</span></div>)}
         </nav>
 
         {step === 1 && !user?.profile?.track && (
@@ -185,9 +195,11 @@ export default function TutorApply() {
           <section className="grid gap-5"><Button variant="ghost" className="w-fit" onClick={() => setStep(1)} icon="arrow-left">Back</Button><h2 className="text-xl font-extrabold text-primary-900">Choose the class you’d like to teach in {selectedLevel.key}</h2><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{(selectedLevel.classes || []).map((cls, index) => { const name = typeof cls === 'string' ? cls : cls.name; const icon = typeof cls === 'object' ? cls.icon : null; return <article key={name} className={`${UI.card} grid gap-4 p-5 text-center`}><span className={`mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl ${LEVEL_ICON_TONES[index % LEVEL_ICON_TONES.length]}`}><Icon name={icon === 'dna' ? 'microscope' : icon || 'book-open'} size="2rem" /></span><h3 className="text-lg font-extrabold text-primary-900">{name}</h3><Button size="sm" onClick={() => handleClassSelect(cls)}>Select</Button></article>; })}</div></section>
         )}
 
+        {topicsLoading && <p className="text-sm text-muted" role="status">Loading available topics…</p>}
+
         {step === 3 && (
           <section className="grid gap-5"><Button variant="ghost" className="w-fit" onClick={() => setStep(2)} icon="arrow-left">Back</Button><h2 className="text-xl font-extrabold text-primary-900">Choose the topics you can teach in {selectedClass?.name}</h2>
-            {topics.length === 0 ? <p className="rounded-xl bg-white p-4 text-sm text-muted">No topics available for this class.</p> : <div className="flex flex-wrap gap-3">{topics.map((topic) => <Button key={topic.id} variant={selectedTopics.includes(topic.topic_name) ? 'primary' : 'secondary'} onClick={() => toggleTopic(topic.topic_name)} icon={selectedTopics.includes(topic.topic_name) ? 'square-check' : 'square'}>{topic.topic_name}{topic.is_hard_topic && <span className="ml-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">Hard</span>}</Button>)}</div>}
+            {topicsError ? <p className="rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-text" role="alert">{topicsError}</p> : topics.length === 0 ? <p className="rounded-xl bg-white p-4 text-sm text-muted" role="status">No topics available for this class.</p> : <div className="flex flex-wrap gap-3">{topics.map((topic) => <Button key={topic.id} variant={selectedTopics.includes(topic.topic_name) ? 'primary' : 'secondary'} onClick={() => toggleTopic(topic.topic_name)} icon={selectedTopics.includes(topic.topic_name) ? 'square-check' : 'square'}>{topic.topic_name}{topic.is_hard_topic && <span className="ml-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">Hard</span>}</Button>)}</div>}
             <div className="grid gap-4 rounded-2xl border border-border bg-white p-5 sm:p-6"><Textarea label="Qualifications" placeholder="Tell us about your qualifications..." value={qualifications} onChange={(event) => setQualifications(event.target.value)} rows={4} /><Textarea label="Teaching Experience" placeholder="Describe your teaching experience..." value={experience} onChange={(event) => setExperience(event.target.value)} rows={4} /><div className="flex justify-end border-t border-border pt-4"><Button onClick={handleSubmit} loading={submitting} disabled={selectedTopics.length === 0} icon="paper-plane">Submit application</Button></div></div>
           </section>
         )}
