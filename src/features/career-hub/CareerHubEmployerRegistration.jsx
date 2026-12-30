@@ -67,7 +67,7 @@ export default function CareerHubEmployerRegistration() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Organisation registration"><p className="text-sm text-muted">Loading organisation types…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Organisation registration"><p className="text-sm text-muted" role="status">Loading organisation types…</p></CareerHubFrame>;
 
   return (
     <CareerHubFrame audience="employer" title="Register your organisation" description="Enter your organisation's official details. You must be verified before posting jobs or contacting candidates.">
