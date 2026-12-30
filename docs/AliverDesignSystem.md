@@ -273,3 +273,9 @@ No production deployment is part of this initial design-system foundation change
 - No second onboarding component, stylesheet, or dependency was introduced; the two screens no longer maintain separate copies of the same fetch and referral-navigation logic.
 
 - The two onboarding screens also render their option cards through one shared `PlatformOptionGrid`, while retaining distinct headings, service-specific styling, endpoint sources, and footer copy.
+
+### Homepage progress indicator semantics
+
+- The Continue Learning rail and curriculum selection cards now expose their visual progress indicators as named progress bars with minimum, maximum, and clamped current values.
+- The visual fill uses the same clamped percentage exposed to assistive technology, preventing out-of-range API values from producing inconsistent announcements and rendering.
+- Existing progress data, navigation, layout, and styling remain unchanged. No new component, stylesheet, dependency, or business rule was introduced.
