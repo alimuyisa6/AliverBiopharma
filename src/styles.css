@@ -131,6 +131,7 @@
   }
 }
 :root {
+  --font-sans: var(--ui-font-family, var(--font-body));
   --ab-focus-color: var(--color-primary-ink);
   --ab-text-on-secondary: #FFFFFF;
   --ab-link-color: var(--color-primary-ink);
