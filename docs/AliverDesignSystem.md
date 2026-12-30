@@ -298,3 +298,15 @@ No production deployment is part of this initial design-system foundation change
 - Dashboard summaries and chart groupings that previously used an accessible name on a generic container now expose an explicit group role.
 - The recent quiz score trend no longer uses image semantics that could hide its individual score and progress information from assistive technology.
 - Data, chart components, calculations, layout, and dashboard interactions are unchanged.
+
+
+### Flashcard keyboard interaction
+
+- Keyboard shortcuts are scoped to the focusable flashcard study region; they do not listen globally or intercept typing, buttons, links, or controls elsewhere on the page.
+- Arrow keys navigate and Space flips only when the study region itself has focus.
+- Flip animation is disabled when the user requests reduced motion.
+
+### True/false assessment controls
+
+- True/false choices are exposed as a named group.
+- Each choice exposes its selected state with `aria-pressed`, while the visible selected treatment remains in place.
