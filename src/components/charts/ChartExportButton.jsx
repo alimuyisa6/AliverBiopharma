@@ -87,6 +87,7 @@ export default function ChartExportButton({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
+  const triggerRef = useRef(null);
   const menuId = useId();
 
   useEffect(() => {
@@ -94,7 +95,10 @@ export default function ChartExportButton({
       if (!rootRef.current?.contains(event.target)) setOpen(false);
     };
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
@@ -123,11 +127,12 @@ export default function ChartExportButton({
   return (
     <div className="relative inline-flex" ref={rootRef}>
       <button
+        ref={triggerRef}
         type="button"
         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
         aria-label="Export chart data"
         aria-expanded={open}
-        aria-controls={menuId}
+        aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((current) => !current)}
       >
         <Icon name="download" size={18} aria-hidden="true" />
