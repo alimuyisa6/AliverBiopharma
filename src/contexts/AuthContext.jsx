@@ -39,6 +39,7 @@ const DEFAULT_PROFILE = {
   track: null,
   class_name: null,
   onboarding_completed: false,
+  learning_setup_completed: false,
   is_approved_teacher: false,
   approved_track: null
 };
