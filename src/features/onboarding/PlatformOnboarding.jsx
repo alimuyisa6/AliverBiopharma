@@ -1,41 +1,15 @@
-import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../design-system';
 import { getPlatformEntryOptions } from '../../api/client';
+import { navigateToPlatformOption, usePlatformOptions } from './usePlatformOptions';
 
 export default function PlatformOnboarding() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [options, setOptions] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    getPlatformEntryOptions()
-      .then((result) => {
-        if (active) setOptions(Array.isArray(result?.options) ? result.options : []);
-      })
-      .catch(() => {
-        if (active) setError(true);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { options, loading, error } = usePlatformOptions(getPlatformEntryOptions);
 
   function navigateToOption(option) {
-    const target = new URL(option.destination, window.location.origin);
-    const referralCode = new URLSearchParams(location.search).get('ref') || location.state?.referralCode;
-    if (referralCode && (target.pathname === '/register' || target.pathname.startsWith('/onboarding'))) target.searchParams.set('ref', referralCode);
-    navigate(`${target.pathname}${target.search}${target.hash}`, {
-      state: { ...(location.state || {}), referralCode }
-    });
+    navigateToPlatformOption(option, location, navigate);
   }
 
   return (
