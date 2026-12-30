@@ -17,7 +17,7 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
 const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
-import { Ribbon, ShapeTooltip } from '../../components/ShapeLibrary';
+import { Ribbon, CloudHighlight, InvertedPanel, ThunderMark, RoundedShapeTooltip, SignalGraphic, ShapeFrame } from '../../components/ShapeLibrary';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
 
@@ -176,7 +176,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
       <div className="mx-auto mb-6 flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           
-          <h2 id="home-curriculum-heading" className={`${UI.sectionHeadingTitle} mt-2`}>{selectedNode ? selectedNode.name : `Choose a ${firstStepLabel}`}</h2>
+          <CloudHighlight as="div" tone="cyan" className="inline-block max-w-full"><h2 id="home-curriculum-heading" className={`${UI.sectionHeadingTitle} mt-2`}>{selectedNode ? selectedNode.name : `Choose a ${firstStepLabel}`}</h2></CloudHighlight>
           <p className={`${UI.sectionHeadingDescription} mt-3`}>{description}</p>
         </div>
       </div>
@@ -192,7 +192,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           {selectedNode && <button type="button" onClick={() => setCurrentParent(selectedNode.parent_id || null)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"><Icon name="arrow-left" className="h-4 w-4" />Back</button>}
         </div>
         
-        <CurriculumNodeList nodes={nodes} parentId={visibleParentId} isPharmacy={isPharmacy} onSelect={setCurrentParent} />
+        <ShapeFrame shape="inverted" tone="navy" className="p-3 sm:p-4"><CurriculumNodeList nodes={nodes} parentId={visibleParentId} isPharmacy={isPharmacy} onSelect={setCurrentParent} /></ShapeFrame>
       </div>
     </section>
   );
@@ -209,7 +209,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
           
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><Ribbon variant="pointed">{labels[challengeType] || 'Challenge'}</Ribbon><ShapeTooltip content="XP means experience points. Earn them by completing learning activities."><span className="cursor-help underline decoration-dotted underline-offset-4">+{challenge.reward_xp} XP</span></ShapeTooltip></div>
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><Ribbon variant="pointed" tone="orange">{labels[challengeType] || 'Challenge'}</Ribbon><ThunderMark tone="orange" className="shrink-0" aria-label="Experience points" /><RoundedShapeTooltip tone="navy" content="XP means experience points. Earn them by completing learning activities."><span className="cursor-help underline decoration-dotted underline-offset-4">+{challenge.reward_xp} XP</span></RoundedShapeTooltip></div>
           <div className="mt-5"><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
         </div>
         <StorysetIllustration name="onlineTest" alt="Learner taking a knowledge challenge" className="mx-auto hidden w-36 shrink-0 object-contain lg:block" />
@@ -226,10 +226,10 @@ function DailyRecallCard({ recall, onReveal, onStart }) {
     <section className="ab-section-band--blue w-full py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:px-8">
         <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
-        <div className="grid gap-3 rounded-lg border border-border bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
-          {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
+        <InvertedPanel as="div" tone="green" className="grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
+          {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><SignalGraphic className="ml-1" values={Array.from({ length: 5 }, (_, index) => index < Math.ceil(progress / 20) ? 1 : 0.12)} label={`Recall completion progress: ${Math.round(progress)} percent`} /><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
           <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
-        </div>
+        </InvertedPanel>
       </div>
     </section>
   );

@@ -18,6 +18,7 @@ import LearningJourney from '../components/LearningJourney/LearningJourney';
 import RelatedResources from '../components/RelatedResources';
 import { getCachedStale, setCache } from '../utils/cache';
 import { normalizeCurriculumResponse, buildCurriculumPath, formatResourceCount } from '../utils/notesPage';
+import { CloudHighlight, InvertedPanel, Ribbon, ShapeTooltip } from '../components/ShapeLibrary';
 
 function punctuatePreview(value) {
   const text = String(value || '').trim();
@@ -184,7 +185,7 @@ export default function NotesPage() {
         </div>
         <header className="flex flex-col gap-5 border-b border-border pb-8">
           <div className="max-w-3xl">
-            <h1 className={UI.pageTitleHeading}>Study notes</h1>
+            <CloudHighlight as="div" tone="cyan" className="inline-block max-w-full"><h1 className={UI.pageTitleHeading}>Study notes</h1></CloudHighlight>
             <p className={`${UI.pageTitleDescription} max-w-2xl`}>Search your notes and revisit topics that need more practice.</p>
           </div>
 
@@ -203,7 +204,7 @@ export default function NotesPage() {
         </div>
 
         {contextTitle && (
-          <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-primary-200 bg-primary-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-label="Learning pathway context">
+          <InvertedPanel as="section" tone="green" className="mt-8 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-label="Learning pathway context">
             <div className="max-w-2xl">
               <p className="mt-2 text-base leading-7 text-primary-900">Topic: <strong>{contextTitle}</strong>.</p>
               {contextPath && (
@@ -212,17 +213,20 @@ export default function NotesPage() {
                 </Link>
               )}
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-primary-200 bg-white px-5 py-3 text-primary-900" aria-label="Note count">
-              <strong className="text-3xl font-bold">{resourceNoteCount == null ? notes.length : resourceNoteCount}</strong>
-              <span className="max-w-24 text-xs font-semibold leading-5 text-muted">{formatResourceCount(resourceNoteCount == null ? notes.length : resourceNoteCount).replace(/^\d+\s*/, '')}</span>
-            </div>
-          </section>
+            <ShapeTooltip tone="navy" content="The number of study notes available in this view.">
+              <span className="inline-flex items-center gap-3 rounded-xl border border-primary-200 bg-white px-5 py-3 text-primary-900" aria-label="Note count">
+                <strong className="text-3xl font-bold">{resourceNoteCount == null ? notes.length : resourceNoteCount}</strong>
+                <span className="max-w-24 text-xs font-semibold leading-5 text-muted">{formatResourceCount(resourceNoteCount == null ? notes.length : resourceNoteCount).replace(/^\d+\s*/, '')}</span>
+              </span>
+            </ShapeTooltip>
+          </InvertedPanel>
         )}
 
         {contextChildren.length > 0 && (
           <section className="mt-10" aria-labelledby="notes-pathway-title">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
+                <Ribbon variant="horizontal" tone="cyan">UP NEXT</Ribbon>
                 <h2 id="notes-pathway-title" className={`${UI.sectionHeadingTitle} mt-2`}>Next topics</h2>
               </div>
               <span className="text-sm font-semibold text-muted">{contextChildren.length} topics</span>

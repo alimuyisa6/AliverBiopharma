@@ -7,6 +7,7 @@ import PageSkeleton from '../components/Loading/PageSkeleton';
 import EmptyState from '../components/EmptyState/EmptyState';
 import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
+import { Ribbon } from '../components/ShapeLibrary';
 
 export default function QuizAttemptResult() {
   const { attemptId } = useParams();
@@ -67,6 +68,9 @@ export default function QuizAttemptResult() {
         />
 
         <section className={`${UI.card} mb-8 ${pending ? 'border-warning-border bg-warning-soft' : attempt.passed ? 'border-secondary-200 bg-secondary-50' : 'border-danger-border bg-danger-soft'}`}>
+          <div className="mb-4">
+            <Ribbon variant="notched" tone={pending ? 'navy' : attempt.passed ? 'green' : 'orange'}>{pending ? 'Awaiting marking' : attempt.passed ? 'Passed' : 'Assessment complete'}</Ribbon>
+          </div>
           {pending ? (
             <div className="flex items-start gap-3">
               <Icon name="clock" className="mt-1 h-6 w-6 shrink-0 text-text" />
@@ -78,7 +82,6 @@ export default function QuizAttemptResult() {
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${attempt.passed ? 'bg-secondary-100 text-secondary-800' : 'bg-danger-soft text-danger-text'}`}>{attempt.passed ? 'Passed' : 'Assessment complete'}</span>
                 <strong className="mt-3 block text-4xl font-extrabold leading-none text-primary-950">{Number(attempt.percentage || 0).toFixed(1)}%</strong>
                 <span className="mt-2 block text-sm font-semibold text-muted">{marksAwarded}/{maxMarks} marks awarded</span>
               </div>
