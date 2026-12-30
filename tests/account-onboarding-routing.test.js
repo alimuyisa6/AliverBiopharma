@@ -45,6 +45,7 @@ test('incomplete learner setup is enforced on protected routes but initial accou
   assert.match(context, /location\.pathname !== '\/learning\/setup'/);
   assert.match(context, /user\.profile\?\.account_pathway === 'learn'/);
   assert.match(context, /Navigate to="\/learning\/setup"/);
+  assert.match(context, /location\.pathname === '\/learning\/setup'[\s\S]*learning_setup_required === false[\s\S]*Navigate to="\/dashboard"/);
   assert.match(app, /function PlatformOnboardingEntry\(\)/);
   assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>\} \/>/);
 });
