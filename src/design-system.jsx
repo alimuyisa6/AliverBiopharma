@@ -190,6 +190,7 @@ export const UI = Object.freeze({
   page: 'mx-auto w-full max-w-7xl min-w-0 px-4 py-6 sm:px-6 sm:py-9 lg:px-8',
   section: 'min-w-0 space-y-6',
   pageTitle: 'mb-8 w-full min-w-0',
+  pageTitleLabel: 'mb-2 text-xs font-bold uppercase tracking-[0.12em] text-primary-700 sm:text-sm',
   pageTitleHeading: 'flex items-center gap-3 text-3xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-4xl lg:text-5xl',
   pageTitleDescription: 'mt-3 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8',
   pageTitleMeta: 'mt-4 flex flex-wrap gap-2',
