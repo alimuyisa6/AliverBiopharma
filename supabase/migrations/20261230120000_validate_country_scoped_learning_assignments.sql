@@ -6,7 +6,7 @@ as $function$
 declare
   request_role text;
   target_group_level text;
-  target_unit_group uuid;
+  target_unit_group text;
   curriculum_context_changed boolean;
 begin
   request_role := coalesce(
