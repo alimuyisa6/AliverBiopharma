@@ -23,6 +23,7 @@ Adopt: purpose-led design, user agency, familiar and consistent interactions, cl
 - Color roles: https://m3.material.io/styles/color/roles
 - Typography: https://m3.material.io/styles/typography/overview
 - Material 3 implementation and accessibility guidance: https://developer.android.com/develop/ui/compose/designsystems/material3
+- Color pairing guidance: use the intended foreground/background role pairs such as `on-primary` on `primary`.
 
 Adopt: semantic color roles, paired foreground/background tokens, reusable design tokens, coherent type scales, adaptive layouts, and consistent component states. Do not import Material's default palette or replace Aliver's brand styling.
 
@@ -31,6 +32,7 @@ Adopt: semantic color roles, paired foreground/background tokens, reusable desig
 - Fluent 2: https://fluent2.microsoft.design/
 - Design tokens: https://fluent2.microsoft.design/design-tokens/
 - Accessibility: https://fluent2.microsoft.design/accessibility
+- Layout: https://fluent2.microsoft.design/layout
 
 Adopt: global and semantic token layers, consistent component APIs, predictable interaction states, theme-aware tokens, accessible structure and navigation, and platform-appropriate responsive behaviour.
 
@@ -40,6 +42,8 @@ Adopt: global and semantic token layers, consistent component APIs, predictable 
 - Foundations and spacing: https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview
 - Component catalogue: https://www.carbondesignsystem.com/building-blocks/core/components/overview/components
 - Accessibility and color contrast: https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/color
+- Typography: https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview
+- Color roles and themes: https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
 - Component definition of done: https://www.carbondesignsystem.com/getting-started/contributing/component-checklist
 
 Adopt: modular components, disciplined spacing, data-dense interface patterns, documented component behaviour, and a definition of done covering design, code, accessibility, tests, and documentation.
@@ -82,6 +86,25 @@ The current repository theme is the source of truth for implementation until the
 | Body font token | `DM Sans` |
 
 These are observations, not a proposal to rebrand. They must not be silently replaced during component or layout work.
+
+### Initial token contrast screening
+
+Ratios below were calculated from the current CSS token values using WCAG relative luminance. This is a token-level screening, not a substitute for testing actual text over every component surface.
+
+| Light-theme foreground | On background `#FCF5F5` | On surface `#FFFFFF` | Initial use |
+|---|---:|---:|---|
+| Text `#2E2020` | 14.53:1 | 15.63:1 | Passes normal text |
+| Muted `#715E5F` | 5.63:1 | 6.05:1 | Passes normal text |
+| Primary `#2457A6` | 6.53:1 | 7.03:1 | Passes normal text |
+| Accent `#C4666F` | 3.56:1 | 3.83:1 | Not for normal-sized text |
+| Success `#477A45` | 4.72:1 | 5.08:1 | Passes normal text |
+| Warning `#F37F29` | 2.48:1 | 2.67:1 | Do not use raw token for text |
+| Danger `#C62828` | 5.23:1 | 5.62:1 | Passes normal text |
+
+The derived warning text color `#9A5425` has 5.32:1 contrast on the page background and 5.72:1 on white. Use the semantic warning text token rather than raw warning orange for text.
+
+The explicit dark theme also needs role-aware use. The raw primary, success, and danger hues have insufficient contrast for normal-sized text on the dark background/surface. Use the theme's semantic ink/text tokens for text and retain raw hues for appropriate fills, indicators, or large text only. A component-level scan is still required to identify direct utility uses such as `text-primary`, `text-success`, and `text-danger` that may bypass the semantic text tokens.
+
 
 ## ABDS design principles
 
@@ -161,11 +184,21 @@ The shared contract object contains overlapping candidates that need consumer-le
 
 The component inventory confirms that the shared Button, Card, Input, Select, Textarea, Badge, PageHeader, EmptyState, and icon adapter components are already present. These are the preferred extension points; do not create parallel versions. Input, Select, and Textarea previously generated IDs from labels alone, which could collide when repeated fields share a label. They now use React's stable `useId` value when an explicit `id` is not supplied. The password visibility control now uses the existing central `eyeOff` icon key rather than an unregistered icon alias.
 
-The global stylesheet currently contains 3,038 lines, including the theme, Tailwind v4 setup, base rules, reduced-motion handling, shared component contracts, and feature-specific styles. A selector inventory found repeated selectors across responsive refinements and feature sections. These are not separate stylesheets, but they do create a maintenance risk when the same component is adjusted in several distant locations. Do not mechanically merge all repeated selectors: first compare their cascade order, media conditions, and feature consumers. All future styling changes must be made in this file only when a non-utility rule is genuinely necessary. Modify the authoritative existing rule or consolidate its responsive variants in place rather than appending a competing override.
+The global stylesheet currently contains 3,034 lines, including the theme, Tailwind v4 setup, base rules, reduced-motion handling, shared component contracts, and feature-specific styles. The repository imports this stylesheet once from `src/main.jsx`; no second global stylesheet was introduced. A selector inventory found 77 class/pseudo selectors defined in multiple blocks. Many are responsive or feature-specific refinements, so they must not be mechanically merged. The highest-priority groups for cascade-aware review are authentication/onboarding, cookie consent, illustrated cards, learning-stage cards, referral sections, Career Hub, platform onboarding, and shape components. Compare declaration differences, media conditions, source order, and consumers before consolidation. All future styling changes must be made in this file only when a non-utility rule is genuinely necessary. Modify the authoritative existing rule or consolidate its responsive variants in place rather than appending a competing override.
 
 The shared Button component was found to append a forced `!w-auto` utility to every button. That prevented consumers from reliably controlling full-width buttons at narrow breakpoints. This forced width has been removed so each caller's explicit width utility can work. The global `ab-home-action` rule that forced `width: auto !important` has also been removed. The separate, page-scoped `.ab-home-page .ab-home-action` rule is retained because it provides the homepage's shared fixed-width action treatment. No brand tokens, font tokens, routes, data flow, or business logic were changed.
 
 The repository also has an existing Tailwind migration audit at `docs/TailwindMigrationAudit.md`. Treat it as historical implementation context and verify its claims against the current branch before relying on them.
+
+### Initial implementation completed on the design branch
+
+- Removed the shared Button component's forced `!w-auto` class so caller-supplied width utilities can control responsive width.
+- Removed the generic `.ab-home-action` width override containing `!important`, while preserving the page-scoped homepage action treatment.
+- Updated Input, Select, and Textarea to use React `useId` when callers do not supply an explicit ID, preventing duplicate label/help/error associations when repeated field labels occur.
+- Corrected the password visibility control to use the registered central `eyeOff` icon key.
+- No stylesheet was added, no dependency was added, and no brand token, font, route, or business rule was changed.
+
+The branch has not yet passed a local production build or browser-based visual/accessibility review. Those checks remain required before the pull request can be considered complete.
 
 ## Definition of done for each migrated area
 
