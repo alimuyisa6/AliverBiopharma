@@ -191,7 +191,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="flex min-h-screen items-center justify-center bg-transparent px-4 py-10">
         <Spinner size="lg" />
       </div>
     );
@@ -199,7 +199,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
 
   if (!card) {
     return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-10"><div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 text-center">
+      <div className="flex min-h-screen w-full items-center justify-center bg-transparent px-4 py-10"><div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 text-center">
         <Icon name="layer-group" className="h-8 w-8 text-primary-700" />
         <p>No cards in this deck yet.</p>
         <Button variant="ghost" onClick={() => onComplete({ sessionId, total: 0 })} icon="arrow-left">
