@@ -92,9 +92,9 @@ export default function QuizQuestionRenderer({ question, answer, disabled, marke
       )}
 
       {type === 'true_false' && (
-        <div className="grid gap-3">
+        <div className="grid gap-3" role="group" aria-label="Choose true or false">
           {[true, false].map((choice) => (
-            <button key={String(choice)} type="button" className={`${UI.quizOption} p-4 ${draft === choice ? UI.quizOptionSelected : UI.quizOptionInactive}`} disabled={disabled || Boolean(answer)} onClick={() => setDraft(choice)}>
+            <button key={String(choice)} type="button" className={`${UI.quizOption} p-4 ${draft === choice ? UI.quizOptionSelected : UI.quizOptionInactive}`} disabled={disabled || Boolean(answer)} onClick={() => setDraft(choice)} aria-pressed={draft === choice}>
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-sm font-extrabold text-primary-800">{choice ? 'T' : 'F'}</span>
               <span className="min-w-0 flex-1 leading-6">{choice ? 'True' : 'False'}</span>
             </button>
