@@ -694,7 +694,7 @@ export default function PastPapers() {
                   key={preset.id}
                   className="past-papers-preset-item"
                 >
-                  <button
+                  <button type="button"
                     className="past-papers-preset-apply"
                     onClick={() =>
                       handleApplyPreset(preset)
@@ -704,7 +704,7 @@ export default function PastPapers() {
                     {preset.name}
                   </button>
 
-                  <button
+                  <button type="button"
                     className="past-papers-preset-delete"
                     onClick={() =>
                       handleDeletePreset(preset.id)
@@ -916,7 +916,7 @@ export default function PastPapers() {
                       {paper.title}
                     </h3>
 
-                    <button
+                    <button type="button"
                       className={`paper-bookmark-btn${
                         bookmarkedIds.has(paper.id)
                           ? ' active'
@@ -1112,7 +1112,7 @@ export default function PastPapers() {
                 </p>
               </div>
 
-              <button
+              <button type="button"
                 className="paper-modal-close"
                 onClick={handleCloseModal}
                 aria-label="Close"
@@ -1214,7 +1214,7 @@ export default function PastPapers() {
 
                 <div className="paper-rating-stars">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <button
+                    <button type="button"
                       key={star}
                       className={`paper-star-btn${
                         star <= reviewRating
@@ -1308,7 +1308,7 @@ export default function PastPapers() {
 
                           {review.user_id ===
                             user?.id && (
-                            <button
+                            <button type="button"
                               className="paper-review-delete"
                               onClick={
                                 handleDeleteReview
