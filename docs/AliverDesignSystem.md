@@ -226,3 +226,11 @@ The branch has not yet passed a local production build or browser-based visual/a
 8. Review the final diff before merge or deployment.
 
 No production deployment is part of this initial design-system foundation change.
+
+### Shared navigation accessibility pass
+
+- The existing mobile navigation is now exposed as a modal dialog while open, with an explicit accessible relationship to its trigger.
+- Keyboard focus moves into the menu, remains contained while the dialog is open, and returns to the previously focused control when it closes.
+- Escape closes the dialog, and background document scrolling is suspended while the menu is open and restored on close.
+- Closed-menu content is removed from keyboard navigation using the native `inert` state; no additional component, stylesheet, or dependency was introduced.
+- Browser and assistive-technology verification is still outstanding. Confirm `inert` behaviour and focus handling in the supported browser matrix before treating this area as complete.
