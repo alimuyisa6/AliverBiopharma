@@ -9,8 +9,13 @@ export default function Modal({ open, onClose, title, children, footer, size }) 
   const panelRef = useRef(null);
   const previousFocusRef = useRef(null);
   const previousOverflowRef = useRef('');
+  const onCloseRef = useRef(onClose);
 
   const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -31,7 +36,7 @@ export default function Modal({ open, onClose, title, children, footer, size }) 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose?.();
+        onCloseRef.current?.();
         return;
       }
 
@@ -64,7 +69,7 @@ export default function Modal({ open, onClose, title, children, footer, size }) 
       document.body.style.overflow = previousOverflowRef.current;
       if (previousFocusRef.current?.isConnected) previousFocusRef.current.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
