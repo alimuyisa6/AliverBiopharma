@@ -1097,13 +1097,13 @@ export default function BioRecall() {
                   </p>
 
                   {feedbackResult.note && (
-                    <p className="rounded-xl bg-primary-50 p-3 text-sm leading-6 text-slate-700 font-open-sans">
+                    <p className="rounded-xl bg-primary-50 p-3 text-sm leading-6 text-slate-700 font-sans">
                       {feedbackResult.note}
                     </p>
                   )}
 
                   {feedbackResult.explanation && (
-                    <p className="text-sm leading-7 text-slate-700 font-open-sans">
+                    <p className="text-sm leading-7 text-slate-700 font-sans">
                       {
                         feedbackResult.explanation
                       }
@@ -1166,7 +1166,7 @@ export default function BioRecall() {
                 </p>
 
                 {reviewQuestion.explanation && (
-                  <p className="text-sm leading-7 text-muted font-open-sans">
+                  <p className="text-sm leading-7 text-muted font-sans">
                     {
                       reviewQuestion.explanation
                     }
@@ -1366,13 +1366,13 @@ export default function BioRecall() {
         >
           <div className="grid max-h-[60vh] gap-3 overflow-y-auto">
             {topicList.length === 0 && (
-              <p className="rounded-xl bg-primary-50 p-4 text-sm leading-6 text-muted font-open-sans">
+              <p className="rounded-xl bg-primary-50 p-4 text-sm leading-6 text-muted font-sans">
                 No {unitLabel.toLowerCase()}s are available yet.
               </p>
             )}
 
             {topicList.map((topic) => (
-              <button
+              <button type="button"
                 key={topic.unit_id}
                 className={UI.secondaryButton}
                 onClick={() =>
@@ -1400,14 +1400,14 @@ export default function BioRecall() {
         >
           <div className="grid max-h-[60vh] gap-3 overflow-y-auto">
             {dueQueue.length === 0 ? (
-              <p className="rounded-xl bg-primary-50 p-4 text-sm leading-6 text-muted font-open-sans">
+              <p className="rounded-xl bg-primary-50 p-4 text-sm leading-6 text-muted font-sans">
                 No reviews due. Great job!
               </p>
             ) : (
               dueQueue.map((item) => (
-                <button
+                <button type="button"
                   key={item.question_id}
-                  className={`${UI.secondaryButton} w-full justify-between font-outfit ${
+                  className={`${UI.secondaryButton} w-full justify-between font-sans ${
                     item.is_weak_concept ? 'border-warning-border bg-warning-soft text-text' : 'border-primary-200 bg-primary-50 text-primary-900'
                   }`}
                   onClick={() =>
