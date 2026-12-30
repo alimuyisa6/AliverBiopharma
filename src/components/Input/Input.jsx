@@ -20,7 +20,7 @@ const Input = forwardRef(function Input(
       {label && (
         <label className={UI.fieldLabel} htmlFor={inputId}>
           {label}
-          {props.required && <span className="ml-1 text-red-700" aria-hidden="true">*</span>}
+          {props.required && <span className="ml-1 text-danger-text" aria-hidden="true">*</span>}
         </label>
       )}
       <div className="relative flex min-w-0 items-center">
