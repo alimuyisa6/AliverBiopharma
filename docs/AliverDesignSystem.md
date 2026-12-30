@@ -279,3 +279,9 @@ No production deployment is part of this initial design-system foundation change
 - The Continue Learning rail and curriculum selection cards now expose their visual progress indicators as named progress bars with minimum, maximum, and clamped current values.
 - The visual fill uses the same clamped percentage exposed to assistive technology, preventing out-of-range API values from producing inconsistent announcements and rendering.
 - Existing progress data, navigation, layout, and styling remain unchanged. No new component, stylesheet, dependency, or business rule was introduced.
+
+### Profile notification switch names
+
+- Each notification preference switch now has a distinct accessible name that identifies its module and delivery channel (in-app, email, or push).
+- The existing switch role, checked state, click handler, preference payload, and visual presentation are unchanged.
+- This corrects unnamed controls without changing notification behaviour or introducing new UI infrastructure.
