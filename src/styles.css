@@ -222,12 +222,6 @@
   main { min-width: 0; }
 }
 
-@layer utilities {
-  main.bg-background {
-    background-color: transparent;
-  }
-}
-
 html {
   min-width: 320px;
   min-height: 100%;
