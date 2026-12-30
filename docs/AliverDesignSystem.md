@@ -234,3 +234,8 @@ No production deployment is part of this initial design-system foundation change
 - Escape closes the dialog, and background document scrolling is suspended while the menu is open and restored on close.
 - Closed-menu content is removed from keyboard navigation using the native `inert` state; no additional component, stylesheet, or dependency was introduced.
 - Browser and assistive-technology verification is still outstanding. Confirm `inert` behaviour and focus handling in the supported browser matrix before treating this area as complete.
+
+### Shared page-header contract correction
+
+- The existing `PageHeader` accepted a `label` prop at multiple call sites but did not render it. The shared component now displays that eyebrow label above the page title using a single semantic token in the existing `design-system.jsx` contract.
+- This restores the intended page context on affected pages without changing their route, data, title, subtitle, or page-specific styling. No new stylesheet or dependency was added.
