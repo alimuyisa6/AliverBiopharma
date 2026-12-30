@@ -144,26 +144,27 @@ export default function NotificationCenter() {
                   <div
                     className={'border-b border-border p-3 transition last:border-b-0 ' + (notification.is_read ? 'bg-surface' : 'bg-primary-50/70') + (notification.action_url ? ' cursor-pointer hover:bg-background' : '')}
                     key={notification.id}
-                    role={notification.action_url ? 'button' : undefined}
-                    tabIndex={notification.action_url ? 0 : undefined}
-                    onClick={() => handleNotificationClick(notification)}
-                    onKeyDown={(event) => {
-                      if (notification.action_url && (event.key === 'Enter' || event.key === ' ')) {
-                        event.preventDefault();
-                        handleNotificationClick(notification);
-                      }
-                    }}
                   >
                     <div className="flex items-start gap-3">
                       <span className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface text-primary-700">
                         <Icon name={notification.icon === 'dna' ? 'microscope' : notification.icon || 'bell'} className="h-5 w-5" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-bold leading-5 text-text">{notification.title}</div>
-                        {notification.body && <div className="mt-1 break-words text-sm leading-5 text-muted">{notificationBody(notification.body)}</div>}
-                        <div className="mt-1.5 text-xs font-medium text-muted">{formatNotificationTime(notification.created_at)}</div>
+                        {notification.action_url ? (
+                          <button type="button" className="block w-full rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" onClick={() => handleNotificationClick(notification)}>
+                            <span className="block text-sm font-bold leading-5 text-text">{notification.title}</span>
+                            {notification.body && <span className="mt-1 block break-words text-sm leading-5 text-muted">{notificationBody(notification.body)}</span>}
+                            <span className="mt-1.5 block text-xs font-medium text-muted">{formatNotificationTime(notification.created_at)}</span>
+                          </button>
+                        ) : (
+                          <>
+                            <div className="text-sm font-bold leading-5 text-text">{notification.title}</div>
+                            {notification.body && <div className="mt-1 break-words text-sm leading-5 text-muted">{notificationBody(notification.body)}</div>}
+                            <div className="mt-1.5 text-xs font-medium text-muted">{formatNotificationTime(notification.created_at)}</div>
+                          </>
+                        )}
                       </div>
-                      <button type="button" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted transition hover:bg-background hover:text-text" onClick={(event) => handleDismiss(event, notification.id)} aria-label="Dismiss notification">
+                      <button type="button" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted transition hover:bg-background hover:text-text" onClick={(event) => handleDismiss(event, notification.id)} aria-label={"Dismiss notification: " + notification.title}>
                         <Icon name="close" size="xs" />
                       </button>
                     </div>
