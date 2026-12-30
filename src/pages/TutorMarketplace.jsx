@@ -136,6 +136,7 @@ export default function TutorMarketplace() {
         <section className="mb-8 grid gap-3 bg-primary-50 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.4fr)_minmax(12rem,0.4fr)]" aria-label="Tutor filters">
           <Input
             type="text"
+            aria-label={level === 'Pharmacy' ? 'Search tutors by name, specialty, or course unit' : 'Search tutors by name, specialty, or subject'}
             placeholder={level === 'Pharmacy' ? 'Search by name, specialty, or course unit' : 'Search by name, specialty, or subject'}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -171,7 +172,7 @@ export default function TutorMarketplace() {
         </section>
 
         <section className="mb-4 flex flex-wrap items-center justify-between gap-3 bg-secondary-50 px-4 py-3" aria-labelledby="available-tutors-heading">
-          <div><h2 id="available-tutors-heading" className="text-xl font-bold text-primary-900">Available tutors</h2><p className="mt-1 text-sm text-slate-500">{tutors.length} {tutors.length === 1 ? "tutor" : "tutors"} match your search</p></div>
+          <div><h2 id="available-tutors-heading" className="text-xl font-bold text-primary-900">Available tutors</h2><p className="mt-1 text-sm text-slate-500" role="status">{tutors.length} {tutors.length === 1 ? "tutor" : "tutors"} match your search</p></div>
           {(search || subjectFilter || formatFilter) && <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-primary-700 transition hover:bg-primary-50" onClick={() => { setSearch(""); setSubjectFilter(""); setFormatFilter(""); }}>Clear filters <span aria-hidden="true">×</span></button>}
         </section>
 
