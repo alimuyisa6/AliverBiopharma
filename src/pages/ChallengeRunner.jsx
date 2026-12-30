@@ -35,7 +35,7 @@ export default function ChallengeRunner({ forcedType }) {
 
   if (loading) return <main className="flex min-h-[70vh] items-center justify-center bg-primary-50" aria-busy="true"><Spinner size="lg" /></main>;
   if (error) return (
-    <main className="min-h-screen bg-primary-50 px-4 py-12 sm:px-6">
+    <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6">
       <section className="mx-auto grid max-w-2xl justify-items-center gap-4 rounded-3xl border border-border bg-white p-7 text-center shadow-sm sm:p-10" role="alert">
         <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-700"><Icon name="circle-exclamation" size="2rem" /></span>
         <h1 className="text-2xl font-extrabold text-primary-900">We couldn’t open this challenge</h1>
