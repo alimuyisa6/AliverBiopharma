@@ -66,8 +66,8 @@ export default function LearningSetup() {
             : result.default_group_id || '');
         }
       })
-      .catch(() => {
-        if (active) setError('We could not load the available classes or programmes.');
+      .catch((loadError) => {
+        if (active) setError(loadError?.message || 'This learning area is not available for the selected country yet. Choose another country or learning area.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -96,8 +96,8 @@ export default function LearningSetup() {
           setStudyId((current) => result.studies?.some((study) => study.id === current) ? current : '');
         }
       })
-      .catch(() => {
-        if (active) setError('We could not load the available subjects or course units.');
+      .catch((loadError) => {
+        if (active) setError(loadError?.message || 'We could not load the available subjects or course units.');
       })
       .finally(() => {
         if (active) setLoading(false);
