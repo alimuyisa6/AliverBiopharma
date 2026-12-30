@@ -154,12 +154,9 @@ export default function LearningSetup() {
             <div className="platform-onboarding__field">
               <label htmlFor="learning-country">Country whose curriculum you want to follow</label>
               <select id="learning-country" value={countryCode} disabled={countryLoading || countrySaving} onChange={async (event) => {
+                const previousCountry = countryCode;
                 const nextCountry = event.target.value;
                 setCountryCode(nextCountry);
-                setLevelId('');
-                setGroupId('');
-                setStudyId('');
-                setCatalogue({ levels: [], groups: [], studies: [] });
                 setError('');
                 if (!nextCountry) return;
                 setCountrySaving(true);
@@ -167,14 +164,21 @@ export default function LearningSetup() {
                   await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
                 } catch (saveError) {
                   setError(saveError?.message || 'We could not save your learning country.');
-                  setCountryCode('');
+                  setCountryCode(previousCountry);
                   return;
                 } finally {
                   setCountrySaving(false);
                 }
                 setLoading(true);
                 getRequest('onboarding', 'learning_options', { country_code: nextCountry })
-                  .then((result) => setCatalogue(result || { levels: [], groups: [], studies: [] }))
+                  .then((result) => {
+                    setCatalogue(result || { levels: [], groups: [], studies: [] });
+                    if (!result?.levels?.some((level) => level.id === levelId)) {
+                      setLevelId('');
+                      setGroupId('');
+                      setStudyId('');
+                    }
+                  })
                   .catch((loadError) => setError(loadError?.message || 'No curriculum could be loaded for this country.'))
                   .finally(() => setLoading(false));
               }}>
