@@ -333,3 +333,11 @@ No production deployment is part of this initial design-system foundation change
 - The tutor search input now has an accessible name that reflects the active curriculum context (subject or course unit) without changing its visible placeholder or layout.
 - The matching tutor count is exposed as a status announcement so assistive-technology users receive feedback when filters change the result set.
 - Search filtering, curriculum filters, tutor data, contact actions, and navigation are unchanged.
+
+
+### Career Hub and tutor profile loading states
+
+- Candidate match checks, opportunity searches, and tutor profile loading now expose their visible progress messages as status announcements.
+- Career Hub match and opportunity result containers expose their busy state while data is loading.
+- Candidate match scores are converted to finite numeric values before display and announcement, preventing invalid numeric payloads from rendering as `NaN`.
+- API calls, matching rules, opportunity filters, profile data, and navigation are unchanged.
