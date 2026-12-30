@@ -119,7 +119,7 @@ export default function InfoPage() {
   if (loading) {
     return (
       <motion.div
-        className="min-h-screen bg-background"
+        className="min-h-screen bg-transparent"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
