@@ -48,9 +48,10 @@ export function ProgressRing({
   );
 }
 
-export default function ProgressBar({ value = 0, max = 100, variant = 'primary', showLabel, size }) {
+export default function ProgressBar({ value = 0, max = 100, variant = 'primary', showLabel, size, ariaLabel }) {
   const safeMax = Number(max) > 0 ? Number(max) : 100;
-  const pct = Math.min(100, Math.max(0, (Number(value) / safeMax) * 100));
+  const numericValue = Number(value);
+  const pct = Math.min(100, Math.max(0, (Number.isFinite(numericValue) ? numericValue : 0) / safeMax * 100));
   const variantKey = variant.replace(/^progress-/, '');
   const supportedVariants = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
   const colorVariant = supportedVariants.includes(variantKey) ? variantKey : 'primary';
@@ -60,9 +61,7 @@ export default function ProgressBar({ value = 0, max = 100, variant = 'primary',
         className={`ab-progress-bar ab-progress-bar--${colorVariant}`}
         value={pct}
         max="100"
-        aria-valuenow={Number(value) || 0}
-        aria-valuemin="0"
-        aria-valuemax={safeMax}
+        aria-label={ariaLabel || `${Math.round(pct)}% complete`}
       />
       {showLabel && <span className="ab-progress-label">{Math.round(pct)}%</span>}
     </div>
