@@ -16,13 +16,25 @@ begin
   );
 
   if request_role <> 'service_role' and current_user <> 'service_role' then
+    if tg_op = 'INSERT' and (
+      new.level_approval_status is not null
+      or new.level_approved_at is not null
+      or new.level_approved_by is not null
+      or new.authorization_version is not null
+      or new.learning_setup_completed = true
+    ) then
+      raise exception 'Curriculum approval and setup state are managed by the platform'
+        using errcode = '42501';
+    end if;
+
     if tg_op = 'UPDATE' and (
       new.level_approval_status is distinct from old.level_approval_status
       or new.level_approved_at is distinct from old.level_approved_at
       or new.level_approved_by is distinct from old.level_approved_by
       or new.authorization_version is distinct from old.authorization_version
+      or new.learning_setup_completed is distinct from old.learning_setup_completed
     ) then
-      raise exception 'Curriculum approval metadata is managed by the platform'
+      raise exception 'Curriculum approval and setup state are managed by the platform'
         using errcode = '42501';
     end if;
 
