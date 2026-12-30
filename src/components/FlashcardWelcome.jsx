@@ -20,7 +20,7 @@ export default function FlashcardWelcome({ user, level, discipline, cls, onDone 
   }, [onDone]);
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
+    <div className="min-h-screen w-full bg-transparent text-foreground">
       <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col items-center justify-center px-4 py-10 text-center">
         <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-primary-950 sm:text-3xl">You're all set</h2>
         <p className="mt-3 text-sm leading-6 text-slate-600">
