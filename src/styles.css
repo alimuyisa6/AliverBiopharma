@@ -179,10 +179,6 @@
     color: var(--color-foreground);
   }
 
-  main.bg-background {
-    background-color: transparent;
-  }
-
   h1,
   h2,
   h3,
@@ -224,6 +220,12 @@
   }
 
   main { min-width: 0; }
+}
+
+@layer utilities {
+  main.bg-background {
+    background-color: transparent;
+  }
 }
 
 html {
