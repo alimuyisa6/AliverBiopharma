@@ -4,7 +4,6 @@ alter table public.user_profiles
 update public.user_profiles profile
 set learning_setup_completed = true
 where profile.learning_setup_completed = false
-  and profile.onboarding_completed = true
   and profile.learning_country_code is not null
   and profile.active_level_id is not null
   and profile.active_group_id is not null
