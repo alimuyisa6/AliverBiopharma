@@ -318,3 +318,11 @@ No production deployment is part of this initial design-system foundation change
 - Recall XP, accuracy, and topic mastery indicators provide context-specific labels.
 - Progress values are normalized before rendering, including invalid numeric inputs.
 - Achievement icons expose the achievement name to assistive technology.
+
+
+### Career Hub FAQ structure and announcements
+
+- The public FAQ region now has a programmatic name associated with its visible heading.
+- FAQ loading feedback is exposed as a status announcement.
+- The same information-fetch error is announced once in the hero rather than repeated as a second alert in the FAQ region.
+- FAQ data, request handling, terms content, routes, and Career Hub workflows are unchanged.
