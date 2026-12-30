@@ -1,0 +1,190 @@
+# AliverBiopharm Design System (ABDS)
+
+## Purpose
+
+ABDS is the product-specific design standard for AliverBiopharm. It adopts documented design and engineering practices from Apple Human Interface Guidelines, Google Material Design 3, Microsoft Fluent 2, and IBM Carbon without copying any company's visual identity or introducing a second component framework.
+
+The existing AliverBiopharm brand and application architecture remain authoritative. This document guides the evolution of the current implementation; it does not authorize an unapproved palette, font, logo, or product-behaviour change.
+
+## Research references
+
+### Apple Human Interface Guidelines
+
+- Design principles: https://developer.apple.com/design/human-interface-guidelines/design-principles/
+- Layout: https://developer.apple.com/design/human-interface-guidelines/layout
+- Typography: https://developer.apple.com/design/human-interface-guidelines/typography
+- Color: https://developer.apple.com/design/human-interface-guidelines/color/
+
+Adopt: purpose-led design, user agency, familiar and consistent interactions, clear feedback, progressive disclosure, readable typography, adaptable layouts, and accessibility from the beginning.
+
+### Google Material Design 3
+
+- Material Design 3: https://m3.material.io/
+- Color roles: https://m3.material.io/styles/color/roles
+- Typography: https://m3.material.io/styles/typography/overview
+- Material 3 implementation and accessibility guidance: https://developer.android.com/develop/ui/compose/designsystems/material3
+
+Adopt: semantic color roles, paired foreground/background tokens, reusable design tokens, coherent type scales, adaptive layouts, and consistent component states. Do not import Material's default palette or replace Aliver's brand styling.
+
+### Microsoft Fluent 2
+
+- Fluent 2: https://fluent2.microsoft.design/
+- Design tokens: https://fluent2.microsoft.design/design-tokens/
+- Accessibility: https://fluent2.microsoft.design/accessibility
+
+Adopt: global and semantic token layers, consistent component APIs, predictable interaction states, theme-aware tokens, accessible structure and navigation, and platform-appropriate responsive behaviour.
+
+### IBM Carbon
+
+- Carbon Design System: https://carbondesignsystem.com/
+- Foundations and spacing: https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview
+- Component catalogue: https://www.carbondesignsystem.com/building-blocks/core/components/overview/components
+- Accessibility and color contrast: https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/color
+- Component definition of done: https://www.carbondesignsystem.com/getting-started/contributing/component-checklist
+
+Adopt: modular components, disciplined spacing, data-dense interface patterns, documented component behaviour, and a definition of done covering design, code, accessibility, tests, and documentation.
+
+## Repository baseline inspected
+
+Repository: `alimuyisa6/AliverBiopharma`  
+Baseline branch: `main`  
+Application: React 18, React Router 6, Vite 5, Tailwind CSS 4  
+Primary stylesheet: `src/styles.css`  
+Shared component and utility contracts: `src/design-system.jsx`  
+Stylesheet entry point: imported once by `src/main.jsx`
+
+### Existing architecture to preserve
+
+- Keep `src/styles.css` as the only global stylesheet and Tailwind entry point.
+- Keep reusable icon mappings and shared UI class contracts in `src/design-system.jsx`.
+- Prefer existing Tailwind utilities and existing shared contracts over new CSS selectors.
+- Do not add another stylesheet, CSS module, styling framework, component library, or dependency for this design-system work.
+- Do not move business rules, authorization, data visibility, or security decisions into the frontend.
+- Keep runtime-derived inline styles only where values genuinely depend on runtime data or measurements.
+
+### Current theme values observed in `src/styles.css`
+
+The current repository theme is the source of truth for implementation until the brand owner explicitly approves a change:
+
+| Token | Current value |
+|---|---|
+| Background | `#FCF5F5` |
+| Surface | `#FFFFFF` |
+| Border | `#E3D1D2` |
+| Text | `#2E2020` |
+| Muted | `#715E5F` |
+| Primary | `#2457A6` |
+| Accent | `#C4666F` |
+| Success | `#477A45` |
+| Warning | `#F37F29` |
+| Danger | `#C62828` |
+| Heading font token | `DM Serif Display` |
+| Body font token | `DM Sans` |
+
+These are observations, not a proposal to rebrand. They must not be silently replaced during component or layout work.
+
+## ABDS design principles
+
+1. User task first: each page should make its primary purpose and next action immediately understandable.
+2. Clear hierarchy: use semantic headings, alignment, grouping, and spacing rather than decorative containers.
+3. Consistency: a component should have the same meaning, visual treatment, and behaviour wherever reused.
+4. Progressive disclosure: reveal advanced options when they become relevant; avoid overwhelming first-time users.
+5. Responsive by available space: content must reflow without clipping, horizontal page overflow, or loss of functionality down to 320 CSS pixels.
+6. Accessible by default: support keyboard use, visible focus, semantic HTML, screen readers, reduced motion, and sufficient contrast.
+7. Feedback and recovery: provide clear loading, success, warning, empty, validation, and error states; preserve user input where safe.
+8. Content integrity: scientific content, diagrams, tables, and learning controls must remain readable and must not be simplified in ways that change their meaning.
+9. Performance: avoid unnecessary animation, oversized assets, repeated rendering, and new runtime dependencies.
+10. Maintainability: solve shared problems in existing shared components or contracts, not through page-specific patches.
+
+## Implementation standards
+
+### Foundations
+
+- Use existing semantic theme tokens for foreground, surface, border, primary, accent, and status roles.
+- Never use a colour alone to communicate status; pair it with text, iconography, or another non-colour cue.
+- Use the existing font tokens; do not introduce a new typeface as part of a component migration.
+- Use a consistent spacing scale through existing Tailwind spacing utilities.
+- Use existing radius and surface conventions; do not add decorative shadows or cards to every content group.
+- Keep headings, body copy, labels, helper text, and metadata visually distinct and readable.
+
+### Components
+
+Before creating a component, search the existing shared component tree and `src/design-system.jsx` for an equivalent. Extend or repair the existing implementation where appropriate.
+
+Every interactive component must define and support:
+- Default
+- Hover, where the input method supports it
+- Focus-visible
+- Active or selected
+- Disabled
+- Loading, where applicable
+- Error or validation, where applicable
+
+Use native semantic elements when they provide the required behaviour. Buttons perform actions; links navigate. Form controls require programmatic labels and associated error/help text.
+
+### Layout and responsive behaviour
+
+- Design mobile-first and verify narrow screens, tablet widths, and desktop layouts.
+- Prevent accidental horizontal overflow at 320 CSS pixels.
+- Allow text and controls to wrap; do not truncate essential scientific or instructional content.
+- Tables may use a labelled, contained horizontal scroll region when a true tabular layout cannot reflow.
+- Keep navigation predictable and preserve access to essential actions at every breakpoint.
+- Respect reduced-motion preferences.
+
+### Accessibility acceptance criteria
+
+Target WCAG 2.2 AA for new and materially changed interfaces.
+
+- Normal text contrast: at least 4.5:1.
+- Large text contrast: at least 3:1.
+- Essential non-text controls and visual boundaries: at least 3:1 where WCAG requires it.
+- All functions usable by keyboard with a logical focus order and visible focus.
+- Correct landmarks, heading order, labels, accessible names, and status announcements.
+- Errors are identified in text and associated with their controls.
+- Motion is non-essential and respects `prefers-reduced-motion`.
+
+### Data-heavy and scientific interfaces
+
+Use Carbon's data-presentation discipline without importing its package:
+- Clear table headers and row/column relationships.
+- Units, scales, legends, and labels for charts.
+- Status indicators that do not rely on colour alone.
+- Responsive containers for wide data.
+- Preserve precision, significant figures, and scientific notation.
+- Do not replace scientific diagrams with decorative illustrations.
+
+## Repository audit findings and constraints
+
+The existing codebase already has a centralized stylesheet and a substantial shared UI contract object. This is a useful base and must not be duplicated.
+
+The shared contract object contains overlapping candidates that need consumer-level usage analysis before any consolidation (for example page/container shells, button aliases, and input/card variants). Do not delete or rename a contract based only on its definition; first identify every consumer and verify the replacement is behaviourally and visually equivalent.
+
+The global stylesheet currently contains the theme, Tailwind v4 setup, base rules, reduced-motion handling, and shared component contracts. All future styling changes must be made in this file only when a non-utility rule is genuinely necessary. Prefer modifying the existing rule rather than appending a competing override.
+
+The repository also has an existing Tailwind migration audit at `docs/TailwindMigrationAudit.md`. Treat it as historical implementation context and verify its claims against the current branch before relying on them.
+
+## Definition of done for each migrated area
+
+- Existing page and component source inspected before edits.
+- Existing shared components and class contracts searched before adding anything.
+- No duplicate stylesheet or competing global selector.
+- No unnecessary dependencies or duplicated component implementations.
+- Existing routes, data flow, authentication, authorization, and business logic preserved.
+- Responsive checks include 320px, mobile, tablet, and desktop.
+- Keyboard and focus behaviour checked.
+- Text and non-text contrast checked against WCAG 2.2 AA.
+- Loading, empty, success, error, disabled, and selected states checked where applicable.
+- Build and relevant tests pass.
+- Diff reviewed for unrelated changes and accidental regressions.
+
+## Rollout sequence
+
+1. Complete the inventory of global styles, shared contracts, and component consumers.
+2. Resolve the current design-token and component-contract inconsistencies without changing the approved brand.
+3. Audit shared shell and navigation components.
+4. Audit and improve the most widely reused controls: buttons, links, fields, status feedback, cards, dialogs, and tables.
+5. Apply the verified shared components to page families in controlled batches.
+6. Run responsive, accessibility, build, and regression checks after each batch.
+7. Review the final diff before merge or deployment.
+
+No production deployment is part of this initial design-system foundation change.
