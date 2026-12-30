@@ -7,6 +7,7 @@ import { UI } from '../../design-system';
  * that pass an illustration render the reserved visual area beneath the title.
  */
 export default function PageHeader({
+  label,
   title,
   subtitle,
   icon,
@@ -17,6 +18,7 @@ export default function PageHeader({
 }) {
   return (
     <header className={`${UI.pageTitle} ${className}`.trim()}>
+      {label && <p className={UI.pageTitleLabel}>{label}</p>}
       <h1 className={UI.pageTitleHeading}>
         {icon && <Icon name={icon === 'dna' ? 'microscope' : icon} className="h-8 w-8 shrink-0 text-primary-700 sm:h-10 sm:w-10" />}
         <span>{title}</span>
