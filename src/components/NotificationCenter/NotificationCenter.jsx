@@ -32,6 +32,7 @@ export default function NotificationCenter() {
   const [open, setOpen] = useState(false);
   const [hasNewNotification, setHasNewNotification] = useState(false);
   const rootRef = useRef(null);
+  const triggerRef = useRef(null);
   const latestNotificationRef = useRef(null);
   const panelId = useId();
 
@@ -64,7 +65,10 @@ export default function NotificationCenter() {
       if (!rootRef.current || !rootRef.current.contains(event.target)) setOpen(false);
     };
     const handleEscape = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleEscape);
@@ -100,13 +104,14 @@ export default function NotificationCenter() {
   return (
     <div className="relative inline-flex shrink-0" ref={rootRef}>
       <button
+        ref={triggerRef}
         type="button"
         className={'relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ' + (hasNewNotification ? 'ring-2 ring-secondary-200' : '')}
         onClick={() => setOpen((current) => !current)}
         aria-label={unreadCount ? 'Notifications, ' + unreadCount + ' unread' : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
       >
         <Icon name="bell" size="md" />
         {unreadCount > 0 && <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-red-600 px-1 text-[10px] font-extrabold leading-none text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
