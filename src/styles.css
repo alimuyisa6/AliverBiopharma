@@ -137,7 +137,20 @@
   --ab-secondary-ink: var(--color-secondary-800);
   color-scheme: light;
   font-family: var(--font-body);
-  background: var(--color-background);
+  background-color: var(--color-background);
+  --ab-pattern-size: 82px;
+  --ab-pattern-c1: #FCFDFE;
+  --ab-pattern-c2: #FFFFFF;
+  --ab-pattern-c3: #F7FAFD;
+  --ab-pattern-g: var(--ab-pattern-c3) 0 120deg, transparent 0;
+  background-image:
+    conic-gradient(from -60deg at 50% calc(100% / 3), var(--ab-pattern-g)),
+    conic-gradient(from 120deg at 50% calc(200% / 3), var(--ab-pattern-g)),
+    conic-gradient(from 60deg at calc(200% / 3), var(--ab-pattern-c3) 60deg, var(--ab-pattern-c2) 0 120deg, transparent 0),
+    conic-gradient(from 180deg at calc(100% / 3), var(--ab-pattern-c1) 60deg, var(--ab-pattern-g)),
+    linear-gradient(90deg, var(--ab-pattern-c1) calc(100% / 6), var(--ab-pattern-c2) 0 50%, var(--ab-pattern-c1) 0 calc(500% / 6), var(--ab-pattern-c2) 0);
+  background-repeat: repeat;
+  background-size: calc(1.732 * var(--ab-pattern-size)) var(--ab-pattern-size);
   color: var(--color-foreground);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -162,20 +175,7 @@
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    background-color: var(--color-background);
-    --ab-pattern-size: 82px;
-    --ab-pattern-c1: #EFF4FA;
-    --ab-pattern-c2: #FFFFFF;
-    --ab-pattern-c3: #E5EEF8;
-    --ab-pattern-g: var(--ab-pattern-c3) 0 120deg, transparent 0;
-    background-image:
-      conic-gradient(from -60deg at 50% calc(100% / 3), var(--ab-pattern-g)),
-      conic-gradient(from 120deg at 50% calc(200% / 3), var(--ab-pattern-g)),
-      conic-gradient(from 60deg at calc(200% / 3), var(--ab-pattern-c3) 60deg, var(--ab-pattern-c2) 0 120deg, transparent 0),
-      conic-gradient(from 180deg at calc(100% / 3), var(--ab-pattern-c1) 60deg, var(--ab-pattern-g)),
-      linear-gradient(90deg, var(--ab-pattern-c1) calc(100% / 6), var(--ab-pattern-c2) 0 50%, var(--ab-pattern-c1) 0 calc(500% / 6), var(--ab-pattern-c2) 0);
-    background-repeat: repeat;
-    background-size: calc(1.732 * var(--ab-pattern-size)) var(--ab-pattern-size);
+    background-color: transparent;
     color: var(--color-foreground);
   }
 
