@@ -371,3 +371,16 @@ No production deployment is part of this initial design-system foundation change
 - The repository still has one global stylesheet, `src/styles.css`, imported once by `src/main.jsx`. No additional stylesheet was introduced.
 - Continue auditing every page family and shared component against the typography foundation, semantic HTML, accessible names, keyboard interaction, focus, responsive reflow, contrast, and loading/empty/error/success/disabled states.
 - A page or component is only marked complete after its actual source and consumers have been inspected. Repository-wide completion still requires full coverage, production build and relevant test results, browser checks at narrow/mobile/tablet/desktop widths, keyboard and assistive-technology review, and a final diff/security review.
+
+### Shared file upload feedback
+
+- File uploads now announce successful completion and distinguish an unsuccessful API response from a successful upload.
+- File deletion exposes an in-progress state, prevents overlapping delete actions, and announces successful removal.
+- The existing 10 MB client-side size check, accepted PDF/image types, upload endpoint, delete endpoint, and callback contract are unchanged.
+- The icon-only delete action no longer passes an invalid boolean icon name to the shared Button component.
+
+### Shared toast notification accessibility
+
+- Toast messages now expose status semantics for informational, warning, and success feedback, and alert semantics for errors.
+- Dismissal is a separately named native button, so notifications no longer depend on clicking a non-interactive container to close.
+- Existing toast message text, type styling, automatic timeout, provider API, and removal behaviour are preserved.
