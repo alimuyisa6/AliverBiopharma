@@ -16,7 +16,7 @@ export default function BiopharmToggle({
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange?.(event.target.checked)}
-        aria-label={ariaLabel || 'Toggle theme'}
+        aria-label={ariaLabel || 'Toggle option'}
       />
       <svg
         className="h-8 w-auto max-w-full transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary-600 peer-checked:text-primary-800"
