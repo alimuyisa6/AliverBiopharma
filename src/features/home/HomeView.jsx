@@ -209,7 +209,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
           
           <h2 id="home-challenge-heading" className="mt-2 text-2xl font-extrabold text-primary-900 sm:text-3xl">{challenge.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{challenge.description}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><Ribbon variant="pointed" tone="orange">{labels[challengeType] || 'Challenge'}</Ribbon><RoundedShapeTooltip tone="navy" content="XP means experience points. Earn them by completing learning activities."><span className="cursor-help underline decoration-dotted underline-offset-4">+{challenge.reward_xp} XP</span></RoundedShapeTooltip></div>
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-900"><Ribbon variant="pointed" tone="orange">{labels[challengeType] || 'Challenge'}</Ribbon><ThunderMark tone="orange" className="shrink-0" aria-label="Experience points" /><RoundedShapeTooltip tone="navy" content="XP means experience points. Earn them by completing learning activities."><span className="cursor-help underline decoration-dotted underline-offset-4">+{challenge.reward_xp} XP</span></RoundedShapeTooltip></div>
           <div className="mt-5"><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onOpen}>{challenge.passed ? 'View challenge' : 'Start challenge'}</ThreeDButton></div>
         </div>
         <StorysetIllustration name="onlineTest" alt="Learner taking a knowledge challenge" className="mx-auto hidden w-36 shrink-0 object-contain lg:block" />
