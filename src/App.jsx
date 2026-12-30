@@ -132,7 +132,13 @@ function LearningSetupEntryRedirect() {
 
   if (loading) return <PageSkeleton variant="compact" />;
 
-  return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;
+  const destination = user
+    ? user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required
+      ? '/learning/setup'
+      : '/dashboard'
+    : '/register?journey=learn';
+
+  return <Navigate to={destination} replace />;
 }
 
 function PlatformOnboardingEntry() {
