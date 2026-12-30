@@ -239,3 +239,10 @@ No production deployment is part of this initial design-system foundation change
 
 - The existing `PageHeader` accepted a `label` prop at multiple call sites but did not render it. The shared component now displays that eyebrow label above the page title using a single semantic token in the existing `design-system.jsx` contract.
 - This restores the intended page context on affected pages without changing their route, data, title, subtitle, or page-specific styling. No new stylesheet or dependency was added.
+
+
+### Shared form validation token correction
+
+- Input, Select, and Textarea now use the existing semantic danger colour roles for invalid borders, focus treatment, validation messages, and required-field indicators instead of hard-coded red utility shades.
+- The form controls retain their existing labels, generated IDs, hint/error associations, native disabled behaviour, and component APIs. No palette value, stylesheet, dependency, route, or validation/business rule was changed.
+- This is a token-consistency correction; rendered contrast and focus-ring behaviour still require browser verification against the full theme and supported browser matrix.
