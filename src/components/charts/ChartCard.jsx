@@ -22,7 +22,7 @@ export default function ChartCard({
   }
 
   return (
-    <section className={`w-full min-w-0 ${className}`} aria-labelledby={titleId}>
+    <section className={`w-full min-w-0 ${className}`} aria-labelledby={title ? titleId : undefined} aria-busy={loading}>
       <div className="overflow-hidden rounded-2xl border border-border bg-surface">
         <header className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
           <div className="min-w-0">
