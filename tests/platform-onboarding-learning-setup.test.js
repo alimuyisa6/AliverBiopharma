@@ -7,6 +7,7 @@ const auth = await readFile(new URL('../lib/auth.js', import.meta.url), 'utf8');
 const authPage = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const learningSetup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
+const context = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 
 test('learner registration does not require curriculum or country selection during onboarding', () => {
   assert.match(onboarding, /journey === 'learn'[\s\S]*?mode: 'learning'[\s\S]*?destination/);
