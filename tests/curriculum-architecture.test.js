@@ -47,7 +47,7 @@ test('authoritative curriculum metadata is not exposed to browser roles', () => 
 });
 
 test('architecture keeps Uganda school Biology and tertiary Pharmacy authority paths separate', () => {
-  assert.match(architecture, /N1|NCDC/i);
+  assert.match(architecture, /NCDC/i);
   assert.match(architecture, /P1–P3/);
   assert.match(architecture, /S1–S4/);
   assert.match(architecture, /S5–S6/);
