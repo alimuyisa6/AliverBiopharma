@@ -125,7 +125,7 @@ export default function ChartExportButton({
       <button
         type="button"
         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
-        aria-label="Export chart"
+        aria-label="Export chart data"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((current) => !current)}
@@ -138,9 +138,9 @@ export default function ChartExportButton({
           <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={() => handleExport('csv')}>
             Export CSV
           </button>
-          <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={() => handleExport('png')}>
+          {targetRef && <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" onClick={() => handleExport('png')}>
             Export PNG
-          </button>
+          </button>}
         </div>
       )}
     </div>
