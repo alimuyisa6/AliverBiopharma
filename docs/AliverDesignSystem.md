@@ -310,3 +310,11 @@ No production deployment is part of this initial design-system foundation change
 
 - True/false choices are exposed as a named group.
 - Each choice exposes its selected state with `aria-pressed`, while the visible selected treatment remains in place.
+
+
+### Recall progress indicators
+
+- Shared progress bars expose an accessible name while retaining native `<progress>` semantics.
+- Recall XP, accuracy, and topic mastery indicators provide context-specific labels.
+- Progress values are normalized before rendering, including invalid numeric inputs.
+- Achievement icons expose the achievement name to assistive technology.
