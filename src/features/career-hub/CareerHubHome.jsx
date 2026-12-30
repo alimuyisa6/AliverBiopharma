@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getCareerHubPublicInformation } from '../../api/client';
 import CareerHubFrame from './CareerHubFrame';
+import { CloudHighlight, Ribbon, ShapeFrame } from '../../components/ShapeLibrary';
 
 export default function CareerHubHome() {
   const [information, setInformation] = useState({ terms: null, faqs: { items: [] } });
@@ -31,7 +32,7 @@ export default function CareerHubHome() {
     >
       <section className="career-hub-hero">
         <div className="career-hub-hero-copy">
-          <p>Science jobs and careers</p>
+          <Ribbon variant="horizontal" tone="cyan">SCIENCE CAREERS</Ribbon>
           <h2>Find work that fits your skills.</h2>
           <p>
             Add your experience, then find jobs that suit you. Employers can post vacancies, but your details stay private until you agree to an introduction.
@@ -48,18 +49,18 @@ export default function CareerHubHome() {
           )}
           {error && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
         </div>
-        <aside className="career-hub-hero-aside">
+        <ShapeFrame as="aside" shape="cloud" tone="orange" className="career-hub-hero-aside">
           <h3>How it works</h3>
           <ol>
             <li><strong>01</strong><span>Add your qualifications and experience.</span></li>
             <li><strong>02</strong><span>Employers post jobs and find suitable candidates.</span></li>
             <li><strong>03</strong><span>We share your details only when you agree.</span></li>
           </ol>
-        </aside>
+        </ShapeFrame>
       </section>
 
       <section className="career-hub-section-heading">
-        <h2>Good matches start with clear information.</h2>
+        <CloudHighlight as="div" tone="cyan" className="inline-block max-w-full"><h2>Good matches start with clear information.</h2></CloudHighlight>
         <p>We look beyond job titles. Your skills, experience, work preferences and salary expectations all matter.</p>
       </section>
       <section className="career-hub-principles" aria-label="How Career Hub works">
