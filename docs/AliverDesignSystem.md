@@ -407,7 +407,7 @@ No production deployment is part of this initial design-system foundation change
 ### Audit evidence and release boundary
 
 - Source inventory at this branch: 44 page files, 49 feature files, and 107 component files (200 JSX/TSX files total).
-- The inventory was statically screened for missing button types, missing image alt attributes, one-off font-family utilities, form presence, and existing live-region semantics. High-confidence findings were followed up in the affected files; static screening does not replace manual review of every rendered state.
+- A targeted static source scan was applied to the page, feature, and component files inspected during this pass for missing button types, image alt attributes, one-off font-family utilities, form presence, and live-region semantics. High-confidence findings were followed up in affected files. The inventory count is complete, but this is not a claim that every one of the 200 files has passed a line-by-line or rendered-state review.
 - The single global stylesheet remains `src/styles.css`, imported once from `src/main.jsx`. No duplicate stylesheet or framework was added.
 - Global typography tokens and preferences have been connected, but the full visual audit is not yet certified. Remaining release checks include rendered typography at all breakpoints, dark/light theme contrast, text resizing at 90–120%, keyboard-only and screen-reader checks, full test suite, production build, and responsive browser review.
 - The design branch is one commit behind `main` at the last comparison. Reconcile that change and repeat the diff review before merge.
