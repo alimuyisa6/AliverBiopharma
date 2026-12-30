@@ -1,88 +1,121 @@
-# Country-specific curriculum architecture
+# Country-specific Biology and Pharmacy curriculum architecture
 
-## Purpose
+## Current product scope
 
-Provide one normalized, version-aware model for country-specific Biology and Pharmacy curricula. National authorities remain authoritative; international frameworks are comparison aids only. A country is never marked complete because another country's syllabus was copied or because a learning note exists.
+AliverBiopharm currently develops two curriculum families only:
+
+1. Biology.
+2. Pharmacy.
+
+Do not add Primary Science Foundations, Chemistry, Physics or other curriculum sections. Do not create general primary-school curriculum records. Additional sections may be introduced only when the product owner directs.
+
+Biology and Pharmacy remain separate pathways with their own authorities, qualifications, source documents, curriculum versions, academic structures, content and verification rules.
 
 ## Authority and source provenance
 
-- `curriculum_authorities` identifies national curriculum bodies, examination authorities, higher-education/accreditation bodies and professional regulators.
-- `curriculum_source_documents` records the official source, document type, language, version, publication/effective dates, retrieval/verification status and checksum.
-- A catalogue can cite multiple sources, including a framework, syllabus, assessment guideline and teacher guide.
-- A source is not verified merely because its URL exists. Review the document itself and record who verified it and when.
+- Use the relevant national school curriculum authority for Biology.
+- Use the relevant higher-education accreditation and professional regulatory authorities for Pharmacy.
+- Record official source documents, document type, language, version, publication/effective dates, retrieval/verification status and checksum.
+- A catalogue can cite multiple sources, such as a syllabus, assessment guideline, teacher guide, accreditation standard and professional requirement.
+- A URL alone does not verify a source. The document must be reviewed and its provenance recorded.
 
 ## Catalogue identity and versions
 
-A `curriculum_catalogs` row represents one country + authority + qualification level + subject + version. Its existing uniqueness constraint preserves separate authorities and versions. The added language, education-structure and qualification metadata fields capture local context without imposing a universal grade system.
+A `curriculum_catalogs` row represents one country + authority + qualification/programme level + subject + version. Preserve distinct programmes and versions.
 
-Use `curriculum_catalog_groups` to map a catalogue to Aliver programme groups. The added stage/year/order/period metadata records the national structure. Never assume that the same group ID or grade label means the same curriculum in another country.
+Use `curriculum_catalog_groups` to map a catalogue to Aliver programme groups. Store the local year/level, stage, academic period, sequence and qualification metadata. Never assume that matching labels across countries represent equivalent curricula.
 
-Keep a prior catalogue version as superseded or archived; do not overwrite syllabus history. A new version gets a new catalogue row and explicit group/unit mappings.
+Keep previous versions for history and mark them superseded when an official replacement is confirmed. Never silently overwrite a syllabus or merge old and new versions.
 
-## Syllabus hierarchy
+## Biology programme structure
 
-Reuse `curriculum_units` as the hierarchical node store. Supported node types include unit, theme, module, topic, subtopic, lesson, concept and sub-course unit. Use parent-child relationships to represent the actual source structure. Do not force terms/semesters where the official syllabus does not specify them.
+For Uganda, keep each supplied NCDC Biology programme distinct:
 
-Use `curriculum_period_allocations` for documented term/semester period allocation and distinguish teaching, assessment, practical and revision allocations. Link each allocation to its catalogue-group mapping and unit.
+- Revised Lower Secondary Biology (Senior 1–4).
+- AEP Biology (Lower Secondary Levels 1–2).
+- Advanced Secondary Biology (Senior 5–6).
+- Advanced Secondary assessment guidance linked to the applicable S5–S6 syllabus version.
+
+Do not merge AEP levels into the ordinary Senior 1–4 pathway. Do not treat the 2019 Lower Secondary syllabus as current where the supplied 2023 revision supersedes it. Confirm implementation/effective status before activating the revised catalogue.
+
+Preserve the source hierarchy exactly where present: programme, year/level, term, theme, topic, subtopic, competency, learning outcome, suggested activity and assessment. Preserve periods and topic order as published.
+
+## Pharmacy programme structure
+
+Pharmacy is not part of NCDC school Biology. Build separate catalogues for each qualification actually recognised and offered in the country.
+
+For Uganda, the supplied source set includes:
+- Teacher's Guide for Diploma in Pharmacy (2016), structured as a three-year programme with semesters, module codes, module units, learning outcomes, preparatory activities, learning-working assignments, subtopics, content outlines, suggested teaching/learning methods, assessment and resources.
+- NCHE Minimum Standards for Bachelor of Pharmacy and Pharmaceutical Science Education (2019), which sets degree-level minimum course and professional training expectations.
+
+Do not combine the Diploma module structure with the Bachelor minimum-standards course matrix. Do not invent a semester plan for a degree standard that does not provide one. Confirm current programme approval, qualification status, professional regulator requirements, placement requirements and any later revisions before activation.
+
+## Syllabus hierarchy and teaching flow
+
+Reuse `curriculum_units` as the hierarchical node store. Use parent-child relationships to represent the actual source structure. Do not force terms, semesters, themes or modules where the source does not specify them.
+
+Use `curriculum_period_allocations` for documented term/semester allocations. Distinguish teaching, assessment, practical and revision allocations only where the source supports that distinction.
+
+Use the Aliver learning experience to make source content easier to learn without changing its curriculum meaning or order. A topic may be presented through:
+1. Topic orientation and why it matters.
+2. Prerequisite knowledge.
+3. Official competency and learning outcomes.
+4. Concepts taught in a clear sequence.
+5. Original explanations, examples and diagrams.
+6. Source-aligned practical or applied activity where present.
+7. Relevant real-life application.
+8. Formative checks and source-aligned assessment.
+9. Recap, retrieval practice and remediation.
+10. Completion and progression to the next source node.
+
+These are presentation steps, not additional official syllabus requirements. Omit steps that do not apply. Mark Aliver-created enrichment as supplementary. Never invent official learning outcomes, practicals or assessment rules.
+
+## Original writing standard
+
+Follow the source's structure, order, academic scope and depth, but write learner-facing explanations in original language.
+
+- Do not copy and paste source paragraphs.
+- Use simple, direct, natural language.
+- Retain scientific and professional accuracy.
+- Preserve essential technical terms where they are necessary.
+- Explain unfamiliar terms in plain language.
+- Do not omit, rearrange or invent syllabus requirements.
+- Retain internal source references so reviewers can compare Aliver content with the source.
 
 ## Learning outcomes, practical work and assessment
 
-- `curriculum_unit_outcomes`: source-linked learning outcomes, competencies, knowledge, skills and attitudes.
-- `curriculum_practical_activities`: purpose, materials, ordered procedure, expected observations and safety requirements.
-- `curriculum_assessment_requirements`: assessment type, prescribed requirement, weighting and duration.
-- Existing `curriculum_unit_blocks` remains the presentation/content-block mechanism for notes and media. It is not the authority for syllabus completeness.
+- `curriculum_unit_outcomes`: source-linked competencies and learning outcomes.
+- `curriculum_practical_activities`: source-supported purpose, materials, procedure, expected observations and safety requirements.
+- `curriculum_assessment_requirements`: source-linked assessment type, requirement, weighting and duration.
+- `curriculum_unit_blocks`: learner-facing explanations, examples, diagrams and media. This is the presentation/content mechanism, not proof of syllabus completeness.
+
+Keep official assessment guidance separate from Aliver-created practice questions. Label practice content clearly.
 
 ## Verification workflow
 
-Each catalogue has one `curriculum_catalog_verification` record:
-1. discovered — authority/catalogue identified;
-2. sourced — official source documents retrieved and provenance recorded;
-3. structured — classes, syllabus nodes and mappings extracted;
-4. reviewed — structure, outcomes, practicals and assessment reviewed;
-5. verified — coverage and all review gates complete, with named verifier and timestamp;
-6. superseded — replaced by a later official version.
+Each catalogue follows:
+1. discovered — programme and authority identified;
+2. sourced — official documents retrieved and provenance recorded;
+3. structured — complete hierarchy and mappings extracted;
+4. authored — original learner-facing content created against the mapped source;
+5. reviewed — source sequence, outcomes, practicals, assessment and authored content checked;
+6. verified — evidence-based coverage complete, with named verifier and timestamp;
+7. superseded — replaced by a later official version.
 
-The database check prevents a catalogue being marked verified unless coverage is 100%, all four review gates are true, and verifier/timestamp are present. Operational review must also confirm every official syllabus item is represented; percentages must be evidence-based, not manually inflated.
-
-## Instructional sequence in Aliver
-
-Each topic should render the following ordered learning journey where relevant:
-1. Topic orientation and relevance.
-2. Prerequisite knowledge.
-3. Official learning outcomes.
-4. Concept teaching in a coherent progression.
-5. Scientific diagrams and labelled models.
-6. Practical investigation or applied activity.
-7. Contextual application using appropriate local examples.
-8. Formative and syllabus-aligned assessment.
-9. Retrieval practice and revision.
-10. Completion and progress recording.
-
-These are Aliver instructional steps, not replacements for national teaching prescriptions. Omit a step only when it is genuinely not applicable; do not fabricate practicals or assessment requirements.
-
-## Uganda reference implementation
-
-For Uganda Biology, use NCDC as the school curriculum authority:
-- P1–P3: relevant biological foundations inside thematic learning, not an invented standalone Biology subject.
-- P4–P7: biological concepts within the relevant Integrated Science curriculum.
-- S1–S4: revised Lower Secondary Biology syllabus, including official sequence, term planner, learning outcomes and practical work.
-- S5–S6: current Advanced Secondary Biology syllabus and its assessment guidelines, kept separate from O-Level.
-- Preserve document title, source URL, publication/effective date, version and language for each official document.
-
-For Pharmacy, use Uganda's relevant higher-education accreditation and professional regulatory authorities. Do not place tertiary pharmacy qualifications under NCDC school Biology. Recognized qualifications, practical training, internship and professional requirements must be verified against the appropriate official sources before activation.
+A catalogue must not be marked verified unless all required source items are represented and reviewed. Do not inflate coverage percentages. Do not activate incomplete programmes.
 
 ## Global coverage
 
-The schema supports countries with multiple curriculum boards, federal/state authorities, multiple official languages, differing school year structures and distinct pharmacy qualification routes. Coverage is incremental. A country's catalogue is selectable only when its catalogue and group mappings are active; completeness is represented separately by verification status. Do not activate incomplete catalogues.
+The schema supports countries with different authorities, qualification systems, languages and academic calendars. Build Biology and Pharmacy country catalogues independently. A country's Biology status does not establish its Pharmacy status, or vice versa. International frameworks may help compare structures but do not replace national curricula, accreditation or professional regulation.
 
-## Existing data migration
+## Existing data migration and learner history
 
-- Audit existing `curriculum_units` and retain IDs to preserve references and learner progress.
-- Map existing units to a country/authority/version only after source review.
-- Do not duplicate a topic solely because a new curriculum version exists; use explicit cross-version relationships/mappings where equivalence is verified.
-- Do not delete or rewrite learner history when a syllabus changes.
-- Keep current catalogue mappings unchanged until each replacement has been checked end-to-end.
+- Audit existing curriculum units and retain IDs where they are referenced by learner progress.
+- Map existing units to country, authority, qualification and version only after source review.
+- Do not duplicate a topic merely because a new version exists; use explicit version relationships where equivalence is established.
+- Do not delete learner history when a syllabus changes.
+- Do not activate incomplete or unsupported country mappings.
 
 ## Access control
 
-The new metadata tables have RLS enabled and no client-facing policies. Browser clients must not write or read authoritative curriculum metadata directly. API handlers use the server-side Supabase service role after authorization and validation. Never move curriculum eligibility, catalogue activation, or verification decisions into frontend code.
+Authoritative curriculum metadata remains backend-managed. Browser clients must not write curriculum authorities, source provenance, official outcomes, practical requirements, assessment requirements or verification decisions. API handlers must authorize and validate privileged operations server-side. Curriculum availability, country mapping, qualification eligibility and completion must never be decided by frontend logic.
