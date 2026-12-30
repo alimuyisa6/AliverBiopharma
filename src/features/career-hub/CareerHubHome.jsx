@@ -78,10 +78,10 @@ export default function CareerHubHome() {
         </article>
       </section>
 
-      <section className="career-hub-faq">
-        <h2>Questions?</h2>
+      <section className="career-hub-faq" aria-labelledby="career-hub-faq-heading">
+        <h2 id="career-hub-faq-heading">Questions?</h2>
         {loading ? (
-          <p className="mt-4 text-sm text-muted">Loading answers…</p>
+          <p className="mt-4 text-sm text-muted" role="status">Loading answers…</p>
         ) : (
           <div className="mt-4">
             {(information.faqs?.items || []).map(item => (
@@ -93,7 +93,6 @@ export default function CareerHubHome() {
             {!information.faqs?.items?.length && <p className="mt-3 text-sm text-muted">No questions have been added yet.</p>}
           </div>
         )}
-        {error && <p className="mt-4 text-sm font-medium text-red-700" role="alert">{error}</p>}
       </section>
 
       {information.terms && (
