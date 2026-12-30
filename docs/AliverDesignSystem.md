@@ -271,3 +271,5 @@ No production deployment is part of this initial design-system foundation change
 - The initial platform onboarding and service-selection screens now share one option-loading hook and one referral-preserving navigation helper.
 - Each screen retains its own backend option source, copy, route behaviour, and layout. The shared hook preserves cancellation on unmount and the existing loading, empty, and error states.
 - No second onboarding component, stylesheet, or dependency was introduced; the two screens no longer maintain separate copies of the same fetch and referral-navigation logic.
+
+- The two onboarding screens also render their option cards through one shared `PlatformOptionGrid`, while retaining distinct headings, service-specific styling, endpoint sources, and footer copy.
