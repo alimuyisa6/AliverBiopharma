@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getCareerHubPublicInformation } from '../../api/client';
 import CareerHubFrame from './CareerHubFrame';
-import { CloudHighlight, Ribbon, ShapeFrame } from '../../components/ShapeLibrary';
+import { CloudHighlight, Ribbon } from '../../components/ShapeLibrary';
 
 export default function CareerHubHome() {
   const [information, setInformation] = useState({ terms: null, faqs: { items: [] } });
@@ -49,14 +49,14 @@ export default function CareerHubHome() {
           )}
           {error && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
         </div>
-        <ShapeFrame as="aside" shape="cloud" tone="orange" className="career-hub-hero-aside">
+        <aside className="career-hub-hero-aside">
           <h3>How it works</h3>
           <ol>
             <li><strong>01</strong><span>Add your qualifications and experience.</span></li>
             <li><strong>02</strong><span>Employers post jobs and find suitable candidates.</span></li>
             <li><strong>03</strong><span>We share your details only when you agree.</span></li>
           </ol>
-        </ShapeFrame>
+        </aside>
       </section>
 
       <section className="career-hub-section-heading">
