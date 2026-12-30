@@ -15,7 +15,7 @@ const Select = forwardRef(function Select(
       {label && (
         <label className={UI.fieldLabel} htmlFor={selectId}>
           {label}
-          {props.required && <span className="ml-1 text-red-700" aria-hidden="true">*</span>}
+          {props.required && <span className="ml-1 text-danger-text" aria-hidden="true">*</span>}
         </label>
       )}
       <div className="relative min-w-0">
