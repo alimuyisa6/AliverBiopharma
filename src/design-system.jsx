@@ -339,7 +339,7 @@ export const UI = Object.freeze({
   quizRulesList: 'grid gap-3 py-2 text-sm leading-6 text-foreground',
   quizRulesBullet: 'mr-2 inline-block h-2 w-2 rounded-full bg-primary',
   profile: {
-    page: 'min-h-screen w-full bg-primary-50 py-6 text-foreground sm:py-9',
+    page: 'min-h-screen w-full bg-transparent py-6 text-foreground sm:py-9',
     loadingSkeleton: 'grid gap-5 py-6',
     skeletonGrid: 'grid grid-cols-1 gap-4 sm:grid-cols-2',
     error: 'rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900',
