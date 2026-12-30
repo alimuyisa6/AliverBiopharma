@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const profile = await readFile(new URL('../lib/profile.js', import.meta.url), 'utf8');
+const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
+const setup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
+const cards = await readFile(new URL('../src/features/home/LernwickHomeSections.jsx', import.meta.url), 'utf8');
+const auth = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
+const assignmentGuard = await readFile(new URL('../supabase/migrations/20261230120000_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
+
+test('learning programme changes are validated against the selected country on the server', () => {
+  assert.match(profile, /curriculum_catalogs/);
+  assert.match(profile, /curriculum_catalog_groups\(curriculum_group_id\)/);
+  assert.match(profile, /active_study_unit_id: null/);
+  assert.match(profile, /learning_setup_completed: false/);
+  assert.match(onboarding, /learning group is not part of the selected country curriculum/i);
+});
+
+test('database assignment guard validates country, level, group and study-unit relationships', () => {
+  assert.match(assignmentGuard, /catalog\.country_code = new\.learning_country_code/i);
+  assert.match(assignmentGuard, /catalog_group\.curriculum_group_id = new\.active_group_id/i);
+  assert.match(assignmentGuard, /target_unit_group is distinct from new\.active_group_id/i);
+  assert.match(assignmentGuard, /learning_setup_completed is distinct from old\.learning_setup_completed/i);
+});
+
+test('homepage learning cards and authentication preserve the selected level', () => {
+  assert.match(onboarding, /learning_entry_options/);
+  assert.match(cards, /getRequest\('onboarding', 'learning_entry_options'\)/);
+  assert.match(cards, /level_id=\$\{encodeURIComponent\(levelId\)\}/);
+  assert.match(auth, /learning\/setup\?level_id=/);
+  assert.match(setup, /requestedLevelId/);
+});
+
+test('learning setup completion and resource selection remain server-submitted', () => {
+  assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
+  assert.match(onboarding, /getCountryCatalogGroupIds\(profileCountry\.code\)/);
+  assert.match(onboarding, /active_study_unit_id: study\.id/);
+});
