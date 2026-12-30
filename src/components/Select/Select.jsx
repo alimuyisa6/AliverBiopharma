@@ -1,11 +1,12 @@
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { UI } from '../../design-system';
 
 const Select = forwardRef(function Select(
   { label, hint, error, options = [], placeholder, className = '', id, children, ...props },
   ref
 ) {
-  const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const generatedId = useId();
+  const selectId = id || (label ? `${label.toLowerCase().replace(/\s+/g, '-')}-${generatedId}` : undefined);
   const hintId = selectId ? `${selectId}-hint` : undefined;
   const errorId = selectId ? `${selectId}-error` : undefined;
 
