@@ -2,38 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getRequest } from '../../api/client';
 
-const studios = {
-  olevel: {
-    title: 'Build strong foundations in Biology.',
-    description: 'Choose a topic, then move through its lessons.',
-    focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
-    image: '/images/illustrations/learning-journey.svg',
-    imageAlt: 'Biology laboratory glassware and equipment'
-  },
-  alevel: {
-    title: 'Explore advanced Biology. Think critically.',
-    description: 'Explore advanced topics and use what you know to solve problems.',
-    focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
-    image: '/images/illustrations/knowledge-structure.svg',
-    imageAlt: 'Microscope used for advanced biological study'
-  },
-  pharmacy: {
-    title: 'Understand medicines. Use science in patient care.',
-    description: 'Choose a course unit and build your knowledge step by step.',
-    focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
-    image: '/images/illustrations/learning-resources.svg',
-    imageAlt: 'Medicines and pharmaceutical supplies'
-  }
-};
-
-function resolveStudio(activeLevelName, activeGroupName) {
-  const value = `${activeLevelName || ''} ${activeGroupName || ''}`.toLowerCase();
-  if (/pharmacy|pharmaceut/.test(value)) return studios.pharmacy;
-  if (/a[ -]?level|advanced level|form 5|form 6/.test(value)) return studios.alevel;
-  if (/o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(value)) return studios.olevel;
-  return null;
-}
-
 function PublicPathways({ user }) {
   const navigate = useNavigate();
   const [levels, setLevels] = useState([]);
@@ -112,30 +80,6 @@ function PublicPathways({ user }) {
     </section>
   );
 }
-function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
-  const destination = activeGroupId ? `/curriculum/${encodeURIComponent(activeGroupId)}` : '/resources';
-
-  return (
-    <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="programme-studio-title">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
-          <div className="max-w-3xl">
-            <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
-          </div>
-          <img src={studio.image} alt={studio.imageAlt} className="h-56 w-full object-cover sm:h-64 lg:h-72" width="1000" height="700" loading="eager" decoding="async" />
-        </div>
-        <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
-        <div className="mt-4">
-          <Link to={destination} className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Explore your curriculum
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const learningStages = [
   {
     number: '01',
