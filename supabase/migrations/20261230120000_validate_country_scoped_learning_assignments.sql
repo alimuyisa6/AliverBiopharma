@@ -6,6 +6,8 @@ as $function$
 declare
   request_role text;
   target_group_level text;
+  target_group_name text;
+  expected_track text;
   target_unit_group text;
   curriculum_context_changed boolean;
 begin
@@ -56,13 +58,26 @@ begin
             using errcode = '42501';
         end if;
 
-        select level_id into target_group_level
+        select level_id, name into target_group_level, target_group_name
         from public.curriculum_groups
         where id = new.active_group_id
           and is_active = true;
 
-        if target_group_level is distinct from new.active_level_id then
+        if target_group_level is distinct from new.active_level_id
+          or target_group_name is distinct from new.class_name then
           raise exception 'The selected class does not belong to the selected learning level'
+            using errcode = '42501';
+        end if;
+
+        expected_track := case new.active_level_id
+          when 'O Level' then 'O-Level'
+          when 'A Level' then 'A-Level'
+          when 'Pharmacy' then 'Pharmacy'
+          else null
+        end;
+
+        if expected_track is null or new.track is distinct from expected_track then
+          raise exception 'The selected learning track is invalid'
             using errcode = '42501';
         end if;
 
