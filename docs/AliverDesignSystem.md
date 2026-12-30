@@ -285,3 +285,16 @@ No production deployment is part of this initial design-system foundation change
 - Each notification preference switch now has a distinct accessible name that identifies its module and delivery channel (in-app, email, or push).
 - The existing switch role, checked state, click handler, preference payload, and visual presentation are unchanged.
 - This corrects unnamed controls without changing notification behaviour or introducing new UI infrastructure.
+
+### Authentication form and feedback semantics
+
+- Multi-factor authentication and device-approval inputs now have persistent visible labels rather than relying on placeholders alone.
+- The security-verification mount points expose a named group, and authentication error messages use alert semantics for prompt announcement.
+- The registration consent checkbox now uses the existing primary colour utility for its native accent and focus indicator rather than a hard-coded blue utility.
+- Authentication handlers, validation rules, security verification, registration flow, and server interactions are unchanged.
+
+### Dashboard data-group semantics
+
+- Dashboard summaries and chart groupings that previously used an accessible name on a generic container now expose an explicit group role.
+- The recent quiz score trend no longer uses image semantics that could hide its individual score and progress information from assistive technology.
+- Data, chart components, calculations, layout, and dashboard interactions are unchanged.
