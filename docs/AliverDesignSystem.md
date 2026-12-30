@@ -341,3 +341,33 @@ No production deployment is part of this initial design-system foundation change
 - Career Hub match and opportunity result containers expose their busy state while data is loading.
 - Candidate match scores are converted to finite numeric values before display and announcement, preventing invalid numeric payloads from rendering as `NaN`.
 - API calls, matching rules, opportunity filters, profile data, and navigation are unchanged.
+
+### Global typography foundation
+
+- The global type system uses the existing DM Sans body font and DM Serif Display heading font. These approved font tokens remain unchanged.
+- The base heading scale now explicitly covers all six semantic heading levels. H1–H3 retain their established responsive sizes; H4–H6 now have defined sizes and line heights instead of relying on browser defaults.
+- Buttons and native form controls inherit the surrounding typography so browser-native controls do not silently fall back to a different typeface or size. Existing Tailwind font-size and weight utilities continue to take precedence where a component intentionally defines them.
+- Root text scaling is explicitly protected with the standard 100% text-size adjustment setting.
+- This is a foundation-level consistency pass, not evidence that every individual component has been visually reviewed. Page-specific typography utilities, rich-text content, data visualisations, editor surfaces, and third-party embeds still require consumer-level review.
+
+### Career Hub employer forms
+
+- Employer registration and vacancy editor loading messages now use status semantics.
+- Employer registration fields and vacancy editor fields retain their existing wrapping-label associations. Standalone requirement selectors retain explicit accessible names, and remote-work country options remain grouped by a fieldset and legend.
+- Existing required fields, conditional jurisdiction requirements, employer verification gates, compensation policy acknowledgement, terms acceptance, API payloads, and moderation workflow are unchanged.
+- Existing error and success feedback remains exposed through alert and status semantics.
+
+### Tutor application and classroom form feedback
+
+- Tutor application initial-load failures now produce a visible alert with a refresh action instead of silently rendering an incomplete form.
+- Topic loading is announced, and topic-fetch failures are distinguished from a genuinely empty topic list.
+- The current application step is identified with `aria-current="step"`.
+- Tutor Dashboard classroom-topic loading and fetch failures now have visible status/error feedback.
+- Tutor eligibility, application submission payloads, classroom creation, and topic-selection rules are unchanged.
+
+### Repository-wide coverage inventory
+
+- The current design branch contains 200 JSX/TSX files across `src/pages`, `src/features`, and `src/components`. This is the scope inventory, not a claim that every file has already passed individual review.
+- The repository still has one global stylesheet, `src/styles.css`, imported once by `src/main.jsx`. No additional stylesheet was introduced.
+- Continue auditing every page family and shared component against the typography foundation, semantic HTML, accessible names, keyboard interaction, focus, responsive reflow, contrast, and loading/empty/error/success/disabled states.
+- A page or component is only marked complete after its actual source and consumers have been inspected. Repository-wide completion still requires full coverage, production build and relevant test results, browser checks at narrow/mobile/tablet/desktop widths, keyboard and assistive-technology review, and a final diff/security review.
