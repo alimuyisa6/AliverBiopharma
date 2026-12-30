@@ -159,7 +159,9 @@ The existing codebase already has a centralized stylesheet and a substantial sha
 
 The shared contract object contains overlapping candidates that need consumer-level usage analysis before any consolidation (for example page/container shells, button aliases, and input/card variants). Do not delete or rename a contract based only on its definition; first identify every consumer and verify the replacement is behaviourally and visually equivalent.
 
-The global stylesheet currently contains the theme, Tailwind v4 setup, base rules, reduced-motion handling, and shared component contracts. All future styling changes must be made in this file only when a non-utility rule is genuinely necessary. Prefer modifying the existing rule rather than appending a competing override.
+The global stylesheet currently contains 3,038 lines, including the theme, Tailwind v4 setup, base rules, reduced-motion handling, shared component contracts, and feature-specific styles. A selector inventory found repeated selectors across responsive refinements and feature sections. These are not separate stylesheets, but they do create a maintenance risk when the same component is adjusted in several distant locations. Do not mechanically merge all repeated selectors: first compare their cascade order, media conditions, and feature consumers. All future styling changes must be made in this file only when a non-utility rule is genuinely necessary. Modify the authoritative existing rule or consolidate its responsive variants in place rather than appending a competing override.
+
+The shared Button component was found to append a forced `!w-auto` utility to every button. That prevents consumers from reliably controlling full-width buttons at narrow breakpoints. This forced width has been removed so each caller's explicit width utility can work. The homepage hero's `ab-home-action` selector existed only to force `width: auto !important`; it has been removed and replaced with ordinary Tailwind width utilities on the two hero links. No brand tokens, font tokens, routes, data flow, or business logic were changed.
 
 The repository also has an existing Tailwind migration audit at `docs/TailwindMigrationAudit.md`. Treat it as historical implementation context and verify its claims against the current branch before relying on them.
 
@@ -180,11 +182,12 @@ The repository also has an existing Tailwind migration audit at `docs/TailwindMi
 ## Rollout sequence
 
 1. Complete the inventory of global styles, shared contracts, and component consumers.
-2. Resolve the current design-token and component-contract inconsistencies without changing the approved brand.
-3. Audit shared shell and navigation components.
-4. Audit and improve the most widely reused controls: buttons, links, fields, status feedback, cards, dialogs, and tables.
-5. Apply the verified shared components to page families in controlled batches.
-6. Run responsive, accessibility, build, and regression checks after each batch.
-7. Review the final diff before merge or deployment.
+2. Remove verified one-off style overrides and consolidate repeated rules only after checking cascade order and consumers.
+3. Resolve the current design-token and component-contract inconsistencies without changing the approved brand.
+4. Audit shared shell and navigation components.
+5. Audit and improve the most widely reused controls: buttons, links, fields, status feedback, cards, dialogs, and tables.
+6. Apply the verified shared components to page families in controlled batches.
+7. Run responsive, accessibility, build, and regression checks after each batch.
+8. Review the final diff before merge or deployment.
 
 No production deployment is part of this initial design-system foundation change.
