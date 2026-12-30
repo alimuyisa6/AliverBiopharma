@@ -45,7 +45,7 @@ export default function LegalPage({ type }) {
   const page = sections[type];
 
   return (
-    <section className="min-h-screen w-full bg-primary-100 px-5 py-14 sm:py-20">
+    <section className="min-h-screen w-full bg-transparent px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-4xl rounded-3xl border border-primary-200 bg-white px-6 py-8 shadow-md sm:px-10 sm:py-12">
         <h1 className="mb-10 border-b-2 border-primary-200 pb-7 text-4xl font-extrabold leading-tight text-primary-950 sm:text-5xl">{page?.title || 'Page unavailable'}</h1>
         {page?.sections?.length ? (
