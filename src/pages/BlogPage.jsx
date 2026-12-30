@@ -121,7 +121,7 @@ export default function BlogPage() {
   const hasShare = share?.facebook || share?.x || share?.linkedin || share?.whatsapp;
 
   return (
-    <main className="min-h-screen w-full overflow-x-clip bg-primary-50 text-foreground">
+    <main className="min-h-screen w-full overflow-x-clip bg-transparent text-foreground">
       {!slug && !loading && !error && featured && (
         <section className="relative isolate flex min-h-[30rem] w-full items-center overflow-hidden bg-primary-900 px-4 py-16 text-white sm:min-h-[34rem] sm:px-6 lg:min-h-[38rem] lg:py-20">
           <img
