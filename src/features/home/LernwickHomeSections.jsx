@@ -61,7 +61,7 @@ function PublicPathways({ user }) {
                   />
                 )}
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="text-xl font-extrabold text-primary-900">{level.branding?.site_name || level.display_name}</h3>
+                  <h3 className="text-xl font-extrabold text-primary-900">{level.card_title || level.display_name}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-slate-700">{level.branding?.tagline || `Explore ${level.display_name} learning resources.`}</p>
                   <button
                     type="button"
