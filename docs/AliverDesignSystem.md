@@ -384,3 +384,10 @@ No production deployment is part of this initial design-system foundation change
 - Toast messages now expose status semantics for informational, warning, and success feedback, and alert semantics for errors.
 - Dismissal is a separately named native button, so notifications no longer depend on clicking a non-interactive container to close.
 - Existing toast message text, type styling, automatic timeout, provider API, and removal behaviour are preserved.
+
+### Shared component feedback and interaction pass
+
+- Profile photo upload now has a visible programmatic label, explicit button types, accessible upload/removal feedback, and reset behaviour after invalid file selection. Existing 2 MB and image MIME restrictions remain unchanged.
+- The shared ErrorState exposes its message through alert semantics.
+- Accordion triggers now reference their corresponding panel IDs with `aria-controls`, complementing the existing native-button and expanded-state behaviour.
+- The shared Card's interactive consumer was inspected: the current programme selector supplies button role, tab focus, pressed state, and Enter/Space handling at the call site. The generic Card API was not changed because most consumers use it as a non-interactive content container.
