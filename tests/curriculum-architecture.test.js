@@ -4,6 +4,8 @@ import test from 'node:test';
 
 const migration = await readFile(new URL('../supabase/migrations/20261230140000_expand_country_curriculum_architecture.sql', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/curriculum/country-specific-curriculum-architecture.md', import.meta.url), 'utf8');
+const biology = await readFile(new URL('../docs/curriculum/uganda-biology-source-register.md', import.meta.url), 'utf8');
+const pharmacy = await readFile(new URL('../docs/curriculum/uganda-pharmacy-source-register.md', import.meta.url), 'utf8');
 
 test('country curriculum architecture records authorities and source provenance', () => {
   assert.match(migration, /create table if not exists public\.curriculum_authorities/i);
@@ -46,11 +48,30 @@ test('authoritative curriculum metadata is not exposed to browser roles', () => 
   }
 });
 
-test('architecture keeps Uganda school Biology and tertiary Pharmacy authority paths separate', () => {
-  assert.match(architecture, /NCDC/i);
-  assert.match(architecture, /P1–P3/);
-  assert.match(architecture, /S1–S4/);
-  assert.match(architecture, /S5–S6/);
-  assert.match(architecture, /Pharmacy/i);
-  assert.match(architecture, /Do not place tertiary pharmacy qualifications under NCDC school Biology/i);
+test('current product scope is Biology and Pharmacy only', () => {
+  assert.match(architecture, /two curriculum families only/i);
+  assert.match(architecture, /Do not add Primary Science Foundations, Chemistry, Physics or other curriculum sections/i);
+  assert.match(architecture, /Biology and Pharmacy remain separate pathways/i);
+});
+
+test('Biology programmes and versions remain distinct', () => {
+  assert.match(biology, /Revised Lower Secondary Biology/);
+  assert.match(biology, /AEP Biology/);
+  assert.match(biology, /Advanced Secondary Biology/);
+  assert.match(biology, /2019 reference only/);
+  assert.match(biology, /Do not merge AEP levels into the ordinary Senior 1–4 pathway/);
+});
+
+test('Biology source register excludes primary curriculum expansion', () => {
+  assert.match(biology, /No primary-school curriculum, Primary Science Foundations, Chemistry or Physics pathway is part of the current product scope/);
+  assert.doesNotMatch(biology, /P1-P3 use a thematic curriculum/);
+  assert.doesNotMatch(biology, /P4 Integrated Science/);
+});
+
+test('Pharmacy diploma and bachelor standards are not conflated', () => {
+  assert.match(pharmacy, /Diploma in Pharmacy/);
+  assert.match(pharmacy, /Bachelor of Pharmacy/);
+  assert.match(pharmacy, /three-year programme with two semesters per year/);
+  assert.match(pharmacy, /not itself a complete university semester-by-semester syllabus/);
+  assert.match(architecture, /Do not combine the Diploma module structure with the Bachelor minimum-standards course matrix/);
 });
