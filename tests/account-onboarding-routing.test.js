@@ -37,6 +37,7 @@ test('learning setup completion is persisted separately from account onboarding 
   assert.doesNotMatch(onboarding, /onboarding_completed: true/);
   assert.match(auth, /\.eq\('status', 'active'\)/);
   assert.match(auth, /\.eq\('is_active', true\)/);
+  assert.match(auth, /if \(catalogueError \|\| groupError \|\| studyError\)/);
   assert.match(onboarding, /active_study_unit_id: study\.id/);
 });
 
