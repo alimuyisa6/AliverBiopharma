@@ -326,3 +326,10 @@ No production deployment is part of this initial design-system foundation change
 - FAQ loading feedback is exposed as a status announcement.
 - The same information-fetch error is announced once in the hero rather than repeated as a second alert in the FAQ region.
 - FAQ data, request handling, terms content, routes, and Career Hub workflows are unchanged.
+
+
+### Tutor marketplace search and result feedback
+
+- The tutor search input now has an accessible name that reflects the active curriculum context (subject or course unit) without changing its visible placeholder or layout.
+- The matching tutor count is exposed as a status announcement so assistive-technology users receive feedback when filters change the result set.
+- Search filtering, curriculum filters, tutor data, contact actions, and navigation are unchanged.
