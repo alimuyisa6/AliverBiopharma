@@ -60,7 +60,7 @@ function filterClassTestimonials(quotes, groupName, groupId, requireGroupMatch =
 function ContinueLearningRail({ items, navigate }) {
   if (!items?.length) return null;
   return (
-    <section className="w-full bg-background px-5 py-12 sm:px-8 lg:px-12">
+    <section className="w-full bg-transparent px-5 py-12 sm:px-8 lg:px-12">
       <div className="mx-auto mb-7 flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           
@@ -172,7 +172,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
   }
 
   return (
-    <section className="w-full bg-primary-50 px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="home-curriculum-heading">
+    <section className="w-full bg-transparent px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="home-curriculum-heading">
       <div className="mx-auto mb-6 flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           
@@ -244,7 +244,7 @@ export default function HomeView(props) {
       <section className="w-full" id="top" aria-label="Introduction to Aliver Biopharma.">
         <LernwickHomeHero user={user} activeLevelName={activeLevelName} activeGroupName={activeGroupName} activeGroupId={activeGroupId} continueItem={continueLearning?.[0] || null} />
       </section>
-      <section className="w-full bg-primary-50 px-5 py-6 sm:px-8 sm:py-8 lg:px-12" aria-label="Choose your learning class or programme.">
+      <section className="w-full bg-transparent px-5 py-6 sm:px-8 sm:py-8 lg:px-12" aria-label="Choose your learning class or programme.">
         <div className="mx-auto w-full max-w-7xl">
           <Suspense fallback={null}><ClassSwitcher className="!w-full !max-w-2xl home-scope-switcher" /></Suspense>
         </div>
@@ -274,7 +274,7 @@ export default function HomeView(props) {
         <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
       </section>}
 
-      {(!user || activeGroupId) && <section className="w-full bg-background" aria-label="Platform statistics.">
+      {(!user || activeGroupId) && <section className="w-full bg-transparent" aria-label="Platform statistics.">
         <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
       </section>}
 
