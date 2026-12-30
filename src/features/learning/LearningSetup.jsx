@@ -6,15 +6,15 @@ import { Icon } from '../../design-system';
 
 export default function LearningSetup() {
   const navigate = useNavigate();
-  const { loading: authLoading, refresh } = useAuth();
+  const { user, loading: authLoading, refresh } = useAuth();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [countries, setCountries] = useState([]);
-  const [countryCode, setCountryCode] = useState('');
+  const [countryCode, setCountryCode] = useState(user?.profile?.learning_country_code || '');
   const [countryLoading, setCountryLoading] = useState(true);
   const [countrySaving, setCountrySaving] = useState(false);
-  const [levelId, setLevelId] = useState('');
-  const [groupId, setGroupId] = useState('');
-  const [studyId, setStudyId] = useState('');
+  const [levelId, setLevelId] = useState(user?.profile?.active_level_id || '');
+  const [groupId, setGroupId] = useState(user?.profile?.active_group_id || '');
+  const [studyId, setStudyId] = useState(user?.profile?.active_study_unit_id || '');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -28,7 +28,7 @@ export default function LearningSetup() {
       .then(([countryResult, options]) => {
         if (!active) return;
         setCountries(countryResult?.countries || options?.countries || []);
-        const savedCountry = options?.country?.code || '';
+        const savedCountry = options?.country?.code || user?.profile?.learning_country_code || '';
         setCountryCode(savedCountry);
         setCatalogue(options || { levels: [], groups: [], studies: [] });
       })
@@ -51,15 +51,18 @@ export default function LearningSetup() {
     }
 
     let active = true;
-    setGroupId('');
-    setStudyId('');
     setCatalogue((current) => ({ ...current, groups: [], studies: [], study_label: undefined, selected_level: undefined, selected_group: undefined }));
     setLoading(true);
     setError('');
 
     getRequest('onboarding', 'learning_options', { level_id: levelId, country_code: countryCode })
       .then((result) => {
-        if (active) setCatalogue((current) => ({ ...current, ...result }));
+        if (active) {
+          setCatalogue((current) => ({ ...current, ...result }));
+          setGroupId((current) => result.groups?.some((group) => group.id === current)
+            ? current
+            : result.default_group_id || '');
+        }
       })
       .catch(() => {
         if (active) setError('We could not load the available classes or programmes.');
@@ -80,14 +83,16 @@ export default function LearningSetup() {
     }
 
     let active = true;
-    setStudyId('');
     setCatalogue((current) => ({ ...current, studies: [] }));
     setLoading(true);
     setError('');
 
     getRequest('onboarding', 'learning_options', { level_id: levelId, group_id: groupId, country_code: countryCode })
       .then((result) => {
-        if (active) setCatalogue((current) => ({ ...current, ...result }));
+        if (active) {
+          setCatalogue((current) => ({ ...current, ...result }));
+          setStudyId((current) => result.studies?.some((study) => study.id === current) ? current : '');
+        }
       })
       .catch(() => {
         if (active) setError('We could not load the available subjects or course units.');
@@ -149,12 +154,9 @@ export default function LearningSetup() {
             <div className="platform-onboarding__field">
               <label htmlFor="learning-country">Country whose curriculum you want to follow</label>
               <select id="learning-country" value={countryCode} disabled={countryLoading || countrySaving} onChange={async (event) => {
+                const previousCountry = countryCode;
                 const nextCountry = event.target.value;
                 setCountryCode(nextCountry);
-                setLevelId('');
-                setGroupId('');
-                setStudyId('');
-                setCatalogue({ levels: [], groups: [], studies: [] });
                 setError('');
                 if (!nextCountry) return;
                 setCountrySaving(true);
@@ -162,14 +164,26 @@ export default function LearningSetup() {
                   await apiCall('onboarding', 'select_learning_country', { country_code: nextCountry }, 'POST');
                 } catch (saveError) {
                   setError(saveError?.message || 'We could not save your learning country.');
-                  setCountryCode('');
+                  setCountryCode(previousCountry);
                   return;
                 } finally {
                   setCountrySaving(false);
                 }
                 setLoading(true);
                 getRequest('onboarding', 'learning_options', { country_code: nextCountry })
-                  .then((result) => setCatalogue(result || { levels: [], groups: [], studies: [] }))
+                  .then((result) => {
+                    setCatalogue((current) => ({
+                      ...current,
+                      country: result?.country,
+                      levels: result?.levels || [],
+                      ...(!levelId ? { groups: [], studies: [] } : {}),
+                    }));
+                    if (!result?.levels?.some((level) => level.id === levelId)) {
+                      setLevelId('');
+                      setGroupId('');
+                      setStudyId('');
+                    }
+                  })
                   .catch((loadError) => setError(loadError?.message || 'No curriculum could be loaded for this country.'))
                   .finally(() => setLoading(false));
               }}>
@@ -180,7 +194,7 @@ export default function LearningSetup() {
             {countryCode && catalogue.levels.length === 0 && !loading && <p className="platform-onboarding__status" role="status">A curriculum is not yet available for this country.</p>}
             <div className="platform-onboarding__field">
               <label htmlFor="learning-level">Learning programme</label>
-              <select id="learning-level" value={levelId} onChange={(event) => setLevelId(event.target.value)} disabled={!countryCode || loading || countrySaving || catalogue.levels.length === 0}>
+              <select id="learning-level" value={levelId} onChange={(event) => { setLevelId(event.target.value); setGroupId(''); setStudyId(''); }} disabled={!countryCode || loading || countrySaving || catalogue.levels.length === 0}>
                 <option value="">Select a programme</option>
                 {catalogue.levels.map((level) => <option key={level.id} value={level.id}>{level.display_name}</option>)}
               </select>
@@ -188,7 +202,7 @@ export default function LearningSetup() {
 
             <div className="platform-onboarding__field">
               <label htmlFor="learning-group">{selectedLevel?.group_label || 'Class or programme'}</label>
-              <select id="learning-group" value={groupId} onChange={(event) => setGroupId(event.target.value)} disabled={!countryCode || !levelId || loading || catalogue.groups.length === 0}>
+              <select id="learning-group" value={groupId} onChange={(event) => { setGroupId(event.target.value); setStudyId(''); }} disabled={!countryCode || !levelId || loading || catalogue.groups.length === 0}>
                 <option value="">Select {selectedLevel?.group_label?.toLowerCase() || 'a class or programme'}</option>
                 {catalogue.groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
               </select>

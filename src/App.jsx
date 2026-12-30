@@ -132,7 +132,27 @@ function LearningSetupEntryRedirect() {
 
   if (loading) return <PageSkeleton variant="compact" />;
 
-  return <Navigate to={user ? '/learning/setup' : '/register?journey=learn'} replace />;
+  const destination = user
+    ? user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required
+      ? '/learning/setup'
+      : '/dashboard'
+    : '/register?journey=learn';
+
+  return <Navigate to={destination} replace />;
+}
+
+function PlatformOnboardingEntry() {
+  const { user, loading } = useAuth();
+
+  if (loading) return <PageSkeleton variant="compact" />;
+  if (!user) return <PlatformOnboarding />;
+
+  const profile = user.profile || {};
+  const destination = profile.account_pathway === 'learn'
+    ? profile.learning_setup_required ? '/learning/setup' : '/dashboard'
+    : '/dashboard';
+
+  return <Navigate to={destination} replace />;
 }
 
 function FeatureRoute({ feature, children }) {
@@ -228,7 +248,7 @@ function AppRoutes() {
           <Routes location={renderedLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/subscriptions" element={<SubscriptionPlans />} />
-            <Route path="/onboarding" element={<PlatformOnboarding />} />
+            <Route path="/onboarding" element={<PlatformOnboardingEntry />} />
             <Route path="/onboarding/services" element={<PlatformServiceSelection />} />
             <Route path="/onboarding/learn" element={<LearningSetupEntryRedirect />} />
             <Route path="/learning/setup" element={<ProtectedRoute><LearningSetup /></ProtectedRoute>} />

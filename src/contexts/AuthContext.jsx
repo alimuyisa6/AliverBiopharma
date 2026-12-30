@@ -39,6 +39,7 @@ const DEFAULT_PROFILE = {
   track: null,
   class_name: null,
   onboarding_completed: false,
+  learning_setup_completed: false,
   is_approved_teacher: false,
   approved_track: null
 };
@@ -404,6 +405,10 @@ export function ProtectedRoute({ children }) {
         </section>
       </main>
     );
+  }
+
+  if (location.pathname === '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === false) {
+    return <Navigate to="/dashboard" replace />;
   }
 
   if (location.pathname !== '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === true) {
