@@ -33,7 +33,7 @@ export default function ChallengeRunner({ forcedType }) {
     }).catch((e) => setError(e.message || "We couldn't load this challenge. Please try again.")).finally(() => setLoading(false));
   }, [challengeId, type]);
 
-  if (loading) return <main className="flex min-h-[70vh] items-center justify-center bg-primary-50" aria-busy="true"><Spinner size="lg" /></main>;
+  if (loading) return <main className="flex min-h-[70vh] items-center justify-center bg-transparent" aria-busy="true"><Spinner size="lg" /></main>;
   if (error) return (
     <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6">
       <section className="mx-auto grid max-w-2xl justify-items-center gap-4 rounded-3xl border border-border bg-white p-7 text-center shadow-sm sm:p-10" role="alert">
