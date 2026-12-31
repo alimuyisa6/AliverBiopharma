@@ -33,6 +33,12 @@ export default function LearningSetup() {
         const savedCountry = options?.country?.code || user?.profile?.learning_country_code || '';
         setCountryCode(savedCountry);
         setCatalogue(options || { levels: [], groups: [], studies: [] });
+        const availableLevels = options?.levels || [];
+        setLevelId((current) => availableLevels.some((level) => level.id === current)
+          ? current
+          : availableLevels.some((level) => level.id === user?.profile?.active_level_id)
+            ? user.profile.active_level_id
+            : '');
       })
       .catch(() => {
         if (active) setError('We could not load learning countries. Please try again.');
@@ -179,7 +185,7 @@ export default function LearningSetup() {
                       levels: result?.levels || [],
                       ...(!levelId ? { groups: [], studies: [] } : {}),
                     }));
-                    if (!result?.levels?.some((level) => level.id === levelId) && !requestedLevelId) {
+                    if (!result?.levels?.some((level) => level.id === levelId)) {
                       setLevelId('');
                       setGroupId('');
                       setStudyId('');
