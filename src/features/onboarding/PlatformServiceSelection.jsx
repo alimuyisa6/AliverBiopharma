@@ -29,7 +29,7 @@ export default function PlatformServiceSelection() {
             What would you like to offer?
           </h1>
           <p className="platform-onboarding__description">
-            Choose how you would like to work with Aliver. You can teach, offer one-to-one tutoring or advertise relevant services.
+            Offer one-to-one tutoring or promote relevant products and services.
           </p>
         </header>
 
