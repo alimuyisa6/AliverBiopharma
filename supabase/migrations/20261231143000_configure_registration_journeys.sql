@@ -19,7 +19,7 @@ create table if not exists public.platform_registration_journeys (
   constraint platform_registration_journeys_default_role check (default_role in ('student', 'teacher')),
   constraint platform_registration_journeys_destination check (destination like '/%' and destination not like '//%'),
   constraint platform_registration_journeys_authenticated_destination check (authenticated_destination is null or (authenticated_destination like '/%' and authenticated_destination not like '//%')),
-  constraint platform_registration_journeys_access_check check (access_check in ('none', 'employer_membership', 'teacher_profile', 'tutor_profile'))
+  constraint platform_registration_journeys_access_check check (access_check in ('none', 'learning_setup', 'employer_membership', 'teacher_profile', 'tutor_profile'))
 );
 
 alter table public.platform_registration_journeys enable row level security;
@@ -28,7 +28,7 @@ insert into public.platform_registration_journeys (
   journey_key, option_table, option_key, account_pathway, required_role, journey_mode, default_role, destination, authenticated_destination, access_check
 )
 values
-  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'none'),
+  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'learning_setup'),
   ('teach', 'platform_service_options', 'teach', 'teach', 'teacher', 'teacher', 'teacher', '/register?journey=teach', '/dashboard', 'teacher_profile'),
   ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile', null, 'none'),
   ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register', '/career-hub/employer', 'employer_membership'),
