@@ -222,17 +222,3 @@ create index if not exists curriculum_unit_outcomes_unit_idx on public.curriculu
 create index if not exists curriculum_practical_activities_unit_idx on public.curriculum_practical_activities(curriculum_unit_id, display_order);
 create index if not exists curriculum_assessment_requirements_unit_idx on public.curriculum_assessment_requirements(curriculum_unit_id, display_order);
 create index if not exists curriculum_catalog_verification_stage_idx on public.curriculum_catalog_verification(verification_stage);
-
-alter table public.curriculum_authorities enable row level security;
-alter table public.curriculum_source_documents enable row level security;
-alter table public.curriculum_unit_outcomes enable row level security;
-alter table public.curriculum_practical_activities enable row level security;
-alter table public.curriculum_assessment_requirements enable row level security;
-alter table public.curriculum_catalog_verification enable row level security;
-
-revoke all on public.curriculum_authorities from anon, authenticated;
-revoke all on public.curriculum_source_documents from anon, authenticated;
-revoke all on public.curriculum_unit_outcomes from anon, authenticated;
-revoke all on public.curriculum_practical_activities from anon, authenticated;
-revoke all on public.curriculum_assessment_requirements from anon, authenticated;
-revoke all on public.curriculum_catalog_verification from anon, authenticated;
