@@ -65,7 +65,7 @@ export default function Auth() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const { login, loginWithPasskey, refresh } = useAuth();
+  const { login, loginWithPasskey, refresh, user } = useAuth();
   const { t } = useI18n();
   const widgetIdRef = useRef(null);
   const widgetReadyRef = useRef(false);
@@ -99,6 +99,24 @@ export default function Auth() {
   }
 
   useEffect(() => {
+    if (mode === 'register' && user?.id && journey) {
+      let active = true;
+      setRegistrationContextLoading(true);
+      selectPlatformRegistrationJourney(journey)
+        .then((context) => {
+          if (active) navigate(context.destination, { replace: true });
+        })
+        .catch((contextError) => {
+          if (active) setRegistrationContextError(contextError?.message || 'This service could not be added to your account.');
+        })
+        .finally(() => {
+          if (active) setRegistrationContextLoading(false);
+        });
+      return () => {
+        active = false;
+      };
+    }
+
     if (!journey && mode === 'login') {
       setRegistrationContext({ mode: 'standard', destination: '/dashboard' });
       setRegistrationContextLoading(false);
@@ -135,7 +153,7 @@ export default function Auth() {
     return () => {
       active = false;
     };
-  }, [journey, location.search, mode]);
+  }, [journey, location.search, mode, navigate, user?.id]);
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
