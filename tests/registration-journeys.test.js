@@ -20,6 +20,8 @@ test('registration journeys and service memberships are database-controlled', ()
   assert.match(migration, /journey_mode in \('learning', 'service'\)/i);
   assert.match(migration, /required_role = 'student'/i);
   assert.match(migration, /is_default boolean not null default false/i);
+  assert.match(migration, /active_option_idx/i);
+  assert.match(migration, /from public\.tutor_profiles[\s\S]*from public\.tutor_applications/i);
   assert.match(migration, /create table if not exists public\.user_service_memberships/i);
   assert.match(migration, /on conflict \(user_id, service_key\) do nothing/i);
   assert.match(migration, /membership\.service_key = 'learn'/i);
