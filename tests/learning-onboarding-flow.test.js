@@ -46,6 +46,7 @@ test('database assignment guard validates country, level, group and study-unit r
   assert.match(assignmentGuard, /only learner accounts can hold a learning curriculum assignment/i);
   assert.match(assignmentGuard, /a study unit is required to complete learning setup/i);
   assert.match(assignmentGuard, /new\.learning_setup_completed is distinct from old\.learning_setup_completed/i);
+  assert.match(assignmentGuard, /if request_role <> 'service_role'[\s\S]*?end if;\s*curriculum_context_changed :=/i);
 });
 
 test('homepage learning cards and authentication preserve the selected level', () => {
