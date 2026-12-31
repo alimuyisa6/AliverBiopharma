@@ -213,8 +213,6 @@ grant all on public.curriculum_practical_activities to service_role;
 grant all on public.curriculum_assessment_requirements to service_role;
 grant all on public.curriculum_catalog_verification to service_role;
 
-create unique index if not exists curriculum_catalog_groups_catalog_group_unique on public.curriculum_catalog_groups(catalog_id, curriculum_group_id);
-create unique index if not exists level_ui_config_level_id_unique on public.level_ui_config(level_id) where level_id is not null;
 
 create index if not exists curriculum_authorities_country_idx on public.curriculum_authorities(country_code, authority_type);
 create index if not exists curriculum_source_documents_catalog_idx on public.curriculum_source_documents(catalog_id, verification_status);
@@ -222,3 +220,147 @@ create index if not exists curriculum_unit_outcomes_unit_idx on public.curriculu
 create index if not exists curriculum_practical_activities_unit_idx on public.curriculum_practical_activities(curriculum_unit_id, display_order);
 create index if not exists curriculum_assessment_requirements_unit_idx on public.curriculum_assessment_requirements(curriculum_unit_id, display_order);
 create index if not exists curriculum_catalog_verification_stage_idx on public.curriculum_catalog_verification(verification_stage);
+
+create or replace function public.guard_active_curriculum_catalog_identity()
+returns trigger
+language plpgsql
+set search_path to 'public', 'pg_temp'
+as $function$
+begin
+  if old.status = 'active' and (
+    new.country_code is distinct from old.country_code
+    or new.authority is distinct from old.authority
+    or new.qualification_level is distinct from old.qualification_level
+    or new.subject_name is distinct from old.subject_name
+    or new.curriculum_version is distinct from old.curriculum_version
+  ) then
+    raise exception 'The identity of an active curriculum catalogue cannot be changed'
+      using errcode = '42501';
+  end if;
+
+  return new;
+end;
+$function$;
+
+drop trigger if exists trg_guard_active_curriculum_catalog_identity on public.curriculum_catalogs;
+
+create trigger trg_guard_active_curriculum_catalog_identity
+before update of country_code, authority, qualification_level, subject_name, curriculum_version
+on public.curriculum_catalogs
+for each row
+execute function public.guard_active_curriculum_catalog_identity();
+
+create or replace function public.guard_active_curriculum_evidence_mutation()
+returns trigger
+language plpgsql
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  old_catalog_id uuid;
+  new_catalog_id uuid;
+  old_unit_id uuid;
+  new_unit_id uuid;
+  old_authority_id uuid;
+  new_authority_id uuid;
+begin
+  if tg_table_name in ('curriculum_catalog_verification', 'curriculum_source_documents', 'curriculum_catalog_groups') then
+    if tg_op <> 'INSERT' then
+      old_catalog_id := nullif(to_jsonb(old)->>'catalog_id', '')::uuid;
+    end if;
+    if tg_op <> 'DELETE' then
+      new_catalog_id := nullif(to_jsonb(new)->>'catalog_id', '')::uuid;
+    end if;
+
+    if exists (
+      select 1
+      from public.curriculum_catalogs catalog
+      where catalog.status = 'active'
+        and catalog.id in (old_catalog_id, new_catalog_id)
+    ) then
+      raise exception 'Evidence and group mappings for an active curriculum catalogue are immutable'
+        using errcode = '42501';
+    end if;
+  elsif tg_table_name = 'curriculum_authorities' then
+    if tg_op <> 'INSERT' then
+      old_authority_id := old.id;
+    end if;
+    if tg_op <> 'DELETE' then
+      new_authority_id := new.id;
+    end if;
+
+    if exists (
+      select 1
+      from public.curriculum_source_documents source_document
+      join public.curriculum_catalogs catalog on catalog.id = source_document.catalog_id
+      where catalog.status = 'active'
+        and source_document.authority_id in (old_authority_id, new_authority_id)
+    ) then
+      raise exception 'An authority linked to an active curriculum catalogue cannot be changed'
+        using errcode = '42501';
+    end if;
+  else
+    if tg_op <> 'INSERT' then
+      old_unit_id := nullif(to_jsonb(old)->>'curriculum_unit_id', '')::uuid;
+    end if;
+    if tg_op <> 'DELETE' then
+      new_unit_id := nullif(to_jsonb(new)->>'curriculum_unit_id', '')::uuid;
+    end if;
+
+    if exists (
+      select 1
+      from public.curriculum_units unit
+      join public.curriculum_catalog_groups catalog_group
+        on catalog_group.curriculum_group_id = unit.group_id
+      join public.curriculum_catalogs catalog
+        on catalog.id = catalog_group.catalog_id
+      where catalog.status = 'active'
+        and unit.id in (old_unit_id, new_unit_id)
+    ) then
+      raise exception 'Learning outcomes, practicals and assessment requirements for an active curriculum cannot be changed'
+        using errcode = '42501';
+    end if;
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+
+  return new;
+end;
+$function$;
+
+drop trigger if exists trg_lock_active_curriculum_authorities on public.curriculum_authorities;
+create trigger trg_lock_active_curriculum_authorities
+before insert or update or delete on public.curriculum_authorities
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_source_documents on public.curriculum_source_documents;
+create trigger trg_lock_active_curriculum_source_documents
+before insert or update or delete on public.curriculum_source_documents
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_catalog_groups on public.curriculum_catalog_groups;
+create trigger trg_lock_active_curriculum_catalog_groups
+before insert or update or delete on public.curriculum_catalog_groups
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_catalog_verification on public.curriculum_catalog_verification;
+create trigger trg_lock_active_curriculum_catalog_verification
+before insert or update or delete on public.curriculum_catalog_verification
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_unit_outcomes on public.curriculum_unit_outcomes;
+create trigger trg_lock_active_curriculum_unit_outcomes
+before insert or update or delete on public.curriculum_unit_outcomes
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_practical_activities on public.curriculum_practical_activities;
+create trigger trg_lock_active_curriculum_practical_activities
+before insert or update or delete on public.curriculum_practical_activities
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
+drop trigger if exists trg_lock_active_curriculum_assessment_requirements on public.curriculum_assessment_requirements;
+create trigger trg_lock_active_curriculum_assessment_requirements
+before insert or update or delete on public.curriculum_assessment_requirements
+for each row execute function public.guard_active_curriculum_evidence_mutation();
+
