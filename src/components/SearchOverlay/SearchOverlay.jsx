@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Icon from '../Icon/Icon';
 import Spinner from '../Spinner/Spinner';
 import { UI } from '../../design-system';
@@ -23,6 +23,8 @@ export default function SearchOverlay({ open, onClose }) {
   const inputRef = useRef(null);
   const debounceRef = useRef(null);
   const focusTimeoutRef = useRef(null);
+  const requestIdRef = useRef(0);
+  const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const { level, activeGroupId } = useLayout();
 
@@ -32,6 +34,7 @@ export default function SearchOverlay({ open, onClose }) {
     if (open) {
       focusTimeoutRef.current = setTimeout(() => inputRef.current?.focus(), 150);
     } else {
+      requestIdRef.current += 1;
       clearTimeout(debounceRef.current);
       debounceRef.current = null;
       setQuery('');
@@ -61,6 +64,8 @@ export default function SearchOverlay({ open, onClose }) {
 
   const runSearch = useCallback((value) => {
     clearTimeout(debounceRef.current);
+
+    const requestId = ++requestIdRef.current;
 
     if (value.trim().length < 2) {
       setResults(null);
@@ -98,11 +103,11 @@ export default function SearchOverlay({ open, onClose }) {
 
         const mergedResults = [...otherResults, ...fullTextNotes];
 
-        setResults({ results: mergedResults });
+        if (requestId === requestIdRef.current) setResults({ results: mergedResults });
       } catch {
-        setResults(null);
+        if (requestId === requestIdRef.current) setResults(null);
       } finally {
-        setLoading(false);
+        if (requestId === requestIdRef.current) setLoading(false);
       }
     }, 350);
   }, [activeGroupId]);
@@ -117,23 +122,24 @@ export default function SearchOverlay({ open, onClose }) {
     navigate(url);
   }
 
-  const hasResults = results?.results?.length > 0;
+  const hasResults = CATEGORIES.some((category) => results?.results?.some((item) => item.type === category.key));
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
           className="relative z-30 mx-auto w-full max-w-7xl border-b border-border bg-surface px-3 py-3 shadow-lg sm:px-6 sm:py-4"
-          initial={{ opacity: 0, y: -20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.2 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -20 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
         >
-          <div className="flex w-full items-center gap-2 rounded-2xl border border-border bg-background p-2 shadow-inner">
+          <div role="search" aria-label="Search learning resources" className="flex w-full items-center gap-2 rounded-2xl border border-border bg-background p-2 shadow-inner">
             <Icon name="search" size="sm" className="shrink-0 text-muted" />
             <input
               ref={inputRef}
               type="text"
+              aria-label="Search learning resources"
               className={`${UI.inputBase} border-border text-base`}
               placeholder={`Search ${level?.display_name || ''} resources...`}
               value={query}
@@ -145,13 +151,13 @@ export default function SearchOverlay({ open, onClose }) {
           </div>
 
           {loading && (
-            <div className="mt-3 flex min-h-16 items-center justify-center rounded-xl border border-border bg-surface p-4">
+            <div className="mt-3 flex min-h-16 items-center justify-center rounded-xl border border-border bg-surface p-4" role="status" aria-label="Searching resources">
               <Spinner size="sm" />
             </div>
           )}
 
           {!loading && hasResults && (
-            <div className="mt-3 max-h-[65vh] overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4">
+            <div className="mt-3 max-h-[65vh] overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4" aria-live="polite">
               {CATEGORIES.map((category) => {
                 const items = results.results.filter((item) => item.type === category.key);
 
@@ -163,7 +169,7 @@ export default function SearchOverlay({ open, onClose }) {
 
                     {items.map((item, idx) => (
                       <button
-                        key={idx}
+                        key={item.id ?? item.slug ?? `${category.key}-${idx}`}
                         className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600" type="button"
                         onClick={() => handleResultClick(category.path(item))}
                       >
@@ -189,7 +195,7 @@ export default function SearchOverlay({ open, onClose }) {
 
           {!loading && query.length >= 2 && !hasResults && (
             <div className="mt-3">
-              <div className="rounded-xl bg-background px-4 py-6 text-center text-sm text-muted">No results for "{query}"</div>
+              <div className="rounded-xl bg-background px-4 py-6 text-center text-sm text-muted" role="status">No results for "{query}"</div>
             </div>
           )}
         </motion.div>

@@ -1,11 +1,12 @@
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { UI } from '../../design-system';
 
 const Textarea = forwardRef(function Textarea(
   { label, hint, error, className = '', id, ...props },
   ref
 ) {
-  const textareaId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const generatedId = useId();
+  const textareaId = id || (label ? `${label.toLowerCase().replace(/\s+/g, '-')}-${generatedId}` : undefined);
   const hintId = textareaId ? `${textareaId}-hint` : undefined;
   const errorId = textareaId ? `${textareaId}-error` : undefined;
 
@@ -14,7 +15,7 @@ const Textarea = forwardRef(function Textarea(
       {label && (
         <label className={UI.fieldLabel} htmlFor={textareaId}>
           {label}
-          {props.required && <span className="ml-1 text-red-700" aria-hidden="true">*</span>}
+          {props.required && <span className="ml-1 text-danger-text" aria-hidden="true">*</span>}
         </label>
       )}
       <textarea

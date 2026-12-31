@@ -195,7 +195,7 @@ export default function CareerHubOpportunityEditor() {
     }
   }
 
-  if (loading) return <CareerHubFrame audience="employer" title="Post a vacancy"><p className="text-sm text-muted">Loading classifications…</p></CareerHubFrame>;
+  if (loading) return <CareerHubFrame audience="employer" title="Post a vacancy"><p className="text-sm text-muted" role="status">Loading classifications…</p></CareerHubFrame>;
 
   const employer = workspace.employers.find(item => item.id === employerId);
   const policies = taxonomy.compensation_policies || [];

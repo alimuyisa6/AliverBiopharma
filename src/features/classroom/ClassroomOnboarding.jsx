@@ -7,14 +7,18 @@ export function ClassroomOnboarding({ onComplete }) {
   const [step, setStep] = useState(1);
   const [levels, setLevels] = useState([]);
   const [loadingLevels, setLoadingLevels] = useState(true);
+  const [levelsError, setLevelsError] = useState('');
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedClass, setSelectedClass] = useState(null);
   const [topics, setTopics] = useState([]);
   const [loadingTopics, setLoadingTopics] = useState(false);
+  const [topicsError, setTopicsError] = useState('');
   const [selectedTopic, setSelectedTopic] = useState(null);
 
   useEffect(() => {
-    getClassroomLevels().then(setLevels).finally(() => setLoadingLevels(false));
+    getClassroomLevels().then(setLevels).catch(() => {
+      setLevelsError('We couldn’t load the available classroom levels. Refresh the page to try again.');
+    }).finally(() => setLoadingLevels(false));
   }, []);
 
   const handleLevelSelect = (level) => {
@@ -30,9 +34,13 @@ export function ClassroomOnboarding({ onComplete }) {
     setSelectedTopic(null);
     setStep(3);
     setLoadingTopics(true);
+    setTopicsError('');
+    setTopics([]);
     try {
       const data = await getClassroomTopics(selectedLevel.key, className);
       setTopics(data || []);
+    } catch {
+      setTopicsError('We couldn’t load topics for this class. Go back and select the class again to retry.');
     } finally {
       setLoadingTopics(false);
     }
@@ -63,15 +71,17 @@ export function ClassroomOnboarding({ onComplete }) {
   };
 
   if (loadingLevels) {
-    return <div className="flex min-h-40 items-center justify-center text-primary-700"><Icon name="loading" size="lg" className="animate-spin" /></div>;
+    return <div className="flex min-h-40 items-center justify-center text-primary-700" role="status" aria-label="Loading classroom levels"><Icon name="loading" size="lg" className="animate-spin" /></div>;
   }
+
+  if (levelsError) return <main className="mx-auto flex min-h-[60vh] w-full max-w-3xl items-center justify-center px-4 py-12"><section className="grid gap-3 rounded-2xl border border-border bg-surface p-6" role="alert"><h1 className="text-xl font-bold">Classroom levels unavailable</h1><p className="text-sm leading-6 text-muted">{levelsError}</p><button type="button" className="w-fit rounded-xl bg-primary-700 px-4 py-2 text-sm font-semibold text-white" onClick={() => window.location.reload()}>Refresh page</button></section></main>;
 
   return (
     <div className="mx-auto min-h-screen w-full max-w-7xl bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4">
         {[1, 2, 3].map((n) => (
           <React.Fragment key={n}>
-            <div className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold ${step >= n ? "bg-primary-700 text-white" : "bg-background text-slate-500"}`}>
+            <div className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold ${step >= n ? "bg-primary-700 text-white" : "bg-background text-slate-500"}`} aria-current={step === n ? "step" : undefined}>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-xs font-bold">{n}</span>
               <span className="text-sm font-semibold">{n === 1 ? 'Level' : n === 2 ? 'Class' : 'Topic'}</span>
             </div>
@@ -146,9 +156,9 @@ export function ClassroomOnboarding({ onComplete }) {
           </button>
           <h3 className="text-2xl font-extrabold text-primary-900">Select a Topic</h3>
           {loadingTopics ? (
-            <div className="flex min-h-40 items-center justify-center text-primary-700"><Icon name="loading" size="xl" className="animate-spin" /></div>
+            <div className="flex min-h-40 items-center justify-center text-primary-700" role="status" aria-label="Loading classroom topics"><Icon name="loading" size="xl" className="animate-spin" /></div>
           ) : topics.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-primary-200 bg-primary-50 p-6 text-center text-sm text-muted">No topics available for this class.</div>
+            topicsError ? <p className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-center text-sm text-danger-text" role="alert">{topicsError}</p> : <p className="rounded-2xl border border-dashed border-primary-200 bg-primary-50 p-6 text-center text-sm text-muted" role="status">No topics available for this class.</p>
           ) : (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {topics.map((topic) => (
@@ -177,7 +187,7 @@ export function ClassroomOnboarding({ onComplete }) {
 
       {selectedTopic && (
         <div className="mt-6 flex justify-end">
-          <button className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800" onClick={handleJoin}>
+          <button type="button" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800" onClick={handleJoin}>
             <Icon name="external" size="sm" /> Find Classrooms
           </button>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import ChartCard from './ChartCard';
 import ChartSegmentedControl from './ChartSegmentedControl';
 import ChartExportButton from './ChartExportButton';
@@ -7,7 +7,7 @@ import ChartTooltip from './ChartTooltip';
 import useChartTheme from './useChartTheme';
 
 function Frame({ children, height = 260, summary }) {
-  return <><div className="ab-chart-frame w-full min-w-0 overflow-hidden" data-chart-height={height}>{children}</div><span className="sr-only">{summary}</span></>;
+  return <><div className="ab-chart-frame w-full min-w-0 overflow-hidden" data-chart-height={height} role="img" aria-label={summary}>{children}</div></>;
 }
 
 function ActivityBars({ data = [] }) {

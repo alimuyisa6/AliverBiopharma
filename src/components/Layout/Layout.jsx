@@ -1,4 +1,4 @@
- import { lazy, Suspense, useState, useEffect } from 'react';
+ import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../Icon/Icon';
 import { useLayout } from '../../contexts/LayoutContext';
@@ -30,6 +30,7 @@ function AccountMenuIcon({ name, size = '2rem' }) {
 
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false), [searchOpen, setSearchOpen] = useState(false), [scrolled, setScrolled] = useState(false), [signingOut, setSigningOut] = useState(false), [upgradeBannerDismissed, setUpgradeBannerDismissed] = useState(false);
+  const menuPanelRef = useRef(null);
   const location = useLocation(), navigate = useNavigate();
   const { logo, siteName, footer, theme, toggleTheme, isAuthenticated, refreshUser, uiMap } = useLayout();
   const { t } = useI18n();
@@ -45,9 +46,28 @@ export default function Layout({ children }) {
   useEffect(() => { setMobileOpen(false); setSearchOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!mobileOpen) return undefined;
-    const closeOnEscape = (event) => { if (event.key === 'Escape') setMobileOpen(false); };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const panel = menuPanelRef.current;
+    const getFocusable = () => panel ? panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') : [];
+    document.body.style.overflow = 'hidden';
+    getFocusable()[0]?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); setMobileOpen(false); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(getFocusable()).filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) { event.preventDefault(); panel?.focus(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !panel?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !panel?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
   }, [mobileOpen]);
 
   const handleSignout = async () => { setSigningOut(true); try { await signout(); await refreshUser(); navigate('/'); } catch { navigate('/'); } finally { setSigningOut(false); } };
@@ -85,18 +105,24 @@ export default function Layout({ children }) {
       <Link to="/" className="flex min-w-0 max-w-[min(42vw,13rem)] shrink-0 items-center gap-2 overflow-hidden text-base font-extrabold tracking-tight text-white no-underline sm:max-w-[14rem] sm:text-lg">{logo ? <img src={logo} alt="" aria-hidden="true" className="block h-9 max-h-9 w-auto max-w-full shrink object-contain sm:h-11 sm:max-h-11" /> : <span className="truncate">{siteName}</span>}</Link>
       <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end gap-1.5 sm:gap-2">
         {isAuthenticated && location.pathname !== '/' && <div className="hidden min-w-0 max-w-[12rem] shrink min-[769px]:block"><Suspense fallback={null}><ClassSwitcher /></Suspense></div>}
-        <button className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10" onClick={() => setSearchOpen(true)} aria-label={t('common.search')} type="button"><SearchGlyph /></button>
+        <button type="button" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10" onClick={() => setSearchOpen(true)} aria-label={t('common.search')} type="button"><SearchGlyph /></button>
         <span className="inline-flex shrink-0"><Suspense fallback={null}><NotificationCenter /></Suspense></span>
         <button type="button" onClick={toggleTheme} aria-label={t('common.toggleTheme')} title={t('common.toggleTheme')} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11"><ThemeGlyph isDark={isDarkTheme} /></button>
-        <button className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen} type="button"><MenuGlyph isOpen={mobileOpen} /></button>
+        <button type="button" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-controls="site-mobile-menu" aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen} type="button"><MenuGlyph isOpen={mobileOpen} /></button>
       </div>
     </div></header>}
     {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}{!isOnboardingRoute && <Suspense fallback={null}><AdminLauncher /></Suspense>}
     {!hideHeader && <>
-      <button className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} tabIndex={mobileOpen ? 0 : -1} type="button" />
+      <button type="button" className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} type="button" />
       <section
+        id="site-mobile-menu"
+        ref={menuPanelRef}
+        role="dialog"
+        aria-modal="true"
+        tabIndex="-1"
         className={`fixed left-1/2 top-[76px] z-50 w-[min(92vw,380px)] max-w-[calc(100vw-2rem)] -translate-x-1/2 origin-top rounded-3xl border border-border bg-surface p-4 text-foreground shadow-xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out sm:top-[88px] sm:p-7 ${mobileOpen ? "visible translate-y-0 scale-y-100 opacity-100" : "invisible -translate-y-2 scale-y-75 opacity-0"}`}
         aria-hidden={!mobileOpen}
+        inert={mobileOpen ? undefined : ''}
         aria-label={t('common.menu')}
       >
         <div className="mb-3 flex items-center justify-end">

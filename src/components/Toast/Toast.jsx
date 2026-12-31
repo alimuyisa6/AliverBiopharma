@@ -42,9 +42,12 @@ export function ToastProvider({ children }) {
       {createPortal(
         <div className="fixed right-4 top-4 z-[100] flex w-full max-w-sm flex-col gap-3">
           {toasts.map((toast) => (
-            <div key={toast.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium leading-6 shadow-sm transition hover:-translate-y-0.5 ${toast.type === 'success' ? 'border-success-border bg-success-soft text-secondary-800' : toast.type === 'error' ? 'border-danger-border bg-danger-soft text-danger-text' : toast.type === 'warning' ? 'border-warning-border bg-warning-soft text-text' : 'border-primary-200 bg-primary-50 text-primary-800'}`} onClick={() => removeToast(toast.id)}>
+            <div key={toast.id} role={toast.type === 'error' ? 'alert' : 'status'} aria-atomic="true" className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium leading-6 shadow-sm ${toast.type === 'success' ? 'border-success-border bg-success-soft text-secondary-800' : toast.type === 'error' ? 'border-danger-border bg-danger-soft text-danger-text' : toast.type === 'warning' ? 'border-warning-border bg-warning-soft text-text' : 'border-primary-200 bg-primary-50 text-primary-800'}`}>
               <Icon name={TOAST_ICONS[toast.type] || 'circle-info'} />
-              <span>{toast.message}</span>
+              <span className="min-w-0 flex-1">{toast.message}</span>
+              <button type="button" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-current hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" onClick={() => removeToast(toast.id)} aria-label="Dismiss notification">
+                <Icon name="close" size="sm" />
+              </button>
             </div>
           ))}
         </div>,

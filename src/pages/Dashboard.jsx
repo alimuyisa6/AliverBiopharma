@@ -744,7 +744,7 @@ export default function Dashboard() {
                     <p className={graphGuide}>Compare the slices to see how your quiz attempts went.</p>
                   </div>
                 )}
-                <div className="space-y-3" aria-label="Quiz pass and not-passed comparison">
+                <div className="space-y-3" role="group" aria-label="Quiz pass and not-passed comparison">
                   <div className="flex items-center justify-between text-sm font-semibold text-foreground">
                     <span>Pass rate</span>
                     <strong className="text-primary-900">{quiz.recent_pass_rate ?? 0}%</strong>
@@ -756,7 +756,7 @@ export default function Dashboard() {
                         <strong className="text-primary-900">Recent score trend</strong>
                         <span>Last {quiz.score_trend.length} recorded attempts</span>
                       </div>
-                      <div className="scrollbar-hidden flex items-end gap-2 overflow-x-auto pb-1" role="img" aria-label="Recent quiz scores from oldest to newest">
+                      <div className="scrollbar-hidden flex items-end gap-2 overflow-x-auto pb-1" role="group" aria-label="Recent quiz scores from oldest to newest">
                         {quiz.score_trend.map((attempt, index) => {
                           const score = Math.max(0, Math.min(100, Number(attempt.score) || 0));
                           return (
@@ -979,7 +979,7 @@ export default function Dashboard() {
                 </div>
                 <div className={panelBody}>
                   <p className={sectionIntro}>See how far you've got with your notes.</p>
-                  <div className="grid grid-cols-3 gap-3" aria-label="Notes reading summary">
+                  <div className="grid grid-cols-3 gap-3" role="group" aria-label="Notes reading summary">
                     <div className={statCell}><strong>{Number(notes.reading_analytics.notes_started) || 0}</strong><span>Notes started</span></div>
                     <div className={statCell}><strong>{Number(notes.reading_analytics.notes_completed) || 0}</strong><span>Notes completed</span></div>
                     <div className={statCell}><strong>{Number(notes.reading_analytics.average_progress) || 0}%</strong><span>Average progress</span></div>
@@ -1139,7 +1139,7 @@ export default function Dashboard() {
                 {new Date(heatmapValues[heatmapValues.length - 1]?.activity_date).toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}
               </div>
 
-              <div className="relative mt-5" aria-label="Weekly learning activity">
+              <div className="relative mt-5" role="group" aria-label="Weekly learning activity">
                 
                 <div className="absolute -top-5 right-0 text-xs font-bold text-muted">
                   Avg. {activityAverage}
@@ -1446,7 +1446,7 @@ export default function Dashboard() {
                         </Link>
                       ))}
                     </div>
-                    <div className="space-y-3" aria-label="XP earned by learning unit">
+                    <div className="space-y-3" role="group" aria-label="XP earned by learning unit">
                       <ChartBlock><XpBars embedded data={unitXpChart} /></ChartBlock>
                       <p className={graphGuide}>The bars compare experience points earned in each learning unit. Higher values indicate more recorded activity, while assessment results provide a better measure of subject understanding.</p>
                     </div>

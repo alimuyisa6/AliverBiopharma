@@ -1,11 +1,12 @@
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { UI } from '../../design-system';
 
 const Select = forwardRef(function Select(
   { label, hint, error, options = [], placeholder, className = '', id, children, ...props },
   ref
 ) {
-  const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const generatedId = useId();
+  const selectId = id || (label ? `${label.toLowerCase().replace(/\s+/g, '-')}-${generatedId}` : undefined);
   const hintId = selectId ? `${selectId}-hint` : undefined;
   const errorId = selectId ? `${selectId}-error` : undefined;
 
@@ -14,7 +15,7 @@ const Select = forwardRef(function Select(
       {label && (
         <label className={UI.fieldLabel} htmlFor={selectId}>
           {label}
-          {props.required && <span className="ml-1 text-red-700" aria-hidden="true">*</span>}
+          {props.required && <span className="ml-1 text-danger-text" aria-hidden="true">*</span>}
         </label>
       )}
       <div className="relative min-w-0">

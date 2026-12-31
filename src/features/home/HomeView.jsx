@@ -78,8 +78,15 @@ function ContinueLearningRail({ items, navigate }) {
               <div className="font-bold text-primary-900">{item.title}</div>
               <div className="mt-2 flex flex-col gap-2 text-xs text-slate-600 sm:flex-row sm:items-center">
                 <span>{item.type} · {item.subject || 'Biology'}</span>
-                <span className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-slate-100" aria-label={`${item.progress_percent || 0}% complete`}>
-                  <span className="block h-full rounded-full bg-primary-500" style={{ width: `${item.progress_percent || 0}%` }} />
+                <span
+                  className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-slate-100"
+                  role="progressbar"
+                  aria-label={`${item.title} progress`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.min(100, Math.max(0, Number(item.progress_percent) || 0))}
+                >
+                  <span className="block h-full rounded-full bg-primary-500" style={{ width: `${Math.min(100, Math.max(0, Number(item.progress_percent) || 0))}%` }} />
                 </span>
               </div>
             </div>
@@ -131,7 +138,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
             </div>
             <h3 className="text-sm font-bold leading-5 text-primary-900 sm:text-base">{node.name}</h3>
             {details.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{details.map((detail) => <span key={detail} className="rounded-md bg-primary-50 px-2 py-1 text-[11px] font-semibold text-primary-800">{detail}</span>)}</div>}
-            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(node.progress_percent)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>}
+            {node.progress_percent > 0 && <div className="mt-2"><div className="mb-1 flex justify-between text-[11px] font-semibold text-slate-500"><span>Progress</span><span>{Math.round(Math.min(100, Math.max(0, Number(node.progress_percent) || 0)))}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`${node.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}><span className="block h-full rounded-full bg-primary-600" style={{ width: `${Math.min(100, Math.max(0, Number(node.progress_percent) || 0))}%` }} /></div></div>}
   
             <div className="mt-auto pt-3">
               {childNodes.length > 0 ? (

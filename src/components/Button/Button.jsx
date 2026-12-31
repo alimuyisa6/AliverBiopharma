@@ -54,8 +54,7 @@ const Button = forwardRef(function Button(
     status === 'success' && 'border border-success-border bg-success-soft text-secondary-800 hover:brightness-95',
     status === 'error' && 'border border-danger-border bg-danger-soft text-danger-text hover:brightness-95',
     !children && icon && 'h-10 w-10 px-0',
-    className,
-    '!w-auto'
+    className
   ].filter(Boolean).join(' ');
 
   const safeIcon = icon === 'dna' ? 'microscope' : icon;

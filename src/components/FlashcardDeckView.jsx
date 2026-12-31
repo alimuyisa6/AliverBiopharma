@@ -50,20 +50,21 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
     loadDeck();
   }, [deckMeta.id, sourceNoteId, activityScope, unitId, challengeId]);
 
-  useEffect(() => {
-    const handler = (event) => {
-      if (event.key === 'ArrowRight') handleNext();
-      if (event.key === 'ArrowLeft') handlePrev();
-      if (event.key === ' ') {
-        event.preventDefault();
-        setFlipped((current) => !current);
-      }
-    };
-
-    window.addEventListener('keydown', handler);
-
-    return () => window.removeEventListener('keydown', handler);
-  }, [index, cards.length]);
+  function handleStudyKeyDown(event) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      handleNext();
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      handlePrev();
+    }
+    if (event.code === 'Space' && mode === 'flip') {
+      event.preventDefault();
+      setFlipped((current) => !current);
+    }
+  }
 
   async function loadDeck() {
     setLoading(true);
@@ -215,7 +216,13 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
   const cardColor = UI.flashcardModeColors[mode] || UI.flashcardModeColors.flip;
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
+    <div
+      className="min-h-screen w-full bg-background text-foreground"
+      role="region"
+      aria-label="Flashcard study area"
+      tabIndex={0}
+      onKeyDown={handleStudyKeyDown}
+    >
       <div className={UI.studyContainer}>
         <div className="mx-auto w-full max-w-5xl">
         <div className="mb-4">
@@ -245,7 +252,7 @@ export default function FlashcardDeckView({ deck: deckMeta, knownIds = [], mode:
         {mode === 'flip' && (
           <div className="grid gap-4">
             <div className={`${UI.flashcardPrompt} relative min-h-[18rem] sm:p-8 ${cardColor}`} aria-live="polite">
-              <span className={`relative grid min-h-[18rem] [transform-style:preserve-3d] transition-transform duration-500 ${flipped ? '[transform:rotateY(180deg)]' : ''}`}>
+              <span className={`relative grid min-h-[18rem] [transform-style:preserve-3d] transition-transform duration-500 motion-reduce:transition-none ${flipped ? '[transform:rotateY(180deg)]' : ''}`}>
                 <span className={`${UI.flashcardFace} ${cardColor}`}>
                   <span className={UI.flashcardQuestionBadge}>Question</span>
                   <span className="text-xl font-bold leading-8 sm:text-2xl">{card.front_text}</span>

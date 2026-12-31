@@ -1316,9 +1316,9 @@ export default function Profile() {
                         <div className="text-xs text-muted">In-app · Email · Push</div>
                       </div>
                       <div className={UI.profile.toggleGroup}>
-                        <Toggle active={p.in_app} onClick={() => handleNotifToggle(p.module, 'in_app', p.in_app)} />
-                        <Toggle active={p.email} onClick={() => handleNotifToggle(p.module, 'email', p.email)} />
-                        <Toggle active={p.push} onClick={() => handleNotifToggle(p.module, 'push', p.push)} />
+                        <Toggle active={p.in_app} label={`${p.module.replace(/_/g, ' ')} in-app notifications`} onClick={() => handleNotifToggle(p.module, 'in_app', p.in_app)} />
+                        <Toggle active={p.email} label={`${p.module.replace(/_/g, ' ')} email notifications`} onClick={() => handleNotifToggle(p.module, 'email', p.email)} />
+                        <Toggle active={p.push} label={`${p.module.replace(/_/g, ' ')} push notifications`} onClick={() => handleNotifToggle(p.module, 'push', p.push)} />
                       </div>
                     </div>
                   ))

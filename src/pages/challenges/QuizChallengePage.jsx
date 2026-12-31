@@ -169,7 +169,7 @@ export default function QuizChallengePage() {
           <Icon name="alert-circle" />
           <h1 className={UI.pageTitleHeading}>We couldn’t open your quiz challenge</h1>
           <p className="text-muted">{error}</p>
-          <button className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
+          <button type="button" className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
             Back to challenges
           </button>
         </section>
@@ -183,7 +183,7 @@ export default function QuizChallengePage() {
         <section className={UI.quizPanel}>
           <h1 className={UI.pageTitleHeading}>Your quiz challenge isn’t ready yet</h1>
           <p className="text-muted">This quiz challenge is still being prepared. Return to the challenge centre and try again later.</p>
-          <button className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
+          <button type="button" className={UI.secondaryButton} onClick={() => navigate('/challenges')}>
             Back to challenges
           </button>
         </section>
@@ -211,7 +211,7 @@ export default function QuizChallengePage() {
               ? `You earned +${result?.reward_xp ?? challenge?.reward_xp ?? 0} XP.`
               : 'Keep practising and use your next challenge to strengthen this area.'}
           </p>
-          <button className={UI.primaryButton} onClick={() => navigate('/challenges')}>
+          <button type="button" className={UI.primaryButton} onClick={() => navigate('/challenges')}>
             Back to challenges
           </button>
         </section>

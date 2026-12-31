@@ -18,7 +18,7 @@ export default function RecallProgressTab({ xpProgress, accuracy, rankTitle, ach
             <p className="text-sm leading-6 text-slate-600">
               Level {xpProgress.level} · {rankTitle}
             </p>
-            <ProgressBar value={xpProgress.xpIntoLevel} max={100} variant="primary" />
+            <ProgressBar value={xpProgress.xpIntoLevel} max={100} variant="primary" ariaLabel="Experience points progress to the next level" />
             <p className="text-xs font-medium tabular-nums text-slate-500">
               {xpProgress.xpIntoLevel} / 100 XP to next level
             </p>
@@ -29,7 +29,7 @@ export default function RecallProgressTab({ xpProgress, accuracy, rankTitle, ach
           <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
             <Icon name="bullseye" className="h-7 w-7 text-primary-700" />
             <h3 className="text-base font-bold leading-6 text-primary-900">Accuracy</h3>
-            <ProgressBar value={accuracy} max={100} variant="primary" />
+            <ProgressBar value={accuracy} max={100} variant="primary" ariaLabel="Recall accuracy across all sessions" />
             <p className="text-xs font-medium text-muted font-mono">
               {accuracy}% across all sessions
             </p>
@@ -46,6 +46,8 @@ export default function RecallProgressTab({ xpProgress, accuracy, rankTitle, ach
                   key={achievement.id}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-50 text-secondary-700"
                   title={achievement.name}
+                  role="img"
+                  aria-label={achievement.name}
                 >
                   <Icon
                     name={
@@ -70,7 +72,7 @@ export default function RecallProgressTab({ xpProgress, accuracy, rankTitle, ach
                 <div className="flex min-w-0 flex-col gap-3 p-4">
                   <Icon name="book-open" className="h-6 w-6 text-primary-700" />
                   <h4 className="break-words text-sm font-bold leading-5 text-slate-800">{topic}</h4>
-                  <ProgressBar value={mastery} max={100} variant="success" />
+                  <ProgressBar value={mastery} max={100} variant="success" ariaLabel={topic + " mastery"} />
                   <p className="text-xs font-bold tabular-nums text-slate-500">{Math.round(mastery)}%</p>
                 </div>
               </Card>

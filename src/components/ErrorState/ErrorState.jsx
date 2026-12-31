@@ -3,7 +3,7 @@ import { UI } from '../../design-system';
 
 export default function ErrorState({ message = 'Something went wrong', onRetry }) {
   return (
-    <div className={UI.errorState}>
+    <div className={UI.errorState} role="alert">
       <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-danger-soft text-danger-text">
         <Icon name="exclamation-triangle" className="h-6 w-6" />
       </span>

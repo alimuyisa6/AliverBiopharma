@@ -1,41 +1,16 @@
-import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../design-system';
 import { getPlatformServiceOptions } from '../../api/client';
+import { navigateToPlatformOption, usePlatformOptions } from './usePlatformOptions';
+import PlatformOptionGrid from './PlatformOptionGrid';
 
 export default function PlatformServiceSelection() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [options, setOptions] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    getPlatformServiceOptions()
-      .then((result) => {
-        if (active) setOptions(Array.isArray(result?.options) ? result.options : []);
-      })
-      .catch(() => {
-        if (active) setError(true);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { options, loading, error } = usePlatformOptions(getPlatformServiceOptions);
 
   function navigateToOption(option) {
-    const target = new URL(option.destination, window.location.origin);
-    const referralCode = new URLSearchParams(location.search).get('ref') || location.state?.referralCode;
-    if (referralCode && (target.pathname === '/register' || target.pathname.startsWith('/onboarding'))) target.searchParams.set('ref', referralCode);
-    navigate(`${target.pathname}${target.search}${target.hash}`, {
-      state: { ...(location.state || {}), referralCode }
-    });
+    navigateToPlatformOption(option, location, navigate);
   }
 
   return (
@@ -77,32 +52,7 @@ export default function PlatformServiceSelection() {
         )}
 
         {!loading && !error && options.length > 0 && (
-          <section className="platform-onboarding__grid platform-onboarding__grid--services" aria-label="Available Aliver services">
-            {options.map((option) => (
-              <article className="platform-onboarding__option platform-onboarding__service-option" key={option.option_key}>
-                <img
-                  className="platform-onboarding__art"
-                  src={option.illustration_path}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="platform-onboarding__copy">
-                  <h2 className="platform-onboarding__option-title">{option.title}</h2>
-                  <p className="platform-onboarding__option-description">{option.description}</p>
-                  <button
-                    className="platform-onboarding__action"
-                    type="button"
-                    onClick={() => navigateToOption(option)}
-                  >
-                    {option.action_label}
-                    <Icon name="arrow-right" size="sm" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </section>
+          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="platform-onboarding__grid--services" optionClassName="platform-onboarding__service-option" ariaLabel="Available Aliver services" />
         )}
         <p className="platform-onboarding__footer">
           You can use more than one Aliver service with the same account. Access is managed separately for each service.
