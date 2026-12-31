@@ -42,7 +42,7 @@ export default function Advertise() {
             <div className="absolute -inset-3 rounded-[2rem] bg-accent/20" aria-hidden="true" />
             {imageUrl && <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover " src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" />}
             <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900  sm:left-8 sm:right-8">
-              <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name="audience" size={24} /></span><div><strong className="block text-sm font-bold">{copy.audience_badge_heading?.title}</strong><span className="text-xs text-slate-600">{copy.audience_badge_heading?.description}</span></div></div>
+              <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name={copy.audience_badge_heading?.icon_key || "audience"} size={24} /></span><div><strong className="block text-sm font-bold">{copy.audience_badge_heading?.title}</strong><span className="text-xs text-slate-600">{copy.audience_badge_heading?.description}</span></div></div>
             </div>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function Advertise() {
             <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white  transition hover:bg-secondary-600">{copy.cta_action?.title} <Icon name="arrow-right" /></Link>
           </div>
           <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 ">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name="review" size={34} /></span>
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name={copy.trust_heading?.icon_key || "review"} size={34} /></span>
             <div><h3 className="text-lg font-bold text-primary-900">{copy.trust_heading?.title}</h3><p className="mt-2 text-sm leading-7 text-slate-700">{copy.trust_heading?.description}</p></div>
           </div>
         </div>
