@@ -3,7 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformRegistrationJourney } from '../api/client';
+import { signup, getPasswordStrength, getPlatformRegistrationContext, selectPlatformRegistrationJourney } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -41,10 +41,6 @@ export default function Auth() {
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(0);
-  const [track, setTrack] = useState(null);
-  const [levels, setLevels] = useState([]);
-  const [levelsLoading, setLevelsLoading] = useState(false);
-  const [levelsError, setLevelsError] = useState('');
   const [mfaStep, setMfaStep] = useState(false);
   const [mfaCode, setMfaCode] = useState('');
   const [mfaError, setMfaError] = useState('');
@@ -192,18 +188,6 @@ export default function Auth() {
       window.history.replaceState(null, '', `${location.pathname}${nextSearch ? `?${nextSearch}` : ''}`);
     }
   }, [location.pathname, location.search]);
-
-  useEffect(() => {
-    if (isLearningJourney || isIndependentServiceJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
-
-    setLevelsLoading(true);
-    setLevelsError('');
-
-    getCurriculumLevels()
-      .then((data) => setLevels(data || []))
-      .catch(() => setLevelsError("We couldn't load the available study levels. Please try again."))
-      .finally(() => setLevelsLoading(false));
-  }, [isLearningJourney, isIndependentServiceJourney, onboardingStep, levels.length, levelsLoading]);
 
   const renderWidget = useCallback((container, turnstileApi) => {
     if (!turnstileApi?.render || !container || widgetIdRef.current) return;
@@ -491,10 +475,10 @@ export default function Auth() {
     setOnboardingStep(2);
   }
 
-  async function handleOnboardingFinish(selectedLevel) {
+  async function handleOnboardingFinish() {
     setError('');
 
-    if (!registrationContext || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
+    if (!registrationContext) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -511,7 +495,6 @@ export default function Auth() {
     try {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
-        level: selectedLevel || null,
         journey: registrationContext?.journey || journey,
         referral_code: referralCode
       });
@@ -537,7 +520,6 @@ export default function Auth() {
   }
 
   function progressPct() {
-    if (onboardingStep === 1) return 50;
     if (onboardingStep === 2) return 100;
     return 0;
   }
@@ -747,97 +729,22 @@ export default function Auth() {
               )}
 
               {onboardingStep === 2 && (
-                isLearningJourney ? (
-                  <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Create your learner account</h3>
-                    <p className="auth-step-description">Your account comes first. You will choose the country and curriculum for your studies in the learning setup after registration.</p>
-                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                    <Button
-                      type="button"
-                      variant="primary"
-                      className="auth-submit"
-                      loading={submitting}
-                      loadingContext="brand"
-                      disabled={submitting}
-                      onClick={() => handleOnboardingFinish(null)}
-                    >
-                      Create my account
-                    </Button>
-                  </div>
-                ) : isIndependentServiceJourney ? (
-                  <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Create your Aliver account</h3>
-                    <p className="auth-step-description">
-                      Your account is ready for the service you chose. Some services may need extra checks.
-                    </p>
-                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                    <Button
-                      type="button"
-                      variant="primary"
-                      className="auth-submit"
-                      loading={submitting}
-                      loadingContext="brand"
-                      disabled={submitting}
-                      onClick={() => handleOnboardingFinish(null)}
-                    >
-                      Create my account
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="auth-onboarding-step">
-                                    <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                                    <p className="auth-step-description">Choose your programme and class.</p>
-                  
-                                    {levelsLoading && (
-                                      <div className="auth-levels-loading">
-                                        <Spinner context="data" size="sm" />
-                                      </div>
-                                    )}
-                  
-                                    {levelsError && (
-                                      <p className="auth-form-error">{levelsError}</p>
-                                    )}
-                  
-                                    {!levelsLoading && !levelsError && (
-                                      <>
-                                        <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                                        <div className="auth-options auth-level-options">
-                                        {levels.map((lvl) => {
-                                          const value = lvl.display_name;
-                                          const rowKey = lvl.key || lvl.id || value;
-                  
-                                          return (
-                                            <Button
-                                              key={rowKey}
-                                              variant={track === value ? 'primary' : 'secondary'}
-                                              onClick={() => {
-                                                setTrack(value);
-                                                handleOnboardingFinish(value);
-                                              }}
-                                              loading={submitting && track === value}
-                                              loadingContext="conic"
-                                              disabled={submitting}
-                                            >
-                                              <Icon
-                                                name={
-                                                  lvl.icon === 'dna'
-                                                    ? 'microscope'
-                                                    : lvl.icon || 'graduation-cap'
-                                                }
-                                              />
-                                              {lvl.display_name}
-                                            </Button>
-                                          );
-                                        })}
-                                        </div>
-                                      </>
-                                    )}
-                                  </div>
-                )
-              )}
+                <div className="auth-onboarding-step">
+                  <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                  <Button
+                    type="button"
+                    variant="primary"
+                    className="auth-submit"
+                    loading={submitting}
+                    loadingContext="brand"
+                    disabled={submitting}
+                    onClick={handleOnboardingFinish}
+                  >
+                    Create my account
+                  </Button>
+                </div>
+              )}}
             </div>
               </div>
           ) : mode === 'login' ? (
