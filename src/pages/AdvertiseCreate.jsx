@@ -83,14 +83,6 @@ export default function AdvertiseCreate() {
     () => config.duration_tiers.find((item) => item.id === form.durationTierId) || null,
     [config.duration_tiers, form.durationTierId]
   );
-  const selectedCategory = useMemo(
-    () => config.categories.find((item) => item.id === form.categoryId) || null,
-    [config.categories, form.categoryId]
-  );
-  const selectedLevel = useMemo(
-    () => config.levels.find((item) => item.id === form.levelId) || null,
-    [config.levels, form.levelId]
-  );
   const currentStep = config.workflow_steps[step] || null;
   const workflowCopy = config.workflow_copy || {};
 
