@@ -156,6 +156,41 @@ where catalog.status = 'active'
       and verification.verified_at is not null
   );
 
+create or replace function public.guard_curriculum_catalog_activation()
+returns trigger
+language plpgsql
+set search_path to 'public', 'pg_temp'
+as $function$
+begin
+  if new.status = 'active' and not exists (
+    select 1
+    from public.curriculum_catalog_verification verification
+    where verification.catalog_id = new.id
+      and verification.verification_stage = 'verified'
+      and verification.syllabus_coverage = 100
+      and verification.source_coverage = 100
+      and verification.structure_reviewed = true
+      and verification.outcomes_reviewed = true
+      and verification.practicals_reviewed = true
+      and verification.assessment_reviewed = true
+      and verification.verified_by is not null
+      and verification.verified_at is not null
+  ) then
+    raise exception 'A curriculum catalogue must pass complete source and syllabus verification before activation'
+      using errcode = '42501';
+  end if;
+
+  return new;
+end;
+$function$;
+
+drop trigger if exists trg_guard_curriculum_catalog_activation on public.curriculum_catalogs;
+
+create trigger trg_guard_curriculum_catalog_activation
+before insert or update of status on public.curriculum_catalogs
+for each row
+execute function public.guard_curriculum_catalog_activation();
+
 create unique index if not exists curriculum_catalog_groups_catalog_group_unique on public.curriculum_catalog_groups(catalog_id, curriculum_group_id);
 create unique index if not exists level_ui_config_level_id_unique on public.level_ui_config(level_id) where level_id is not null;
 
