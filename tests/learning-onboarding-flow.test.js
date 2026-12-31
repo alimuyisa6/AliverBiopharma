@@ -21,6 +21,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(onboarding, /learning group is not part of the selected country curriculum/i);
   assert.match(onboarding, /levelConfig\.level/);
   assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);\n  assert.doesNotMatch(profile, /levelByTrack|trackByLevelId/);
+  assert.doesNotMatch(onboarding, /country\.code ===|level\.id === 'O Level'/);
 });
 
 test('database assignment guard validates country, level, group and study-unit relationships', () => {
@@ -43,6 +44,7 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
   assert.doesNotMatch(layout, /ClassSwitcher/);
   assert.doesNotMatch(home, /ClassSwitcher/);
+  assert.doesNotMatch(cards, /isPharmacy|isALevel|Form 5|Form 6|O-Level/);
 });
 
 test('learning setup completion and resource selection remain server-submitted', () => {
@@ -60,5 +62,6 @@ test('initial programme selection cannot change an existing approved level', () 
 test('public learning cards are limited to active catalogue groups', () => {
   assert.match(onboarding, /\.from\('curriculum_catalogs'\)/);
   assert.match(onboarding, /\.eq\('status', 'active'\)/);
-  assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);\n  assert.match(onboarding, /configuredLevelIds\.has\(level\.id\)/);
+  assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);
+  assert.match(onboarding, /configuredLevelIds\.has\(level\.id\)/);\n  assert.match(onboarding, /configuredLevelIds\.has\(level\.id\)/);
 });
