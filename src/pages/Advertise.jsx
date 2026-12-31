@@ -8,14 +8,14 @@ import { useLayout } from '../contexts/LayoutContext';
 
 export default function Advertise() {
   const { bootstrap } = useLayout();
-  const [content, setContent] = useState({ benefits: [], audiences: [] });
+  const [content, setContent] = useState({ benefits: [], audiences: [], landing_copy: {} });
 
   useEffect(() => {
     let active = true;
     getAdConfig().then((result) => {
-      if (active) setContent({ benefits: result?.benefits || [], audiences: result?.audiences || [] });
+      if (active) setContent({ benefits: result?.benefits || [], audiences: result?.audiences || [], landing_copy: result?.landing_copy || {} });
     }).catch(() => {
-      if (active) setContent({ benefits: [], audiences: [] });
+      if (active) setContent({ benefits: [], audiences: [], landing_copy: {} });
     });
     return () => { active = false; };
   }, []);
@@ -71,7 +71,7 @@ export default function Advertise() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {content.benefits.map(benefit=><article className="rounded-2xl border border-border bg-white p-7  transition  hover:" key={benefit.content_key}>
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon} size={28} /></div>
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon_key} size={28} /></div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">{benefit.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{benefit.description}</p>
             </article>)}
