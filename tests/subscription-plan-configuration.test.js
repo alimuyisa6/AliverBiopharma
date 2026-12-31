@@ -20,8 +20,8 @@ test('backend computes billing captions from database plan configuration', async
   assert.match(backend, /function getPlanBillingCaption/);
   assert.match(backend, /plan\.billing_months/);
   assert.match(backend, /plan\.billing_caption_suffix/);
-  assert.match(backend, /badge_label/);
-  assert.match(backend, /duration_label/);
+  assert.match(backend, /\.\.\.plan/);
+  assert.match(backend, /getPlanBillingCaption/);
 });
 
 test('subscription frontend renders database-provided plan data without slug rules', async () => {
