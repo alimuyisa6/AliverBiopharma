@@ -29,6 +29,8 @@ test('catalogue verification cannot be marked verified without complete review g
   assert.match(migration, /verification\.verification_stage = 'verified'/i);
   assert.match(migration, /create or replace function public\.guard_curriculum_catalog_activation/i);
   assert.match(migration, /create trigger trg_guard_curriculum_catalog_activation/i);
+  assert.match(migration, /alter table public\.curriculum_authorities enable row level security/i);
+  assert.match(migration, /revoke all on public\.curriculum_catalog_verification from anon, authenticated/i);
   assert.match(migration, /syllabus_coverage = 100/i);
   assert.match(migration, /source_coverage = 100/i);
   assert.match(migration, /structure_reviewed/i);
