@@ -92,7 +92,7 @@ export default function Auth() {
   async function resolvePostLoginDestination() {
     const journeyKey = registrationContext?.journey || journey;
     if (journeyKey) {
-      const context = await selectPlatformRegistrationJourney(journeyKey);
+      const context = await selectPlatformRegistrationJourney(journeyKey, { level_id: onboardingParams.get('level_id') || '' });
       return context.destination || registrationContext?.destination || returnTo || '/';
     }
     return returnTo || registrationContext?.destination || '/';
@@ -518,7 +518,7 @@ export default function Auth() {
 
       if (result?.user) {
         await refresh();
-        const postSignupContext = await getPlatformRegistrationContext(registrationContext.journey);
+        const postSignupContext = await getPlatformRegistrationContext(registrationContext.journey, { level_id: onboardingParams.get('level_id') || '' });
         setSuccess(true);
         const postSignupDestination = postSignupContext.destination || result.next_path || redirectTo;
 
