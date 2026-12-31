@@ -1,6 +1,6 @@
 create table if not exists public.ad_public_content (
   content_key text primary key,
-  content_type text not null check (content_type in ('benefit', 'landing_copy')),
+  content_type text not null check (content_type in ('benefit', 'landing_copy', 'workflow_copy')),
   title text not null,
   description text not null,
   icon_key text not null,
@@ -181,3 +181,100 @@ grant all on public.ad_workflow_steps to service_role;
 grant all on public.ad_workflow_field_rules to service_role;
 grant all on public.ad_payment_methods to service_role;
 grant all on public.ad_workflow_settings to service_role;
+
+alter table public.ad_workflow_field_rules
+  add column if not exists label text not null default '',
+  add column if not exists placeholder text not null default '',
+  add column if not exists input_type text not null default 'text',
+  add column if not exists option_source text,
+  add column if not exists visibility_rule text not null default 'always';
+
+alter table public.ad_workflow_field_rules
+  add constraint ad_workflow_field_rules_input_type_check
+  check (input_type in ('text', 'email', 'tel', 'url', 'textarea', 'date', 'select', 'radio_cards'));
+
+alter table public.ad_workflow_field_rules
+  add constraint ad_workflow_field_rules_visibility_rule_check
+  check (visibility_rule in ('always', 'scope_not_all_levels', 'scope_specific_class'));
+
+update public.ad_workflow_field_rules
+set
+  label = case field_key
+    when 'advertiserName' then 'Organisation or advertiser name'
+    when 'contactEmail' then 'Contact email'
+    when 'contactPhone' then 'Contact phone'
+    when 'website' then 'Website'
+    when 'campaignTitle' then 'Campaign title'
+    when 'categoryId' then 'Category'
+    when 'landingUrl' then 'Landing page'
+    when 'headline' then 'Advert headline'
+    when 'bodyText' then 'Advert message'
+    when 'ctaText' then 'Button text'
+    when 'scopeId' then 'Audience'
+    when 'levelId' then 'Learning level'
+    when 'className' then 'Class or programme'
+    when 'placementId' then 'Placement'
+    when 'durationTierId' then 'Campaign duration'
+    when 'startDate' then 'Start date'
+  end,
+  placeholder = case field_key
+    when 'advertiserName' then 'Organisation name'
+    when 'contactEmail' then 'name@example.com'
+    when 'contactPhone' then 'Optional'
+    when 'website' then 'https://example.com'
+    when 'campaignTitle' then 'Name your campaign'
+    when 'landingUrl' then 'https://example.com/your-page'
+    when 'headline' then 'What should learners know?'
+    when 'bodyText' then 'Add a few details about your offer.'
+    when 'ctaText' then 'Learn more'
+    when 'categoryId' then 'Select a category'
+    when 'levelId' then 'Select a level'
+    when 'className' then 'Select a class or programme'
+    when 'startDate' then ''
+    else ''
+  end,
+  input_type = case field_key
+    when 'contactEmail' then 'email'
+    when 'contactPhone' then 'tel'
+    when 'website' then 'url'
+    when 'landingUrl' then 'url'
+    when 'bodyText' then 'textarea'
+    when 'startDate' then 'date'
+    when 'categoryId' then 'select'
+    when 'levelId' then 'select'
+    when 'className' then 'select'
+    when 'scopeId' then 'radio_cards'
+    when 'placementId' then 'radio_cards'
+    when 'durationTierId' then 'radio_cards'
+    else 'text'
+  end,
+  option_source = case field_key
+    when 'categoryId' then 'categories'
+    when 'scopeId' then 'scopes'
+    when 'levelId' then 'levels'
+    when 'className' then 'groups'
+    when 'placementId' then 'placements'
+    when 'durationTierId' then 'duration_tiers'
+    else null
+  end,
+  visibility_rule = case field_key
+    when 'levelId' then 'scope_not_all_levels'
+    when 'className' then 'scope_specific_class'
+    else 'always'
+  end;
+
+insert into public.ad_public_content (content_key, content_type, title, description, icon_key, display_order)
+values
+  ('wizard_title', 'workflow_copy', 'Build your campaign.', 'Set up your advert. We will show the available options and prices as you go.', 'campaign', 1),
+  ('sidebar_label', 'workflow_copy', 'Advertising on AliverBiopharm', '', 'campaign', 2),
+  ('sidebar_heading', 'workflow_copy', 'Keep it useful.', '', 'review', 3),
+  ('sidebar_description', 'workflow_copy', 'AliverBiopharm is a learning environment. Campaigns should add real value for the learners who see them.', '', 'review', 4),
+  ('sidebar_link', 'workflow_copy', 'Read the advertising guidelines', '', 'review', 5)
+on conflict (content_key) do update set
+  content_type = excluded.content_type,
+  title = excluded.title,
+  description = excluded.description,
+  icon_key = excluded.icon_key,
+  display_order = excluded.display_order,
+  is_active = true,
+  updated_at = now();
