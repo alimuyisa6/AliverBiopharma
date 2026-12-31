@@ -1,3 +1,30 @@
+alter table public.user_profiles
+  add column if not exists active_curriculum_catalog_id uuid references public.curriculum_catalogs(id) on delete restrict;
+
+alter table public.level_change_requests
+  add column if not exists requested_catalog_id uuid references public.curriculum_catalogs(id) on delete restrict;
+
+update public.user_profiles profile
+set active_curriculum_catalog_id = mapping.catalog_id
+from (
+  select profile_row.user_id, min(catalog.id::text)::uuid as catalog_id
+  from public.user_profiles profile_row
+  join public.curriculum_catalogs catalog
+    on catalog.country_code = profile_row.learning_country_code
+   and catalog.status = 'active'
+  join public.curriculum_catalog_groups catalog_group
+    on catalog_group.catalog_id = catalog.id
+   and catalog_group.curriculum_group_id = profile_row.active_group_id
+  where profile_row.learning_country_code is not null
+    and profile_row.active_group_id is not null
+  group by profile_row.user_id
+  having count(distinct catalog.id) = 1
+) mapping
+where profile.user_id = mapping.user_id;
+
+create index if not exists user_profiles_active_curriculum_catalog_idx
+  on public.user_profiles(active_curriculum_catalog_id);
+
 create or replace function public.guard_user_curriculum_assignment()
 returns trigger
 language plpgsql
@@ -50,6 +77,7 @@ begin
       or new.learning_country_code is distinct from old.learning_country_code
       or new.active_level_id is distinct from old.active_level_id
       or new.active_group_id is distinct from old.active_group_id
+      or new.active_curriculum_catalog_id is distinct from old.active_curriculum_catalog_id
       or new.active_study_unit_id is distinct from old.active_study_unit_id
       or new.track is distinct from old.track
       or new.class_name is distinct from old.class_name
@@ -86,7 +114,7 @@ begin
         end if;
 
         if new.active_group_id is null then
-          if new.active_study_unit_id is not null or new.class_name is not null or new.learning_setup_completed = true then
+          if new.active_curriculum_catalog_id is not null or new.active_study_unit_id is not null or new.class_name is not null or new.learning_setup_completed = true then
             raise exception 'Choose a valid class or programme before selecting a study unit'
               using errcode = '42501';
           end if;
@@ -102,12 +130,13 @@ begin
               using errcode = '42501';
           end if;
 
-          if not exists (
+          if new.active_curriculum_catalog_id is null or not exists (
             select 1
             from public.curriculum_catalogs catalog
             join public.curriculum_catalog_groups catalog_group
               on catalog_group.catalog_id = catalog.id
-            where catalog.country_code = new.learning_country_code
+            where catalog.id = new.active_curriculum_catalog_id
+              and catalog.country_code = new.learning_country_code
               and catalog.status = 'active'
               and catalog_group.curriculum_group_id = new.active_group_id
           ) then
@@ -212,12 +241,13 @@ begin
         using errcode = '22023';
     end if;
 
-    if profile_row.learning_country_code is null or not exists (
+    if profile_row.learning_country_code is null or request_row.requested_catalog_id is null or not exists (
       select 1
       from public.curriculum_catalogs catalog
       join public.curriculum_catalog_groups catalog_group
         on catalog_group.catalog_id = catalog.id
-      where catalog.country_code = profile_row.learning_country_code
+      where catalog.id = request_row.requested_catalog_id
+        and catalog.country_code = profile_row.learning_country_code
         and catalog.status = 'active'
         and catalog_group.curriculum_group_id = group_row.id
     ) then
@@ -230,6 +260,7 @@ begin
         class_name = group_row.name,
         active_level_id = level_row.id,
         active_group_id = group_row.id,
+        active_curriculum_catalog_id = request_row.requested_catalog_id,
         active_study_unit_id = null,
         learning_setup_completed = false,
         level_approval_status = 'approved',
