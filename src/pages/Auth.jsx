@@ -90,14 +90,12 @@ export default function Auth() {
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
   async function resolvePostLoginDestination() {
-    if (isLearningJourney) {
-      const selectedLevelId = onboardingParams.get('level_id') || '';
-      if (selectedLevelId) return `/learning/setup?level_id=${encodeURIComponent(selectedLevelId)}`;
-      return registrationContext?.destination === '/dashboard'
-        ? returnTo || '/dashboard'
-        : '/learning/setup';
+    const journeyKey = registrationContext?.journey || journey;
+    if (journeyKey) {
+      const context = await getPlatformRegistrationContext(journeyKey);
+      return context.destination || registrationContext?.destination || returnTo || '/';
     }
-    return redirectTo;
+    return returnTo || registrationContext?.destination || '/';
   }
 
   useEffect(() => {
@@ -497,8 +495,9 @@ export default function Auth() {
 
       if (result?.user) {
         await refresh();
+        const postSignupContext = await getPlatformRegistrationContext(registrationContext.journey);
         setSuccess(true);
-        const postSignupDestination = isLearningJourney ? result.next_path || '/learning/setup' : result.next_path || redirectTo;
+        const postSignupDestination = postSignupContext.destination || result.next_path || redirectTo;
 
         setTimeout(() => {
           navigate(postSignupDestination, { replace: true });
