@@ -16,7 +16,7 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
 const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
-import { Ribbon, CloudHighlight, InvertedPanel, ThunderMark, RoundedShapeTooltip, SignalGraphic, ShapeFrame } from '../../components/ShapeLibrary';
+import { Ribbon, CloudHighlight, ThunderMark, RoundedShapeTooltip, ShapeFrame } from '../../components/ShapeLibrary';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
 
@@ -216,7 +216,7 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
 }
 
 export default function HomeView(props) {
-  const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
+  const { sections, user, navigate, activeLevelName, activeGroupName, activeGroupId, publicStats, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
