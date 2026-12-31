@@ -4073,6 +4073,10 @@ export async function selectPlatformLearningPath(payload) {
   return apiCall('onboarding', 'select_learning_path', payload, 'POST');
 }
 
+export async function selectPlatformRegistrationJourney(journey) {
+  return apiCall('onboarding', 'select_registration_journey', { journey }, 'POST');
+}
+
 export async function getPlatformRegistrationContext(journey, params = {}) {
   return getRequest('onboarding', 'registration_context', { journey, ...params });
 }
