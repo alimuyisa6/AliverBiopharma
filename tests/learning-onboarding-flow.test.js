@@ -53,7 +53,8 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.match(onboarding, /learning_entry_options/);
   assert.match(cards, /getRequest\('onboarding', 'learning_entry_options'\)/);
   assert.match(cards, /level_id=\$\{encodeURIComponent\(levelId\)\}/);
-  assert.match(auth, /learning\/setup\?level_id=/);
+  assert.match(onboarding, /level_id=\$\{encodeURIComponent\(selectedLevel\.id\)\}/);
+  assert.match(auth, /level_id: onboardingParams\.get\('level_id'\)/);
   assert.match(setup, /requestedLevelId/);
   assert.match(setup, /if \(!result\?\.levels\?\.some\(\(level\) => level\.id === levelId\)\)/);
   assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
