@@ -1,53 +1,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  RESOURCE_CATEGORIES,
-  RESOURCE_REGISTRY,
-  filterResourceRegistry,
-  getAvailableResourceTypes,
-  getResourceCount,
-  getResourceCountLabel
-} from '../src/features/resources/resourceRegistry.js';
+import { readFile } from 'node:fs/promises';
 
-test('resource registry defines unique resource keys and complete destinations', () => {
-  const keys = RESOURCE_REGISTRY.map((resource) => resource.key);
-  assert.equal(new Set(keys).size, keys.length);
-  assert.ok(RESOURCE_REGISTRY.every((resource) => resource.route.startsWith('/resources/')));
-  assert.ok(RESOURCE_REGISTRY.every((resource) => resource.countKey && resource.countLabels.length === 2));
-  assert.deepEqual(RESOURCE_REGISTRY.map((resource) => resource.route), RESOURCE_REGISTRY.map((resource) => '/resources/' + resource.key));
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+
+test('resource catalogue configuration is protected by database permissions', async () => {
+  const migration = await read('../supabase/migrations/20261231170000_resource_catalogue_configuration.sql');
+  for (const table of [
+    'platform_resource_categories',
+    'platform_resource_types',
+    'platform_resource_page_content',
+  ]) {
+    assert.match(migration, new RegExp(`create table if not exists public\\.${table}`));
+    assert.match(migration, new RegExp(`alter table public\\.${table} enable row level security`));
+    assert.match(migration, new RegExp(`revoke all on public\\.${table} from anon, authenticated`));
+  }
 });
 
-test('resource registry categories cover every registered resource', () => {
-  const categories = new Set(RESOURCE_CATEGORIES.map((category) => category.key));
-  assert.ok(RESOURCE_REGISTRY.every((resource) => categories.has(resource.category)));
+test('resource overview and counts are resolved by backend database queries', async () => {
+  const resources = await read('../lib/resources.js');
+  const navigation = await read('../lib/curriculum-navigation.js');
+  assert.match(resources, /from\('platform_resource_categories'\)/);
+  assert.match(resources, /from\('platform_resource_types'\)/);
+  assert.match(resources, /from\('platform_resource_page_content'\)/);
+  assert.match(resources, /getCurriculumResourceCounts/);
+  assert.match(resources, /requestedCategory === 'all'/);
+  assert.match(navigation, /export async function getCurriculumResourceCounts/);
 });
 
-test('resource filtering applies category and case-insensitive text search', () => {
-  assert.deepEqual(
-    filterResourceRegistry({ category: 'learn', query: 'PDF' }).map((resource) => resource.key),
-    ['pdfs']
-  );
-  assert.deepEqual(
-    filterResourceRegistry({ query: 'custom test' }).map((resource) => resource.key),
-    ['question_bank']
-  );
+test('resource page consumes backend-filtered catalogue and copy', async () => {
+  const page = await read('../src/features/resources/ResourcesView.jsx');
+  assert.match(page, /getResourceOverview/);
+  assert.match(page, /overview\.resources/);
+  assert.match(page, /pageContent\.hero/);
+  assert.match(page, /resource\.browse_route/);
+  assert.doesNotMatch(page, /RESOURCE_REGISTRY/);
+  assert.doesNotMatch(page, /getCurriculumTree/);
+  assert.doesNotMatch(page, /resourcesHeroImage/);
+  assert.doesNotMatch(page, /resourceCardImages/);
+  assert.doesNotMatch(page, /\/resources\/preview/);
 });
 
-test('resource availability and singular/plural labels use registry metadata', () => {
-  const counts = { notes: 1, flashcards: 4, pdf_resources: 0 };
-  const notes = RESOURCE_REGISTRY.find((resource) => resource.key === 'notes');
-  const flashcards = RESOURCE_REGISTRY.find((resource) => resource.key === 'flashcards');
-  assert.equal(getResourceCount(notes, counts), 1);
-  assert.equal(getResourceCountLabel(notes, 1), 'note');
-  assert.equal(getResourceCountLabel(flashcards, 4), 'decks');
-  assert.deepEqual(getAvailableResourceTypes(counts).map((resource) => resource.key), ['notes', 'flashcards']);
-});
-
-test('every resource maps to a dedicated page component and supported feature gate', () => {
-  const componentKeys = new Set(['notes', 'flashcards', 'pdfs', 'questionBank', 'quiz', 'pastPapers', 'recall']);
-  const featureKeys = new Set(['flashcards', 'quizzes', 'past_papers', 'recall']);
-
-  assert.ok(RESOURCE_REGISTRY.every((resource) => componentKeys.has(resource.componentKey)));
-  assert.ok(RESOURCE_REGISTRY.every((resource) => !resource.feature || featureKeys.has(resource.feature)));
-  assert.equal(new Set(RESOURCE_REGISTRY.map((resource) => resource.componentKey)).size, RESOURCE_REGISTRY.length);
+test('React route table only binds supported resource page components', async () => {
+  const app = await read('../src/App.jsx');
+  assert.match(app, /const DYNAMIC_RESOURCE_ROUTES = \{/);
+  assert.doesNotMatch(app, /RESOURCE_REGISTRY/);
 });
