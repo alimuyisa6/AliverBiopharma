@@ -45,4 +45,9 @@ test('React route table only binds supported resource page components', async ()
   const app = await read('../src/App.jsx');
   assert.match(app, /const DYNAMIC_RESOURCE_ROUTES = \{/);
   assert.doesNotMatch(app, /RESOURCE_REGISTRY/);
+  const migration = await read('../supabase/migrations/20261231170000_resource_catalogue_configuration.sql');
+  const resourceSeed = migration.split('insert into public.platform_resource_types')[1].split('on conflict')[0];
+  const configuredKeys = [...resourceSeed.matchAll(/^  \\('([a-z_]+)'/gm)].map((match) => match[1]);
+  const routeKeys = [...app.matchAll(/^  ([a-z_]+): \\{ component:/gm)].map((match) => match[1]);
+  assert.deepEqual(configuredKeys, routeKeys);
 });
