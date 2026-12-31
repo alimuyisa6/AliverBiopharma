@@ -22,6 +22,18 @@ create table if not exists public.platform_registration_journeys (
   constraint platform_registration_journeys_access_check check (access_check in ('none', 'learning_setup', 'employer_membership', 'tutor_profile'))
 );
 
+alter table public.curriculum_levels
+add column if not exists profile_track text;
+
+update public.curriculum_levels
+set profile_track = case id
+  when 'O Level' then 'O-Level'
+  when 'A Level' then 'A-Level'
+  when 'Pharmacy' then 'Pharmacy'
+  else profile_track
+end
+where id in ('O Level', 'A Level', 'Pharmacy');
+
 alter table public.platform_registration_journeys enable row level security;
 
 insert into public.platform_registration_journeys (
