@@ -42,7 +42,7 @@ export default function PlatformServiceSelection() {
             What would you like to offer?
           </h1>
           <p className="platform-onboarding__description">
-            Offer one-to-one tutoring or promote relevant products and services.
+            Support learners one to one or promote relevant products and services.
           </p>
         </header>
 
