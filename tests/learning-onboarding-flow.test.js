@@ -20,7 +20,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /level_approval_status !== 'approved'/);
   assert.match(onboarding, /learning group is not part of the selected country curriculum/i);
   assert.match(onboarding, /levelConfig\.level/);
-  assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);
+  assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);\n  assert.doesNotMatch(profile, /levelByTrack|trackByLevelId/);
 });
 
 test('database assignment guard validates country, level, group and study-unit relationships', () => {
@@ -30,7 +30,7 @@ test('database assignment guard validates country, level, group and study-unit r
   assert.match(assignmentGuard, /new\.active_level_id is distinct from old\.active_level_id/i);
   assert.match(assignmentGuard, /from public\.level_ui_config/i);
   assert.match(assignmentGuard, /catalog\.status = 'active'/i);
-  assert.match(assignmentGuard, /learning_setup_completed is distinct from old\.learning_setup_completed/i);
+  assert.match(assignmentGuard, /learning_setup_completed is distinct from old\.learning_setup_completed/i);\n  assert.match(assignmentGuard, /create or replace function public\.review_level_change_request/i);\n  assert.match(assignmentGuard, /catalog_group\.curriculum_group_id = group_row\.id/i);
 });
 
 test('homepage learning cards and authentication preserve the selected level', () => {
