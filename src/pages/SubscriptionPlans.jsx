@@ -40,12 +40,14 @@ export default function SubscriptionPlans() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <PageHeader
-        title={pageContent.page_header?.title || ''}
-        description={pageContent.page_header?.description || ''}
-      />
+      {pageContent.page_header && (
+        <PageHeader
+          title={pageContent.page_header.title}
+          description={pageContent.page_header.description}
+        />
+      )}
       {loading && !catalogue.plans.length ? (
-        <div className="mx-auto max-w-7xl px-5 py-12 text-sm text-muted sm:px-8">{pageContent.loading?.title || ''}</div>
+        <div className="mx-auto max-w-7xl px-5 py-12 text-sm text-muted sm:px-8" role="status">{pageContent.loading?.title || ''}</div>
       ) : (
         <PricingCards plans={catalogue.plans} pageContent={pageContent} user={user} />
       )}
