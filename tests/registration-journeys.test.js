@@ -12,6 +12,8 @@ const servicePage = await readFile(new URL('../src/features/onboarding/PlatformS
 const layout = await readFile(new URL('../src/components/Layout/Layout.jsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const authContext = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
+const optionHook = await readFile(new URL('../src/features/onboarding/usePlatformOptions.js', import.meta.url), 'utf8');
+const apiClient = await readFile(new URL('../src/api/client.js', import.meta.url), 'utf8');
 
 test('registration journeys and service memberships are database-controlled', () => {
   assert.match(migration, /create table if not exists public\.platform_registration_journeys/i);
@@ -45,6 +47,7 @@ test('signup derives role, pathway, track and destination from backend configura
   assert.match(auth, /registrationJourney\.destination/);
   assert.match(auth, /profile_track/);
   assert.match(auth, /user_service_memberships/);
+  assert.match(auth, /service_key: registrationJourney\\.journey_key/);
   assert.doesNotMatch(auth, /trackByLevelId/);
   assert.doesNotMatch(auth, /role === 'teacher' \? 'teach'/);
   assert.doesNotMatch(auth, /let nextPath =/);
