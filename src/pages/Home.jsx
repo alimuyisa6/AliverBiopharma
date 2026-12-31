@@ -329,8 +329,6 @@ export default function Home() {
       continueLearning={continueLearning}
       curriculumUnits={curriculumUnits}
       onSwitchScope={handleSwitchScope}
-      onRevealRecall={handleRevealRecall}
-      onStartRecall={handleStartRecall}
       pastPapers={pastPapers}
       dailyChallenge={dailyChallenge}
       moodSelected={moodSelected}
