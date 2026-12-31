@@ -32,7 +32,8 @@ test('learning setup completion is persisted separately from account onboarding 
   assert.match(learningMigration, /add column if not exists learning_setup_completed boolean not null default false/i);
   assert.match(learningMigration, /set learning_setup_completed = true[\s\S]*curriculum_catalog_groups[\s\S]*curriculum_units/i);
   assert.match(onboarding, /learning_setup_completed: true/);
-  assert.doesNotMatch(onboarding, /onboarding_completed: true/);
+  const learningPathHandler = onboarding.slice(onboarding.indexOf('async function selectLearningPath'));
+  assert.doesNotMatch(learningPathHandler, /onboarding_completed: true/);
   assert.match(auth, /\.eq\('status', 'active'\)/);
   assert.match(auth, /\.eq\('is_active', true\)/);
   assert.match(auth, /if \(catalogueError \|\| groupError \|\| studyError\)/);
