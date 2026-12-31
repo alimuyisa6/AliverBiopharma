@@ -130,13 +130,7 @@ export default function Auth() {
     setRegistrationContextError('');
     setRegistrationContext(null);
 
-    getPlatformRegistrationContext(journey || undefined, {
-      level_id: onboardingParams.get('level_id') || '',
-      group_id: onboardingParams.get('group_id') || '',
-      unit_id: onboardingParams.get('unit_id') || '',
-      study_slug: onboardingParams.get('study_slug') || '',
-      country_code: onboardingParams.get('country_code') || ''
-    })
+    getPlatformRegistrationContext(journey || undefined, { level_id: onboardingParams.get('level_id') || '' })
       .then((context) => {
         if (active) setRegistrationContext(context);
       })
