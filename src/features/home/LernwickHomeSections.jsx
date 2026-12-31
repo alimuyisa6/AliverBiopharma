@@ -84,7 +84,7 @@ const learningStages = [
   {
     number: '01',
     title: 'Learn',
-    description: 'Read your notes.',
+    description: 'Study the topics and course units in your curriculum.',
     destination: '/notes',
     action: 'Open study notes',
     image: '/images/geometric/learning-learn.svg',
@@ -92,7 +92,7 @@ const learningStages = [
   {
     number: '02',
     title: 'Practise',
-    description: 'Try a few questions.',
+    description: 'Practise with questions linked to your learning.',
     destination: '/question-bank',
     action: 'Explore question bank',
     image: '/images/geometric/learning-practise.svg',
@@ -100,7 +100,7 @@ const learningStages = [
   {
     number: '03',
     title: 'Apply',
-    description: 'Try past exam questions.',
+    description: 'Apply what you have learned to practical and real-life situations.',
     destination: '/past-papers',
     action: 'View past papers',
     image: '/images/geometric/learning-apply.svg',
@@ -108,7 +108,7 @@ const learningStages = [
   {
     number: '04',
     title: 'Review',
-    description: 'Check your progress.',
+    description: 'Review your progress and strengthen your understanding.',
     destination: '/dashboard',
     action: 'View learning progress',
     image: '/images/geometric/learning-review.svg',
@@ -116,15 +116,7 @@ const learningStages = [
 ];
 
 export function LearningPathways() {
-  const stages = learningStages.map((stage, index) => ({
-    ...stage,
-    description: [
-      "Study the topics and course units in your curriculum.",
-      "Practise with questions linked to your learning.",
-      "Apply what you have learned to practical and real-life situations.",
-      "Review your progress and strengthen your understanding."
-    ][index]
-  }));
+  const stages = learningStages;
   return (
     <section className="w-full ab-section-surface-primary py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
