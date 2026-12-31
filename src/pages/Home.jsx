@@ -12,7 +12,6 @@ import {
   deleteChatMessage,
   getRecentViews,
   getUnits,
-  getRecallDashboard,
   getPastPapers,
   getCurriculumTree,
   getPersonalizedDailyChallenge,
@@ -66,22 +65,6 @@ function mapCanonicalCurriculumTree(rawTree, progressUnits) {
       progress_percent: progress.progress_percent ?? 0
     };
   });
-}
-
-function mapDailyRecall(raw) {
-  if (!raw) return null;
-  const question = raw.today_question ?? raw.question ?? null;
-  const score = raw.today_score ?? raw.score ?? null;
-  if (!question) return null;
-  return {
-    question_text: question.question_text ?? question.text,
-    meta: raw.meta ?? `TODAY'S RECALL · ${(raw.subject || 'BIOLOGY').toUpperCase()}`,
-    score: score ? {
-      completed: score.completed ?? score.answered ?? 0,
-      total: score.total ?? score.target ?? 10,
-      xp_earned: score.xp_earned ?? score.xp ?? 0
-    } : null
-  };
 }
 
 function mapPastPapers(raw) {
@@ -178,7 +161,6 @@ export default function Home() {
     if (!user || !activeGroupId) {
       setContinueLearning([]);
       setCurriculumUnits([]);
-      setDailyRecall(null);
       setPastPapers([]);
       setDailyChallenge(null);
       return;
@@ -213,14 +195,6 @@ export default function Home() {
       });
 
     const loadSecondaryHomeData = () => {
-      getRecallDashboard()
-        .then((recall) => {
-          if (!cancelled) setDailyRecall(mapDailyRecall(recall));
-        })
-        .catch(() => {
-          if (!cancelled) setDailyRecall(null);
-        });
-
       getPastPapers({ group_id: activeGroupId })
         .then((papers) => {
           if (!cancelled) setPastPapers(mapPastPapers(papers));
@@ -357,7 +331,6 @@ export default function Home() {
       chatBodyRef={chatBodyRef}
       continueLearning={continueLearning}
       curriculumUnits={curriculumUnits}
-      dailyRecall={dailyRecall}
       onSwitchScope={handleSwitchScope}
       onRevealRecall={handleRevealRecall}
       onStartRecall={handleStartRecall}
