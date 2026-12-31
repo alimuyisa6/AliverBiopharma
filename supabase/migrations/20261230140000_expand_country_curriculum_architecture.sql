@@ -191,6 +191,28 @@ before insert or update of status on public.curriculum_catalogs
 for each row
 execute function public.guard_curriculum_catalog_activation();
 
+
+alter table public.curriculum_authorities enable row level security;
+alter table public.curriculum_source_documents enable row level security;
+alter table public.curriculum_unit_outcomes enable row level security;
+alter table public.curriculum_practical_activities enable row level security;
+alter table public.curriculum_assessment_requirements enable row level security;
+alter table public.curriculum_catalog_verification enable row level security;
+
+revoke all on public.curriculum_authorities from anon, authenticated;
+revoke all on public.curriculum_source_documents from anon, authenticated;
+revoke all on public.curriculum_unit_outcomes from anon, authenticated;
+revoke all on public.curriculum_practical_activities from anon, authenticated;
+revoke all on public.curriculum_assessment_requirements from anon, authenticated;
+revoke all on public.curriculum_catalog_verification from anon, authenticated;
+
+grant all on public.curriculum_authorities to service_role;
+grant all on public.curriculum_source_documents to service_role;
+grant all on public.curriculum_unit_outcomes to service_role;
+grant all on public.curriculum_practical_activities to service_role;
+grant all on public.curriculum_assessment_requirements to service_role;
+grant all on public.curriculum_catalog_verification to service_role;
+
 create unique index if not exists curriculum_catalog_groups_catalog_group_unique on public.curriculum_catalog_groups(catalog_id, curriculum_group_id);
 create unique index if not exists level_ui_config_level_id_unique on public.level_ui_config(level_id) where level_id is not null;
 
