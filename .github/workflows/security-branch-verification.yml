@@ -77,7 +77,6 @@ jobs:
           node --check lib/resources.js
           node --check lib/tutors.js
           node --check lib/weakAreas.js
-          node --check tests/resource-registry.test.js
           node --check tests/custom-test-scope.test.js
           node --check tests/guest-access-protection.test.js
           node --check tests/career-hub-api.test.js
