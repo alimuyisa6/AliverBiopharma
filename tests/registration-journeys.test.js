@@ -43,7 +43,8 @@ test('signup enforces account role, pathway and destination from active database
 test('registration context returns configured journey mode, role, copy and destination', () => {
   assert.match(onboarding, /getRegistrationJourney\(journey\)/);
   assert.match(onboarding, /configuration\.journey_mode/);
-  assert.match(onboarding, /configuration\.default_role/);
+  assert.match(onboarding, /journey: configuration\.journey_key/);
+  assert.doesNotMatch(onboarding, /default_role/);
   assert.match(onboarding, /configuration\.option_title/);
   assert.match(onboarding, /configuration\.option_description/);
   assert.match(onboarding, /configuration\.destination/);
@@ -53,6 +54,7 @@ test('registration context returns configured journey mode, role, copy and desti
 
 test('registration interface does not expose a separate teacher pathway', () => {
   assert.doesNotMatch(authPage, /isTeacherJourney|setRole\('teacher'\)/);
+  assert.doesNotMatch(authPage, /default_role|setRole/);
   assert.doesNotMatch(authPage, /EMAIL_PATTERN|validateFullNameRules/);
   assert.match(authPage, /registrationContext\?\.option_title/);
   assert.match(authPage, /getPlatformRegistrationContext\(registrationContext\.journey\)/);
