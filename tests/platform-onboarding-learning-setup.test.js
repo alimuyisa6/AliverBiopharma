@@ -15,7 +15,7 @@ test('learner registration does not require curriculum or country selection duri
   assert.match(onboarding, /configuration\.destination/);
   assert.match(onboarding, /level_id=\$\{encodeURIComponent\(selectedLevel\.id\)\}/);
   assert.doesNotMatch(onboarding.slice(onboarding.indexOf("if (journey === 'learn')"), onboarding.indexOf('const contexts')), /Select your learning country/);
-  assert.match(auth, /const isLearningJourney = registrationContext\?\.mode === 'learning'/);
+  assert.match(authPage, /const isLearningJourney = registrationContext\?\.mode === 'learning'/);
   assert.match(auth, /if \(!isIndependentServiceJourney && !isLearningJourney\)/);
   assert.match(auth, /const nextPath = registrationJourney\.destination/);
   assert.match(auth, /onboarding_completed: true/);
