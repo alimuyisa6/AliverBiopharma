@@ -60,6 +60,7 @@ test('learning setup completion and resource selection remain server-submitted',
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
   assert.match(onboarding, /active_curriculum_catalog_id: selectedCatalogId/);
+  assert.match(onboarding, /entry\.catalog_id === profile\.active_curriculum_catalog_id/);
   assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
   assert.match(onboarding, /active_study_unit_id: study\.id/);
 });
