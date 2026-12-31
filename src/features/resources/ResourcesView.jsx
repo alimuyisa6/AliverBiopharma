@@ -197,7 +197,10 @@ export default function ResourcesView({ navigate }) {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <h3 className="mt-5 text-xl font-bold text-primary-900">{resource.label}</h3>
+                    <div className="mt-5 flex items-center gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><Icon name={resource.icon_key} /></span>
+                      <h3 className="text-xl font-bold text-primary-900">{resource.label}</h3>
+                    </div>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted">{resource.description}</p>
                     <p className="mt-4 text-sm font-semibold text-primary-800" aria-live="polite">{loading ? pageContent.loading?.title : resource.availability_text}</p>
                   </div>
