@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const profile = await readFile(new URL('../lib/profile.js', import.meta.url), 'utf8');
+const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
+const setup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
+const cards = await readFile(new URL('../src/features/home/LernwickHomeSections.jsx', import.meta.url), 'utf8');
+const auth = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
+const authContext = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
+const layout = await readFile(new URL('../src/components/Layout/Layout.jsx', import.meta.url), 'utf8');
+const home = await readFile(new URL('../src/features/home/HomeView.jsx', import.meta.url), 'utf8');
+const assignmentGuard = await readFile(new URL('../supabase/migrations/20261230120000_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
+
+test('learning programme changes are validated against the selected country on the server', () => {
+  assert.match(profile, /curriculum_catalogs/);
+  assert.match(profile, /curriculum_catalog_groups\(curriculum_group_id\)/);
+  assert.match(profile, /active_study_unit_id: null/);
+  assert.match(profile, /group\.level_id !== profile\.active_level_id/);
+  assert.match(profile, /level_approval_status !== 'approved'/);
+  assert.match(onboarding, /learning group is not part of the selected country curriculum/i);
+  assert.match(onboarding, /levelConfig\.level/);
+  assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);
+});
+
+test('database assignment guard validates country, level, group and study-unit relationships', () => {
+  assert.match(assignmentGuard, /catalog\.country_code = new\.learning_country_code/i);
+  assert.match(assignmentGuard, /catalog_group\.curriculum_group_id = new\.active_group_id/i);
+  assert.match(assignmentGuard, /target_unit_group is distinct from new\.active_group_id/i);
+  assert.match(assignmentGuard, /new\.active_level_id is distinct from old\.active_level_id/i);
+  assert.match(assignmentGuard, /from public\.level_ui_config/i);
+  assert.match(assignmentGuard, /catalog\.status = 'active'/i);
+  assert.match(assignmentGuard, /learning_setup_completed is distinct from old\.learning_setup_completed/i);
+});
+
+test('homepage learning cards and authentication preserve the selected level', () => {
+  assert.match(onboarding, /learning_entry_options/);
+  assert.match(cards, /getRequest\('onboarding', 'learning_entry_options'\)/);
+  assert.match(cards, /level_id=\$\{encodeURIComponent\(levelId\)\}/);
+  assert.match(auth, /learning\/setup\?level_id=/);
+  assert.match(setup, /requestedLevelId/);
+  assert.match(setup, /if \(!result\?\.levels\?\.some\(\(level\) => level\.id === levelId\)\)/);
+  assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
+  assert.doesNotMatch(layout, /ClassSwitcher/);
+  assert.doesNotMatch(home, /ClassSwitcher/);
+});
+
+test('learning setup completion and resource selection remain server-submitted', () => {
+  assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
+  assert.match(onboarding, /getCountryCatalogGroupIds\(profileCountry\.code\)/);
+  assert.match(onboarding, /active_study_unit_id: study\.id/);
+});
+
+test('initial programme selection cannot change an existing approved level', () => {
+  assert.match(onboarding, /profile\?\.active_level_id && profile\.active_level_id !== level\.id/);
+  assert.match(onboarding, /level_approval_status: 'approved'/);
+  assert.match(onboarding, /profile\?\.level_approval_status === 'pending'/);
+});
+
+test('public learning cards are limited to active catalogue groups', () => {
+  assert.match(onboarding, /\.from\('curriculum_catalogs'\)/);
+  assert.match(onboarding, /\.eq\('status', 'active'\)/);
+  assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);
+});
