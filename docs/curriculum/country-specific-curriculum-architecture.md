@@ -118,4 +118,8 @@ The schema supports countries with different authorities, qualification systems,
 
 ## Access control
 
+Every learner profile stores an explicit curriculum assignment: selected country, exact active catalogue version, Aliver level, mapped curriculum group and selected study unit. The catalogue ID is not inferred from a display label or a global track name. A group must resolve to exactly one active catalogue version for the selected country before it can be assigned. If a group is mapped to multiple active versions, the option is withheld until the version is resolved.
+
+Legacy profiles without a country or exact catalogue assignment are not silently assigned one. The learner must confirm their country and complete a valid setup; existing progress remains associated with its existing content IDs.
+
 Authoritative curriculum metadata remains backend-managed. Browser clients must not write curriculum authorities, source provenance, official outcomes, practical requirements, assessment requirements or verification decisions. API handlers must authorize and validate privileged operations server-side. Curriculum availability, country mapping, qualification eligibility and completion must never be decided by frontend logic.
