@@ -22,7 +22,7 @@ Content verification status: incomplete
 Keep each programme and curriculum version separate:
 
 - Lower Secondary Biology: Senior 1–4, NCDC revised Lower Secondary Biology syllabus (2023 source document supplied; confirm the precise version and effective status from the document cover and authority notice before activation).
-- AEP Biology: Lower Secondary Levels 1–2, separate accelerated programme and syllabus. Do not merge it into the ordinary Senior 1–4 sequence.
+- AEP Biology: Lower Secondary Levels 1–2, separate accelerated programme and syllabus. Do not merge AEP levels into the ordinary Senior 1–4 pathway or combine them with the standard Senior 1–4 sequence.
 - Advanced Secondary Biology: Senior 5–6, NCDC Advanced Secondary Biology syllabus (2025).
 - Advanced Secondary assessment: NCDC Biology Assessment Guidelines (2026) and the 2026 Advanced Secondary Assessment Framework, linked to the applicable S5–S6 syllabus version.
 
