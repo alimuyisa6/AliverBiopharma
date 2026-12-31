@@ -138,6 +138,7 @@ try {
       result?.payment_status ||
       result?.placement?.payment_status ||
       'pending_payment',
+    payment_state: result?.payment_state || 'submitted',
   }));
 } catch (requestError) {
   setError(
