@@ -47,7 +47,7 @@ test('signup derives role, pathway, track and destination from backend configura
   assert.match(auth, /registrationJourney\.destination/);
   assert.match(auth, /profile_track/);
   assert.match(auth, /user_service_memberships/);
-  assert.match(auth, /service_key: registrationJourney\\.journey_key/);
+  assert.match(auth, /service_key: registrationJourney\.journey_key/);
   assert.doesNotMatch(auth, /trackByLevelId/);
   assert.doesNotMatch(auth, /role === 'teacher' \? 'teach'/);
   assert.doesNotMatch(auth, /let nextPath =/);
@@ -65,12 +65,16 @@ test('learning permissions use service membership rather than the legacy primary
   assert.doesNotMatch(authContext, /account_pathway === 'learn'/);
 });
 
-test('registration context returns configured journey mode, copy and destination', () => {
+test('registration context and authenticated service enrollment use backend configuration', () => {
   assert.match(onboarding, /getRegistrationJourney\(journey\)/);
   assert.match(onboarding, /configuration\.journey_mode/);
   assert.match(onboarding, /configuration\.option_title/);
   assert.match(onboarding, /configuration\.option_description/);
   assert.match(onboarding, /configuration\.destination/);
+  assert.match(onboarding, /select_registration_journey/);
+  assert.match(onboarding, /journeyByOption\.get\(option\.option_key\)/);
+  assert.match(optionHook, /selectPlatformRegistrationJourney/);
+  assert.match(apiClient, /selectPlatformRegistrationJourney/);
   assert.doesNotMatch(onboarding, /teacher_profile/);
   assert.doesNotMatch(onboarding, /const contexts = \{/);
 });
