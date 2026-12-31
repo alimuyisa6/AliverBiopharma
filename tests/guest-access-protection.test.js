@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 
 const authContext = readFileSync(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 const resourcesView = readFileSync(new URL('../src/features/resources/ResourcesView.jsx', import.meta.url), 'utf8');
+const resourcesBackend = readFileSync(new URL('../lib/resources.js', import.meta.url), 'utf8');
+const resourceConfiguration = readFileSync(new URL('../supabase/migrations/20261231170000_resource_catalogue_configuration.sql', import.meta.url), 'utf8');
 const authPage = readFileSync(new URL('../src/pages/Auth.jsx', import.meta.url), 'utf8');
 const curriculumNavigation = readFileSync(new URL('../lib/curriculum-navigation.js', import.meta.url), 'utf8');
 const guestPreviews = readFileSync(new URL('../lib/guest-previews.js', import.meta.url), 'utf8');
@@ -28,11 +30,12 @@ test('authentication returns visitors to the selected resource after sign-in or 
   assert.match(authPage, /state: location\.state/);
 });
 
-test('guest resource catalogue links to the selected resource route', () => {
-  assert.match(resourcesView, /resources\/preview\/\$\{previewType\}/);
-  assert.match(resourcesView, /if \(user\) return type\.route;/);
-  assert.match(resourcesView, /What would you like to work on\?/);
-  assert.match(resourcesView, /learning tools to explore/);
+test('guest resource catalogue destinations and copy are resolved by the backend', () => {
+  assert.match(resourcesView, /resource\.browse_route/);
+  assert.doesNotMatch(resourcesView, /\/resources\/preview\//);
+  assert.match(resourcesBackend, /browse_route: authenticated \? resource\.route : resource\.guest_route/);
+  assert.match(resourceConfiguration, /What would you like to work on\?/);
+  assert.match(resourceConfiguration, /learning tools to explore/);
 });
 
 test('curriculum node endpoints require authentication and active curriculum scope', () => {

@@ -12,7 +12,6 @@ import ScrollMemory from './components/ScrollMemory';
 import PageSkeleton from './components/Loading/PageSkeleton';
 import Seo from './components/Seo/Seo';
 import { trackPageView } from './api/client';
-import { RESOURCE_REGISTRY } from './features/resources/resourceRegistry';
 
 function lazyLoad(factory) {
   return lazy(() => {
@@ -88,25 +87,15 @@ const CurriculumNodePage = lazyLoad(() => import('./pages/CurriculumNodePage'));
 const Donate = lazyLoad(() => import('./pages/Donate'));
 const SecureNavigationResolver = lazyLoad(() => import('./pages/SecureNavigationResolver'));
 
-const RESOURCE_PAGE_COMPONENTS = {
-  notes: NotesPage,
-  flashcards: FlashcardsPage,
-  pdfs: PdfLibraryPage,
-  questionBank: QuestionBankPage,
-  quiz: Quiz,
-  pastPapers: PastPapers,
-  recall: Recall
+const DYNAMIC_RESOURCE_ROUTES = {
+  notes: { component: NotesPage },
+  flashcards: { component: FlashcardsPage, feature: 'flashcards' },
+  pdfs: { component: PdfLibraryPage },
+  question_bank: { component: QuestionBankPage, feature: 'quizzes' },
+  quizzes: { component: Quiz, feature: 'quizzes' },
+  past_papers: { component: PastPapers, feature: 'past_papers' },
+  recall: { component: Recall, feature: 'recall' },
 };
-
-const DYNAMIC_RESOURCE_ROUTES = Object.fromEntries(
-  RESOURCE_REGISTRY.map((resource) => [
-    resource.key,
-    {
-      component: RESOURCE_PAGE_COMPONENTS[resource.componentKey],
-      feature: resource.feature
-    }
-  ])
-);
 
 function ResourcePageRoute({ resourceType: routeResourceType }) {
   const { resourceType: parameterResourceType } = useParams();
