@@ -129,3 +129,123 @@ begin
   return new;
 end;
 $function$;
+
+create or replace function public.review_level_change_request(p_request_id bigint, p_action text, p_admin_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  request_row public.level_change_requests%rowtype;
+  profile_row public.user_profiles%rowtype;
+  level_row public.curriculum_levels%rowtype;
+  group_row public.curriculum_groups%rowtype;
+  resolved_track text;
+begin
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
+    raise exception 'Backend service authorization required'
+      using errcode = '42501';
+  end if;
+
+  if p_action not in ('approve', 'reject') then
+    raise exception 'Invalid review action' using errcode = '22023';
+  end if;
+
+  select * into request_row
+  from public.level_change_requests
+  where id = p_request_id
+  for update;
+
+  if not found then
+    raise exception 'Level change request not found' using errcode = 'P0002';
+  end if;
+
+  if request_row.status <> 'pending' then
+    raise exception 'This level change request has already been reviewed'
+      using errcode = '55000';
+  end if;
+
+  select * into profile_row
+  from public.user_profiles
+  where user_id = request_row.user_id
+  for update;
+
+  if not found then
+    raise exception 'User profile not found' using errcode = 'P0002';
+  end if;
+
+  if p_action = 'approve' then
+    select * into level_row
+    from public.curriculum_levels
+    where id = request_row.requested_level_id;
+
+    select * into group_row
+    from public.curriculum_groups
+    where id = request_row.requested_group_id
+      and level_id = request_row.requested_level_id
+      and is_active = true;
+
+    if level_row.id is null or group_row.id is null then
+      raise exception 'Requested curriculum level or class is invalid or inactive'
+        using errcode = '22023';
+    end if;
+
+    select level into resolved_track
+    from public.level_ui_config
+    where level_id = level_row.id;
+
+    if resolved_track is null then
+      raise exception 'Requested curriculum level has no active backend configuration'
+        using errcode = '22023';
+    end if;
+
+    if profile_row.learning_country_code is null or not exists (
+      select 1
+      from public.curriculum_catalogs catalog
+      join public.curriculum_catalog_groups catalog_group
+        on catalog_group.catalog_id = catalog.id
+      where catalog.country_code = profile_row.learning_country_code
+        and catalog.status = 'active'
+        and catalog_group.curriculum_group_id = group_row.id
+    ) then
+      raise exception 'Requested programme is not part of the learner country curriculum'
+        using errcode = '22023';
+    end if;
+
+    update public.user_profiles
+    set track = resolved_track,
+        class_name = group_row.name,
+        active_level_id = level_row.id,
+        active_group_id = group_row.id,
+        active_study_unit_id = null,
+        learning_setup_completed = false,
+        level_approval_status = 'approved',
+        level_approved_at = now(),
+        level_approved_by = p_admin_id,
+        authorization_version = authorization_version + 1,
+        onboarding_completed = true,
+        updated_at = now()
+    where user_id = request_row.user_id;
+  elsif profile_row.active_level_id is null then
+    update public.user_profiles
+    set level_approval_status = 'rejected',
+        authorization_version = authorization_version + 1,
+        updated_at = now()
+    where user_id = request_row.user_id;
+  end if;
+
+  update public.level_change_requests
+  set status = p_action,
+      admin_id = p_admin_id,
+      resolved_at = now()
+  where id = p_request_id;
+
+  return jsonb_build_object(
+    'success', true,
+    'request_id', p_request_id,
+    'action', p_action,
+    'user_id', request_row.user_id
+  );
+end;
+$function$;
