@@ -52,11 +52,13 @@ begin
       or new.active_group_id is distinct from old.active_group_id
       or new.active_study_unit_id is distinct from old.active_study_unit_id
       or new.track is distinct from old.track
-      or new.class_name is distinct from old.class_name;
+      or new.class_name is distinct from old.class_name
+      or new.learning_setup_completed is distinct from old.learning_setup_completed;
 
     if curriculum_context_changed then
       if new.active_level_id is null then
-        if new.active_group_id is not null
+        if new.learning_setup_completed = true
+          or new.active_group_id is not null
           or new.active_study_unit_id is not null
           or new.track is not null
           or new.class_name is not null then
@@ -64,6 +66,11 @@ begin
             using errcode = '42501';
         end if;
       else
+        if new.role <> 'student' or new.account_pathway <> 'learn' then
+          raise exception 'Only learner accounts can hold a learning curriculum assignment'
+            using errcode = '42501';
+        end if;
+
         if new.learning_country_code is null then
           raise exception 'Choose a country before continuing your learning setup'
             using errcode = '42501';
@@ -79,7 +86,7 @@ begin
         end if;
 
         if new.active_group_id is null then
-          if new.active_study_unit_id is not null or new.class_name is not null then
+          if new.active_study_unit_id is not null or new.class_name is not null or new.learning_setup_completed = true then
             raise exception 'Choose a valid class or programme before selecting a study unit'
               using errcode = '42501';
           end if;
@@ -105,6 +112,11 @@ begin
               and catalog_group.curriculum_group_id = new.active_group_id
           ) then
             raise exception 'The selected programme is not available in the selected country curriculum'
+              using errcode = '42501';
+          end if;
+
+          if new.learning_setup_completed = true and new.active_study_unit_id is null then
+            raise exception 'A study unit is required to complete learning setup'
               using errcode = '42501';
           end if;
 
