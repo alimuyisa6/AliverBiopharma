@@ -142,15 +142,10 @@ function LearningSetupEntryRedirect() {
 }
 
 function PlatformOnboardingEntry() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) return <PageSkeleton variant="compact" />;
-  if (!user) return <PlatformOnboarding />;
-
-  const profile = user.profile || {};
-  const destination = profile.learning_setup_required ? '/learning/setup' : '/dashboard';
-
-  return <Navigate to={destination} replace />;
+  return <PlatformOnboarding />;
 }
 
 function FeatureRoute({ feature, children }) {
