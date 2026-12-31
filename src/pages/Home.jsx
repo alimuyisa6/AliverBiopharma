@@ -99,7 +99,6 @@ export default function Home() {
   const [newsletterStatus, setNewsletterStatus] = useState(null);
   const [continueLearning, setContinueLearning] = useState([]);
   const [curriculumUnits, setCurriculumUnits] = useState([]);
-  const [dailyRecall, setDailyRecall] = useState(null);
   const [pastPapers, setPastPapers] = useState([]);
   const [dailyChallenge, setDailyChallenge] = useState(null);
   const [moodSelected, setMoodSelected] = useState(null);
@@ -296,8 +295,6 @@ export default function Home() {
   }, [moodSelected, moodMessage, moodSubmitting]);
 
   const handleSwitchScope = useCallback(() => navigate('/settings/scope'), [navigate]);
-  const handleRevealRecall = useCallback(() => navigate('/recall?reveal=1'), [navigate]);
-  const handleStartRecall = useCallback(() => navigate('/recall'), [navigate]);
 
   return (
     <HomeView
