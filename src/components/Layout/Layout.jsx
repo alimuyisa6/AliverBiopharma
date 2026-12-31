@@ -109,7 +109,7 @@ export default function Layout({ children }) {
         <button type="button" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-white shadow-none transition-colors hover:bg-transparent hover:text-secondary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setMobileOpen((prev) => !prev)} aria-controls="site-mobile-menu" aria-label={mobileOpen ? t('common.closeMenu') : t('common.menu')} aria-expanded={mobileOpen}><MenuGlyph isOpen={mobileOpen} /></button>
       </div>
     </div></header>}
-    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}{!isOnboardingRoute && <Suspense fallback={null}><AdminLauncher /></Suspense>}
+    {!hideHeader && <Suspense fallback={null}>{searchOpen && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}</Suspense>}{!hideHeader && <Suspense fallback={null}><AdminLauncher /></Suspense>}
     {!hideHeader && <>
       <button type="button" className={`fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`} onClick={() => setMobileOpen(false)} aria-label={t('common.closeMenu')} aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} />
       <section
