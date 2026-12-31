@@ -27,6 +27,8 @@ test('catalogue verification cannot be marked verified without complete review g
   assert.match(migration, /verification_stage in \('discovered', 'sourced', 'structured', 'authored', 'reviewed', 'verified', 'superseded'\)/i);
   assert.match(migration, /where catalog\.status = 'active'/i);
   assert.match(migration, /verification\.verification_stage = 'verified'/i);
+  assert.match(migration, /create or replace function public\.guard_curriculum_catalog_activation/i);
+  assert.match(migration, /create trigger trg_guard_curriculum_catalog_activation/i);
   assert.match(migration, /syllabus_coverage = 100/i);
   assert.match(migration, /source_coverage = 100/i);
   assert.match(migration, /structure_reviewed/i);
