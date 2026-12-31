@@ -56,10 +56,12 @@ test('signup derives role, pathway, track and destination from backend configura
 
 test('learning permissions use service membership rather than the legacy primary pathway', () => {
   assert.match(onboarding, /user_service_memberships/);
-  assert.match(profile, /user_service_memberships/);
+  assert.match(profile, /hasActiveServiceMembership/);
+  assert.match(resolver, /export async function hasActiveServiceMembership/);
   assert.doesNotMatch(onboarding, /account_pathway !== 'learn'/);
   assert.doesNotMatch(profile, /account_pathway !== 'learn'/);
-  assert.match(auth, /learningMembership/);
+  assert.match(auth, /hasLearningMembership/);
+  assert.match(onboarding, /hasActiveServiceMembership/);
   assert.match(app, /user\.profile\?\.learning_setup_required/);
   assert.doesNotMatch(app, /account_pathway === 'learn'/);
   assert.doesNotMatch(authContext, /account_pathway === 'learn'/);
