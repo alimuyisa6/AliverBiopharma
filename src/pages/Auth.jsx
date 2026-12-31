@@ -463,7 +463,7 @@ export default function Auth() {
       return;
     }
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
