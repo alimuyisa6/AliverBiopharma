@@ -75,8 +75,8 @@ async function collectSessionDeviceMetadata() {
 
 const DEFAULT_PROFILE = {
   role: 'student',
-  account_pathway: 'learn',
-  learning_setup_required: true,
+  account_pathway: null,
+  learning_setup_required: false,
   track: null,
   class_name: null,
   onboarding_completed: false,
