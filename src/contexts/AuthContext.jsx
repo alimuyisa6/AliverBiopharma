@@ -469,7 +469,7 @@ export function ProtectedRoute({ children }) {
     return <Navigate to="/dashboard" replace />;
   }
 
-  if (location.pathname !== '/learning/setup' && user.profile?.role === 'student' && user.profile?.learning_setup_required === true) {
+  if (location.pathname === '/dashboard' && user.profile?.role === 'student' && user.profile?.learning_setup_required === true) {
     return <Navigate to="/learning/setup" replace state={{ from: location }} />;
   }
 
