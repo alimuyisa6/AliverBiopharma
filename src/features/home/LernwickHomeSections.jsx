@@ -115,26 +115,22 @@ const learningStages = [
   }
 ];
 
-export function LearningPathways({ activeLevelName = "", activeGroupName = "" }) {
-  const scope = `${activeLevelName} ${activeGroupName}`.toLowerCase();
-  const isPharmacy = /pharmacy|pharmaceut/.test(scope);
-  const isALevel = /a[ -]?level|advanced level|form 5|form 6/.test(scope);
-  const hasScope = Boolean(activeLevelName || activeGroupName);
-  const copy = isPharmacy
-    ? ["Study your Pharmacy course units.", "Try Pharmacy questions.", "Apply what you know to patient care.", "Check your course progress."]
-    : isALevel
-      ? ["Study A-Level Biology topics.", "Try A-Level questions.", "Try exam-style questions.", "Check your progress."]
-      : hasScope
-        ? ["Study your Biology topics.", "Try O-Level questions.", "Try questions from your class.", "Check your progress."]
-        : ["Choose what to study.", "Try some questions.", "Put your knowledge to work.", "See how you're doing."];
-  const stages = learningStages.map((stage, index) => ({ ...stage, description: copy[index] }));
+export function LearningPathways() {
+  const stages = learningStages.map((stage, index) => ({
+    ...stage,
+    description: [
+      "Study the topics and course units in your curriculum.",
+      "Practise with questions linked to your learning.",
+      "Apply what you have learned to practical and real-life situations.",
+      "Review your progress and strengthen your understanding."
+    ][index]
+  }));
   return (
     <section className="w-full ab-section-surface-primary py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-6 max-w-3xl">
-          
           <h2 id="lernwick-learning-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">Learn. Practise. Improve.</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700">{hasScope ? "Your programme and class shape what you study at each step." : "Choose a programme to see the learning tools available."}</p>
+          <p className="mt-3 text-sm leading-6 text-slate-700">Your selected country, programme and class determine the curriculum resources available at each step.</p>
         </div>
         <ol className="grid grid-cols-1 gap-x-7 sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning stages">
           {stages.map((stage) => (
