@@ -85,6 +85,7 @@ test('registration interface does not expose a separate teacher pathway', () => 
   assert.match(authPage, /registrationContext\?\.option_title/);
   assert.match(authPage, /getPlatformRegistrationContext\(registrationContext\.journey\)/);
   assert.doesNotMatch(servicePage, /you can teach/i);
-  assert.match(servicePage, /one-to-one tutoring/i);
+  assert.match(servicePage, /support learners one to one/i);
+  assert.match(migration, /Create a profile, list the subjects you support/i);
   assert.match(layout, /!hideHeader && <Suspense fallback=\{null\}><AdminLauncher \/><\/Suspense>/);
 });
