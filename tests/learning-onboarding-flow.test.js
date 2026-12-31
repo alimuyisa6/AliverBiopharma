@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const profile = await readFile(new URL('../lib/profile.js', import.meta.url), 'utf8');
+const countryScope = await readFile(new URL('../lib/curriculum-country.js', import.meta.url), 'utf8');
 const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
 const setup = await readFile(new URL('../src/features/learning/LearningSetup.jsx', import.meta.url), 'utf8');
 const cards = await readFile(new URL('../src/features/home/LernwickHomeSections.jsx', import.meta.url), 'utf8');
@@ -16,6 +17,9 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /curriculum_catalogs/);
   assert.match(profile, /curriculum_catalog_groups/);
   assert.match(profile, /active_curriculum_catalog_id/);
+  assert.match(countryScope, /active_curriculum_catalog_id/);
+  assert.match(countryScope, /learning:country-scope:v2/);
+  assert.match(countryScope, /curriculum_groups\.level_id/);
   assert.match(profile, /invalidateLearningCountryScope\(data\.user_id\)/);
   assert.match(profile, /active_study_unit_id: null/);
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
