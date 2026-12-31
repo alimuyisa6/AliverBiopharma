@@ -101,7 +101,6 @@ export default function Auth() {
   const onboardingParams = new URLSearchParams(location.search);
   const journey = onboardingParams.get('journey') || '';
   const isLearningJourney = registrationContext?.mode === 'learning';
-  const isTeacherJourney = registrationContext?.mode === 'teacher';
   const isIndependentServiceJourney = registrationContext?.mode === 'service';
   const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
@@ -125,7 +124,7 @@ export default function Auth() {
 
   useEffect(() => {
     if (!journey) {
-      setRegistrationContext({ mode: 'standard', default_role: null, destination: '/dashboard' });
+      setRegistrationContext({ mode: 'standard', default_role: 'student', destination: '/dashboard' });
       setRegistrationContextLoading(false);
       setRegistrationContextError('');
       return undefined;
@@ -508,11 +507,6 @@ export default function Auth() {
       return;
     }
 
-    if (isTeacherJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
 
     if (isIndependentServiceJourney) {
       setRole(registrationContext.default_role);
@@ -520,7 +514,8 @@ export default function Auth() {
       return;
     }
 
-    setOnboardingStep(1);
+    setRole(registrationContext?.default_role || 'student');
+    setOnboardingStep(2);
   }
 
   async function handleOnboardingFinish(selectedRole, selectedLevel) {
@@ -775,34 +770,6 @@ export default function Auth() {
                 <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--color-danger)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-danger)_10%,white)] p-4 text-sm text-[color:var(--color-danger)]">
                   <Icon name="exclamation-triangle" />
                   <span>{error}</span>
-                </div>
-              )}
-
-              {onboardingStep === 1 && (
-                <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">{t('auth.iAmA')}</h3>
-                  <p className="auth-step-description">How will you use Aliver?</p>
-                  <div className="auth-options auth-role-options">
-                    <Button
-                      variant={role === 'student' ? 'primary' : 'secondary'}
-                      onClick={() => {
-                        setRole('student');
-                        setOnboardingStep(2);
-                      }}
-                    >
-                          {t('auth.student')}
-                    </Button>
-
-                    <Button
-                      variant={role === 'teacher' ? 'primary' : 'secondary'}
-                      onClick={() => {
-                        setRole('teacher');
-                        setOnboardingStep(2);
-                      }}
-                    >
-                          {t('auth.teacher')}
-                    </Button>
-                  </div>
                 </div>
               )}
 
