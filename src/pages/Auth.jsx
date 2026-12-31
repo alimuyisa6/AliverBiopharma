@@ -757,7 +757,7 @@ export default function Auth() {
                       loading={submitting}
                       loadingContext="brand"
                       disabled={submitting}
-                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
+                      onClick={() => handleOnboardingFinish(null)}
                     >
                       Create my account
                     </Button>
