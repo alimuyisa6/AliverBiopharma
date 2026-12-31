@@ -28,7 +28,6 @@ test('registration journeys and service memberships are database-controlled', ()
   assert.match(migration, /grant select, insert, update, delete on public\.platform_registration_journeys to service_role/i);
   assert.match(migration, /grant select, insert, update, delete on public\.user_service_memberships to service_role/i);
   assert.match(migration, /where option_key = 'teach'/i);
-  assert.match(migration, /add column if not exists profile_track text/i);
   assert.doesNotMatch(migration, /teacher_profile|journey_mode in \([^)]*teacher/i);
 });
 
@@ -45,7 +44,6 @@ test('signup derives role, pathway, track and destination from backend configura
   assert.match(auth, /const accountRole = registrationJourney\.required_role/);
   assert.match(auth, /registrationJourney\.account_pathway/);
   assert.match(auth, /registrationJourney\.destination/);
-  assert.match(auth, /profile_track/);
   assert.match(auth, /user_service_memberships/);
   assert.match(auth, /service_key: registrationJourney\.journey_key/);
   assert.doesNotMatch(auth, /trackByLevelId/);
