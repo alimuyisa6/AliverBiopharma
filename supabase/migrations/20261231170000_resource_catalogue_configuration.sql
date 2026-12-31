@@ -21,6 +21,9 @@ create table if not exists public.platform_resource_types (
   count_key text not null,
   count_singular_label text not null,
   count_plural_label text not null,
+  guest_availability_label text not null default 'Take a look',
+  empty_availability_label text not null default 'Nothing published here yet',
+  action_label text not null default 'Open',
   display_order integer not null default 0,
   image_url text not null,
   image_alt text not null,
@@ -60,16 +63,16 @@ on conflict (category_key) do update set
 
 insert into public.platform_resource_types (
   resource_key, component_key, feature_key, label, description, icon_key, route, guest_route,
-  category_key, count_key, count_singular_label, count_plural_label, display_order, image_url, image_alt
+  category_key, count_key, count_singular_label, count_plural_label, guest_availability_label, empty_availability_label, action_label, display_order, image_url, image_alt
 )
 values
-  ('notes', 'notes', null, 'Notes', 'Learn with clear explanations, diagrams, and concise summaries.', 'book-open', '/resources/notes', '/resources/preview/notes', 'learn', 'notes', 'note', 'notes', 1, 'https://images.unsplash.com/photo-1455390582262-044cbaa277a9?auto=format&fit=crop&w=900&q=80', 'Student writing and organising study notes'),
-  ('flashcards', 'flashcards', 'flashcards', 'Flashcards', 'Recall key facts with quick question-and-answer cards.', 'layer-group', '/resources/flashcards', '/resources/flashcards', 'practise', 'flashcards', 'deck', 'decks', 2, 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80', 'Study cards and stationery arranged for revision'),
-  ('pdfs', 'pdfs', null, 'PDF Library', 'Find study guides, reference sheets, and course documents.', 'file-pdf', '/resources/pdfs', '/resources/pdfs', 'learn', 'pdf_resources', 'PDF', 'PDFs', 3, 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=900&q=80', 'Printed study documents and reference materials'),
-  ('question_bank', 'questionBank', 'quizzes', 'Question Bank', 'Search questions by lesson, concept and difficulty, then build a custom test.', 'search', '/resources/question_bank', '/resources/preview/question_bank', 'practise', 'quiz_questions', 'question', 'questions', 4, 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80', 'Learner working through written study questions'),
-  ('quizzes', 'quiz', 'quizzes', 'Question practice', 'Check your understanding with questions matched to your selected programme.', 'clipboard-check', '/resources/quizzes', '/resources/preview/question_bank', 'practise', 'quiz_questions', 'question', 'questions', 5, 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80', 'Students using a laptop for interactive learning'),
-  ('past_papers', 'pastPapers', 'past_papers', 'Past Papers', 'Build exam confidence with questions from previous exam papers.', 'file-lines', '/resources/past_papers', '/resources/preview/past_papers', 'apply', 'past_papers', 'paper', 'papers', 6, 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80', 'Exam preparation papers and written practice'),
-  ('recall', 'recall', 'recall', 'Recall', 'Revisit key ideas at spaced intervals to strengthen long-term recall.', 'brain', '/resources/recall', '/resources/recall', 'review', 'recall_questions_bank', 'recall question', 'recall questions', 7, 'https://images.unsplash.com/photo-1432958576632-8a39f6b97dc7?auto=format&fit=crop&w=900&q=80', 'Student reviewing learning materials')
+  ('notes', 'notes', null, 'Notes', 'Learn with clear explanations, diagrams, and concise summaries.', 'book-open', '/resources/notes', '/resources/preview/notes', 'learn', 'notes', 'note', 'notes', 1, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1455390582262-044cbaa277a9?auto=format&fit=crop&w=900&q=80', 'Student writing and organising study notes'),
+  ('flashcards', 'flashcards', 'flashcards', 'Flashcards', 'Recall key facts with quick question-and-answer cards.', 'layer-group', '/resources/flashcards', '/resources/flashcards', 'practise', 'flashcards', 'deck', 'decks', 2, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80', 'Study cards and stationery arranged for revision'),
+  ('pdfs', 'pdfs', null, 'PDF Library', 'Find study guides, reference sheets, and course documents.', 'file-pdf', '/resources/pdfs', '/resources/pdfs', 'learn', 'pdf_resources', 'PDF', 'PDFs', 3, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=900&q=80', 'Printed study documents and reference materials'),
+  ('question_bank', 'questionBank', 'quizzes', 'Question Bank', 'Search questions by lesson, concept and difficulty, then build a custom test.', 'search', '/resources/question_bank', '/resources/preview/question_bank', 'practise', 'quiz_questions', 'question', 'questions', 4, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80', 'Learner working through written study questions'),
+  ('quizzes', 'quiz', 'quizzes', 'Question practice', 'Check your understanding with questions matched to your selected programme.', 'clipboard-check', '/resources/quizzes', '/resources/preview/question_bank', 'practise', 'quiz_questions', 'question', 'questions', 5, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80', 'Students using a laptop for interactive learning'),
+  ('past_papers', 'pastPapers', 'past_papers', 'Past Papers', 'Build exam confidence with questions from previous exam papers.', 'file-lines', '/resources/past_papers', '/resources/preview/past_papers', 'apply', 'past_papers', 'paper', 'papers', 6, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80', 'Exam preparation papers and written practice'),
+  ('recall', 'recall', 'recall', 'Recall', 'Revisit key ideas at spaced intervals to strengthen long-term recall.', 'brain', '/resources/recall', '/resources/recall', 'review', 'recall_questions_bank', 'recall question', 'recall questions', 7, 'Nothing published here yet', 'Nothing published here yet', 'Open', 'https://images.unsplash.com/photo-1432958576632-8a39f6b97dc7?auto=format&fit=crop&w=900&q=80', 'Student reviewing learning materials')
 on conflict (resource_key) do update set
   component_key = excluded.component_key,
   feature_key = excluded.feature_key,
@@ -82,6 +85,9 @@ on conflict (resource_key) do update set
   count_key = excluded.count_key,
   count_singular_label = excluded.count_singular_label,
   count_plural_label = excluded.count_plural_label,
+  guest_availability_label = excluded.guest_availability_label,
+  empty_availability_label = excluded.empty_availability_label,
+  action_label = excluded.action_label,
   display_order = excluded.display_order,
   image_url = excluded.image_url,
   image_alt = excluded.image_alt,
@@ -99,6 +105,18 @@ values
   ('curriculum', 'pharmacy', 'Find your place in the curriculum', 'Choose a course unit to see the lessons and materials available.', null, null, null, 2),
   ('grid', 'all', 'Choose how you want to study', 'Read · Practise · Review', null, null, null, 3),
   ('empty', 'all', 'Nothing matches that search', 'Try a different search or choose another category.', null, null, null, 4),
+  ('loading', 'all', 'Checking availability…', '', null, null, null, 5),
+  ('guest_count', 'all', 'learning tools to explore', '', null, null, null, 6),
+  ('member_count', 'all', 'resource types available', '', null, null, null, 7),
+  ('guest_availability', 'all', 'Take a look', '', null, null, null, 8),
+  ('empty_availability', 'all', 'Nothing published here yet', '', null, null, null, 9),
+  ('filter_label', 'all', 'Filter resources', '', null, null, null, 10),
+  ('search_placeholder', 'all', 'Search resources…', '', null, null, null, 11),
+  ('grid_eyebrow', 'all', 'Read · Practise · Review', '', null, null, null, 12),
+  ('grid_count_singular', 'all', 'resource', '', null, null, null, 13),
+  ('grid_count_plural', 'all', 'resources', '', null, null, null, 14),
+  ('curriculum_action', 'all', 'View your curriculum', '', null, null, null, 15),
+  ('clear_filters', 'all', 'Clear search and filters', '', null, null, null, 16)
   ('hero_image', 'all', '', '', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85', 'Students studying together with books and digital learning tools', 5)
 on conflict (content_key, audience_key) do update set
   title = excluded.title,
