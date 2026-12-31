@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const migration = await readFile(new URL('../supabase/migrations/20261231143000_configure_registration_journeys.sql', import.meta.url), 'utf8');
+const resolver = await readFile(new URL('../lib/registration-journeys.js', import.meta.url), 'utf8');
+const auth = await readFile(new URL('../lib/auth.js', import.meta.url), 'utf8');
+const onboarding = await readFile(new URL('../lib/onboarding.js', import.meta.url), 'utf8');
+
+test('registration journey configuration is stored and controlled by the database', () => {
+  assert.match(migration, /create table if not exists public\.platform_registration_journeys/i);
+  assert.match(migration, /journey_mode in \('learning', 'teacher', 'service'\)/i);
+  assert.match(migration, /required_role in \('student', 'teacher'\)/i);
+  assert.match(migration, /revoke all on public\.platform_registration_journeys from anon, authenticated/i);
+  assert.match(migration, /grant select, insert, update, delete on public\.platform_registration_journeys to service_role/i);
+  assert.match(resolver, /\.from\('platform_registration_journeys'\)/);
+  assert.match(resolver, /\.eq\('is_active', true\)/);
+  assert.match(resolver, /\.from\(journey\.option_table\)/);
+});
+
+test('signup enforces role and account pathway from active database journey configuration', () => {
+  assert.match(auth, /getRegistrationJourney\(journey\)/);
+  assert.match(auth, /role !== registrationJourney\.required_role/);
+  assert.match(auth, /registrationJourney\?\.journey_mode === 'service'/);
+  assert.match(auth, /registrationJourney\?\.journey_mode === 'learning'/);
+  assert.match(auth, /registrationJourney\?\.account_pathway/);
+  assert.doesNotMatch(auth, /const supportedJourneys = new Set/);
+  assert.doesNotMatch(auth, /const optionTable = \['learn', 'candidate', 'employer'\]/);
+});
+
+test('registration context returns backend-configured journey mode, role and destination', () => {
+  assert.match(onboarding, /getRegistrationJourney\(journey\)/);
+  assert.match(onboarding, /configuration\.journey_mode/);
+  assert.match(onboarding, /configuration\.default_role/);
+  assert.match(onboarding, /configuration\.destination/);
+  assert.doesNotMatch(onboarding, /const supportedJourneys = new Set/);
+  assert.doesNotMatch(onboarding, /const contexts = \{/);
+});
