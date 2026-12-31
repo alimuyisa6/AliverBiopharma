@@ -120,6 +120,7 @@ export default function LearningSetup() {
       country_code: countryCode,
       level_id: levelId,
       group_id: groupId,
+      catalog_id: selectedGroup?.catalog_id || '',
       unit_id: studyId,
       study_slug: selectedStudy?.slug || ''
     };
