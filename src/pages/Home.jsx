@@ -12,7 +12,6 @@ import {
   deleteChatMessage,
   getRecentViews,
   getUnits,
-  getRecallDashboard,
   getPastPapers,
   getCurriculumTree,
   getPersonalizedDailyChallenge,
@@ -23,34 +22,6 @@ import { getSections } from '../api/sections';
 import HomeView from '../features/home/HomeView';
 import { useChat } from '../contexts/ChatContext';
 import { getCachedStale } from '../utils/cache';
-
-function mapContinueLearning(rawList) {
-  if (!Array.isArray(rawList)) return [];
-  return rawList.map((item) => {
-    // The recent-views endpoint returns note_id (not id/content_id) and does
-    // not provide a route. Map its actual response shape to the note reader.
-    const noteId = item.note_id ?? item.id ?? item.content_id;
-    const route = item.route ?? item.url ?? (
-      noteId
-        ? `/notes/read?id=${encodeURIComponent(noteId)}&return_to=${encodeURIComponent('/')}`
-        : '/resources'
-    );
-
-    return {
-      id: noteId ?? item.slug ?? item.title,
-      type: 'note',
-      title: item.title || 'Continue reading',
-      description: item.description ?? item.excerpt ?? item.summary ?? '',
-      subject: item.subject,
-      thumbnail_url: item.thumbnail_url ?? item.cover_image_url ?? null,
-      progress_percent: item.progress_percent ?? item.percent ?? 0,
-      progress_color: (item.progress_percent ?? 0) >= 80 ? 'emerald' : (item.progress_percent ?? 0) >= 40 ? 'blue' : 'mint',
-      progress_label: item.progress_label ?? (item.progress_percent != null ? `${item.progress_percent}% complete` : 'Recently opened'),
-      cta_label: 'Continue reading',
-      route
-    };
-  });
-}
 
 function mapCurriculumUnits(rawUnits) {
   if (!Array.isArray(rawUnits)) return [];
@@ -96,22 +67,6 @@ function mapCanonicalCurriculumTree(rawTree, progressUnits) {
   });
 }
 
-function mapDailyRecall(raw) {
-  if (!raw) return null;
-  const question = raw.today_question ?? raw.question ?? null;
-  const score = raw.today_score ?? raw.score ?? null;
-  if (!question) return null;
-  return {
-    question_text: question.question_text ?? question.text,
-    meta: raw.meta ?? `TODAY'S RECALL · ${(raw.subject || 'BIOLOGY').toUpperCase()}`,
-    score: score ? {
-      completed: score.completed ?? score.answered ?? 0,
-      total: score.total ?? score.target ?? 10,
-      xp_earned: score.xp_earned ?? score.xp ?? 0
-    } : null
-  };
-}
-
 function mapPastPapers(raw) {
   const list = Array.isArray(raw) ? raw : raw?.papers;
   if (!Array.isArray(list)) return [];
@@ -144,7 +99,6 @@ export default function Home() {
   const [newsletterStatus, setNewsletterStatus] = useState(null);
   const [continueLearning, setContinueLearning] = useState([]);
   const [curriculumUnits, setCurriculumUnits] = useState([]);
-  const [dailyRecall, setDailyRecall] = useState(null);
   const [pastPapers, setPastPapers] = useState([]);
   const [dailyChallenge, setDailyChallenge] = useState(null);
   const [moodSelected, setMoodSelected] = useState(null);
@@ -206,7 +160,6 @@ export default function Home() {
     if (!user || !activeGroupId) {
       setContinueLearning([]);
       setCurriculumUnits([]);
-      setDailyRecall(null);
       setPastPapers([]);
       setDailyChallenge(null);
       return;
@@ -215,7 +168,7 @@ export default function Home() {
     let cancelled = false;
     getRecentViews(3)
       .then((recentViews) => {
-        if (!cancelled) setContinueLearning(mapContinueLearning(recentViews));
+        if (!cancelled) setContinueLearning(Array.isArray(recentViews) ? recentViews : []);
       })
       .catch(() => {
         if (!cancelled) setContinueLearning([]);
@@ -241,14 +194,6 @@ export default function Home() {
       });
 
     const loadSecondaryHomeData = () => {
-      getRecallDashboard()
-        .then((recall) => {
-          if (!cancelled) setDailyRecall(mapDailyRecall(recall));
-        })
-        .catch(() => {
-          if (!cancelled) setDailyRecall(null);
-        });
-
       getPastPapers({ group_id: activeGroupId })
         .then((papers) => {
           if (!cancelled) setPastPapers(mapPastPapers(papers));
@@ -350,8 +295,6 @@ export default function Home() {
   }, [moodSelected, moodMessage, moodSubmitting]);
 
   const handleSwitchScope = useCallback(() => navigate('/settings/scope'), [navigate]);
-  const handleRevealRecall = useCallback(() => navigate('/recall?reveal=1'), [navigate]);
-  const handleStartRecall = useCallback(() => navigate('/recall'), [navigate]);
 
   return (
     <HomeView
@@ -385,10 +328,7 @@ export default function Home() {
       chatBodyRef={chatBodyRef}
       continueLearning={continueLearning}
       curriculumUnits={curriculumUnits}
-      dailyRecall={dailyRecall}
       onSwitchScope={handleSwitchScope}
-      onRevealRecall={handleRevealRecall}
-      onStartRecall={handleStartRecall}
       pastPapers={pastPapers}
       dailyChallenge={dailyChallenge}
       moodSelected={moodSelected}

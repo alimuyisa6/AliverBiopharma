@@ -16,7 +16,7 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import StorysetIllustration from '../../components/StorysetIllustration';
 const MoodCheckSection = lazy(() => import('../mood/MoodCheckSection').then((module) => ({ default: module.MoodCheckSection })));
 import { UI } from '../../design-system';
-import { Ribbon, CloudHighlight, InvertedPanel, ThunderMark, RoundedShapeTooltip, SignalGraphic, ShapeFrame } from '../../components/ShapeLibrary';
+import { Ribbon, CloudHighlight, ThunderMark, RoundedShapeTooltip, ShapeFrame } from '../../components/ShapeLibrary';
 
 const CONTINUE_ICON = { note: 'book-open', video: 'play', quiz: 'clipboard-check' };
 
@@ -215,25 +215,8 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
   );
 }
 
-function DailyRecallCard({ recall, onReveal, onStart }) {
-  if (!recall) return null;
-  const { question_text, meta, score } = recall;
-  const progress = score?.total ? (score.completed / score.total) * 100 : 0;
-  return (
-    <section className="ab-section-band--blue w-full py-10 sm:py-14" aria-labelledby="home-daily-recall-heading">
-      <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:px-8">
-        <header className="grid gap-2"><h2 id="home-daily-recall-heading" className="text-2xl font-extrabold text-primary-900 sm:text-3xl">{question_text}</h2><p className="text-sm leading-7 text-muted">{meta}</p></header>
-        <InvertedPanel as="div" tone="green" className="grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
-          {score ? <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-3 text-sm"><strong className="text-primary-900">Today's recall</strong><SignalGraphic className="ml-1" values={Array.from({ length: 5 }, (_, index) => index < Math.ceil(progress / 20) ? 1 : 0.12)} label={`Recall completion progress: ${Math.round(progress)} percent`} /><span className="font-bold text-primary-800">{score.completed} / {score.total}</span><span className="text-muted">· +{score.xp_earned} XP</span></div><div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} /></div></div> : <div />}
-          <div className="flex flex-wrap gap-3 sm:justify-end"><ThreeDButton type="button" variant="soft" onClick={onReveal}>Reveal answer</ThreeDButton><ThreeDButton type="button" variant="solid" className="ab-home-action" iconRight="arrow-right" onClick={onStart}>Start recall</ThreeDButton></div>
-        </InvertedPanel>
-      </div>
-    </section>
-  );
-}
-
 export default function HomeView(props) {
-  const { sections, user, navigate, activeLevelName, activeLevelId, activeGroupName, activeGroupId, publicStats, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, curriculumUnits, dailyRecall, onRevealRecall, onStartRecall, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
+  const { sections, user, navigate, activeLevelName, activeGroupName, activeGroupId, publicStats, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
   const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
@@ -258,7 +241,6 @@ export default function HomeView(props) {
 
       {user && activeGroupId && <section className="w-full ab-section-surface-accent px-5 py-12 sm:px-8 lg:px-12" aria-label="Daily learning activities.">
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
-        <DailyRecallCard recall={dailyRecall} onReveal={onRevealRecall} onStart={onStartRecall} />
       </section>}
 
       {sections?.testimonials?.quotes?.length > 0 && <section className="w-full" id="testimonials">
