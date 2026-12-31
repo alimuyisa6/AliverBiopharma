@@ -108,7 +108,11 @@ export default function Auth() {
           if (active) navigate(context.destination, { replace: true });
         })
         .catch((contextError) => {
-          if (active) setRegistrationContextError(contextError?.message || 'This service could not be added to your account.');
+          if (active) {
+            const message = contextError?.message || 'This service could not be added to your account.';
+            setRegistrationContextError(message);
+            setError(message);
+          }
         })
         .finally(() => {
           if (active) setRegistrationContextLoading(false);
