@@ -3479,6 +3479,10 @@ export async function renamePasskey(passkey_id, friendly_name) {
   return apiCall('auth', 'passkey_rename', { passkey_id, friendly_name }, 'POST');
 }
 
+export async function getResourceOverview(filters = {}) {
+  return getRequest('resources', 'overview', filters);
+}
+
 export async function getAdConfig() {
   return getRequest('ads', 'config');
 }
