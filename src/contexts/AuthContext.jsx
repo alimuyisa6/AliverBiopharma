@@ -465,7 +465,7 @@ export function ProtectedRoute({ children }) {
     );
   }
 
-  if (location.pathname === '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === false) {
+  if (location.pathname === '/learning/setup' && !new URLSearchParams(location.search).has('level_id') && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === false) {
     return <Navigate to="/dashboard" replace />;
   }
 
