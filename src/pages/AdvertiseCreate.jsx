@@ -6,1031 +6,466 @@ import AdCampaignSuccess from '../components/Advertising/AdCampaignSuccess';
 import PageHeader from '../components/PageHeader/PageHeader';
 import { UI } from '../design-system';
 import {
-getAdConfig,
-createAdAdvertiser,
-createAdCampaign,
-createAdCreative,
-submitAdPlacement,
+  getAdConfig,
+  getAdPriceQuote,
+  validateAdCampaignStep,
+  createAdAdvertiser,
+  createAdCampaign,
+  createAdCreative,
+  submitAdPlacement,
 } from '../api/client';
 
-const INITIAL_FORM = {
-advertiserName: '',
-contactEmail: '',
-contactPhone: '',
-website: '',
-campaignTitle: '',
-categoryId: '',
-landingUrl: '',
-headline: '',
-bodyText: '',
-ctaText: '',
-scopeId: '',
-levelId: '',
-className: '',
-placementId: '',
-durationTierId: '',
-startDate: '',
-};
-
-
 function formatMoney(amount, currency = '') {
-const value = Number(amount);
-
-if (!Number.isFinite(value)) {
-return '';
-}
-
-return `${currency || ''} ${new Intl.NumberFormat().format(value)}`.trim();
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return '';
+  return `${currency || ''} ${new Intl.NumberFormat().format(value)}`.trim();
 }
 
 export default function AdvertiseCreate() {
-const [step, setStep] = useState(0);
-const [form, setForm] = useState(INITIAL_FORM);
-
-const [config, setConfig] = useState({
-levels: [],
-categories: [],
-placements: [],
-scopes: [],
-duration_tiers: [],
-workflow_steps: [],
-payment_methods: [],
-defaults: {},
-});
-
-const [loadingConfig, setLoadingConfig] = useState(true);
-const [submitting, setSubmitting] = useState(false);
-const [validating, setValidating] = useState(false);
-const [estimatedPrice, setEstimatedPrice] = useState(null);
-const [error, setError] = useState('');
-const [success, setSuccess] = useState(null);
-
-useEffect(() => {
-let active = true;
-
-async function loadConfig() {
-  setLoadingConfig(true);
-  setError('');
-
-  try {
-    const result = await getAdConfig();
-
-    if (!active) {
-      return;
-    }
-
-    setConfig({
-      levels: result?.levels || [],
-      categories: result?.categories || [],
-      placements: result?.placements || [],
-      scopes: result?.scopes || [],
-      duration_tiers: result?.duration_tiers || [],
-      workflow_steps: result?.workflow_steps || [],
-      payment_methods: result?.payment_methods || [],
-      defaults: result?.defaults || {},
-    });
-    setForm((current) => ({
-      ...current,
-      ctaText: current.ctaText || result?.defaults?.cta_text || '',
-      startDate: current.startDate || result?.defaults?.start_date || '',
-    }));
-  } catch (requestError) {
-    if (!active) {
-      return;
-    }
-
-    setError(
-      requestError?.message ||
-        'Unable to load the advertising options. Please try again.'
-    );
-  } finally {
-    if (active) {
-      setLoadingConfig(false);
-    }
-  }
-}
-
-loadConfig();
-
-return () => {
-  active = false;
-};
-
-}, []);
-
-const selectedScope = useMemo(
-() =>
-config.scopes.find(
-(scope) => scope.id === form.scopeId
-) || null,
-[config.scopes, form.scopeId]
-);
-
-const selectedPlacement = useMemo(
-() =>
-config.placements.find(
-(placement) => placement.id === form.placementId
-) || null,
-[config.placements, form.placementId]
-);
-
-const selectedDuration = useMemo(
-() =>
-config.duration_tiers.find(
-(tier) => tier.id === form.durationTierId
-) || null,
-[config.duration_tiers, form.durationTierId]
-);
-
-const selectedCategory = useMemo(
-() =>
-config.categories.find(
-(category) => category.id === form.categoryId
-) || null,
-[config.categories, form.categoryId]
-);
-
-const selectedLevel = useMemo(
-() =>
-config.levels.find(
-(level) => level.id === form.levelId
-) || null,
-[config.levels, form.levelId]
-);
-
-useEffect(() => {
-  let active = true;
-  if (!form.placementId || !form.scopeId || !form.durationTierId) {
-    setEstimatedPrice(null);
-    return () => { active = false; };
-  }
-  getAdPriceQuote(form.placementId, form.scopeId, form.durationTierId)
-    .then((quote) => {
-      if (active) setEstimatedPrice(quote || null);
-    })
-    .catch(() => {
-      if (active) setEstimatedPrice(null);
-    });
-  return () => { active = false; };
-}, [form.placementId, form.scopeId, form.durationTierId]);
-
-
-const availableGroups = selectedLevel?.groups || [];
-
-function updateField(name, value) {
-setForm((current) => ({
-...current,
-[name]: value,
-}));
-
-setError('');
-
-}
-
-function handleScopeChange(scopeId) {
-const scope = config.scopes.find(
-(item) => item.id === scopeId
-);
-
-setForm((current) => ({
-  ...current,
-  scopeId,
-  levelId:
-    scope?.scope_type === 'all_levels'
-      ? ''
-      : current.levelId,
-  className:
-    scope?.scope_type === 'specific_class'
-      ? current.className
-      : '',
-}));
-
-setError('');
-
-}
-
-async function validateStep(currentStep) {
-  const stepKey = currentStep === 'all'
-    ? 'all'
-    : config.workflow_steps[currentStep]?.step_key;
-  if (!stepKey) return 'Campaign workflow is unavailable. Reload and try again.';
-  const result = await validateAdCampaignStep(stepKey, form);
-  return result?.errors?.[0]?.message || '';
-}
-
-async function nextStep() {
-  setValidating(true);
-  setError('');
-  try {
-    const validationError = await validateStep(step);
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
-    setStep((current) => Math.min(current + 1, config.workflow_steps.length - 1));
-  } catch (requestError) {
-    setError(requestError?.message || 'Unable to validate this step. Please try again.');
-  } finally {
-    setValidating(false);
-  }
-}
-
-function previousStep() {
-setError('');
-setStep((current) => Math.max(current - 1, 0));
-}
-
-async function handleSubmit(event) {
-event.preventDefault();
-
-let validationError = '';
-try {
-  validationError = await validateStep('all');
-} catch (requestError) {
-  setError(requestError?.message || 'Unable to validate your campaign. Please try again.');
-  return;
-}
-if (validationError) {
-  setError(validationError);
-  return;
-}
-
-setSubmitting(true);
-setError('');
-
-try {
-  const advertiser = await createAdAdvertiser({
-    name: form.advertiserName.trim(),
-    contact_email: form.contactEmail.trim(),
-    contact_phone:
-      form.contactPhone.trim() || undefined,
-    website: form.website.trim() || undefined,
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState({});
+  const [config, setConfig] = useState({
+    levels: [],
+    categories: [],
+    placements: [],
+    scopes: [],
+    duration_tiers: [],
+    workflow_steps: [],
+    fields: [],
+    defaults: {},
+    workflow_copy: {},
   });
+  const [loadingConfig, setLoadingConfig] = useState(true);
+  const [validating, setValidating] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [estimatedPrice, setEstimatedPrice] = useState(null);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(null);
 
-  const campaign = await createAdCampaign({
-    advertiser_id: advertiser.id,
-    title: form.campaignTitle.trim(),
-    content_category: form.categoryId,
-    landing_url: form.landingUrl.trim(),
-  });
+  useEffect(() => {
+    let active = true;
+    getAdConfig()
+      .then((result) => {
+        if (!active) return;
+        setConfig({
+          levels: result?.levels || [],
+          categories: result?.categories || [],
+          placements: result?.placements || [],
+          scopes: result?.scopes || [],
+          duration_tiers: result?.duration_tiers || [],
+          workflow_steps: result?.workflow_steps || [],
+          fields: result?.fields || [],
+          defaults: result?.defaults || {},
+          workflow_copy: result?.workflow_copy || {},
+        });
+        setForm(result?.defaults || {});
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError?.message || 'Unable to load advertising options.');
+      })
+      .finally(() => {
+        if (active) setLoadingConfig(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const creative = await createAdCreative({
-    campaign_id: campaign.id,
-    headline: form.headline.trim(),
-    body_text:
-      form.bodyText.trim() || undefined,
-    cta_text:
-      form.ctaText.trim() || undefined,
-  });
-
-  const placement = await submitAdPlacement({
-    campaign_id: campaign.id,
-    placement_id: form.placementId,
-    scope_id: form.scopeId,
-    duration_tier_id: form.durationTierId,
-    creative_id: creative.id,
-    start_date: form.startDate,
-    level_id: form.levelId || undefined,
-    class_name: form.className || undefined,
-  });
-
-  setSuccess({
-    campaign,
-    creative,
-    campaignId: campaign.id,
-    campaignPlacementId:
-      placement.campaign_placement_id,
-    placement:
-      placement.placement || placement,
-  });
-} catch (requestError) {
-  setError(
-    requestError?.message ||
-      'We could not submit your campaign. Please review the details and try again.'
+  const selectedScope = useMemo(
+    () => config.scopes.find((item) => item.id === form.scopeId) || null,
+    [config.scopes, form.scopeId]
   );
-} finally {
-  setSubmitting(false);
-}
+  const selectedPlacement = useMemo(
+    () => config.placements.find((item) => item.id === form.placementId) || null,
+    [config.placements, form.placementId]
+  );
+  const selectedDuration = useMemo(
+    () => config.duration_tiers.find((item) => item.id === form.durationTierId) || null,
+    [config.duration_tiers, form.durationTierId]
+  );
+  const selectedCategory = useMemo(
+    () => config.categories.find((item) => item.id === form.categoryId) || null,
+    [config.categories, form.categoryId]
+  );
+  const selectedLevel = useMemo(
+    () => config.levels.find((item) => item.id === form.levelId) || null,
+    [config.levels, form.levelId]
+  );
+  const currentStep = config.workflow_steps[step] || null;
+  const workflowCopy = config.workflow_copy || {};
 
-}
+  useEffect(() => {
+    let active = true;
+    if (!form.placementId || !form.scopeId || !form.durationTierId) {
+      setEstimatedPrice(null);
+      return () => {
+        active = false;
+      };
+    }
+    getAdPriceQuote(form.placementId, form.scopeId, form.durationTierId)
+      .then((quote) => {
+        if (active) setEstimatedPrice(quote || null);
+      })
+      .catch(() => {
+        if (active) setEstimatedPrice(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [form.placementId, form.scopeId, form.durationTierId]);
 
-if (success) {
-return (
-<AdCampaignSuccess
-campaign={success.campaign}
-placement={{
-...(success.placement || {}),
-campaign_placement_id:
-success.campaignPlacementId,
-placement_name:
-success.placement?.placement_name ||
-selectedPlacement?.display_name,
-scope_name:
-success.placement?.scope_name ||
-selectedScope?.description ||
-selectedScope?.scope_type,
-duration_label:
-success.placement?.duration_label ||
-selectedDuration?.label,
-start_date:
-success.placement?.start_date ||
-form.startDate,
-final_price:
-success.placement?.final_price ||
-estimatedPrice?.final_price,
-currency:
-success.placement?.currency ||
-estimatedPrice?.currency ||
-selectedPlacement?.currency,
-}}
-/>
-);
-}
+  function isFieldVisible(field, values = form) {
+    const scope = config.scopes.find((item) => item.id === values.scopeId);
+    if (field.visibility_rule === 'scope_not_all_levels') {
+      return Boolean(scope && scope.scope_type !== 'all_levels');
+    }
+    if (field.visibility_rule === 'scope_specific_class') {
+      return Boolean(scope?.scope_type === 'specific_class' && values.levelId);
+    }
+    return true;
+  }
 
-return (
-<main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-14">
-<section className="mx-auto mb-10 max-w-7xl">
-<div>
-<Link
-to="/advertise"
-className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-700 no-underline hover:text-primary-900"
->
-<Icon name="arrow-left" />
-Advertising
-</Link>
+  function getFieldOptions(field, values = form) {
+    if (field.option_source === 'categories') return config.categories;
+    if (field.option_source === 'scopes') return config.scopes;
+    if (field.option_source === 'levels') return config.levels;
+    if (field.option_source === 'groups') {
+      return config.levels.find((item) => item.id === values.levelId)?.groups || [];
+    }
+    if (field.option_source === 'placements') return config.placements;
+    if (field.option_source === 'duration_tiers') return config.duration_tiers;
+    return [];
+  }
 
-      <PageHeader
-        label="Create a campaign"
-        title="Build your campaign."
-        subtitle="Set up your advert. We'll show the available options and prices as you go."
-      />
-    </div>
+  function getOptionValue(field, option) {
+    return field.option_source === 'groups' ? option.name : option.id;
+  }
 
-    <div className="mx-auto mb-8 flex max-w-7xl flex-wrap gap-2">
-      {config.workflow_steps.map((item, index) => (
-        <div
-          className={`inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-xs font-bold transition ${index === step ? 'border-primary-700 bg-primary-700 text-white' : index < step ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-border bg-white text-slate-500'}`}
-          key={item.step_key}
-        >
-          <span>
-            {String(index + 1).padStart(2, '0')}
-          </span>
+  function getOptionTitle(field, option) {
+    if (field.option_source === 'categories') return option.label;
+    if (field.option_source === 'scopes') return option.description;
+    if (field.option_source === 'levels') return option.display_name;
+    if (field.option_source === 'groups') return option.name;
+    if (field.option_source === 'placements') return option.display_name;
+    if (field.option_source === 'duration_tiers') return option.label;
+    return '';
+  }
 
-          <strong>{item.title}</strong>
-        </div>
-      ))}
-    </div>
-  </section>
+  function getOptionDescription(field, option) {
+    if (field.option_source === 'placements') return option.description;
+    if (field.option_source === 'duration_tiers') return `${option.duration_days} days`;
+    if (field.option_source === 'groups') return option.description || '';
+    return '';
+  }
 
-  <section className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
-    <form
-      className="min-w-0 rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-8"
-      onSubmit={handleSubmit}
-    >
-      {loadingConfig && (
-        <div className="flex min-h-48 items-center justify-center rounded-2xl bg-primary-50 text-sm font-semibold text-primary-800">
-          Loading advertising options…
-        </div>
-      )}
+  function updateField(fieldKey, value) {
+    setForm((current) => {
+      const next = { ...current, [fieldKey]: value };
+      config.fields.forEach((field) => {
+        if (field.field_key !== fieldKey && !isFieldVisible(field, next)) {
+          next[field.field_key] = '';
+        }
+      });
+      return next;
+    });
+    setError('');
+  }
 
-      {!loadingConfig && step === 0 && (
-        <div className="space-y-7">
-          <div className="mb-2 max-w-2xl space-y-3">
- 
-            <h2>{config.workflow_steps[0]?.heading}</h2>
-            <p>{config.workflow_steps[0]?.description}</p>
-          </div>
+  function renderField(field) {
+    const options = getFieldOptions(field);
+    const value = form[field.field_key] || '';
+    const controlClass = field.input_type === 'select' ? UI.selectBase : UI.inputBase;
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Organisation or advertiser name
-              <input
-                type="text"
-                value={form.advertiserName}
-                onChange={(event) =>
-                  updateField(
-                    'advertiserName',
-                    event.target.value
-                  )
-                }
-                placeholder="Organisation name"
-                maxLength={200}
-                required
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Contact email
-              <input
-                type="email"
-                value={form.contactEmail}
-                onChange={(event) =>
-                  updateField(
-                    'contactEmail',
-                    event.target.value
-                  )
-                }
-                placeholder="name@example.com"
-                required
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Contact phone
-              <input
-                type="tel"
-                value={form.contactPhone}
-                onChange={(event) =>
-                  updateField(
-                    'contactPhone',
-                    event.target.value
-                  )
-                }
-                placeholder="Optional"
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Website
-              <input
-                type="url"
-                value={form.website}
-                onChange={(event) =>
-                  updateField(
-                    'website',
-                    event.target.value
-                  )
-                }
-                placeholder="https://example.com"
-               className={`${UI.inputBase} border-border`} />
-            </label>
-          </div>
-        </div>
-      )}
-
-      {!loadingConfig && step === 1 && (
-        <div className="space-y-7">
-          <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
-              Step 02
-            </span>
-
-            <h2>{config.workflow_steps[1]?.heading}</h2>
-            <p>{config.workflow_steps[1]?.description}</p>
-          </div>
-
-          <div className="grid gap-5">
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Campaign title
-              <input
-                type="text"
-                value={form.campaignTitle}
-                onChange={(event) =>
-                  updateField(
-                    'campaignTitle',
-                    event.target.value
-                  )
-                }
-                placeholder="Name your campaign"
-                maxLength={200}
-                required
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Category
-              <select
-                value={form.categoryId}
-                onChange={(event) =>
-                  updateField(
-                    'categoryId',
-                    event.target.value
-                  )
-                }
-                required
-               className={`${UI.selectBase} border-border`}>
-                <option value="">
-                  Select a category
-                </option>
-
-                {config.categories.map(
-                  (category) => (
-                    <option
-                      value={category.id}
-                      key={category.id}
-                    >
-                      {category.label}
-                    </option>
-                  )
-                )}
-              </select>
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Landing page
-              <input
-                type="url"
-                value={form.landingUrl}
-                onChange={(event) =>
-                  updateField(
-                    'landingUrl',
-                    event.target.value
-                  )
-                }
-                placeholder="https://example.com/your-page"
-                required
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Advert headline
-              <input
-                type="text"
-                value={form.headline}
-                onChange={(event) =>
-                  updateField(
-                    'headline',
-                    event.target.value
-                  )
-                }
-                placeholder="What should learners know?"
-                maxLength={180}
-                required
-               className={`${UI.inputBase} border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Advert message
-              <textarea
-                value={form.bodyText}
-                onChange={(event) =>
-                  updateField(
-                    'bodyText',
-                    event.target.value
-                  )
-                }
-                placeholder="Add a few details about your offer."
-                rows={5}
-                maxLength={5000}
-               className={`${UI.inputBase} min-h-32 resize-y border-border`} />
-            </label>
-
-            <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-              Button text
-              <input
-                type="text"
-                value={form.ctaText}
-                onChange={(event) =>
-                  updateField(
-                    'ctaText',
-                    event.target.value
-                  )
-                }
-                placeholder="Learn more"
-                maxLength={80}
-               className={`${UI.inputBase} border-border`} />
-            </label>
-          </div>
-        </div>
-      )}
-
-      {!loadingConfig && step === 2 && (
-        <div className="space-y-7">
-          <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
-              Step 03
-            </span>
-
-            <h2>{config.workflow_steps[2]?.heading}</h2>
-            <p>{config.workflow_steps[2]?.description}</p>
-          </div>
-
+    if (field.input_type === 'radio_cards') {
+      return (
+        <fieldset className="grid gap-3" key={field.field_key}>
+          <legend className="mb-2 text-sm font-semibold text-slate-700">{field.label}</legend>
           <div className="grid gap-3 sm:grid-cols-2">
-            {config.scopes.map((scope) => (
-              <label
-                className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
-                  form.scopeId === scope.id ? ' border-primary-500 bg-primary-50 ring-2 ring-primary-100' : ' border-border bg-white hover:border-primary-200 hover:bg-primary-50/40'
-                }`}
-                key={scope.id}
-              >
-                <input
-                  type="radio"
-                  name="scope"
-                  value={scope.id}
-                  checked={
-                    form.scopeId === scope.id
-                  }
-                  onChange={(event) =>
-                    handleScopeChange(
-                      event.target.value
-                    )
-                  }
-                 className="h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" />
-
-                <span>
-                  <strong>
-                    {scope.scope_type ===
-                    'all_levels'
-                      ? 'All learning levels'
-                      : scope.scope_type ===
-                          'specific_level'
-                        ? 'Specific learning level'
-                        : 'Specific class or programme'}
-                  </strong>
-
-                  <small>
-                    {scope.description}
-                  </small>
-                </span>
-              </label>
-            ))}
-          </div>
-
-          {selectedScope &&
-            selectedScope.scope_type !==
-              'all_levels' && (
-              <div className="grid gap-5">
-                <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-                  Learning level
-                  <select
-                    value={form.levelId}
-                    onChange={(event) =>
-                      updateField(
-                        'levelId',
-                        event.target.value
-                      )
-                    }
-                    required
-                   className={`${UI.selectBase} border-border`}>
-                    <option value="">
-                      Select a level
-                    </option>
-
-                    {config.levels.map(
-                      (level) => (
-                        <option
-                          value={level.id}
-                          key={level.id}
-                        >
-                          {level.display_name}
-                        </option>
-                      )
+            {options.map((option) => {
+              const optionValue = getOptionValue(field, option);
+              const selected = value === optionValue;
+              return (
+                <label
+                  key={optionValue}
+                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${selected ? 'border-primary-500 bg-primary-50 ring-2 ring-primary-100' : 'border-border bg-white hover:border-primary-200 hover:bg-primary-50/40'}`}
+                >
+                  <input
+                    type="radio"
+                    name={field.field_key}
+                    value={optionValue}
+                    checked={selected}
+                    onChange={(event) => updateField(field.field_key, event.target.value)}
+                    required={field.is_required}
+                    className="mt-1 h-4 w-4 shrink-0 accent-primary-700"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <strong className="block text-sm">{getOptionTitle(field, option)}</strong>
+                    {getOptionDescription(field, option) && (
+                      <small className="mt-1 block text-xs leading-5 text-muted">{getOptionDescription(field, option)}</small>
                     )}
-                  </select>
-                </label>
-
-                {selectedScope.scope_type ===
-                  'specific_class' &&
-                  form.levelId && (
-                    <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-                      Class or programme
-                      <select
-                        value={form.className}
-                        onChange={(event) =>
-                          updateField(
-                            'className',
-                            event.target.value
-                          )
-                        }
-                        required
-                       className={`${UI.selectBase} border-border`}>
-                        <option value="">
-                          Select a class or programme
-                        </option>
-
-                        {availableGroups.map(
-                          (group) => (
-                            <option
-                              value={group.name}
-                              key={group.id}
-                            >
-                              {group.name}
-                            </option>
-                          )
-                        )}
-                      </select>
-                    </label>
+                  </span>
+                  {field.option_source === 'placements' && (
+                    <em className="shrink-0 text-xs font-semibold not-italic">{formatMoney(option.base_price_amount, option.currency)}</em>
                   )}
-              </div>
-            )}
-        </div>
-      )}
-
-      {!loadingConfig && step === 3 && (
-        <div className="space-y-7">
-          <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
-              Step 04
-            </span>
-
-            <h2>{config.workflow_steps[3]?.heading}</h2>
-            <p>{config.workflow_steps[3]?.description}</p>
+                </label>
+              );
+            })}
           </div>
+        </fieldset>
+      );
+    }
 
-          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-background p-5">
-            <h3>Placement</h3>
+    if (field.input_type === 'select') {
+      return (
+        <label key={field.field_key} className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+          {field.label}
+          <select
+            value={value}
+            onChange={(event) => updateField(field.field_key, event.target.value)}
+            required={field.is_required}
+            className={`${controlClass} border-border`}
+          >
+            <option value="">{field.placeholder}</option>
+            {options.map((option) => {
+              const optionValue = getOptionValue(field, option);
+              return <option value={optionValue} key={optionValue}>{getOptionTitle(field, option)}</option>;
+            })}
+          </select>
+        </label>
+      );
+    }
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {config.placements.map(
-                (placement) => (
-                  <label
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
-                      form.placementId === placement.id ? ' border-primary-500 bg-primary-50 ring-2 ring-primary-100' : ' border-border bg-white hover:border-primary-200 hover:bg-primary-50/40'
-                    }`}
-                    key={placement.id}
-                  >
-                    <input
-                      type="radio"
-                      name="placement"
-                      value={placement.id}
-                      checked={
-                        form.placementId ===
-                        placement.id
-                      }
-                      onChange={(event) =>
-                        updateField(
-                          'placementId',
-                          event.target.value
-                        )
-                      }
-                     className="h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" />
+    const commonProps = {
+      value,
+      onChange: (event) => updateField(field.field_key, event.target.value),
+      placeholder: field.placeholder || undefined,
+      maxLength: field.max_length || undefined,
+      required: field.is_required,
+      className: `${UI.inputBase} border-border`,
+    };
 
-                    <span>
-                      <strong>
-                        {placement.display_name}
-                      </strong>
+    return (
+      <label key={field.field_key} className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
+        {field.label}
+        {field.input_type === 'textarea'
+          ? <textarea {...commonProps} rows={5} className={`${UI.inputBase} min-h-32 resize-y border-border`} />
+          : <input {...commonProps} type={field.input_type} />}
+      </label>
+    );
+  }
 
-                      <small>
-                        {placement.description}
-                      </small>
-                    </span>
+  function getSummaryValue(field) {
+    const value = form[field.field_key];
+    if (!value) return '';
+    if (field.option_source) {
+      const option = getFieldOptions(field).find((item) => String(getOptionValue(field, item)) === String(value));
+      return option ? getOptionTitle(field, option) : value;
+    }
+    return value;
+  }
 
-                    <em>
-                      {formatMoney(
-                        placement.base_price_amount,
-                        placement.currency
-                      )}
-                    </em>
-                  </label>
-                )
-              )}
-            </div>
-          </div>
+  async function validateStep(stepKey) {
+    const result = await validateAdCampaignStep(stepKey, form);
+    return result?.errors?.[0]?.message || '';
+  }
 
-          <div className="mt-8 space-y-4 rounded-2xl border border-border bg-background p-5">
-            <h3>Campaign duration</h3>
+  async function nextStep() {
+    if (!currentStep) return;
+    setValidating(true);
+    setError('');
+    try {
+      const validationError = await validateStep(currentStep.step_key);
+      if (validationError) {
+        setError(validationError);
+        return;
+      }
+      setStep((current) => Math.min(current + 1, config.workflow_steps.length - 1));
+    } catch (requestError) {
+      setError(requestError?.message || 'Unable to validate this step. Please try again.');
+    } finally {
+      setValidating(false);
+    }
+  }
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {config.duration_tiers.map(
-                (tier) => (
-                  <label
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
-                      form.durationTierId === tier.id ? ' border-primary-500 bg-primary-50 ring-2 ring-primary-100' : ' border-border bg-white hover:border-primary-200 hover:bg-primary-50/40'
-                    }`}
-                    key={tier.id}
-                  >
-                    <input
-                      type="radio"
-                      name="duration"
-                      value={tier.id}
-                      checked={
-                        form.durationTierId ===
-                        tier.id
-                      }
-                      onChange={(event) =>
-                        updateField(
-                          'durationTierId',
-                          event.target.value
-                        )
-                      }
-                     className="h-4 w-4 shrink-0 accent-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" />
+  function previousStep() {
+    setError('');
+    setStep((current) => Math.max(current - 1, 0));
+  }
 
-                    <span>
-                      <strong>
-                        {tier.label}
-                      </strong>
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setSubmitting(true);
+    setError('');
+    try {
+      const validationError = await validateStep('all');
+      if (validationError) {
+        setError(validationError);
+        return;
+      }
 
-                      <small>
-                        {tier.duration_days} days
-                      </small>
-                    </span>
-                  </label>
-                )
-              )}
-            </div>
-          </div>
+      const advertiser = await createAdAdvertiser({
+        name: String(form.advertiserName || '').trim(),
+        contact_email: String(form.contactEmail || '').trim(),
+        contact_phone: String(form.contactPhone || '').trim() || undefined,
+        website: String(form.website || '').trim() || undefined,
+      });
+      const campaign = await createAdCampaign({
+        advertiser_id: advertiser.id,
+        title: String(form.campaignTitle || '').trim(),
+        content_category: form.categoryId,
+        landing_url: String(form.landingUrl || '').trim(),
+      });
+      const creative = await createAdCreative({
+        campaign_id: campaign.id,
+        headline: String(form.headline || '').trim(),
+        body_text: String(form.bodyText || '').trim() || undefined,
+        cta_text: String(form.ctaText || '').trim() || undefined,
+      });
+      const placement = await submitAdPlacement({
+        campaign_id: campaign.id,
+        placement_id: form.placementId,
+        scope_id: form.scopeId,
+        duration_tier_id: form.durationTierId,
+        creative_id: creative.id,
+        start_date: form.startDate,
+        level_id: form.levelId || undefined,
+        class_name: form.className || undefined,
+      });
 
-          <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-            Start date
-            <input
-              type="date"
-              value={form.startDate}
-              onChange={(event) =>
-                updateField(
-                  'startDate',
-                  event.target.value
-                )
-              }
-              required
-             className={`${UI.inputBase} border-border`} />
-          </label>
-        </div>
-      )}
+      setSuccess({
+        campaign,
+        campaignPlacementId: placement.campaign_placement_id,
+        placement: placement.placement || placement,
+      });
+    } catch (requestError) {
+      setError(requestError?.message || 'We could not submit your campaign. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
-      {!loadingConfig && step === 4 && (
-        <div className="space-y-7">
-          <div className="mb-2 max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary-800">
-              Step 05
-            </span>
+  if (success) {
+    return (
+      <AdCampaignSuccess
+        campaign={success.campaign}
+        placement={{
+          ...(success.placement || {}),
+          campaign_placement_id: success.campaignPlacementId,
+          placement_name: success.placement?.placement_name || selectedPlacement?.display_name,
+          scope_name: success.placement?.scope_name || selectedScope?.description || selectedScope?.scope_type,
+          duration_label: success.placement?.duration_label || selectedDuration?.label,
+          start_date: success.placement?.start_date || form.startDate,
+          final_price: success.placement?.final_price || estimatedPrice?.final_price,
+          currency: success.placement?.currency || estimatedPrice?.currency || selectedPlacement?.currency,
+        }}
+      />
+    );
+  }
 
-            <h2>{config.workflow_steps[4]?.heading}</h2>
-            <p>{config.workflow_steps[4]?.description}</p>
-          </div>
+  const visibleFields = currentStep
+    ? config.fields.filter((field) => field.step_key === currentStep.step_key && isFieldVisible(field))
+    : [];
+  const summaryFields = config.fields.filter((field) => Boolean(form[field.field_key]));
+  const wizardTitle = workflowCopy.wizard_title || {};
 
-          <div className="grid gap-3">
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Advertiser</span>
-              <strong>
-                {form.advertiserName}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Campaign</span>
-              <strong>
-                {form.campaignTitle}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Category</span>
-              <strong>
-                {selectedCategory?.label || '—'}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Audience</span>
-              <strong>
-                {selectedScope?.scope_type ===
-                'all_levels'
-                  ? 'All learning levels'
-                  : selectedScope?.scope_type ===
-                      'specific_level'
-                    ? selectedLevel?.display_name ||
-                      'Selected level'
-                    : `${
-                        selectedLevel?.display_name ||
-                        'Selected level'
-                      } — ${
-                        form.className ||
-                        'Selected class'
-                      }`}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Placement</span>
-              <strong>
-                {selectedPlacement?.display_name ||
-                  '—'}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Duration</span>
-              <strong>
-                {selectedDuration?.label || '—'}
-              </strong>
-            </div>
-
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span>Start date</span>
-              <strong>{form.startDate}</strong>
-            </div>
-
-            <div className="flex flex-col gap-2 rounded-xl border border-primary-100 bg-primary-50/70 p-4">
-              <span>Headline</span>
-              <strong>{form.headline}</strong>
-            </div>
-
-            {form.bodyText && (
-              <div className="flex flex-col gap-2 rounded-xl border border-primary-100 bg-primary-50/70 p-4">
-                <span>Message</span>
-                <strong>{form.bodyText}</strong>
-              </div>
-            )}
-          </div>
-
-          {estimatedPrice && (
-            <div className="mt-5 rounded-2xl border border-primary-200 bg-primary-50 p-5 text-primary-800">
-              <span>
-                Estimated campaign cost
-              </span>
-
-              <strong>
-                {formatMoney(
-                  estimatedPrice.final_price,
-                  estimatedPrice.currency
-                )}
-              </strong>
-
-              <small>
-                Your final price will be confirmed when you submit the campaign.
-              </small>
-            </div>
-          )}
-        </div>
-      )}
-
-      {error && (
-        <div
-          className={UI.status.error}
-          role="alert"
-        >
-          {error}
-        </div>
-      )}
-
-      {!loadingConfig && (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-          {step > 0 ? (
-            <button
-              type="button"
-              className={UI.secondaryButton}
-              onClick={previousStep}
-              disabled={submitting}
-            >
-              Back
-            </button>
-          ) : (
-            <Link
-              to="/advertise"
-              className="text-sm font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
-            >
-              Cancel
-            </Link>
-          )}
-
-          {step < config.workflow_steps.length - 1 ? (
-            <button
-              type="button"
-              className={UI.primaryButton}
-              onClick={nextStep}
-              disabled={submitting || validating}
-            >
-              {validating ? 'Checking…' : 'Continue'}
-            </button>
-          ) : (
-            <button
-              type="submit"
-              className={UI.primaryButton}
-              disabled={submitting}
-            >
-              {submitting
-                ? 'Submitting…'
-                : 'Submit campaign'}
-            </button>
-          )}
-        </div>
-      )}
-    </form>
-
-    <aside className="sticky top-24 rounded-3xl border border-primary-800 bg-primary-900 p-6 text-white shadow-xl [&_h2]:text-white [&_p]:text-blue-100 [&_a]:text-secondary-100">
-      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-secondary-200">
-        <AdStepIcon
-          name={
-            config.workflow_steps[step]?.icon_key || 'campaign'
-          }
-          size={38}
+  return (
+    <main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-14">
+      <section className="mx-auto mb-10 max-w-7xl">
+        <Link to="/advertise" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-700 no-underline hover:text-primary-900">
+          <Icon name="arrow-left" />
+          Advertising
+        </Link>
+        <PageHeader
+          label={workflowCopy.wizard_label?.title || ''}
+          title={wizardTitle.title || ''}
+          subtitle={wizardTitle.description || ''}
         />
-      </div>
+        <div className="mx-auto mt-8 flex max-w-7xl flex-wrap gap-2">
+          {config.workflow_steps.map((item, index) => (
+            <div
+              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${index === step ? 'border-primary-700 bg-primary-700 text-white' : index < step ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-border bg-white text-slate-500'}`}
+              key={item.step_key}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{item.title}</strong>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-100">
-        Advertising on AliverBiopharm
-      </span>
+      <section className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
+        <form className="min-w-0 rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-8" onSubmit={handleSubmit}>
+          {loadingConfig && (
+            <div className="flex min-h-48 items-center justify-center rounded-2xl bg-primary-50 text-sm font-semibold text-primary-800">
+              Loading advertising options…
+            </div>
+          )}
 
-      <h2>
-        Keep it
-        <br />
-        useful.
-      </h2>
+          {!loadingConfig && currentStep && (
+            <div className="space-y-7">
+              <div className="mb-2 max-w-2xl space-y-3">
+                <h2>{currentStep.heading}</h2>
+                <p>{currentStep.description}</p>
+              </div>
 
-      <p>
-        AliverBiopharm is a learning environment. Campaigns should add
-        real value for the learners who see them.
-      </p>
+              {currentStep.step_key === 'review' ? (
+                <div className="grid gap-3">
+                  {summaryFields.map((field) => (
+                    <div key={field.field_key} className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <span>{field.label}</span>
+                      <strong className="break-words sm:text-right">{getSummaryValue(field)}</strong>
+                    </div>
+                  ))}
+                  {estimatedPrice && (
+                    <div className="mt-5 rounded-2xl border border-primary-200 bg-primary-50 p-5 text-primary-800">
+                      <span>Estimated campaign cost</span>
+                      <strong className="mt-2 block text-xl">{formatMoney(estimatedPrice.final_price, estimatedPrice.currency)}</strong>
+                      <small className="mt-2 block">Your final price will be confirmed when you submit the campaign.</small>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="grid gap-5">
+                  {visibleFields.map(renderField)}
+                </div>
+              )}
+            </div>
+          )}
 
-      <Link
-        to="/advertise"
-        className="text-sm font-semibold text-secondary-100 underline underline-offset-4 hover:text-white"
-      >
-        Read the advertising guidelines
-      </Link>
-    </aside>
-  </section>
-</main>
+          {error && <div className={UI.status.error} role="alert">{error}</div>}
 
-);
+          {!loadingConfig && currentStep && (
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
+              {step > 0 ? (
+                <button type="button" className={UI.secondaryButton} onClick={previousStep} disabled={submitting || validating}>Back</button>
+              ) : (
+                <Link to="/advertise" className="text-sm font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900">Cancel</Link>
+              )}
+              {step < config.workflow_steps.length - 1 ? (
+                <button type="button" className={UI.primaryButton} onClick={nextStep} disabled={submitting || validating}>
+                  {validating ? 'Checking…' : 'Continue'}
+                </button>
+              ) : (
+                <button type="submit" className={UI.primaryButton} disabled={submitting || validating}>
+                  {submitting ? 'Submitting…' : 'Submit campaign'}
+                </button>
+              )}
+            </div>
+          )}
+        </form>
+
+        <aside className="sticky top-24 rounded-3xl border border-primary-800 bg-primary-900 p-6 text-white shadow-xl [&_h2]:text-white [&_p]:text-blue-100 [&_a]:text-secondary-100">
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-secondary-200">
+            <AdStepIcon name={currentStep?.icon_key || 'campaign'} size={38} />
+          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.15em] text-secondary-100">{workflowCopy.sidebar_label?.title}</span>
+          <h2>{workflowCopy.sidebar_heading?.title}</h2>
+          <p>{workflowCopy.sidebar_description?.title}</p>
+          <Link to="/advertise" className="text-sm font-semibold text-secondary-100 underline underline-offset-4 hover:text-white">
+            {workflowCopy.sidebar_link?.title}
+          </Link>
+        </aside>
+      </section>
+    </main>
+  );
 }
