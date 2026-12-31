@@ -770,12 +770,12 @@ export default function Auth() {
                   <h2 className="text-3xl font-bold text-primary-900 sm:text-4xl">
                     {mode === 'login'
                       ? t('auth.loginTitle')
-                      : t('auth.registerTitle')}
+                       : (registrationContext?.option_title || t('auth.registerTitle'))}
                   </h2>
                   <p className="text-base leading-7 text-muted">
                     {mode === 'login'
                       ? t('auth.accessAccount')
-                      : t('auth.joinLearners')}
+                       : (registrationContext?.option_description || 'Your selected service will guide the next steps.')}
                   </p>
                 </div>
   
