@@ -247,7 +247,13 @@ setStep((current) => Math.max(current - 1, 0));
 async function handleSubmit(event) {
 event.preventDefault();
 
-const validationError = await validateStep('all');
+let validationError = '';
+try {
+  validationError = await validateStep('all');
+} catch (requestError) {
+  setError(requestError?.message || 'Unable to validate your campaign. Please try again.');
+  return;
+}
 if (validationError) {
   setError(validationError);
   return;
@@ -335,7 +341,7 @@ success.placement?.start_date ||
 form.startDate,
 final_price:
 success.placement?.final_price ||
-estimatedPrice?.amount,
+estimatedPrice?.final_price,
 currency:
 success.placement?.currency ||
 estimatedPrice?.currency ||
@@ -929,7 +935,7 @@ Advertising
 
               <strong>
                 {formatMoney(
-                  estimatedPrice.amount,
+                  estimatedPrice.final_price,
                   estimatedPrice.currency
                 )}
               </strong>
@@ -976,8 +982,9 @@ Advertising
               type="button"
               className={UI.primaryButton}
               onClick={nextStep}
+              disabled={submitting || validating}
             >
-              Continue
+              {validating ? 'Checking…' : 'Continue'}
             </button>
           ) : (
             <button
