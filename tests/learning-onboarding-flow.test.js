@@ -14,7 +14,8 @@ const assignmentGuard = await readFile(new URL('../supabase/migrations/202612301
 
 test('learning programme changes are validated against the selected country on the server', () => {
   assert.match(profile, /curriculum_catalogs/);
-  assert.match(profile, /curriculum_catalog_groups\(curriculum_group_id\)/);
+  assert.match(profile, /curriculum_catalog_groups/);
+  assert.match(profile, /active_curriculum_catalog_id/);
   assert.match(profile, /active_study_unit_id: null/);
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
   assert.match(profile, /level_approval_status !== 'approved'/);
@@ -27,6 +28,8 @@ test('learning programme changes are validated against the selected country on t
 test('database assignment guard validates country, level, group and study-unit relationships', () => {
   assert.match(assignmentGuard, /catalog\.country_code = new\.learning_country_code/i);
   assert.match(assignmentGuard, /catalog_group\.curriculum_group_id = new\.active_group_id/i);
+  assert.match(assignmentGuard, /new\.active_curriculum_catalog_id/i);
+  assert.match(assignmentGuard, /requested_catalog_id/);
   assert.match(assignmentGuard, /target_unit_group is distinct from new\.active_group_id/i);
   assert.match(assignmentGuard, /new\.active_level_id is distinct from old\.active_level_id/i);
   assert.match(assignmentGuard, /from public\.level_ui_config/i);
@@ -52,7 +55,9 @@ test('homepage learning cards and authentication preserve the selected level', (
 
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
-  assert.match(onboarding, /getCountryCatalogGroupIds\(profileCountry\.code\)/);
+  assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
+  assert.match(onboarding, /active_curriculum_catalog_id: selectedCatalogId/);
+  assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
   assert.match(onboarding, /active_study_unit_id: study\.id/);
 });
 
