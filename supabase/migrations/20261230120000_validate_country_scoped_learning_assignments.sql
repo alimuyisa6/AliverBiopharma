@@ -15,6 +15,10 @@ from (
   join public.curriculum_catalog_groups catalog_group
     on catalog_group.catalog_id = catalog.id
    and catalog_group.curriculum_group_id = profile_row.active_group_id
+  join public.curriculum_groups assigned_group
+    on assigned_group.id = profile_row.active_group_id
+   and assigned_group.level_id = profile_row.active_level_id
+   and assigned_group.is_active = true
   where profile_row.learning_country_code is not null
     and profile_row.active_group_id is not null
   group by profile_row.user_id
