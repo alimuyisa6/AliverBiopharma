@@ -54,11 +54,11 @@ test('learning setup completion and resource selection remain server-submitted',
 test('initial programme selection cannot change an existing approved level', () => {
   assert.match(onboarding, /profile\?\.active_level_id && profile\.active_level_id !== level\.id/);
   assert.match(onboarding, /level_approval_status: 'approved'/);
-  assert.match(onboarding, /profile\?\.level_approval_status === 'pending'/);
+  assert.match(onboarding, /\['pending', 'rejected'\]/);
 });
 
 test('public learning cards are limited to active catalogue groups', () => {
   assert.match(onboarding, /\.from\('curriculum_catalogs'\)/);
   assert.match(onboarding, /\.eq\('status', 'active'\)/);
-  assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);
+  assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);\n  assert.match(onboarding, /configuredLevelIds\.has\(level\.id\)/);
 });
