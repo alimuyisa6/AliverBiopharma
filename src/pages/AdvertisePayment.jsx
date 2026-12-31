@@ -1,5 +1,3 @@
-/* src/pages/AdvertisePayment.jsx */
-
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../components/Icon/Icon';
