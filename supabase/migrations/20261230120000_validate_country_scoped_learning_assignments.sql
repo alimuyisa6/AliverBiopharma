@@ -76,8 +76,9 @@ begin
       raise exception 'Curriculum approval and setup state are managed by the platform'
         using errcode = '42501';
     end if;
+  end if;
 
-    curriculum_context_changed := tg_op = 'INSERT'
+  curriculum_context_changed := tg_op = 'INSERT'
       or new.learning_country_code is distinct from old.learning_country_code
       or new.active_level_id is distinct from old.active_level_id
       or new.active_group_id is distinct from old.active_group_id
@@ -170,7 +171,6 @@ begin
         end if;
       end if;
     end if;
-  end if;
 
   return new;
 end;
