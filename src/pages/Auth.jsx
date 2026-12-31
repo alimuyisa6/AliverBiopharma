@@ -13,33 +13,12 @@ import { LoginPage } from '../components/ui/sign-in-page';
 import { loadTurnstile } from '../utils/turnstile';
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAADknPpI_XcH1KfPe';
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validateFullNameRules(fullName) {
-  const trimmed = fullName.trim();
-
-  if (trimmed.length < 2 || trimmed.length > 100) return 'Enter a name between 2 and 100 characters.';
-  if (/[<>]/.test(trimmed)) return 'Remove invalid characters from your name.';
-
-  return null;
-}
-
-function OnboardingIllustration({ step }) {
-  const illustration = step === 1
-    ? {
-        src: '/images/onboarding/create-account.svg',
-        alt: 'Illustration representing account creation'
-      }
-    : {
-        src: '/images/onboarding/complete-profile.svg',
-        alt: 'Illustration representing profile completion and learning preferences'
-      };
-
+function OnboardingIllustration() {
   return (
     <img
       className="auth-onboarding-art"
-      src={illustration.src}
-      alt={illustration.alt}
+      src="/images/onboarding/create-account.svg"
+      alt="Account creation"
       width="960"
       height="547"
       loading="eager"
@@ -360,7 +339,7 @@ export default function Auth() {
   async function handlePasskeyLogin() {
     setError('');
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
@@ -489,20 +468,7 @@ export default function Auth() {
       return;
     }
 
-    if (isLearningJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
-
-
-    if (isIndependentServiceJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
-
-    setRole(registrationContext?.default_role || 'student');
+    setRole(registrationContext.default_role);
     setOnboardingStep(2);
   }
 
@@ -743,10 +709,10 @@ export default function Auth() {
           ) : onboardingStep > 0 ? (
             <div className="auth-onboarding-shell">
               <div className="auth-onboarding-heading">
-                <h2>{t('auth.completeProfile')}</h2>
-                <p>{t('auth.personaliseLearning')}</p>
+                <h2>{registrationContext?.option_title || t('auth.completeProfile')}</h2>
+                <p>{registrationContext?.option_description || t('auth.personaliseLearning')}</p>
               </div>
-              <OnboardingIllustration step={onboardingStep} />
+              <OnboardingIllustration />
               <div className="auth-onboarding-card">
               <div className="auth-progress">
                 <div className="auth-progress-track">
