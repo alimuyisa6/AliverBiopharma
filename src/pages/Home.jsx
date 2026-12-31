@@ -215,7 +215,7 @@ export default function Home() {
     let cancelled = false;
     getRecentViews(3)
       .then((recentViews) => {
-        if (!cancelled) setContinueLearning(mapContinueLearning(recentViews));
+        if (!cancelled) setContinueLearning(Array.isArray(recentViews) ? recentViews : []);
       })
       .catch(() => {
         if (!cancelled) setContinueLearning([]);
