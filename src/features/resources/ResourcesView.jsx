@@ -180,7 +180,7 @@ export default function ResourcesView({ navigate }) {
               {overview.resources.map((resource) => (
                 <article key={resource.resource_key} className="group flex min-h-[390px] flex-col rounded-2xl bg-white p-5 transition duration-200 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${CATEGORY_PRESENTATION[resource.category_key]?.badge || CATEGORY_PRESENTATION.all.badge}`}>
+                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${CATEGORY_PRESENTATION[resource.category_presentation_key]?.badge || CATEGORY_PRESENTATION.all.badge}`}>
                       {resource.category_label}
                     </span>
                   </div>
