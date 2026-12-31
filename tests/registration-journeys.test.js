@@ -24,7 +24,7 @@ test('signup enforces role and account pathway from active database journey conf
   assert.match(auth, /registrationJourney\?\.journey_mode === 'service'/);
   assert.match(auth, /registrationJourney\?\.journey_mode === 'learning'/);
   assert.match(auth, /registrationJourney\?\.account_pathway/);
-  assert.doesNotMatch(auth, /const supportedJourneys = new Set/);
+  assert.doesNotMatch(auth, /const supportedJourneys = new Set/);\n  assert.match(auth, /role !== 'student'/);\n  assert.doesNotMatch(auth, /role === 'teacher' \\? 'teach'/);
   assert.doesNotMatch(auth, /const optionTable = \['learn', 'candidate', 'employer'\]/);
 });
 
