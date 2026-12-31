@@ -25,7 +25,7 @@ categoryId: '',
 landingUrl: '',
 headline: '',
 bodyText: '',
-ctaText: 'Learn more',
+ctaText: '',
 scopeId: '',
 levelId: '',
 className: '',
@@ -34,13 +34,6 @@ durationTierId: '',
 startDate: '',
 };
 
-const STEP_TITLES = [
-'Organisation',
-'Campaign',
-'Audience',
-'Placement',
-'Review',
-];
 
 function formatMoney(amount, currency = '') {
 const value = Number(amount);
@@ -52,18 +45,9 @@ return '';
 return `${currency || ''} ${new Intl.NumberFormat().format(value)}`.trim();
 }
 
-function getDefaultStartDate() {
-const date = new Date();
-date.setDate(date.getDate() + 1);
-return date.toISOString().slice(0, 10);
-}
-
 export default function AdvertiseCreate() {
 const [step, setStep] = useState(0);
-const [form, setForm] = useState({
-...INITIAL_FORM,
-startDate: getDefaultStartDate(),
-});
+const [form, setForm] = useState(INITIAL_FORM);
 
 const [config, setConfig] = useState({
 levels: [],
@@ -71,10 +55,16 @@ categories: [],
 placements: [],
 scopes: [],
 duration_tiers: [],
+workflow_steps: [],
+field_rules: [],
+payment_methods: [],
+defaults: {},
 });
 
 const [loadingConfig, setLoadingConfig] = useState(true);
 const [submitting, setSubmitting] = useState(false);
+const [validating, setValidating] = useState(false);
+const [estimatedPrice, setEstimatedPrice] = useState(null);
 const [error, setError] = useState('');
 const [success, setSuccess] = useState(null);
 
@@ -98,7 +88,16 @@ async function loadConfig() {
       placements: result?.placements || [],
       scopes: result?.scopes || [],
       duration_tiers: result?.duration_tiers || [],
+      workflow_steps: result?.workflow_steps || [],
+      field_rules: result?.field_rules || [],
+      payment_methods: result?.payment_methods || [],
+      defaults: result?.defaults || {},
     });
+    setForm((current) => ({
+      ...current,
+      ctaText: current.ctaText || result?.defaults?.cta_text || '',
+      startDate: current.startDate || result?.defaults?.start_date || '',
+    }));
   } catch (requestError) {
     if (!active) {
       return;
@@ -163,34 +162,22 @@ config.levels.find(
 [config.levels, form.levelId]
 );
 
-const estimatedPrice = useMemo(() => {
-if (
-!selectedPlacement ||
-!selectedScope ||
-!selectedDuration
-) {
-return null;
-}
+useEffect(() => {
+  let active = true;
+  if (!form.placementId || !form.scopeId || !form.durationTierId) {
+    setEstimatedPrice(null);
+    return () => { active = false; };
+  }
+  getAdPriceQuote(form.placementId, form.scopeId, form.durationTierId)
+    .then((quote) => {
+      if (active) setEstimatedPrice(quote || null);
+    })
+    .catch(() => {
+      if (active) setEstimatedPrice(null);
+    });
+  return () => { active = false; };
+}, [form.placementId, form.scopeId, form.durationTierId]);
 
-const price =
-  Number(selectedPlacement.base_price_amount || 0) *
-  Number(selectedScope.price_multiplier || 1) *
-  Number(selectedDuration.price_factor || 1);
-
-if (!Number.isFinite(price)) {
-  return null;
-}
-
-return {
-  amount: Math.round(price * 100) / 100,
-  currency: selectedPlacement.currency || '',
-};
-
-}, [
-selectedPlacement,
-selectedScope,
-selectedDuration,
-]);
 
 const availableGroups = selectedLevel?.groups || [];
 
@@ -226,97 +213,30 @@ setError('');
 
 }
 
-function validateStep(currentStep) {
-if (currentStep === 0) {
-if (!form.advertiserName.trim()) {
-return 'Enter your organisation or advertiser name.';
+async function validateStep(currentStep) {
+  const stepKey = currentStep === 'all'
+    ? 'all'
+    : config.workflow_steps[currentStep]?.step_key;
+  if (!stepKey) return 'Campaign workflow is unavailable. Reload and try again.';
+  const result = await validateAdCampaignStep(stepKey, form);
+  return result?.errors?.[0]?.message || '';
 }
 
-  if (!form.contactEmail.trim()) {
-    return 'Enter an email address we can use to contact you.';
+async function nextStep() {
+  setValidating(true);
+  setError('');
+  try {
+    const validationError = await validateStep(step);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setStep((current) => Math.min(current + 1, config.workflow_steps.length - 1));
+  } catch (requestError) {
+    setError(requestError?.message || 'Unable to validate this step. Please try again.');
+  } finally {
+    setValidating(false);
   }
-
-  return '';
-}
-
-if (currentStep === 1) {
-  if (!form.campaignTitle.trim()) {
-    return 'Enter a campaign title.';
-  }
-
-  if (!form.categoryId) {
-    return 'Choose a campaign category.';
-  }
-
-  if (!form.landingUrl.trim()) {
-    return 'Enter the web address learners should visit when they click your advert.';
-  }
-
-  if (!form.headline.trim()) {
-    return 'Add a headline for your advert.';
-  }
-
-  return '';
-}
-
-if (currentStep === 2) {
-  if (!form.scopeId) {
-    return 'Choose which learners should see your campaign.';
-  }
-
-  if (
-    selectedScope?.scope_type === 'specific_level' &&
-    !form.levelId
-  ) {
-    return 'Choose the learning level you want to target.';
-  }
-
-  if (
-    selectedScope?.scope_type === 'specific_class' &&
-    (!form.levelId || !form.className)
-  ) {
-    return 'Choose a learning level and the relevant class or programme.';
-  }
-
-  return '';
-}
-
-if (currentStep === 3) {
-  if (!form.placementId) {
-    return 'Choose where you want your advert to appear.';
-  }
-
-  if (!form.durationTierId) {
-    return 'Choose how long you want your campaign to run.';
-  }
-
-  if (!form.startDate) {
-    return 'Choose a campaign start date.';
-  }
-
-  return '';
-}
-
-return '';
-
-}
-
-function nextStep() {
-const validationError = validateStep(step);
-
-if (validationError) {
-  setError(validationError);
-  return;
-}
-
-setError('');
-setStep((current) =>
-  Math.min(
-    current + 1,
-    STEP_TITLES.length - 1
-  )
-);
-
 }
 
 function previousStep() {
@@ -327,12 +247,9 @@ setStep((current) => Math.max(current - 1, 0));
 async function handleSubmit(event) {
 event.preventDefault();
 
-const validationErrors = STEP_TITLES.map(
-  (_, index) => validateStep(index)
-).filter(Boolean);
-
-if (validationErrors.length) {
-  setError(validationErrors[0]);
+const validationError = await validateStep('all');
+if (validationError) {
+  setError(validationError);
   return;
 }
 
@@ -361,7 +278,7 @@ try {
     body_text:
       form.bodyText.trim() || undefined,
     cta_text:
-      form.ctaText.trim() || 'Learn more',
+      form.ctaText.trim() || undefined,
   });
 
   const placement = await submitAdPlacement({
@@ -448,16 +365,16 @@ Advertising
     </div>
 
     <div className="mx-auto mb-8 flex max-w-7xl flex-wrap gap-2">
-      {STEP_TITLES.map((title, index) => (
+      {config.workflow_steps.map((item, index) => (
         <div
           className={`inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-xs font-bold transition ${index === step ? 'border-primary-700 bg-primary-700 text-white' : index < step ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-border bg-white text-slate-500'}`}
-          key={title}
+          key={item.step_key}
         >
           <span>
             {String(index + 1).padStart(2, '0')}
           </span>
 
-          <strong>{title}</strong>
+          <strong>{item.title}</strong>
         </div>
       ))}
     </div>
@@ -478,13 +395,8 @@ Advertising
         <div className="space-y-7">
           <div className="mb-2 max-w-2xl space-y-3">
  
-            <h2>
-              About your organisation.
-            </h2>
-
-            <p>
-              Tell us who is running this campaign.
-            </p>
+            <h2>{config.workflow_steps[0]?.heading}</h2>
+            <p>{config.workflow_steps[0]?.description}</p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -561,13 +473,8 @@ Advertising
               Step 02
             </span>
 
-            <h2>
-              Your advert.
-            </h2>
-
-            <p>
-              Write a clear message for learners.
-            </p>
+            <h2>{config.workflow_steps[1]?.heading}</h2>
+            <p>{config.workflow_steps[1]?.description}</p>
           </div>
 
           <div className="grid gap-5">
@@ -692,15 +599,8 @@ Advertising
               Step 03
             </span>
 
-            <h2>
-              Choose your
-              <br />
-              audience.
-            </h2>
-
-            <p>
-              Choose the learners you want to reach.
-            </p>
+            <h2>{config.workflow_steps[2]?.heading}</h2>
+            <p>{config.workflow_steps[2]?.description}</p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -821,13 +721,8 @@ Advertising
               Step 04
             </span>
 
-            <h2>
-              Where and when should it appear?
-            </h2>
-
-            <p>
-              We'll confirm availability when you submit.
-            </p>
+            <h2>{config.workflow_steps[3]?.heading}</h2>
+            <p>{config.workflow_steps[3]?.description}</p>
           </div>
 
           <div className="mt-8 space-y-4 rounded-2xl border border-border bg-background p-5">
@@ -947,13 +842,8 @@ Advertising
               Step 05
             </span>
 
-            <h2>
-              Check your advert.
-            </h2>
-
-            <p>
-              Check everything before you submit. Payment and review come next.
-            </p>
+            <h2>{config.workflow_steps[4]?.heading}</h2>
+            <p>{config.workflow_steps[4]?.description}</p>
           </div>
 
           <div className="grid gap-3">
@@ -1081,7 +971,7 @@ Advertising
             </Link>
           )}
 
-          {step < STEP_TITLES.length - 1 ? (
+          {step < config.workflow_steps.length - 1 ? (
             <button
               type="button"
               className={UI.primaryButton}
@@ -1108,15 +998,7 @@ Advertising
       <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-secondary-200">
         <AdStepIcon
           name={
-            step === 0
-              ? 'organisation'
-              : step === 1
-                ? 'campaign'
-                : step === 2
-                  ? 'audience'
-                  : step === 3
-                    ? 'placement'
-                    : 'review'
+            config.workflow_steps[step]?.icon_key || 'campaign'
           }
           size={38}
         />
