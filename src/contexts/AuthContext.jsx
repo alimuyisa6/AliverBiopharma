@@ -75,8 +75,8 @@ async function collectSessionDeviceMetadata() {
 
 const DEFAULT_PROFILE = {
   role: 'student',
-  account_pathway: 'learn',
-  learning_setup_required: true,
+  account_pathway: null,
+  learning_setup_required: false,
   track: null,
   class_name: null,
   onboarding_completed: false,
@@ -465,11 +465,11 @@ export function ProtectedRoute({ children }) {
     );
   }
 
-  if (location.pathname === '/learning/setup' && !new URLSearchParams(location.search).has('level_id') && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === false) {
+  if (location.pathname === '/learning/setup' && !new URLSearchParams(location.search).has('level_id') && user.profile?.role === 'student' && user.profile?.learning_setup_required === false) {
     return <Navigate to="/dashboard" replace />;
   }
 
-  if (location.pathname !== '/learning/setup' && user.profile?.role === 'student' && user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required === true) {
+  if (location.pathname === '/dashboard' && user.profile?.role === 'student' && user.profile?.learning_setup_required === true) {
     return <Navigate to="/learning/setup" replace state={{ from: location }} />;
   }
 

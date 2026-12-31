@@ -133,7 +133,7 @@ function LearningSetupEntryRedirect() {
   if (loading) return <PageSkeleton variant="compact" />;
 
   const destination = user
-    ? user.profile?.account_pathway === 'learn' && user.profile?.learning_setup_required
+    ? user.profile?.learning_setup_required
       ? '/learning/setup'
       : '/dashboard'
     : '/register?journey=learn';
@@ -142,17 +142,10 @@ function LearningSetupEntryRedirect() {
 }
 
 function PlatformOnboardingEntry() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) return <PageSkeleton variant="compact" />;
-  if (!user) return <PlatformOnboarding />;
-
-  const profile = user.profile || {};
-  const destination = profile.account_pathway === 'learn'
-    ? profile.learning_setup_required ? '/learning/setup' : '/dashboard'
-    : '/dashboard';
-
-  return <Navigate to={destination} replace />;
+  return <PlatformOnboarding />;
 }
 
 function FeatureRoute({ feature, children }) {

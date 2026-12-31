@@ -10,14 +10,17 @@ const learningSetup = await readFile(new URL('../src/features/learning/LearningS
 const context = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 
 test('learner registration does not require curriculum or country selection during onboarding', () => {
-  assert.match(onboarding, /journey === 'learn'[\s\S]*?mode: 'learning'[\s\S]*?destination/);
+  assert.match(onboarding, /getRegistrationJourney\(journey\)/);
+  assert.match(onboarding, /configuration\.journey_mode/);
+  assert.match(onboarding, /configuration\.destination/);
+  assert.match(onboarding, /level_id=\$\{encodeURIComponent\(selectedLevel\.id\)\}/);
   assert.doesNotMatch(onboarding.slice(onboarding.indexOf("if (journey === 'learn')"), onboarding.indexOf('const contexts')), /Select your learning country/);
-  assert.match(auth, /const isLearningJourney = journey === 'learn'/);
+  assert.match(authPage, /const isLearningJourney = registrationContext\?\.mode === 'learning'/);
   assert.match(auth, /if \(!isIndependentServiceJourney && !isLearningJourney\)/);
-  assert.match(auth, /nextPath = '\/learning\/setup'/);
+  assert.match(auth, /const nextPath = registrationJourney\.destination/);
   assert.match(auth, /onboarding_completed: true/);
-  assert.match(authPage, /Create your learner account/);
-  assert.match(authPage, /result\.next_path \|\| '\/learning\/setup'/);
+  assert.match(authPage, /registrationContext\?\.option_title/);
+  assert.match(authPage, /postSignupContext\.destination/);
 });
 
 test('country and curriculum selection are handled after sign-in in the protected learning setup', () => {

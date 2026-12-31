@@ -3,7 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext } from '../api/client';
+import { signup, getPasswordStrength, getPlatformRegistrationContext, selectPlatformRegistrationJourney } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -13,33 +13,12 @@ import { LoginPage } from '../components/ui/sign-in-page';
 import { loadTurnstile } from '../utils/turnstile';
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAADknPpI_XcH1KfPe';
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validateFullNameRules(fullName) {
-  const trimmed = fullName.trim();
-
-  if (trimmed.length < 2 || trimmed.length > 100) return 'Enter a name between 2 and 100 characters.';
-  if (/[<>]/.test(trimmed)) return 'Remove invalid characters from your name.';
-
-  return null;
-}
-
-function OnboardingIllustration({ step }) {
-  const illustration = step === 1
-    ? {
-        src: '/images/onboarding/create-account.svg',
-        alt: 'Illustration representing account creation'
-      }
-    : {
-        src: '/images/onboarding/complete-profile.svg',
-        alt: 'Illustration representing profile completion and learning preferences'
-      };
-
+function OnboardingIllustration() {
   return (
     <img
       className="auth-onboarding-art"
-      src={illustration.src}
-      alt={illustration.alt}
+      src="/images/onboarding/create-account.svg"
+      alt="Account creation"
       width="960"
       height="547"
       loading="eager"
@@ -62,11 +41,6 @@ export default function Auth() {
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(0);
-  const [role, setRole] = useState(null);
-  const [track, setTrack] = useState(null);
-  const [levels, setLevels] = useState([]);
-  const [levelsLoading, setLevelsLoading] = useState(false);
-  const [levelsError, setLevelsError] = useState('');
   const [mfaStep, setMfaStep] = useState(false);
   const [mfaCode, setMfaCode] = useState('');
   const [mfaError, setMfaError] = useState('');
@@ -87,7 +61,7 @@ export default function Auth() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const { login, loginWithPasskey, refresh } = useAuth();
+  const { login, loginWithPasskey, refresh, user } = useAuth();
   const { t } = useI18n();
   const widgetIdRef = useRef(null);
   const widgetReadyRef = useRef(false);
@@ -101,7 +75,6 @@ export default function Auth() {
   const onboardingParams = new URLSearchParams(location.search);
   const journey = onboardingParams.get('journey') || '';
   const isLearningJourney = registrationContext?.mode === 'learning';
-  const isTeacherJourney = registrationContext?.mode === 'teacher';
   const isIndependentServiceJourney = registrationContext?.mode === 'service';
   const returnTo = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
@@ -113,19 +86,44 @@ export default function Auth() {
   const referralCode = onboardingParams.get('ref')?.trim().toUpperCase() || '';
 
   async function resolvePostLoginDestination() {
-    if (isLearningJourney) {
-      const selectedLevelId = onboardingParams.get('level_id') || '';
-      if (selectedLevelId) return `/learning/setup?level_id=${encodeURIComponent(selectedLevelId)}`;
-      return registrationContext?.destination === '/dashboard'
-        ? returnTo || '/dashboard'
-        : '/learning/setup';
+    const journeyKey = registrationContext?.journey || journey;
+    if (journeyKey) {
+      const context = await selectPlatformRegistrationJourney(journeyKey, { level_id: onboardingParams.get('level_id') || '' });
+      return context.destination || registrationContext?.destination || returnTo || '/';
     }
-    return redirectTo;
+    return returnTo || registrationContext?.destination || '/';
   }
 
   useEffect(() => {
-    if (!journey) {
-      setRegistrationContext({ mode: 'standard', default_role: null, destination: '/dashboard' });
+    if (mode === 'register' && user?.id && !journey) {
+      navigate('/onboarding', { replace: true });
+      return undefined;
+    }
+
+    if (mode === 'register' && user?.id && journey) {
+      let active = true;
+      setRegistrationContextLoading(true);
+      selectPlatformRegistrationJourney(journey, { level_id: onboardingParams.get('level_id') || '' })
+        .then((context) => {
+          if (active) navigate(context.destination, { replace: true });
+        })
+        .catch((contextError) => {
+          if (active) {
+            const message = contextError?.message || 'This service could not be added to your account.';
+            setRegistrationContextError(message);
+            setError(message);
+          }
+        })
+        .finally(() => {
+          if (active) setRegistrationContextLoading(false);
+        });
+      return () => {
+        active = false;
+      };
+    }
+
+    if (!journey && mode === 'login') {
+      setRegistrationContext({ mode: 'standard', destination: '/dashboard' });
       setRegistrationContextLoading(false);
       setRegistrationContextError('');
       return undefined;
@@ -136,13 +134,7 @@ export default function Auth() {
     setRegistrationContextError('');
     setRegistrationContext(null);
 
-    getPlatformRegistrationContext(journey, {
-      level_id: onboardingParams.get('level_id') || '',
-      group_id: onboardingParams.get('group_id') || '',
-      unit_id: onboardingParams.get('unit_id') || '',
-      study_slug: onboardingParams.get('study_slug') || '',
-      country_code: onboardingParams.get('country_code') || ''
-    })
+    getPlatformRegistrationContext(journey || undefined, { level_id: onboardingParams.get('level_id') || '' })
       .then((context) => {
         if (active) setRegistrationContext(context);
       })
@@ -160,7 +152,7 @@ export default function Auth() {
     return () => {
       active = false;
     };
-  }, [journey, location.search]);
+  }, [journey, location.search, mode, navigate, user?.id]);
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
@@ -194,18 +186,6 @@ export default function Auth() {
       window.history.replaceState(null, '', `${location.pathname}${nextSearch ? `?${nextSearch}` : ''}`);
     }
   }, [location.pathname, location.search]);
-
-  useEffect(() => {
-    if (isLearningJourney || isIndependentServiceJourney || onboardingStep !== 2 || levels.length || levelsLoading) return;
-
-    setLevelsLoading(true);
-    setLevelsError('');
-
-    getCurriculumLevels()
-      .then((data) => setLevels(data || []))
-      .catch(() => setLevelsError("We couldn't load the available study levels. Please try again."))
-      .finally(() => setLevelsLoading(false));
-  }, [isLearningJourney, isIndependentServiceJourney, onboardingStep, levels.length, levelsLoading]);
 
   const renderWidget = useCallback((container, turnstileApi) => {
     if (!turnstileApi?.render || !container || widgetIdRef.current) return;
@@ -310,7 +290,7 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
@@ -361,7 +341,7 @@ export default function Auth() {
   async function handlePasskeyLogin() {
     setError('');
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
@@ -475,18 +455,6 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
-    const nameError = validateFullNameRules(fullName);
-
-    if (nameError) {
-      setError(nameError);
-      return;
-    }
-
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      setError('Enter a valid email address.');
-      return;
-    }
-
     if (password !== confirm) {
       setError('Your passwords don’t match.');
       return;
@@ -497,36 +465,18 @@ export default function Auth() {
       return;
     }
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
 
-    if (isLearningJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
-
-    if (isTeacherJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
-
-    if (isIndependentServiceJourney) {
-      setRole(registrationContext.default_role);
-      setOnboardingStep(2);
-      return;
-    }
-
-    setOnboardingStep(1);
+    setOnboardingStep(2);
   }
 
-  async function handleOnboardingFinish(selectedRole, selectedLevel) {
+  async function handleOnboardingFinish() {
     setError('');
 
-    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
+    if (!registrationContext) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -543,16 +493,15 @@ export default function Auth() {
     try {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
-        role: selectedRole || registrationContext?.default_role,
-        level: selectedLevel || null,
-        journey,
+        journey: registrationContext?.journey || journey,
         referral_code: referralCode
       });
 
       if (result?.user) {
         await refresh();
+        const postSignupContext = await getPlatformRegistrationContext(registrationContext.journey, { level_id: onboardingParams.get('level_id') || '' });
         setSuccess(true);
-        const postSignupDestination = isLearningJourney ? result.next_path || '/learning/setup' : result.next_path || redirectTo;
+        const postSignupDestination = postSignupContext.destination || result.next_path || redirectTo;
 
         setTimeout(() => {
           navigate(postSignupDestination, { replace: true });
@@ -569,7 +518,6 @@ export default function Auth() {
   }
 
   function progressPct() {
-    if (onboardingStep === 1) return 50;
     if (onboardingStep === 2) return 100;
     return 0;
   }
@@ -644,7 +592,7 @@ export default function Auth() {
                 {t('auth.accountCreated')}
               </h2>
               <p className="mt-3 leading-7 text-muted">
-                {isIndependentServiceJourney ? 'Your Aliver account is ready. Continue to complete the service setup.' : isLearningJourney ? 'Your account is ready. Your selected learning pathway is active.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
+                {isIndependentServiceJourney ? 'Your Aliver account is ready. Continue to complete the service setup.' : isLearningJourney ? 'Your account is ready. Continue to choose your learning country and programme.' : 'Your account is ready. You’ve been assigned to the first class or programme in your selected pathway.'} You can change your selection whenever you need to.
               </p>
               <Spinner context="brand" />
             </div>
@@ -760,10 +708,10 @@ export default function Auth() {
           ) : onboardingStep > 0 ? (
             <div className="auth-onboarding-shell">
               <div className="auth-onboarding-heading">
-                <h2>{t('auth.completeProfile')}</h2>
-                <p>{t('auth.personaliseLearning')}</p>
+                <h2>{registrationContext?.option_title || t('auth.completeProfile')}</h2>
+                <p>{registrationContext?.option_description || t('auth.personaliseLearning')}</p>
               </div>
-              <OnboardingIllustration step={onboardingStep} />
+              <OnboardingIllustration />
               <div className="auth-onboarding-card">
               <div className="auth-progress">
                 <div className="auth-progress-track">
@@ -778,125 +726,22 @@ export default function Auth() {
                 </div>
               )}
 
-              {onboardingStep === 1 && (
-                <div className="auth-onboarding-step">
-                  <h3 className="auth-step-title">{t('auth.iAmA')}</h3>
-                  <p className="auth-step-description">How will you use Aliver?</p>
-                  <div className="auth-options auth-role-options">
-                    <Button
-                      variant={role === 'student' ? 'primary' : 'secondary'}
-                      onClick={() => {
-                        setRole('student');
-                        setOnboardingStep(2);
-                      }}
-                    >
-                          {t('auth.student')}
-                    </Button>
-
-                    <Button
-                      variant={role === 'teacher' ? 'primary' : 'secondary'}
-                      onClick={() => {
-                        setRole('teacher');
-                        setOnboardingStep(2);
-                      }}
-                    >
-                          {t('auth.teacher')}
-                    </Button>
-                  </div>
-                </div>
-              )}
-
               {onboardingStep === 2 && (
-                isLearningJourney ? (
-                  <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Create your learner account</h3>
-                    <p className="auth-step-description">Your account comes first. You will choose the country and curriculum for your studies in the learning setup after registration.</p>
-                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                    <Button
-                      type="button"
-                      variant="primary"
-                      className="auth-submit"
-                      loading={submitting}
-                      loadingContext="brand"
-                      disabled={submitting}
-                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
-                    >
-                      Create my account
-                    </Button>
-                  </div>
-                ) : isIndependentServiceJourney ? (
-                  <div className="auth-onboarding-step">
-                    <h3 className="auth-step-title">Create your Aliver account</h3>
-                    <p className="auth-step-description">
-                      Your account is ready for the service you chose. Some services may need extra checks.
-                    </p>
-                    <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                    <Button
-                      type="button"
-                      variant="primary"
-                      className="auth-submit"
-                      loading={submitting}
-                      loadingContext="brand"
-                      disabled={submitting}
-                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
-                    >
-                      Create my account
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="auth-onboarding-step">
-                                    <h3 className="auth-step-title">{t('auth.selectLevel')}</h3>
-                                    <p className="auth-step-description">Choose your programme and class.</p>
-                  
-                                    {levelsLoading && (
-                                      <div className="auth-levels-loading">
-                                        <Spinner context="data" size="sm" />
-                                      </div>
-                                    )}
-                  
-                                    {levelsError && (
-                                      <p className="auth-form-error">{levelsError}</p>
-                                    )}
-                  
-                                    {!levelsLoading && !levelsError && (
-                                      <>
-                                        <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
-                                    {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
-                                        <div className="auth-options auth-level-options">
-                                        {levels.map((lvl) => {
-                                          const value = lvl.display_name;
-                                          const rowKey = lvl.key || lvl.id || value;
-                  
-                                          return (
-                                            <Button
-                                              key={rowKey}
-                                              variant={track === value ? 'primary' : 'secondary'}
-                                              onClick={() => {
-                                                setTrack(value);
-                                                handleOnboardingFinish(role, value);
-                                              }}
-                                              loading={submitting && track === value}
-                                              loadingContext="conic"
-                                              disabled={submitting}
-                                            >
-                                              <Icon
-                                                name={
-                                                  lvl.icon === 'dna'
-                                                    ? 'microscope'
-                                                    : lvl.icon || 'graduation-cap'
-                                                }
-                                              />
-                                              {lvl.display_name}
-                                            </Button>
-                                          );
-                                        })}
-                                        </div>
-                                      </>
-                                    )}
-                                  </div>
-                )
+                <div className="auth-onboarding-step">
+                  <div ref={setCaptchaSlot} role="group" aria-label="Security verification" className="my-5 flex min-h-16 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-3" />
+                  {(captchaLoading || captchaError) && <div className="mt-2 text-center text-xs text-muted" role="status">{captchaError || 'Loading security verification…'}{captchaError && <button type="button" onClick={retryTurnstile} className="ml-2 font-bold text-primary-700 underline" disabled={captchaLoading}>{captchaLoading ? 'Retrying…' : 'Retry'}</button>}</div>}
+                  <Button
+                    type="button"
+                    variant="primary"
+                    className="auth-submit"
+                    loading={submitting}
+                    loadingContext="brand"
+                    disabled={submitting}
+                    onClick={handleOnboardingFinish}
+                  >
+                    Create my account
+                  </Button>
+                </div>
               )}
             </div>
               </div>
@@ -925,12 +770,12 @@ export default function Auth() {
                   <h2 className="text-3xl font-bold text-primary-900 sm:text-4xl">
                     {mode === 'login'
                       ? t('auth.loginTitle')
-                      : t('auth.registerTitle')}
+                       : (registrationContext?.option_title || t('auth.registerTitle'))}
                   </h2>
                   <p className="text-base leading-7 text-muted">
                     {mode === 'login'
                       ? t('auth.accessAccount')
-                      : t('auth.joinLearners')}
+                       : (registrationContext?.option_description || 'Your selected service will guide the next steps.')}
                   </p>
                 </div>
   

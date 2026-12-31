@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 import { Icon } from '../../design-system';
 import { getPlatformServiceOptions } from '../../api/client';
 import { navigateToPlatformOption, usePlatformOptions } from './usePlatformOptions';
@@ -8,9 +10,20 @@ export default function PlatformServiceSelection() {
   const navigate = useNavigate();
   const location = useLocation();
   const { options, loading, error } = usePlatformOptions(getPlatformServiceOptions);
+  const { user, loading: authLoading } = useAuth();
+  const [selectionError, setSelectionError] = useState('');
+  const [selecting, setSelecting] = useState(false);
 
-  function navigateToOption(option) {
-    navigateToPlatformOption(option, location, navigate);
+  async function navigateToOption(option) {
+    setSelectionError('');
+    setSelecting(true);
+    try {
+      await navigateToPlatformOption(option, location, navigate, user?.id);
+    } catch (selectionError) {
+      setSelectionError(selectionError?.message || 'We could not add that service. Please try again.');
+    } finally {
+      setSelecting(false);
+    }
   }
 
   return (
@@ -29,7 +42,7 @@ export default function PlatformServiceSelection() {
             What would you like to offer?
           </h1>
           <p className="platform-onboarding__description">
-            Choose how you would like to work with Aliver. You can teach, offer one-to-one tutoring or advertise relevant services.
+            Support learners one to one or promote relevant products and services.
           </p>
         </header>
 
@@ -45,6 +58,8 @@ export default function PlatformServiceSelection() {
           </div>
         )}
 
+        {selectionError && <div className="platform-onboarding__status platform-onboarding__status--error" role="alert">{selectionError}</div>}
+
         {!loading && !error && options.length === 0 && (
           <div className="platform-onboarding__status" role="status">
             There are no services to choose from right now.
@@ -52,7 +67,7 @@ export default function PlatformServiceSelection() {
         )}
 
         {!loading && !error && options.length > 0 && (
-          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="platform-onboarding__grid--services" optionClassName="platform-onboarding__service-option" ariaLabel="Available Aliver services" />
+          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="platform-onboarding__grid--services" optionClassName="platform-onboarding__service-option" ariaLabel="Available Aliver services" disabled={selecting || authLoading} />
         )}
         <p className="platform-onboarding__footer">
           You can use more than one Aliver service with the same account. Access is managed separately for each service.

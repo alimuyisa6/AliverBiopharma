@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { selectPlatformRegistrationJourney } from '../../api/client';
 
 export function usePlatformOptions(loadOptions) {
   const [options, setOptions] = useState([]);
@@ -27,8 +28,11 @@ export function usePlatformOptions(loadOptions) {
   return { options, loading, error };
 }
 
-export function navigateToPlatformOption(option, location, navigate) {
-  const target = new URL(option.destination, window.location.origin);
+export async function navigateToPlatformOption(option, location, navigate, userId = null) {
+  const enrollment = userId && option.journey_key
+    ? await selectPlatformRegistrationJourney(option.journey_key)
+    : null;
+  const target = new URL(enrollment?.destination || option.destination, window.location.origin);
   const referralCode = new URLSearchParams(location.search).get('ref') || location.state?.referralCode;
 
   if (referralCode && (target.pathname === '/register' || target.pathname.startsWith('/onboarding'))) {
