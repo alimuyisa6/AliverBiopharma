@@ -20,7 +20,7 @@ export default function PlatformOnboarding() {
             How can Aliver help you today?
           </h1>
           <p className="platform-onboarding__description">
-            Choose what you came to do. You can explore, study, find scientific work, connect with employers or offer a service.
+            Explore resources, build your career, connect with employers or support learners.
           </p>
         </header>
 
