@@ -10,7 +10,7 @@ export default function PlatformServiceSelection() {
   const navigate = useNavigate();
   const location = useLocation();
   const { options, loading, error } = usePlatformOptions(getPlatformServiceOptions);
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [selectionError, setSelectionError] = useState('');
   const [selecting, setSelecting] = useState(false);
 
@@ -67,7 +67,7 @@ export default function PlatformServiceSelection() {
         )}
 
         {!loading && !error && options.length > 0 && (
-          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="platform-onboarding__grid--services" optionClassName="platform-onboarding__service-option" ariaLabel="Available Aliver services" disabled={selecting} />
+          <PlatformOptionGrid options={options} onSelect={navigateToOption} className="platform-onboarding__grid--services" optionClassName="platform-onboarding__service-option" ariaLabel="Available Aliver services" disabled={selecting || authLoading} />
         )}
         <p className="platform-onboarding__footer">
           You can use more than one Aliver service with the same account. Access is managed separately for each service.
