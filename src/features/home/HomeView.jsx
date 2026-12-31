@@ -76,7 +76,7 @@ function ContinueLearningRail({ items, navigate }) {
             <div className="min-w-0 flex-1">
               <div className="font-bold text-primary-900">{item.title}</div>
               <div className="mt-2 flex flex-col gap-2 text-xs text-slate-600 sm:flex-row sm:items-center">
-                <span>{item.type} · {item.subject || 'Biology'}</span>
+                <span>{item.type} · {item.subject || 'Curriculum'}</span>
                 <span
                   className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-slate-100"
                   role="progressbar"
@@ -100,18 +100,15 @@ function ContinueLearningRail({ items, navigate }) {
   );
 }
 
-function curriculumNodeLabel(node, isPharmacy) {
-  const type = String(node?.node_type || '').toLowerCase();
-  if (type === 'unit') return isPharmacy ? 'Course Unit' : 'Topic';
-  if (type === 'sub_course_unit' && isPharmacy) return 'Sub-course Unit';
-  if (type === 'topic') return 'Topic';
-  if (type === 'subtopic') return 'Subtopic';
-  if (type === 'theme') return 'Theme';
-  if (type === 'lesson') return 'Lesson';
-  return 'Learning area';
+function curriculumNodeLabel(node) {
+  const configuredLabel = String(node?.display_label || '').trim();
+  if (configuredLabel) return configuredLabel;
+  return String(node?.node_type || 'learning area')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
-function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSelect }) {
+function CurriculumNodeList({ nodes, parentId = null, onSelect }) {
   const children = nodes
     .filter((node) => (node.parent_id || null) === parentId)
     .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || a.name.localeCompare(b.name));
@@ -122,7 +119,7 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
     <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Curriculum items at this level.">
       {children.map((node) => {
         const childNodes = nodes.filter((item) => item.parent_id === node.id);
-        const label = curriculumNodeLabel(node, isPharmacy);
+        const label = curriculumNodeLabel(node);
         const nodeSlug = node.slug || String(node.name || '')
           .trim()
           .toLowerCase()
@@ -157,17 +154,11 @@ function CurriculumNodeList({ nodes, parentId = null, isPharmacy = false, onSele
   );
 }
 
-function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections }) {
+function CurriculumSnapshot({ nodes, sections }) {
   const [currentParent, setCurrentParent] = useState(null);
   if (!nodes?.length) return null;
-  const isPharmacy = /pharmacy/i.test(`${activeLevelName || ''} ${activeGroupName || ''}`);
-  const firstStepLabel = isPharmacy ? 'course unit' : 'topic';
-  const configuredDescription = sections?.section_headings?.curriculum_subtitle;
-  const description = isPharmacy
-    ? 'Choose a course unit to explore the next step. Open one level at a time, then continue to themes and lessons.'
-    : configuredDescription && !/sub?[- ]?course unit|course unit/i.test(configuredDescription)
-      ? configuredDescription
-      : 'Choose a Biology topic and explore one level at a time, from subtopics to themes and lessons.';
+  const firstStepLabel = 'curriculum item';
+  const description = sections?.section_headings?.curriculum_subtitle || 'Explore the topics, units and learning activities in your selected curriculum.';
   const selectedNode = currentParent ? nodes.find((node) => node.id === currentParent) : null;
   const visibleParentId = selectedNode?.id || null;
   const breadcrumbs = [];
@@ -198,7 +189,7 @@ function CurriculumSnapshot({ nodes, activeLevelName, activeGroupName, sections 
           {selectedNode && <button type="button" onClick={() => setCurrentParent(selectedNode.parent_id || null)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"><Icon name="arrow-left" className="h-4 w-4" />Back</button>}
         </div>
         
-        <ShapeFrame shape="inverted" tone="navy" className="p-3 sm:p-4"><CurriculumNodeList nodes={nodes} parentId={visibleParentId} isPharmacy={isPharmacy} onSelect={setCurrentParent} /></ShapeFrame>
+        <ShapeFrame shape="inverted" tone="navy" className="p-3 sm:p-4"><CurriculumNodeList nodes={nodes} parentId={visibleParentId}  onSelect={setCurrentParent} /></ShapeFrame>
       </div>
     </section>
   );
