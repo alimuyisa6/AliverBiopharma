@@ -108,7 +108,10 @@ export default function ResourcesView({ navigate }) {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
                 onError={(event) => {
-                  if (heroImage.fallback_image_url) event.currentTarget.src = heroImage.fallback_image_url;
+                  if (heroImage.fallback_image_url) {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = heroImage.fallback_image_url;
+                  }
                 }}
               />
             </div>
