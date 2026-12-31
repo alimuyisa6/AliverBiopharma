@@ -25,7 +25,9 @@ create table if not exists public.platform_resource_types (
   image_alt text not null,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  check (route like '/%' and route not like '//%'),
+  check (guest_route like '/%' and guest_route not like '//%')
 );
 
 create table if not exists public.platform_resource_page_content (
