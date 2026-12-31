@@ -86,6 +86,7 @@ begin
     if curriculum_context_changed then
       if new.active_level_id is null then
         if new.learning_setup_completed = true
+          or new.active_curriculum_catalog_id is not null
           or new.active_group_id is not null
           or new.active_study_unit_id is not null
           or new.track is not null
