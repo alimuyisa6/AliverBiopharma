@@ -24,8 +24,10 @@ test('country and curriculum selection are handled after sign-in in the protecte
   assert.match(app, /path="\/learning\/setup" element=\{<ProtectedRoute><LearningSetup \/><\/ProtectedRoute>\}/);
   assert.match(app, /function PlatformOnboardingEntry\(\)/);
   assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>\} \/>/);
-  assert.match(onboarding, /country\.code === 'UG' && level\.id === 'O Level'/);
-  assert.match(learningSetup, /result\.default_group_id/);
+  assert.match(onboarding, /getCountryCatalogAssignments\(country\.code\)/);
+  assert.match(onboarding, /visibleGroups\.filter\(\(group\) => group\.level_id === level\.id\)/);
+  assert.doesNotMatch(onboarding, /country\.code ===|default_group_id/);
+  assert.doesNotMatch(learningSetup, /default_group_id/);
   assert.match(app, /function LearningSetupEntryRedirect/);
   assert.match(app, /user\.profile\?\.learning_setup_required/);
   assert.match(app, /: '\/dashboard'/);

@@ -55,6 +55,8 @@ test('saving learning setup refreshes the authenticated profile before navigatin
   assert.match(setup, /navigate\('\/'/);
   assert.match(setup, /user\?\.profile\?\.active_level_id/);
   assert.match(setup, /user\?\.profile\?\.active_group_id/);
-  assert.match(setup, /result\.default_group_id/);
-  assert.match(onboarding, /country\.code === 'UG' && level\.id === 'O Level'/);
+  assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
+  assert.match(onboarding, /getCountryCatalogAssignments\(country\.code\)/);
+  assert.doesNotMatch(setup, /default_group_id/);
+  assert.doesNotMatch(onboarding, /country\.code ===|default_group_id/);
 });
