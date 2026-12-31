@@ -3,7 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext } from '../api/client';
+import { signup, getCurriculumLevels, getPasswordStrength, getPlatformRegistrationContext, selectPlatformRegistrationJourney } from '../api/client';
 import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Icon from '../components/Icon/Icon';
@@ -92,7 +92,7 @@ export default function Auth() {
   async function resolvePostLoginDestination() {
     const journeyKey = registrationContext?.journey || journey;
     if (journeyKey) {
-      const context = await getPlatformRegistrationContext(journeyKey);
+      const context = await selectPlatformRegistrationJourney(journeyKey);
       return context.destination || registrationContext?.destination || returnTo || '/';
     }
     return returnTo || registrationContext?.destination || '/';
