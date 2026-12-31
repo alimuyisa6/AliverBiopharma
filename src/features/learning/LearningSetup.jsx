@@ -67,9 +67,7 @@ export default function LearningSetup() {
       .then((result) => {
         if (active) {
           setCatalogue((current) => ({ ...current, ...result }));
-          setGroupId((current) => result.groups?.some((group) => group.id === current)
-            ? current
-            : result.default_group_id || '');
+          setGroupId((current) => result.groups?.some((group) => group.id === current) ? current : '');
         }
       })
       .catch((loadError) => {
