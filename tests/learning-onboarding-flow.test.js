@@ -58,6 +58,7 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
   assert.doesNotMatch(layout, /ClassSwitcher/);
   assert.doesNotMatch(home, /ClassSwitcher/);
+  assert.doesNotMatch(home, /isPharmacy|isALevel|activeLevelName.*pharmacy|activeGroupName.*pharmacy|Biology topic|Course Units/);
   assert.doesNotMatch(cards, /isPharmacy|isALevel|Form 5|Form 6|O-Level/);
   assert.doesNotMatch(cards, /activeLevelName|activeGroupName/);
 });
@@ -81,6 +82,7 @@ test('initial programme selection cannot change an existing approved level', () 
 test('public learning cards are limited to active catalogue groups', () => {
   assert.match(onboarding, /\.from\('curriculum_catalogs'\)/);
   assert.match(onboarding, /\.eq\('status', 'active'\)/);
+  assert.match(onboarding, /const groupIds = \[\.\.\.new Set/);
   assert.match(onboarding, /visibleLevelIds\.has\(level\.id\)/);
   assert.match(onboarding, /configuredLevelIds\.has\(level\.id\)/);
 });
