@@ -85,9 +85,9 @@ test('Pharmacy diploma and bachelor standards are not conflated', () => {
 
 
 test('active catalogue identity, verification evidence and curriculum mappings are immutable', () => {
-  assert.match(migration, /create or replace function public\\.guard_active_curriculum_catalog_identity/i);
+  assert.match(migration, /create or replace function public\.guard_active_curriculum_catalog_identity/i);
   assert.match(migration, /before update of country_code, authority, qualification_level, subject_name, curriculum_version/i);
-  assert.match(migration, /create or replace function public\\.guard_active_curriculum_evidence_mutation/i);
+  assert.match(migration, /create or replace function public\.guard_active_curriculum_evidence_mutation/i);
   for (const table of [
     'curriculum_authorities',
     'curriculum_source_documents',
