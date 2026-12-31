@@ -241,8 +241,7 @@ begin
 
   return new;
 end;
-$function$
-
+$function$;
 
 revoke all on public.platform_registration_journeys from anon, authenticated;
 grant select, insert, update, delete on public.platform_registration_journeys to service_role;
