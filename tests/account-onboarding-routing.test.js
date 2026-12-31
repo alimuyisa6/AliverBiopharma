@@ -3,14 +3,15 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [auth, onboarding, context, setup, migration, learningMigration, app] = await Promise.all([
+const [auth, onboarding, context, setup, migration, learningMigration, app, registrationMigration] = await Promise.all([
   read('../lib/auth.js'),
   read('../lib/onboarding.js'),
   read('../src/contexts/AuthContext.jsx'),
   read('../src/features/learning/LearningSetup.jsx'),
   read('../supabase/migrations/20261229050000_add_account_pathway_and_active_study_unit.sql'),
   read('../supabase/migrations/20261230100000_separate_learning_setup_completion.sql'),
-  read('../src/App.jsx')
+  read('../src/App.jsx'),
+  read('../supabase/migrations/20261231143000_configure_registration_journeys.sql')
 ]);
 
 test('existing accounts receive a durable account pathway without converting service accounts into learners', () => {
