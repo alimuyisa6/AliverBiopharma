@@ -54,7 +54,6 @@ placements: [],
 scopes: [],
 duration_tiers: [],
 workflow_steps: [],
-field_rules: [],
 payment_methods: [],
 defaults: {},
 });
@@ -87,7 +86,6 @@ async function loadConfig() {
       scopes: result?.scopes || [],
       duration_tiers: result?.duration_tiers || [],
       workflow_steps: result?.workflow_steps || [],
-      field_rules: result?.field_rules || [],
       payment_methods: result?.payment_methods || [],
       defaults: result?.defaults || {},
     });
