@@ -1,170 +1,85 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Card from '../../components/Card/Card';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { getRequest } from '../../api/client';
 
-const pathways = [
-  {
-    id: 'o-level',
-    label: 'O-Level Biology',
-    title: 'Build strong foundations',
-    description: 'Learn key Biology topics and build a strong foundation.',
-    focus: ['Cell structure and organisation', 'Human and plant biology', 'Ecology, reproduction and inheritance'],
-    image: '/images/illustrations/learning-journey.svg',
-    imageAlt: 'Biology laboratory equipment for practical science learning'
-  },
-  {
-    id: 'a-level',
-    label: 'A-Level Biology',
-    title: 'Understand how living systems work',
-    description: 'Study advanced Biology and use what you learn to solve problems.',
-    focus: ['Advanced cell biology and genetics', 'Physiology and homeostasis', 'Evolution, ecology and experimental analysis'],
-    image: '/images/illustrations/knowledge-structure.svg',
-    imageAlt: 'Microscope used to study cells and biological structures'
-  },
-  {
-    id: 'pharmacy',
-    label: 'Pharmacy',
-    title: 'Understand medicines and patient care',
-    description: 'Learn how medicines work and how they support patient care.',
-    focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and therapeutics', 'Medicines use and patient care'],
-    image: '/images/illustrations/learning-resources.svg',
-    imageAlt: 'Pharmaceutical medicines arranged for study'
+function PublicPathways({ user }) {
+  const navigate = useNavigate();
+  const [levels, setLevels] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    getRequest('onboarding', 'learning_entry_options')
+      .then((result) => {
+        if (active) setLevels(Array.isArray(result?.levels) ? result.levels : []);
+      })
+      .catch(() => {
+        if (active) setError('Learning programmes are temporarily unavailable. Please try again shortly.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function beginLearning(levelId) {
+    const query = `level_id=${encodeURIComponent(levelId)}`;
+    navigate(user ? `/learning/setup?${query}` : `/register?journey=learn&${query}`);
   }
-];
-
-const studios = {
-  olevel: {
-    title: 'Build strong foundations in Biology.',
-    description: 'Choose a topic, then move through its lessons.',
-    focus: ['Cell structure and organisation', 'Nutrition, transport and respiration', 'Reproduction, ecology and inheritance'],
-    image: '/images/illustrations/learning-journey.svg',
-    imageAlt: 'Biology laboratory glassware and equipment'
-  },
-  alevel: {
-    title: 'Explore advanced Biology. Think critically.',
-    description: 'Explore advanced topics and use what you know to solve problems.',
-    focus: ['Cellular processes and molecular biology', 'Physiology and regulation', 'Genetics, evolution and ecology'],
-    image: '/images/illustrations/knowledge-structure.svg',
-    imageAlt: 'Microscope used for advanced biological study'
-  },
-  pharmacy: {
-    title: 'Understand medicines. Use science in patient care.',
-    description: 'Choose a course unit and build your knowledge step by step.',
-    focus: ['Pharmaceutical chemistry and formulation', 'Pharmacology and pharmacokinetics', 'Therapeutics and safe medicines use'],
-    image: '/images/illustrations/learning-resources.svg',
-    imageAlt: 'Medicines and pharmaceutical supplies'
-  }
-};
-
-function resolveStudio(activeLevelName, activeGroupName) {
-  const value = `${activeLevelName || ''} ${activeGroupName || ''}`.toLowerCase();
-  if (/pharmacy|pharmaceut/.test(value)) return studios.pharmacy;
-  if (/a[ -]?level|advanced level|form 5|form 6/.test(value)) return studios.alevel;
-  if (/o[ -]?level|ordinary level|form 1|form 2|form 3|form 4/.test(value)) return studios.olevel;
-  return null;
-}
-
-function PublicPathways() {
-  const [selectedId, setSelectedId] = useState(pathways[0].id);
-  const selected = pathways.find((item) => item.id === selectedId) || pathways[0];
 
   return (
     <section className="ab-home-card-section w-full overflow-hidden ab-section-surface-accent py-10 sm:py-14" id="pathways" aria-labelledby="lernwick-pathways-title">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto max-w-4xl text-center">
           <h2 id="lernwick-pathways-title" className="text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl lg:text-5xl">
-            What are you studying?
+            Choose your learning area
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
-            Choose your programme to see what you can study.
+            Select a programme to get started. We will guide you through the right curriculum and class before opening your resources.
           </p>
         </header>
 
-        <div className="mt-8 overflow-hidden bg-primary-100">
-          <img
-            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85"
-            alt="Students working together in a learning environment"
-            className="block h-56 w-full object-cover sm:h-72 lg:h-80"
-            width="1800"
-            height="900"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </div>
+        {loading && <p className="mt-8 text-center text-sm text-muted" role="status">Loading learning programmes…</p>}
+        {error && <p className="mt-8 text-center text-sm text-red-700" role="alert">{error}</p>}
+        {!loading && !error && levels.length === 0 && <p className="mt-8 text-center text-sm text-muted" role="status">No learning programmes are available at the moment.</p>}
 
-        <div className="ab-card-rail mt-7" role="group" aria-label="Available learning programmes">
-          {pathways.map((pathway) => {
-            const active = selectedId === pathway.id;
-            return (
-              <Card
-                key={pathway.id}
-                variant="illustrated"
-                title={pathway.label}
-                description={pathway.title}
-                illustration={pathway.image}
-                illustrationAlt={pathway.imageAlt}
-                onClick={() => setSelectedId(pathway.id)}
-                role="button"
-                tabIndex={0}
-                aria-pressed={active}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    setSelectedId(pathway.id);
-                  }
-                }}
-                className={active ? 'is-selected' : ''}
-              />
-            );
-          })}
-        </div>
-
-        <div className="mt-8 grid gap-6 border-y border-secondary-200 py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-          <div>
-            <h3 className="text-2xl font-extrabold text-primary-900">{selected.title}</h3>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{selected.description}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-              {selected.focus.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-6 text-primary-900">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+        {!loading && !error && levels.length > 0 && (
+          <div className="mt-9 grid gap-5 md:grid-cols-3" aria-label="Learning programmes">
+            {levels.map((level) => (
+              <article key={level.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                {level.cover_image_path && (
+                  <img
+                    src={level.cover_image_path}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-48 w-full object-cover sm:h-52"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="text-xl font-extrabold text-primary-900">{level.card_title || level.display_name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-700">{level.branding?.tagline || `Explore ${level.display_name} learning resources.`}</p>
+                  <button
+                    type="button"
+                    onClick={() => beginLearning(level.id)}
+                    className="ab-home-action ab-btn-primary mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                  >
+                    Choose this programme
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            ))}
           </div>
-          <Link to="/onboarding" className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Get started
-          </Link>
-        </div>
+        )}
       </div>
     </section>
   );
 }
-function ProgrammeStudio({ studio, activeGroupId, activeGroupName }) {
-  const destination = activeGroupId ? `/curriculum/${encodeURIComponent(activeGroupId)}` : '/resources';
-
-  return (
-    <section className="w-full bg-primary-50 py-10 sm:py-12" id="pathways" aria-labelledby="programme-studio-title">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
-          <div className="max-w-3xl">
-            <h2 id="programme-studio-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{studio.title}</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{studio.description}</p>
-          </div>
-          <img src={studio.image} alt={studio.imageAlt} className="h-56 w-full object-cover sm:h-64 lg:h-72" width="1000" height="700" loading="eager" decoding="async" />
-        </div>
-        <p className="mt-3 text-sm font-semibold text-primary-800">Your assigned class: {activeGroupName}</p>
-        <div className="mt-4">
-          <Link to={destination} className="ab-home-action ab-btn-primary inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
-            Explore your curriculum
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const learningStages = [
   {
     number: '01',
@@ -245,19 +160,6 @@ export function LearningPathways({ activeLevelName = "", activeGroupName = "" })
   );
 }
 
-export function ProgrammeDiscovery({ activeLevelName, activeGroupName, activeGroupId, user }) {
-  const studio = resolveStudio(activeLevelName, activeGroupName);
-  if (user) {
-    if (studio && activeGroupId) return <ProgrammeStudio studio={studio} activeGroupId={activeGroupId} activeGroupName={activeGroupName} />;
-    return (
-      <section className="w-full bg-primary-50 px-5 py-8 sm:px-8 lg:px-12" id="pathways">
-        <div className="mx-auto max-w-7xl border-y border-secondary-200 py-5 sm:py-6">
-          <h2 className="text-xl font-extrabold text-primary-900">Complete your learning assignment</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Your programme and class must be confirmed before we can show the correct learning content.</p>
-          <Link to="/settings/scope" className="ab-home-action ab-btn-primary mt-3 inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-bold">Review learning assignment</Link>
-        </div>
-      </section>
-    );
-  }
-  return <PublicPathways />;
+export function ProgrammeDiscovery({ user }) {
+  return <PublicPathways user={user} />;
 }
