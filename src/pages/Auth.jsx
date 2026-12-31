@@ -114,6 +114,8 @@ export default function Auth() {
 
   async function resolvePostLoginDestination() {
     if (isLearningJourney) {
+      const selectedLevelId = onboardingParams.get('level_id') || '';
+      if (selectedLevelId) return `/learning/setup?level_id=${encodeURIComponent(selectedLevelId)}`;
       return registrationContext?.destination === '/dashboard'
         ? returnTo || '/dashboard'
         : '/learning/setup';
