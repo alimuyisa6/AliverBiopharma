@@ -265,6 +265,7 @@ set
 
 insert into public.ad_public_content (content_key, content_type, title, description, icon_key, display_order)
 values
+  ('wizard_label', 'workflow_copy', 'Create a campaign', '', 'campaign', 0),
   ('wizard_title', 'workflow_copy', 'Build your campaign.', 'Set up your advert. We will show the available options and prices as you go.', 'campaign', 1),
   ('sidebar_label', 'workflow_copy', 'Advertising on AliverBiopharm', '', 'campaign', 2),
   ('sidebar_heading', 'workflow_copy', 'Keep it useful.', '', 'review', 3),
