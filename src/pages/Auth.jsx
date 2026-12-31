@@ -100,7 +100,7 @@ export default function Auth() {
 
   useEffect(() => {
     if (!journey && mode === 'login') {
-      setRegistrationContext({ mode: 'standard', default_role: 'student', destination: '/dashboard' });
+      setRegistrationContext({ mode: 'standard', destination: '/dashboard' });
       setRegistrationContextLoading(false);
       setRegistrationContextError('');
       return undefined;
@@ -471,7 +471,7 @@ export default function Auth() {
   async function handleOnboardingFinish(selectedLevel) {
     setError('');
 
-    if (!registrationContext?.default_role || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
+    if (!registrationContext || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
       setError('Complete each step before continuing.');
       return;
     }
