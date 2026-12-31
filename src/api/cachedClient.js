@@ -360,7 +360,7 @@ withCache(
 
 export const getSubscriptionPlans = () =>
 withCache(
-'subscription_plans',
+'subscription_plans_v2',
 api.getSubscriptionPlans
 )();
 
