@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getRequest, apiCall } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
 import { Icon } from '../../design-system';
 
 export default function LearningSetup() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const requestedLevelId = new URLSearchParams(location.search).get('level_id') || '';
   const { user, loading: authLoading, refresh } = useAuth();
   const [catalogue, setCatalogue] = useState({ levels: [], groups: [], studies: [] });
   const [countries, setCountries] = useState([]);
   const [countryCode, setCountryCode] = useState(user?.profile?.learning_country_code || '');
   const [countryLoading, setCountryLoading] = useState(true);
   const [countrySaving, setCountrySaving] = useState(false);
-  const [levelId, setLevelId] = useState(user?.profile?.active_level_id || '');
+  const [levelId, setLevelId] = useState(requestedLevelId || user?.profile?.active_level_id || '');
   const [groupId, setGroupId] = useState(user?.profile?.active_group_id || '');
   const [studyId, setStudyId] = useState(user?.profile?.active_study_unit_id || '');
   const [loading, setLoading] = useState(true);
@@ -31,6 +33,12 @@ export default function LearningSetup() {
         const savedCountry = options?.country?.code || user?.profile?.learning_country_code || '';
         setCountryCode(savedCountry);
         setCatalogue(options || { levels: [], groups: [], studies: [] });
+        const availableLevels = options?.levels || [];
+        setLevelId((current) => availableLevels.some((level) => level.id === current)
+          ? current
+          : availableLevels.some((level) => level.id === user?.profile?.active_level_id)
+            ? user.profile.active_level_id
+            : '');
       })
       .catch(() => {
         if (active) setError('We could not load learning countries. Please try again.');
@@ -64,8 +72,8 @@ export default function LearningSetup() {
             : result.default_group_id || '');
         }
       })
-      .catch(() => {
-        if (active) setError('We could not load the available classes or programmes.');
+      .catch((loadError) => {
+        if (active) setError(loadError?.message || 'This learning area is not available for the selected country yet. Choose another country or learning area.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -94,8 +102,8 @@ export default function LearningSetup() {
           setStudyId((current) => result.studies?.some((study) => study.id === current) ? current : '');
         }
       })
-      .catch(() => {
-        if (active) setError('We could not load the available subjects or course units.');
+      .catch((loadError) => {
+        if (active) setError(loadError?.message || 'We could not load the available subjects or course units.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -149,8 +157,7 @@ export default function LearningSetup() {
         {error && <div className="platform-onboarding__status platform-onboarding__status--error" role="alert">{error}</div>}
         {loading && <div className="platform-onboarding__status" role="status">Loading learning choices…</div>}
 
-        {!error && (
-          <section className="platform-onboarding__learning-panel" aria-label="Programme or level selection">
+        <section className="platform-onboarding__learning-panel" aria-label="Programme or level selection">
             <div className="platform-onboarding__field">
               <label htmlFor="learning-country">Country whose curriculum you want to follow</label>
               <select id="learning-country" value={countryCode} disabled={countryLoading || countrySaving} onChange={async (event) => {
@@ -192,13 +199,20 @@ export default function LearningSetup() {
               </select>
             </div>
             {countryCode && catalogue.levels.length === 0 && !loading && <p className="platform-onboarding__status" role="status">A curriculum is not yet available for this country.</p>}
-            <div className="platform-onboarding__field">
-              <label htmlFor="learning-level">Learning programme</label>
-              <select id="learning-level" value={levelId} onChange={(event) => { setLevelId(event.target.value); setGroupId(''); setStudyId(''); }} disabled={!countryCode || loading || countrySaving || catalogue.levels.length === 0}>
-                <option value="">Select a programme</option>
-                {catalogue.levels.map((level) => <option key={level.id} value={level.id}>{level.display_name}</option>)}
-              </select>
-            </div>
+            {requestedLevelId ? (
+              <div className="platform-onboarding__selection-summary" aria-live="polite">
+                <span>Selected learning area</span>
+                <strong>{selectedLevel?.display_name || 'Your selected programme'}</strong>
+              </div>
+            ) : (
+              <div className="platform-onboarding__field">
+                <label htmlFor="learning-level">Learning programme</label>
+                <select id="learning-level" value={levelId} onChange={(event) => { setLevelId(event.target.value); setGroupId(''); setStudyId(''); }} disabled={!countryCode || loading || countrySaving || catalogue.levels.length === 0}>
+                  <option value="">Select a programme</option>
+                  {catalogue.levels.map((level) => <option key={level.id} value={level.id}>{level.display_name}</option>)}
+                </select>
+              </div>
+            )}
 
             <div className="platform-onboarding__field">
               <label htmlFor="learning-group">{selectedLevel?.group_label || 'Class or programme'}</label>
@@ -228,7 +242,15 @@ export default function LearningSetup() {
                 {authLoading ? 'Preparing your next step…' : 'Continue to study'} <Icon name="arrow-right" size="sm" />
               </button>
             </div>
-          </section>
+        </section>
+        {submitting && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/35 px-5" role="status" aria-live="polite">
+            <div className="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl">
+              <span className="mx-auto block h-10 w-10 animate-spin rounded-full border-4 border-primary-100 border-t-primary-700" aria-hidden="true" />
+              <h2 className="mt-5 text-lg font-extrabold text-primary-900">Preparing your learning resources</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Please wait while we organise your curriculum and learning resources.</p>
+            </div>
+          </div>
         )}
       </div>
     </main>
