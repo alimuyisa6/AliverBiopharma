@@ -24,7 +24,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /active_study_unit_id: null/);
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
   assert.match(profile, /level_approval_status !== 'approved'/);
-  assert.match(onboarding, /learning group is not part of the selected country curriculum/i);
+  assert.match(onboarding, /one unambiguous active curriculum version for your country/i);
   assert.match(onboarding, /levelConfig\.level/);
   assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);
   assert.doesNotMatch(profile, /levelByTrack|trackByLevelId/);
