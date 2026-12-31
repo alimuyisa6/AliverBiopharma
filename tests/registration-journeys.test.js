@@ -81,7 +81,7 @@ test('registration context and authenticated service enrollment use backend conf
 
 test('registration interface does not expose a separate teacher pathway', () => {
   assert.doesNotMatch(authPage, /isTeacherJourney|setRole\('teacher'\)/);
-  assert.doesNotMatch(authPage, /default_role|setRole|EMAIL_PATTERN|validateFullNameRules/);
+  assert.doesNotMatch(authPage, /default_role|setRole|EMAIL_PATTERN|validateFullNameRules|getCurriculumLevels|levelsLoading|levelsError/);
   assert.match(authPage, /registrationContext\?\.option_title/);
   assert.match(authPage, /getPlatformRegistrationContext\(registrationContext\.journey,/);
   assert.doesNotMatch(servicePage, /you can teach/i);
