@@ -10,6 +10,7 @@ import SlideToConfirmButton from '../components/buttons/slide-to-confirm-button'
 import {
 submitAdPayment,
 getMyAdCampaigns,
+getAdConfig,
 } from '../api/client';
 
 function formatMoney(amount, currency = '') {
@@ -22,30 +23,6 @@ return '';
 return `${currency || ''} ${new Intl.NumberFormat().format(value)}`.trim();
 }
 
-function getPaymentState(placement) {
-if (!placement) {
-return 'unknown';
-}
-
-if (placement.payment_status === 'paid') {
-return 'paid';
-}
-
-if (placement.payment_id) {
-return 'submitted';
-}
-
-if (placement.review_status === 'approved') {
-return 'approved';
-}
-
-if (placement.review_status === 'rejected') {
-return 'rejected';
-}
-
-return 'pending';
-}
-
 export default function AdvertisePayment() {
 const location = useLocation();
 const navigate = useNavigate();
@@ -56,7 +33,8 @@ searchParams.get('campaign_placement_id') || '';
 
 const [campaign, setCampaign] = useState(null);
 const [paymentReference, setPaymentReference] = useState('');
-const [paymentMethod, setPaymentMethod] = useState('mtn_momo');
+const [paymentMethod, setPaymentMethod] = useState('');
+const [paymentMethods, setPaymentMethods] = useState([]);
 const [loading, setLoading] = useState(true);
 const [verifying, setVerifying] = useState(false);
 const [error, setError] = useState('');
@@ -78,9 +56,10 @@ async function loadCampaign() {
   setError('');
 
   try {
-    const result = await getMyAdCampaigns({
-      campaign_placement_id: campaignPlacementId,
-    });
+    const [result, config] = await Promise.all([
+      getMyAdCampaigns({ campaign_placement_id: campaignPlacementId }),
+      getAdConfig(),
+    ]);
 
     if (!active) {
       return;
@@ -89,6 +68,9 @@ async function loadCampaign() {
     const campaigns = Array.isArray(result)
       ? result
       : result?.campaigns || result?.data || [];
+    const availableMethods = config?.payment_methods || [];
+    setPaymentMethods(availableMethods);
+    setPaymentMethod((current) => current || availableMethods[0]?.method_key || '');
 
     const found =
       campaigns.find(
@@ -187,7 +169,7 @@ campaign?.placement ||
 campaign?.campaign_placement ||
 campaign;
 
-const paymentState = getPaymentState(placement);
+const paymentState = placement?.payment_state || 'pending';
 
 return (
 <main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-14">
@@ -370,19 +352,17 @@ Advertising
 
                 <label className="grid min-w-0 gap-2 text-sm font-semibold text-foreground">
                   Payment method
-                  <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className={`${UI.inputBase} border-border`}>
-                    <option value="mtn_momo">MTN Mobile Money</option>
-                    <option value="airtel_money">Airtel Money</option>
-                    <option value="bank_transfer">Bank transfer</option>
-                    <option value="cash">Cash</option>
-                    <option value="other">Other</option>
+                  <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className={`${UI.inputBase} border-border`} required disabled={!paymentMethods.length}>
+                    {paymentMethods.map((method) => (
+                      <option value={method.method_key} key={method.method_key}>{method.label}</option>
+                    ))}
                   </select>
                 </label>
 
                 <SlideToConfirmButton
                   label="Slide to submit payment"
                   confirmLabel="Payment details submitted"
-                  disabled={!paymentReference.trim()}
+                  disabled={!paymentReference.trim() || !paymentMethod}
                   loading={verifying}
                   onConfirm={() => handleSubmitPayment()}
                 />
