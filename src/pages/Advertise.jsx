@@ -1,49 +1,29 @@
 /* src/pages/Advertise.jsx */
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getAdConfig } from '../api/client';
 import Icon from '../components/Icon/Icon';
 import AdStepIcon from '../components/Advertising/AdStepIcon';
 import { useLayout } from '../contexts/LayoutContext';
 
-const BENEFITS = [
-  {
-    icon: 'audience',
-    title: 'Relevant learners',
-    description: 'Choose the Biology level, class or Pharmacy programme you want to reach.',
-  },
-  {
-    icon: 'campaign',
-    title: 'Clear campaigns',
-    description: 'Add a headline and an image to your advert.',
-  },
-  {
-    icon: 'review',
-    title: 'Responsible advertising',
-    description: 'We review every advert before it goes live.',
-  },
-];
-
-const PROGRAMMES = [
-  {
-    title: 'Biology O-Level',
-    description: 'O-Level Biology learners in Forms 1–4.',
-  },
-  {
-    title: 'Biology A-Level',
-    description: 'A-Level Biology learners in Forms 5–6.',
-  },
-  {
-    title: 'Pharmacy',
-    description: 'Pharmacy certificate, diploma and degree students.',
-  },
-];
 
 export default function Advertise() {
   const { bootstrap } = useLayout();
+  const [content, setContent] = useState({ benefits: [], audiences: [] });
+
+  useEffect(() => {
+    let active = true;
+    getAdConfig().then((result) => {
+      if (active) setContent({ benefits: result?.benefits || [], audiences: result?.audiences || [] });
+    }).catch(() => {
+      if (active) setContent({ benefits: [], audiences: [] });
+    });
+    return () => { active = false; };
+  }, []);
   const uiComponents = bootstrap?.ui_components || [];
   const component = uiComponents.find((item) => item.component_key === 'advertise_hero');
-  const imageUrl = component?.properties?.image_url || 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85';
-  const imageAlt = component?.properties?.image_alt || 'Students learning together in a classroom';
-  const fallbackImage = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85';
+  const imageUrl = component?.properties?.image_url || '';
+  const imageAlt = component?.properties?.image_alt || '';
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -60,7 +40,7 @@ export default function Advertise() {
           </div>
           <div className="relative mx-auto w-full max-w-xl">
             <div className="absolute -inset-3 rounded-[2rem] bg-accent/20" aria-hidden="true" />
-            <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover " src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }} />
+            {imageUrl && <img className="relative block aspect-[5/4] w-full rounded-[1.75rem] border border-white/20 object-cover " src={imageUrl} alt={imageAlt} width="1200" height="960" loading="eager" fetchPriority="high" decoding="async" />}
             <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-4 text-primary-900  sm:left-8 sm:right-8">
               <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700"><AdStepIcon name="audience" size={24} /></span><div><strong className="block text-sm font-bold">A focused learning audience</strong><span className="text-xs text-slate-600">Biology and Pharmacy learners</span></div></div>
             </div>
@@ -75,7 +55,7 @@ export default function Advertise() {
             <p className="mt-4 text-base text-slate-600">Pick the learners you want to reach.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {PROGRAMMES.map((programme,index)=><article className="flex gap-4 rounded-2xl border border-border bg-white p-6 transition  hover:border-primary-300 hover:" key={programme.title}>
+            {content.audiences.map((programme,index)=><article className="flex gap-4 rounded-2xl border border-border bg-white p-6 transition  hover:border-primary-300 hover:" key={programme.level_id}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-900 text-sm font-extrabold text-white">{String(index+1).padStart(2,'0')}</span>
               <div><h3 className="text-lg font-bold text-primary-900">{programme.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{programme.description}</p></div>
             </article>)}
@@ -90,7 +70,7 @@ export default function Advertise() {
             <p className="mt-4 text-base text-slate-600">Share opportunities that fit what learners study.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {BENEFITS.map(benefit=><article className="rounded-2xl border border-border bg-white p-7  transition  hover:" key={benefit.title}>
+            {content.benefits.map(benefit=><article className="rounded-2xl border border-border bg-white p-7  transition  hover:" key={benefit.content_key}>
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon} size={28} /></div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">{benefit.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{benefit.description}</p>
