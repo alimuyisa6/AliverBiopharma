@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const migration = await readFile(new URL('../supabase/migrations/20261230140000_expand_country_curriculum_architecture.sql', import.meta.url), 'utf8');
+const migration = await readFile(new URL('../supabase/migrations/20261231090904_expand_country_curriculum_architecture.sql', import.meta.url), 'utf8');
 const architecture = await readFile(new URL('../docs/curriculum/country-specific-curriculum-architecture.md', import.meta.url), 'utf8');
 const biology = await readFile(new URL('../docs/curriculum/uganda-biology-source-register.md', import.meta.url), 'utf8');
 const pharmacy = await readFile(new URL('../docs/curriculum/uganda-pharmacy-source-register.md', import.meta.url), 'utf8');

@@ -11,7 +11,7 @@ const auth = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), '
 const authContext = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 const layout = await readFile(new URL('../src/components/Layout/Layout.jsx', import.meta.url), 'utf8');
 const home = await readFile(new URL('../src/features/home/HomeView.jsx', import.meta.url), 'utf8');
-const assignmentGuard = await readFile(new URL('../supabase/migrations/20261230120000_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
+const assignmentGuard = await readFile(new URL('../supabase/migrations/20261231090849_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
 
 test('learning programme changes are validated against the selected country on the server', () => {
   assert.match(profile, /curriculum_catalogs/);
