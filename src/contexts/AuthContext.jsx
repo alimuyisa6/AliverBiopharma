@@ -20,7 +20,8 @@ import {
 import {
   signin,
   signinWithPasskey,
-  signout
+  signout,
+  updateDeviceMetadata
 } from '../api/client';
 
 import { getUser } from '../api/cachedClient';
@@ -31,6 +32,46 @@ export const AuthContext = createContext(null);
 
 const REFRESH_INTERVAL = 12 * 60 * 1000;
 const INACTIVITY_TIMEOUT = 30 * 60 * 1000;
+
+async function collectSessionDeviceMetadata() {
+  if (typeof navigator === 'undefined') return null;
+  const userAgentData = navigator.userAgentData;
+  const userAgent = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(userAgent) || userAgentData?.platform === 'Android';
+  const metadata = {
+    platform: userAgentData?.platform || (
+      isAndroid ? 'Android'
+        : /iPhone|iPad|iPod/i.test(userAgent) ? 'iOS'
+        : /Windows/i.test(userAgent) ? 'Windows'
+        : /Mac OS/i.test(userAgent) ? 'macOS'
+        : /Linux/i.test(userAgent) ? 'Linux'
+        : null
+    )
+  };
+
+  if (userAgentData?.getHighEntropyValues) {
+    try {
+      const high = await userAgentData.getHighEntropyValues([
+        'model',
+        'platform',
+        'platformVersion',
+        'fullVersionList'
+      ]);
+      metadata.platform = high.platform || metadata.platform;
+      metadata.model = high.model || null;
+      if (metadata.platform === 'Android' && /^\d+(?:\.\d+){0,3}$/.test(high.platformVersion || '')) {
+        metadata.platformVersion = high.platformVersion;
+      }
+      const browser = Array.isArray(high.fullVersionList)
+        ? high.fullVersionList.find((item) => !/Chromium|Not.?A.?Brand/i.test(item.brand)) || high.fullVersionList[0]
+        : null;
+      metadata.browser = browser?.brand || null;
+      metadata.browserVersion = browser?.version || null;
+    } catch {}
+  }
+
+  return Object.values(metadata).some(Boolean) ? metadata : null;
+}
 
 const DEFAULT_PROFILE = {
   role: 'student',
@@ -87,6 +128,23 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    let active = true;
+
+    const syncDeviceMetadata = async () => {
+      try {
+        const metadata = await collectSessionDeviceMetadata();
+        if (active && metadata) await updateDeviceMetadata(metadata);
+      } catch {}
+    };
+
+    syncDeviceMetadata();
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
 
   /*
    * Keep the authenticated session refreshed while
