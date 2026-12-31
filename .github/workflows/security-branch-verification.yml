@@ -79,7 +79,6 @@ jobs:
           node --check lib/weakAreas.js
           node --check tests/custom-test-scope.test.js
           node --check tests/guest-access-protection.test.js
-          node --check tests/subscription-plan-configuration.test.js
           node --check tests/career-hub-api.test.js
           node --check tests/career-hub-documents.test.js
           node --check tests/career-hub-employer-api.test.js
