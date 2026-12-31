@@ -9,6 +9,7 @@ create table if not exists public.platform_registration_journeys (
   destination text not null,
   authenticated_destination text,
   access_check text not null default 'none',
+  is_default boolean not null default false,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -34,17 +35,21 @@ set profile_track = case id
 end
 where id in ('O Level', 'A Level', 'Pharmacy');
 
+create unique index if not exists platform_registration_journeys_single_default_idx
+on public.platform_registration_journeys (is_default)
+where is_default and is_active;
+
 alter table public.platform_registration_journeys enable row level security;
 
 insert into public.platform_registration_journeys (
-  journey_key, option_table, option_key, account_pathway, required_role, journey_mode, default_role, destination, authenticated_destination, access_check
+  journey_key, option_table, option_key, account_pathway, required_role, journey_mode, default_role, destination, authenticated_destination, access_check, is_default
 )
 values
-  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'learning_setup'),
-  ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile', null, 'none'),
-  ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register', '/career-hub/employer', 'employer_membership'),
-  ('advertiser', 'platform_service_options', 'advertising', 'advertiser', 'student', 'service', 'student', '/advertise/create', null, 'none'),
-  ('tutor', 'platform_service_options', 'tutor_marketplace', 'tutor', 'student', 'service', 'student', '/tutor/apply', '/tutor/dashboard', 'tutor_profile')
+  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'learning_setup', true),
+  ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile', null, 'none', false),
+  ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register', '/career-hub/employer', 'employer_membership', false),
+  ('advertiser', 'platform_service_options', 'advertising', 'advertiser', 'student', 'service', 'student', '/advertise/create', null, 'none', false),
+  ('tutor', 'platform_service_options', 'tutor_marketplace', 'tutor', 'student', 'service', 'student', '/tutor/apply', '/tutor/dashboard', 'tutor_profile', false)
 on conflict (journey_key) do update set
   option_table = excluded.option_table,
   option_key = excluded.option_key,
@@ -55,6 +60,7 @@ on conflict (journey_key) do update set
   destination = excluded.destination,
   authenticated_destination = excluded.authenticated_destination,
   access_check = excluded.access_check,
+  is_default = excluded.is_default,
   updated_at = now();
 
 revoke all on public.platform_registration_journeys from anon, authenticated;
