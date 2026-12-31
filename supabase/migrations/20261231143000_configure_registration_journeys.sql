@@ -246,6 +246,11 @@ set is_active = false,
 where option_key = 'teach';
 
 update public.platform_entry_options
-set description = 'Offer one-to-one tutoring or promote relevant products and services to Aliver communities.',
+set description = 'Support learners individually or promote relevant products and services to Aliver communities.',
     updated_at = now()
 where option_key = 'service_provider';
+
+update public.platform_service_options
+set description = 'Create a profile, list the subjects you support and connect with learners who need individual help.',
+    updated_at = now()
+where option_key = 'tutor_marketplace';
