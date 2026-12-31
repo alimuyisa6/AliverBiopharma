@@ -14,18 +14,15 @@ const [auth, onboarding, context, setup, migration, learningMigration, app, regi
   read('../supabase/migrations/20261231143000_configure_registration_journeys.sql')
 ]);
 
-test('existing accounts receive a durable account pathway without converting service accounts into learners', () => {
+test('existing accounts keep their primary pathway while gaining independent service memberships', () => {
   assert.match(migration, /add column if not exists account_pathway text/i);
   assert.match(migration, /foreign key \(active_study_unit_id\)[\s\S]*references public\.curriculum_units\(id\)/i);
-  assert.match(migration, /metadata ->> 'journey'/i);
-  assert.match(migration, /career_hub_candidate_profiles/i);
-  assert.match(migration, /career_hub_employer_members/i);
-  assert.match(migration, /tutor_profiles/i);
-  assert.match(migration, /ad_advertisers/i);
-  assert.match(migration, /else 'learn'/i);
-  assert.match(auth, /account_pathway: journey/);
-  assert.match(auth, /account_pathway: 'learn'/);
-  assert.match(auth, /account_pathway: role === 'teacher' \? 'teach' : 'learn'/);
+  assert.match(registrationMigration, /create table if not exists public\.user_service_memberships/i);
+  assert.match(registrationMigration, /join public\.platform_registration_journeys journey[\s\S]*profile\.account_pathway/);
+  assert.match(auth, /account_pathway: registrationJourney\.account_pathway/);
+  assert.match(auth, /user_service_memberships/);
+  assert.doesNotMatch(auth, /update\(\{[^}]*account_pathway/);
+  assert.doesNotMatch(auth, /role === 'teacher' \? 'teach' : 'learn'/);
 });
 
 test('learning setup completion is persisted separately from account onboarding and verified against the selected country curriculum', () => {
@@ -42,12 +39,13 @@ test('learning setup completion is persisted separately from account onboarding 
   assert.match(onboarding, /active_study_unit_id: study\.id/);
 });
 
-test('incomplete learner setup is enforced on protected routes but initial account onboarding is not reopened for authenticated users', () => {
-  assert.match(context, /location\.pathname !== '\/learning\/setup'/);
-  assert.match(context, /user\.profile\?\.account_pathway === 'learn'/);
+test('incomplete learning setup is enforced without blocking independent service routes', () => {
+  assert.match(context, /location\.pathname === '\/dashboard'/);
+  assert.doesNotMatch(context, /account_pathway === 'learn'/);
   assert.match(context, /Navigate to="\/learning\/setup"/);
   assert.match(context, /location\.pathname === '\/learning\/setup'[\s\S]*learning_setup_required === false[\s\S]*Navigate to="\/dashboard"/);
   assert.match(app, /function PlatformOnboardingEntry\(\)/);
+  assert.match(app, /return <PlatformOnboarding \/>/);
   assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>\} \/>/);
 });
 
