@@ -24,6 +24,9 @@ test('syllabus learning outcomes, practicals and assessment are separately repre
 
 test('catalogue verification cannot be marked verified without complete review gates', () => {
   assert.match(migration, /create table if not exists public\.curriculum_catalog_verification/i);
+  assert.match(migration, /verification_stage in \('discovered', 'sourced', 'structured', 'authored', 'reviewed', 'verified', 'superseded'\)/i);
+  assert.match(migration, /where catalog\.status = 'active'/i);
+  assert.match(migration, /verification\.verification_stage = 'verified'/i);
   assert.match(migration, /syllabus_coverage = 100/i);
   assert.match(migration, /source_coverage = 100/i);
   assert.match(migration, /structure_reviewed/i);
