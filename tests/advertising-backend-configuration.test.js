@@ -23,6 +23,8 @@ test('advertising workflow configuration is owned by protected database tables',
 test('advertising backend resolves workflow rules and payment options from the database', async () => {
   const backend = await read('../lib/ads.js');
   assert.match(backend, /from\('ad_workflow_steps'\)/);
+  assert.match(backend, /from\('ad_public_content'\)/);
+  assert.match(backend, /from\('ad_landing_audiences'\)/);
   assert.match(backend, /from\('ad_workflow_field_rules'\)/);
   assert.match(backend, /from\('ad_payment_methods'\)/);
   assert.match(backend, /from\('ad_campaign_categories'\)/);
@@ -40,12 +42,15 @@ test('advertising frontend delegates step validation and price calculation to th
   assert.match(createPage, /config\.workflow_steps/);
   assert.doesNotMatch(createPage, /STEP_TITLES/);
   assert.doesNotMatch(createPage, /price_multiplier/);
-  assert.doesNotMatch(createPage, /function validateStep\(currentStep\)\s*\{/);
+  assert.doesNotMatch(createPage, /if\s*\(currentStep\s*===/);
+  assert.doesNotMatch(createPage, /function getDefaultStartDate/);
   assert.match(paymentPage, /config\?\.payment_methods/);
   assert.doesNotMatch(paymentPage, /value="mtn_momo"/);
   assert.doesNotMatch(paymentPage, /function getPaymentState/);
   assert.match(landingPage, /content\.benefits/);
   assert.match(landingPage, /content\.audiences/);
+  assert.match(landingPage, /content\.landing_copy/);
+  assert.doesNotMatch(landingPage, /Reach Biology and Pharmacy learners/);
   assert.doesNotMatch(landingPage, /const BENEFITS/);
   assert.doesNotMatch(landingPage, /const PROGRAMMES/);
 });
