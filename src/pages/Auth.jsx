@@ -744,7 +744,7 @@ export default function Auth() {
                     Create my account
                   </Button>
                 </div>
-              )}}
+              )}
             </div>
               </div>
           ) : mode === 'login' ? (
