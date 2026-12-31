@@ -109,6 +109,8 @@ values
   ('grid_count_plural', 'all', 'resources', '', null, null, null, 14),
   ('curriculum_action', 'all', 'View your curriculum', '', null, null, null, 15),
   ('clear_filters', 'all', 'Clear search and filters', '', null, null, null, 16),
+  ('breadcrumb_home', 'all', 'Home', '', null, null, null, 17),
+  ('breadcrumb_resources', 'all', 'Resources', '', null, null, null, 18),
   ('hero_image', 'all', '', '', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85', 'Students studying together with books and digital learning tools', 5)
 on conflict (content_key, audience_key) do update set
   title = excluded.title,
