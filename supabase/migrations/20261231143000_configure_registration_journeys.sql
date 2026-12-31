@@ -25,6 +25,10 @@ create unique index if not exists platform_registration_journeys_single_default_
 on public.platform_registration_journeys (is_default)
 where is_default and is_active;
 
+create unique index if not exists platform_registration_journeys_active_option_idx
+on public.platform_registration_journeys (option_table, option_key)
+where is_active;
+
 alter table public.platform_registration_journeys enable row level security;
 
 insert into public.platform_registration_journeys (
@@ -64,7 +68,7 @@ insert into public.user_service_memberships (user_id, service_key, membership_st
 select profile.user_id, journey.journey_key, 'active'
 from public.user_profiles profile
 join public.platform_registration_journeys journey
-  on journey.journey_key = profile.account_pathway
+  on journey.account_pathway = profile.account_pathway
  and journey.is_active = true
 on conflict (user_id, service_key) do nothing;
 
