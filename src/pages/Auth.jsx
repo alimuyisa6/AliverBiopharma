@@ -41,7 +41,6 @@ export default function Auth() {
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(0);
-  const [role, setRole] = useState(null);
   const [track, setTrack] = useState(null);
   const [levels, setLevels] = useState([]);
   const [levelsLoading, setLevelsLoading] = useState(false);
@@ -468,14 +467,13 @@ export default function Auth() {
       return;
     }
 
-    setRole(registrationContext.default_role);
     setOnboardingStep(2);
   }
 
-  async function handleOnboardingFinish(selectedRole, selectedLevel) {
+  async function handleOnboardingFinish(selectedLevel) {
     setError('');
 
-    if (!selectedRole || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
+    if (!registrationContext?.default_role || (!selectedLevel && !isIndependentServiceJourney && !isLearningJourney)) {
       setError('Complete each step before continuing.');
       return;
     }
@@ -492,7 +490,6 @@ export default function Auth() {
     try {
       const result = await signup(email, password, token, {
         full_name: fullName.trim(),
-        role: selectedRole || registrationContext?.default_role,
         level: selectedLevel || null,
         journey: registrationContext?.journey || journey,
         referral_code: referralCode
@@ -741,7 +738,7 @@ export default function Auth() {
                       loading={submitting}
                       loadingContext="brand"
                       disabled={submitting}
-                      onClick={() => handleOnboardingFinish(registrationContext.default_role, null)}
+                      onClick={() => handleOnboardingFinish(null)}
                     >
                       Create my account
                     </Button>
@@ -796,7 +793,7 @@ export default function Auth() {
                                               variant={track === value ? 'primary' : 'secondary'}
                                               onClick={() => {
                                                 setTrack(value);
-                                                handleOnboardingFinish(role, value);
+                                                handleOnboardingFinish(value);
                                               }}
                                               loading={submitting && track === value}
                                               loadingContext="conic"
