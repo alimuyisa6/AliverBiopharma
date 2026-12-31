@@ -136,6 +136,9 @@ create table if not exists public.curriculum_catalog_verification (
   )
 );
 
+create unique index if not exists curriculum_catalog_groups_catalog_group_unique on public.curriculum_catalog_groups(catalog_id, curriculum_group_id);
+create unique index if not exists level_ui_config_level_id_unique on public.level_ui_config(level_id) where level_id is not null;
+
 create index if not exists curriculum_authorities_country_idx on public.curriculum_authorities(country_code, authority_type);
 create index if not exists curriculum_source_documents_catalog_idx on public.curriculum_source_documents(catalog_id, verification_status);
 create index if not exists curriculum_unit_outcomes_unit_idx on public.curriculum_unit_outcomes(curriculum_unit_id, display_order);
