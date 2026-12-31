@@ -99,6 +99,11 @@ export default function Auth() {
   }
 
   useEffect(() => {
+    if (mode === 'register' && user?.id && !journey) {
+      navigate('/onboarding', { replace: true });
+      return undefined;
+    }
+
     if (mode === 'register' && user?.id && journey) {
       let active = true;
       setRegistrationContextLoading(true);
