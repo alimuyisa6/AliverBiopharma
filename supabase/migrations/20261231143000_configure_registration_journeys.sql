@@ -7,6 +7,8 @@ create table if not exists public.platform_registration_journeys (
   journey_mode text not null,
   default_role text not null,
   destination text not null,
+  authenticated_destination text,
+  access_check text not null default 'none',
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -15,21 +17,23 @@ create table if not exists public.platform_registration_journeys (
   constraint platform_registration_journeys_role check (required_role in ('student', 'teacher')),
   constraint platform_registration_journeys_mode check (journey_mode in ('learning', 'teacher', 'service')),
   constraint platform_registration_journeys_default_role check (default_role in ('student', 'teacher')),
-  constraint platform_registration_journeys_destination check (destination like '/%' and destination not like '//%')
+  constraint platform_registration_journeys_destination check (destination like '/%' and destination not like '//%'),
+  constraint platform_registration_journeys_authenticated_destination check (authenticated_destination is null or (authenticated_destination like '/%' and authenticated_destination not like '//%')),
+  constraint platform_registration_journeys_access_check check (access_check in ('none', 'employer_membership', 'teacher_profile', 'tutor_profile'))
 );
 
 alter table public.platform_registration_journeys enable row level security;
 
 insert into public.platform_registration_journeys (
-  journey_key, option_table, option_key, account_pathway, required_role, journey_mode, default_role, destination
+  journey_key, option_table, option_key, account_pathway, required_role, journey_mode, default_role, destination, authenticated_destination, access_check
 )
 values
-  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup'),
-  ('teach', 'platform_service_options', 'teach', 'teach', 'teacher', 'teacher', 'teacher', '/register?journey=teach'),
-  ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile'),
-  ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register'),
-  ('advertiser', 'platform_service_options', 'advertising', 'advertiser', 'student', 'service', 'student', '/advertise/create'),
-  ('tutor', 'platform_service_options', 'tutor_marketplace', 'tutor', 'student', 'service', 'student', '/tutor/apply')
+  ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'none'),
+  ('teach', 'platform_service_options', 'teach', 'teach', 'teacher', 'teacher', 'teacher', '/register?journey=teach', '/dashboard', 'teacher_profile'),
+  ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile', null, 'none'),
+  ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register', '/career-hub/employer', 'employer_membership'),
+  ('advertiser', 'platform_service_options', 'advertising', 'advertiser', 'student', 'service', 'student', '/advertise/create', null, 'none'),
+  ('tutor', 'platform_service_options', 'tutor_marketplace', 'tutor', 'student', 'service', 'student', '/tutor/apply', '/tutor/dashboard', 'tutor_profile')
 on conflict (journey_key) do update set
   option_table = excluded.option_table,
   option_key = excluded.option_key,
@@ -38,6 +42,8 @@ on conflict (journey_key) do update set
   journey_mode = excluded.journey_mode,
   default_role = excluded.default_role,
   destination = excluded.destination,
+  authenticated_destination = excluded.authenticated_destination,
+  access_check = excluded.access_check,
   updated_at = now();
 
 revoke all on public.platform_registration_journeys from anon, authenticated;
