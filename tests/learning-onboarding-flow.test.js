@@ -16,6 +16,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /curriculum_catalogs/);
   assert.match(profile, /curriculum_catalog_groups/);
   assert.match(profile, /active_curriculum_catalog_id/);
+  assert.match(profile, /invalidateLearningCountryScope\(data\.user_id\)/);
   assert.match(profile, /active_study_unit_id: null/);
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
   assert.match(profile, /level_approval_status !== 'approved'/);
@@ -54,12 +55,14 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.doesNotMatch(layout, /ClassSwitcher/);
   assert.doesNotMatch(home, /ClassSwitcher/);
   assert.doesNotMatch(cards, /isPharmacy|isALevel|Form 5|Form 6|O-Level/);
+  assert.doesNotMatch(cards, /activeLevelName|activeGroupName/);
 });
 
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
   assert.match(onboarding, /active_curriculum_catalog_id: selectedCatalogId/);
+  assert.match(onboarding, /invalidateLearningCountryScope\(ctx\.userId\)/);
   assert.match(onboarding, /entry\.catalog_id === profile\.active_curriculum_catalog_id/);
   assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
   assert.match(onboarding, /active_study_unit_id: study\.id/);
