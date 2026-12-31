@@ -123,7 +123,7 @@ export default function Auth() {
   }
 
   useEffect(() => {
-    if (!journey) {
+    if (!journey && mode === 'login') {
       setRegistrationContext({ mode: 'standard', default_role: 'student', destination: '/dashboard' });
       setRegistrationContextLoading(false);
       setRegistrationContextError('');
@@ -135,7 +135,7 @@ export default function Auth() {
     setRegistrationContextError('');
     setRegistrationContext(null);
 
-    getPlatformRegistrationContext(journey, {
+    getPlatformRegistrationContext(journey || undefined, {
       level_id: onboardingParams.get('level_id') || '',
       group_id: onboardingParams.get('group_id') || '',
       unit_id: onboardingParams.get('unit_id') || '',
@@ -159,7 +159,7 @@ export default function Auth() {
     return () => {
       active = false;
     };
-  }, [journey, location.search]);
+  }, [journey, location.search, mode]);
 
   useEffect(() => {
     if (mode !== 'register' || !password) {
@@ -309,7 +309,7 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
-    if (journey && (registrationContextLoading || registrationContextError || !registrationContext)) {
+    if (registrationContextLoading || registrationContextError || !registrationContext) {
       setError(registrationContextError || 'Loading your selected pathway. Please wait.');
       return;
     }
@@ -474,18 +474,6 @@ export default function Auth() {
     event.preventDefault();
     setError('');
 
-    const nameError = validateFullNameRules(fullName);
-
-    if (nameError) {
-      setError(nameError);
-      return;
-    }
-
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      setError('Enter a valid email address.');
-      return;
-    }
-
     if (password !== confirm) {
       setError('Your passwords don’t match.');
       return;
@@ -540,7 +528,7 @@ export default function Auth() {
         full_name: fullName.trim(),
         role: selectedRole || registrationContext?.default_role,
         level: selectedLevel || null,
-        journey,
+        journey: registrationContext?.journey || journey,
         referral_code: referralCode
       });
 
