@@ -14,12 +14,12 @@ create table if not exists public.platform_registration_journeys (
   updated_at timestamptz not null default now(),
   constraint platform_registration_journeys_option_table check (option_table in ('platform_entry_options', 'platform_service_options')),
   constraint platform_registration_journeys_pathway check (account_pathway ~ '^[a-z][a-z0-9_]*$'),
-  constraint platform_registration_journeys_role check (required_role in ('student', 'teacher')),
-  constraint platform_registration_journeys_mode check (journey_mode in ('learning', 'teacher', 'service')),
-  constraint platform_registration_journeys_default_role check (default_role in ('student', 'teacher')),
+  constraint platform_registration_journeys_role check (required_role = 'student'),
+  constraint platform_registration_journeys_mode check (journey_mode in ('learning', 'service')),
+  constraint platform_registration_journeys_default_role check (default_role = 'student'),
   constraint platform_registration_journeys_destination check (destination like '/%' and destination not like '//%'),
   constraint platform_registration_journeys_authenticated_destination check (authenticated_destination is null or (authenticated_destination like '/%' and authenticated_destination not like '//%')),
-  constraint platform_registration_journeys_access_check check (access_check in ('none', 'learning_setup', 'employer_membership', 'teacher_profile', 'tutor_profile'))
+  constraint platform_registration_journeys_access_check check (access_check in ('none', 'learning_setup', 'employer_membership', 'tutor_profile'))
 );
 
 alter table public.platform_registration_journeys enable row level security;
@@ -29,7 +29,6 @@ insert into public.platform_registration_journeys (
 )
 values
   ('learn', 'platform_entry_options', 'learn', 'learn', 'student', 'learning', 'student', '/learning/setup', '/dashboard', 'learning_setup'),
-  ('teach', 'platform_service_options', 'teach', 'teach', 'teacher', 'teacher', 'teacher', '/register?journey=teach', '/dashboard', 'teacher_profile'),
   ('candidate', 'platform_entry_options', 'candidate', 'candidate', 'student', 'service', 'student', '/career-hub/candidate/profile', null, 'none'),
   ('employer', 'platform_entry_options', 'employer', 'employer', 'student', 'service', 'student', '/career-hub/employer/register', '/career-hub/employer', 'employer_membership'),
   ('advertiser', 'platform_service_options', 'advertising', 'advertiser', 'student', 'service', 'student', '/advertise/create', null, 'none'),
@@ -48,3 +47,13 @@ on conflict (journey_key) do update set
 
 revoke all on public.platform_registration_journeys from anon, authenticated;
 grant select, insert, update, delete on public.platform_registration_journeys to service_role;
+
+update public.platform_service_options
+set is_active = false,
+    updated_at = now()
+where option_key = 'teach';
+
+update public.platform_entry_options
+set description = 'Offer one-to-one tutoring or promote relevant products and services to Aliver communities.',
+    updated_at = now()
+where option_key = 'service_provider';
