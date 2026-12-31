@@ -103,7 +103,7 @@ export default function Auth() {
     if (mode === 'register' && user?.id && journey) {
       let active = true;
       setRegistrationContextLoading(true);
-      selectPlatformRegistrationJourney(journey)
+      selectPlatformRegistrationJourney(journey, { level_id: onboardingParams.get('level_id') || '' })
         .then((context) => {
           if (active) navigate(context.destination, { replace: true });
         })
