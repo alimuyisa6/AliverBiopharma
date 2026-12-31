@@ -80,6 +80,21 @@ join public.platform_registration_journeys journey
  and journey.is_active = true
 on conflict (user_id, service_key) do nothing;
 
+insert into public.user_service_memberships (user_id, service_key, membership_status)
+select distinct tutor_user.user_id, 'tutor', 'active'
+from (
+  select user_id from public.tutor_profiles
+  union
+  select user_id from public.tutor_applications
+) tutor_user
+where exists (
+  select 1
+  from public.platform_registration_journeys journey
+  where journey.journey_key = 'tutor'
+    and journey.is_active = true
+)
+on conflict (user_id, service_key) do nothing;
+
 revoke all on public.user_service_memberships from anon, authenticated;
 grant select, insert, update, delete on public.user_service_memberships to service_role;
 
