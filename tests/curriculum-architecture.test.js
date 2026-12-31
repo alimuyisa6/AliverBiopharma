@@ -82,3 +82,26 @@ test('Pharmacy diploma and bachelor standards are not conflated', () => {
   assert.match(pharmacy, /not itself a complete university semester-by-semester syllabus/);
   assert.match(architecture, /Do not combine the Diploma module structure with the Bachelor minimum-standards course matrix/);
 });
+
+
+test('active catalogue identity, verification evidence and curriculum mappings are immutable', () => {
+  assert.match(migration, /create or replace function public\\.guard_active_curriculum_catalog_identity/i);
+  assert.match(migration, /before update of country_code, authority, qualification_level, subject_name, curriculum_version/i);
+  assert.match(migration, /create or replace function public\\.guard_active_curriculum_evidence_mutation/i);
+  for (const table of [
+    'curriculum_authorities',
+    'curriculum_source_documents',
+    'curriculum_catalog_groups',
+    'curriculum_catalog_verification',
+    'curriculum_unit_outcomes',
+    'curriculum_practical_activities',
+    'curriculum_assessment_requirements'
+  ]) {
+    assert.match(migration, new RegExp(`create trigger trg_lock_active_${table}`, 'i'));
+  }
+});
+
+test('catalogue and level uniqueness reuse existing database constraints', () => {
+  assert.doesNotMatch(migration, /create unique index if not exists curriculum_catalog_groups_catalog_group_unique/i);
+  assert.doesNotMatch(migration, /create unique index if not exists level_ui_config_level_id_unique/i);
+});
