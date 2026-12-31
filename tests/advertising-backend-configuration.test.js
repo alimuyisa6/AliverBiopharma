@@ -40,7 +40,12 @@ test('advertising frontend delegates step validation and price calculation to th
   assert.match(createPage, /validateAdCampaignStep/);
   assert.match(createPage, /getAdPriceQuote/);
   assert.match(createPage, /config\.workflow_steps/);
+  assert.match(createPage, /config\.fields/);
+  assert.match(createPage, /field\.option_source/);
+  assert.match(createPage, /field\.visibility_rule/);
   assert.doesNotMatch(createPage, /STEP_TITLES/);
+  assert.doesNotMatch(createPage, /About your organisation/);
+  assert.doesNotMatch(createPage, /Choose your audience/);
   assert.doesNotMatch(createPage, /price_multiplier/);
   assert.doesNotMatch(createPage, /if\s*\(currentStep\s*===/);
   assert.doesNotMatch(createPage, /function getDefaultStartDate/);
