@@ -1,6 +1,6 @@
 create table if not exists public.ad_public_content (
   content_key text primary key,
-  content_type text not null check (content_type = 'benefit'),
+  content_type text not null check (content_type in ('benefit', 'landing_copy')),
   title text not null,
   description text not null,
   icon_key text not null,
@@ -65,7 +65,16 @@ insert into public.ad_public_content (content_key, content_type, title, descript
 values
   ('relevant_learners', 'benefit', 'Relevant learners', 'Choose the Biology level, class or Pharmacy programme you want to reach.', 'audience', 1),
   ('clear_campaigns', 'benefit', 'Clear campaigns', 'Add a headline and an image to your advert.', 'campaign', 2),
-  ('responsible_advertising', 'benefit', 'Responsible advertising', 'We review every advert before it goes live.', 'review', 3)
+  ('responsible_advertising', 'benefit', 'Responsible advertising', 'We review every advert before it goes live.', 'review', 3),
+  ('hero_title', 'landing_copy', 'Reach Biology and Pharmacy learners.', 'Show your organisation to Biology and Pharmacy learners.', 'campaign', 1),
+  ('hero_primary_action', 'landing_copy', 'Start your campaign', '', 'campaign', 2),
+  ('hero_secondary_action', 'landing_copy', 'See how it works', '', 'review', 3),
+  ('audiences_heading', 'landing_copy', 'Choose who sees your advert.', 'Pick the learners you want to reach.', 'audience', 4),
+  ('benefits_heading', 'landing_copy', 'Why advertise with Aliver?', 'Share opportunities that fit what learners study.', 'review', 5),
+  ('cta_heading', 'landing_copy', 'Ready to advertise?', 'Choose your audience, write your advert and send it for review.', 'campaign', 6),
+  ('cta_action', 'landing_copy', 'Create campaign', '', 'campaign', 7),
+  ('trust_heading', 'landing_copy', 'Checked before it goes live', 'We check every advert before it appears on Aliver.', 'review', 8),
+  ('audience_badge_heading', 'landing_copy', 'A focused learning audience', 'Biology and Pharmacy learners', 'audience', 9)
 on conflict (content_key) do update set
   content_type = excluded.content_type,
   title = excluded.title,
