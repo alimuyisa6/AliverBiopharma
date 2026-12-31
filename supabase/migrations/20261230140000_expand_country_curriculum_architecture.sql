@@ -37,7 +37,8 @@ create table if not exists public.curriculum_source_documents (
   updated_at timestamptz not null default now(),
   constraint curriculum_source_documents_type_check check (document_type in ('framework', 'syllabus', 'assessment_guideline', 'teacher_guide', 'learner_material', 'qualification_standard', 'regulatory_standard', 'other')),
   constraint curriculum_source_documents_status_check check (verification_status in ('discovered', 'retrieved', 'reviewed', 'verified', 'rejected', 'superseded')),
-  constraint curriculum_source_documents_dates_check check (effective_to is null or effective_from is null or effective_to >= effective_from)
+  constraint curriculum_source_documents_dates_check check (effective_to is null or effective_from is null or effective_to >= effective_from),
+  constraint curriculum_source_documents_verified_check check (verification_status <> 'verified' or (verified_at is not null and verified_by is not null))
 );
 
 alter table public.curriculum_catalogs
@@ -117,7 +118,7 @@ create table if not exists public.curriculum_catalog_verification (
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  constraint curriculum_catalog_verification_stage_check check (verification_stage in ('discovered', 'sourced', 'structured', 'reviewed', 'verified', 'superseded')),
+  constraint curriculum_catalog_verification_stage_check check (verification_stage in ('discovered', 'sourced', 'structured', 'authored', 'reviewed', 'verified', 'superseded')),
   constraint curriculum_catalog_verification_syllabus_check check (syllabus_coverage >= 0 and syllabus_coverage <= 100),
   constraint curriculum_catalog_verification_source_check check (source_coverage >= 0 and source_coverage <= 100),
   constraint curriculum_catalog_verification_catalog_key unique (catalog_id),
@@ -135,6 +136,25 @@ create table if not exists public.curriculum_catalog_verification (
     )
   )
 );
+
+update public.curriculum_catalogs catalog
+set status = 'draft',
+    updated_at = now()
+where catalog.status = 'active'
+  and not exists (
+    select 1
+    from public.curriculum_catalog_verification verification
+    where verification.catalog_id = catalog.id
+      and verification.verification_stage = 'verified'
+      and verification.syllabus_coverage = 100
+      and verification.source_coverage = 100
+      and verification.structure_reviewed = true
+      and verification.outcomes_reviewed = true
+      and verification.practicals_reviewed = true
+      and verification.assessment_reviewed = true
+      and verification.verified_by is not null
+      and verification.verified_at is not null
+  );
 
 create unique index if not exists curriculum_catalog_groups_catalog_group_unique on public.curriculum_catalog_groups(catalog_id, curriculum_group_id);
 create unique index if not exists level_ui_config_level_id_unique on public.level_ui_config(level_id) where level_id is not null;
