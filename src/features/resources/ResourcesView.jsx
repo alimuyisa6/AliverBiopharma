@@ -85,7 +85,7 @@ export default function ResourcesView({ navigate }) {
     <div className="min-h-screen w-full bg-background">
       <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <DynamicActions pageId="resources" className="mb-6" />
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} />
+        <Breadcrumb items={[{ label: pageContent.breadcrumb_home?.title || '', href: '/' }, { label: pageContent.breadcrumb_resources?.title || '' }]} />
 
         <header className="mt-8 grid grid-cols-1 items-center gap-7 rounded-3xl bg-primary-50 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:gap-10 lg:p-10">
           <div className="max-w-3xl">
