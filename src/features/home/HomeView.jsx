@@ -182,7 +182,7 @@ function CurriculumSnapshot({ nodes, sections }) {
           <Breadcrumb
             className="flex-1"
             items={[
-              { label: isPharmacy ? 'Course Units' : 'Topics', onClick: () => setCurrentParent(null) },
+              { label: sections?.section_headings?.curriculum_label || 'Curriculum', onClick: () => setCurrentParent(null) },
               ...breadcrumbs.map((item) => ({ label: item.name })),
             ]}
           />
