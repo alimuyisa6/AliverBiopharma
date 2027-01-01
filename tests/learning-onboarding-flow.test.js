@@ -11,6 +11,8 @@ const auth = await readFile(new URL('../src/pages/Auth.jsx', import.meta.url), '
 const authContext = await readFile(new URL('../src/contexts/AuthContext.jsx', import.meta.url), 'utf8');
 const layout = await readFile(new URL('../src/components/Layout/Layout.jsx', import.meta.url), 'utf8');
 const home = await readFile(new URL('../src/features/home/HomeView.jsx', import.meta.url), 'utf8');
+const dashboard = await readFile(new URL('../src/pages/Dashboard.jsx', import.meta.url), 'utf8');
+const classSwitcher = await readFile(new URL('../src/components/ClassSwitcher/ClassSwitcher.jsx', import.meta.url), 'utf8');
 const assignmentGuard = await readFile(new URL('../supabase/migrations/20261231090849_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
 
 test('learning programme changes are validated against the selected country on the server', () => {
@@ -60,6 +62,9 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.match(authContext, /!new URLSearchParams\(location\.search\)\.has\('level_id'\)/);
   assert.doesNotMatch(layout, /ClassSwitcher/);
   assert.doesNotMatch(home, /ClassSwitcher/);
+  assert.match(dashboard, /ClassSwitcher/);
+  assert.match(classSwitcher, /learning\/setup\?level_id=/);
+  assert.match(classSwitcher, /group\.level_id === level\?\.id/);
   assert.doesNotMatch(home, /isPharmacy|isALevel|activeLevelName.*pharmacy|activeGroupName.*pharmacy|Biology topic|Course Units/);
   assert.doesNotMatch(cards, /isPharmacy|isALevel|Form 5|Form 6|O-Level/);
   assert.doesNotMatch(cards, /activeLevelName|activeGroupName/);
