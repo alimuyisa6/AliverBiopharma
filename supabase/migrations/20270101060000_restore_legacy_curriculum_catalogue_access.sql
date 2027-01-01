@@ -28,20 +28,21 @@ begin
 end;
 $function$;
 
-update public.curriculum_catalogs catalog
-set metadata = coalesce(catalog.metadata, '{}'::jsonb) || jsonb_build_object(
+update public.curriculum_catalogs
+set metadata = coalesce(metadata, '{}'::jsonb) || jsonb_build_object(
       'legacy_access_enabled', true,
-      'legacy_access_reason', 'Grandfathered existing curriculum content pending formal source verification'
+      'legacy_access_reason', 'Grandfathered existing Uganda Lower Secondary Biology content pending formal source verification'
     ),
     status = 'active',
     updated_at = now()
-where catalog.country_code = 'UG'
-  and catalog.subject_name = 'Biology'
-  and catalog.status = 'draft'
+where id = '9ff5acc0-26ef-4c80-92c8-d3657460ca76'
+  and country_code = 'UG'
+  and subject_name = 'Biology'
+  and qualification_level = 'Lower Secondary'
+  and status = 'draft'
   and exists (
     select 1
-    from public.curriculum_catalog_groups mapping
-    join public.curriculum_units unit on unit.group_id = mapping.curriculum_group_id
-    where mapping.catalog_id = catalog.id
+    from public.curriculum_units unit
+    where unit.group_id = 'o-level-form-1'
       and unit.is_active = true
   );
