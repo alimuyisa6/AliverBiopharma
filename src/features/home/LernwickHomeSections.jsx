@@ -51,7 +51,7 @@ function PublicPathways({ user }) {
             {levels.map((level) => {
               const title = level.card_title || level.display_name;
               return (
-                <article key={level.id} className={level.cover_image_path ? 'relative min-w-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md' : 'flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'}>
+                <article key={level.id} className={level.cover_image_path ? 'relative z-10 min-w-0 rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md' : 'flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'}>
                   {level.cover_image_path ? (
                     <div className="relative aspect-[4/3] w-full">
                       <img
@@ -65,10 +65,10 @@ function PublicPathways({ user }) {
                       <button
                         type="button"
                         onClick={() => beginLearning(level.id)}
-                        aria-label={`Explore ${title}`}
-                        className="absolute bottom-[15%] left-[3.5%] z-10 inline-flex h-[8%] w-[35%] items-center justify-center gap-1 rounded-full bg-transparent px-2 text-[clamp(0.65rem,1.2vw,0.9rem)] font-extrabold text-primary-900 transition hover:bg-primary-50/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
+                        aria-label={`Select ${title} level`}
+                        className="absolute bottom-0 left-1/2 z-20 inline-flex h-[10%] w-[38%] -translate-x-1/2 translate-y-1/2 items-center justify-center gap-1 rounded-xl border border-primary-500 bg-primary-500 px-2 text-[clamp(0.58rem,1.05vw,0.9rem)] font-bold leading-tight text-on-primary shadow-sm transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
                       >
-                        Explore <span aria-hidden="true">→</span>
+                        Select this level <span aria-hidden="true">→</span>
                       </button>
                     </div>
                   ) : (
