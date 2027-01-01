@@ -501,13 +501,17 @@ export default function Dashboard() {
       <div className={pageWrap}>
         <section className="rounded-3xl border border-primary-100 bg-primary-900 p-5 text-white  sm:p-8" aria-labelledby="welcome-title">
           <div>
-            <h1 id="welcome-title" className="text-3xl text-white sm:text-4xl lg:text-5xl">
-              Welcome back{userName ? `, ${userName}` : ''}
+            <h1 id="welcome-title" className="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+              {userName ? `Welcome, ${userName}!` : 'Welcome!'}
             </h1>
-            <p id="welcome-subtitle" className="mt-3 max-w-2xl text-primary-100">
-              {platform.rank_title} · {levelName}
-              <span className="mt-1 block text-primary-100">Ready to learn? Check your progress, practise with a quiz, or continue where you left off.</span>
-            </p>
+            <div id="welcome-subtitle" className="mt-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2" aria-label="Learning rank and programme">
+                <span className="inline-flex items-center rounded-full border border-primary-200/40 bg-white/10 px-3 py-1 text-sm font-bold tracking-wide text-white">{platform.rank_title}</span>
+                <span className="text-primary-200" aria-hidden="true">·</span>
+                <span className="inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-extrabold tracking-wide text-primary-950">{levelName}</span>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-primary-100">Ready to learn? Check your progress, practise with a quiz, or continue where you left off.</p>
+            </div>
             {user?.profile?.role === 'teacher' && user?.profile?.is_approved_teacher && user?.profile?.level_approval_status === 'approved' && (
               <Link to="/quiz/review" className={`${sectionLink} mt-4`}>
                 <Icon name="clipboard-check" /> Mark essay submissions
