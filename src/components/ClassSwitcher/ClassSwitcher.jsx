@@ -1,5 +1,6 @@
  /* components/ClassSwitcher/ClassSwitcher.jsx */
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLayout } from '../../contexts/LayoutContext';
 import { useToast } from '../Toast/Toast';
 import Icon from '../Icon/Icon';
@@ -12,11 +13,10 @@ export default function ClassSwitcher({ className = '' }) {
   const { switchGroups, level, switchClass, switching, activeGroupId, isAuthenticated } = useLayout();
   const [open, setOpen] = useState(false);
   const toast = useToast();
+  const navigate = useNavigate();
 
-  const availableGroups = isAuthenticated
-    ? (switchGroups || []).filter((group) => group.level_id === level?.id)
-    : (switchGroups || []);
-  if (!availableGroups.length) return null;
+  const availableGroups = (switchGroups || []).filter((group) => group.level_id === level?.id);
+  if (!isAuthenticated || !availableGroups.length) return null;
 
   const current = availableGroups.find((group) => group.id === activeGroupId) || availableGroups[0];
   const isPharmacy = /pharmacy/i.test(`${level?.display_name || ''} ${level?.name || ''}`);
@@ -36,7 +36,8 @@ export default function ClassSwitcher({ className = '' }) {
     try {
       await switchClass(groupId);
       setOpen(false);
-      toast('Switched successfully', 'success');
+      toast('Class updated. Choose a study topic to continue.', 'success');
+      navigate(level?.id ? `/learning/setup?level_id=${encodeURIComponent(level.id)}` : '/learning/setup', { replace: true });
     } catch (error) {
       console.error('[CLASS_SWITCHER]', error?.message || error);
       toast('Failed to switch', 'error');
