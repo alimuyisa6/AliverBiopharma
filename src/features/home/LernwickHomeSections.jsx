@@ -48,32 +48,46 @@ function PublicPathways({ user }) {
 
         {!loading && !error && levels.length > 0 && (
           <div className="mt-9 grid gap-5 md:grid-cols-3" aria-label="Learning programmes">
-            {levels.map((level) => (
-              <article key={level.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                {level.cover_image_path && (
-                  <img
-                    src={level.cover_image_path}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-48 w-full object-cover sm:h-52"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="text-xl font-extrabold text-primary-900">{level.card_title || level.display_name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-700">{level.branding?.tagline || `Explore ${level.display_name} learning resources.`}</p>
-                  <button
-                    type="button"
-                    onClick={() => beginLearning(level.id)}
-                    className="ab-home-action ab-btn-primary mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                  >
-                    Choose this programme
-                    <span aria-hidden="true">→</span>
-                  </button>
-                </div>
-              </article>
-            ))}
+            {levels.map((level) => {
+              const title = level.card_title || level.display_name;
+              return (
+                <article key={level.id} className={level.cover_image_path ? 'relative min-w-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md' : 'flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'}>
+                  {level.cover_image_path ? (
+                    <div className="relative aspect-[4/3] w-full">
+                      <img
+                        src={level.cover_image_path}
+                        alt={`${title} learning programme at Aliver Biopharm`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <h3 className="sr-only">{title}</h3>
+                      <button
+                        type="button"
+                        onClick={() => beginLearning(level.id)}
+                        aria-label={`Explore ${title}`}
+                        className="absolute bottom-[14.5%] left-[3.5%] z-10 inline-flex h-[8.5%] w-[35%] items-center justify-center gap-1 rounded-full bg-transparent px-2 text-[clamp(0.65rem,1.2vw,0.9rem)] font-extrabold text-primary-900 transition hover:bg-primary-50/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
+                      >
+                        Explore <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <h3 className="text-xl font-extrabold text-primary-900">{title}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-6 text-slate-700">{level.branding?.tagline || `Explore ${level.display_name} learning resources.`}</p>
+                      <button
+                        type="button"
+                        onClick={() => beginLearning(level.id)}
+                        className="ab-home-action ab-btn-primary mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                      >
+                        Choose this programme
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         )}
       </div>
