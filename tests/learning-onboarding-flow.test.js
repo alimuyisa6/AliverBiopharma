@@ -85,16 +85,16 @@ test('learners can change programmes through the validated self-service assignme
   assert.doesNotMatch(onboarding, /Changing your approved learning programme requires an administrator-reviewed curriculum change request/);
   assert.doesNotMatch(onboarding, /Your curriculum selection requires administrator review before it can be changed/);
   assert.match(onboarding, /apply_self_service_learning_assignment/);
-  assert.match(selfServiceAssignment, /request\\.jwt\\.claim\\.role/);
-  assert.match(selfServiceAssignment, /membership\\.service_key = 'learn'/);
-  assert.match(selfServiceAssignment, /catalog\\.country_code = country_code/);
-  assert.match(selfServiceAssignment, /catalog\\.status = 'active'/);
-  assert.match(selfServiceAssignment, /catalog_group\\.curriculum_group_id = p_group_id/);
+  assert.match(selfServiceAssignment, /request\.jwt\.claim\.role/);
+  assert.match(selfServiceAssignment, /membership\.service_key = 'learn'/);
+  assert.match(selfServiceAssignment, /catalog\.country_code = country_code/);
+  assert.match(selfServiceAssignment, /catalog\.status = 'active'/);
+  assert.match(selfServiceAssignment, /catalog_group\.curriculum_group_id = p_group_id/);
   assert.match(selfServiceAssignment, /p_study_unit_id is not null/);
   assert.match(selfServiceAssignment, /active_level_id = p_level_id/);
   assert.match(selfServiceAssignment, /active_curriculum_catalog_id = p_catalog_id/);
   assert.match(selfServiceAssignment, /status = 'cancelled'/);
-  assert.match(selfServiceAssignment, /revoke all on function public\\.apply_self_service_learning_assignment/i);
+  assert.match(selfServiceAssignment, /revoke all on function public\.apply_self_service_learning_assignment/i);
   assert.match(selfServiceAssignment, /to service_role/i);
 });
 
