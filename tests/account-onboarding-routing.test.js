@@ -59,5 +59,6 @@ test('saving learning setup refreshes the authenticated profile before navigatin
   assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
   assert.match(onboarding, /getCountryCatalogAssignments\(country\.code\)/);
   assert.doesNotMatch(setup, /default_group_id/);
-  assert.doesNotMatch(onboarding, /country\.code ===|default_group_id/);
+  assert.doesNotMatch(onboarding, /country\.code ===/);
+  assert.match(onboarding, /default_group_id/);
 });
