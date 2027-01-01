@@ -3,13 +3,14 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [auth, onboarding, context, setup, migration, learningMigration, app, registrationMigration] = await Promise.all([
+const [auth, onboarding, context, setup, migration, learningMigration, assignmentMigration, app, registrationMigration] = await Promise.all([
   read('../lib/auth.js'),
   read('../lib/onboarding.js'),
   read('../src/contexts/AuthContext.jsx'),
   read('../src/features/learning/LearningSetup.jsx'),
   read('../supabase/migrations/20261229050000_add_account_pathway_and_active_study_unit.sql'),
   read('../supabase/migrations/20261230100000_separate_learning_setup_completion.sql'),
+  read('../supabase/migrations/20270101054023_enable_self_service_learning_programme_changes.sql'),
   read('../src/App.jsx'),
   read('../supabase/migrations/20261231143000_configure_registration_journeys.sql')
 ]);
@@ -31,13 +32,13 @@ test('learning setup completion is persisted separately from account onboarding 
   assert.doesNotMatch(auth, /profile\.learning_country_code && profile\.active_level_id && profile\.active_group_id && profile\.active_study_unit_id && profile\.onboarding_completed/);
   assert.match(learningMigration, /add column if not exists learning_setup_completed boolean not null default false/i);
   assert.match(learningMigration, /set learning_setup_completed = true[\s\S]*curriculum_catalog_groups[\s\S]*curriculum_units/i);
-  assert.match(onboarding, /learning_setup_completed: true/);
+  assert.match(assignmentMigration, /learning_setup_completed = p_study_unit_id is not null/);
   const learningPathHandler = onboarding.slice(onboarding.indexOf('async function selectLearningPath'));
   assert.doesNotMatch(learningPathHandler, /onboarding_completed: true/);
   assert.match(auth, /\.eq\('status', 'active'\)/);
   assert.match(auth, /\.eq\('is_active', true\)/);
   assert.match(auth, /if \(catalogueError \|\| groupError \|\| studyError\)/);
-  assert.match(onboarding, /active_study_unit_id: study\.id/);
+  assert.match(assignmentMigration, /active_study_unit_id = p_study_unit_id/);
 });
 
 test('incomplete learning setup is enforced without blocking independent service routes', () => {

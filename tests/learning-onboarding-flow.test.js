@@ -14,6 +14,7 @@ const home = await readFile(new URL('../src/features/home/HomeView.jsx', import.
 const dashboard = await readFile(new URL('../src/pages/Dashboard.jsx', import.meta.url), 'utf8');
 const classSwitcher = await readFile(new URL('../src/components/ClassSwitcher/ClassSwitcher.jsx', import.meta.url), 'utf8');
 const assignmentGuard = await readFile(new URL('../supabase/migrations/20261231090849_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
+const selfServiceAssignment = await readFile(new URL('../supabase/migrations/20270101054023_enable_self_service_learning_programme_changes.sql', import.meta.url), 'utf8');
 
 test('learning programme changes are validated against the selected country on the server', () => {
   assert.match(profile, /curriculum_catalogs/);
@@ -27,7 +28,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
   assert.match(profile, /level_approval_status !== 'approved'/);
   assert.match(onboarding, /one unambiguous active curriculum version for your country/i);
-  assert.match(onboarding, /levelConfig\.level/);
+  assert.match(selfServiceAssignment, /from public\.level_ui_config/i);
   assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);
   assert.doesNotMatch(profile, /levelByTrack|trackByLevelId/);
   assert.doesNotMatch(onboarding, /country\.code ===|level\.id === 'O Level'/);
@@ -73,17 +74,28 @@ test('homepage learning cards and authentication preserve the selected level', (
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
-  assert.match(onboarding, /active_curriculum_catalog_id: selectedCatalogId/);
+  assert.match(onboarding, /p_catalog_id: selectedCatalogId/);
   assert.match(onboarding, /invalidateLearningCountryScope\(ctx\.userId\)/);
   assert.match(onboarding, /entry\.catalog_id === profile\.active_curriculum_catalog_id/);
   assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
-  assert.match(onboarding, /active_study_unit_id: study\.id/);
+  assert.match(onboarding, /p_study_unit_id: study\.id/);
 });
 
-test('initial programme selection cannot change an existing approved level', () => {
-  assert.match(onboarding, /profile\?\.active_level_id && profile\.active_level_id !== level\.id/);
-  assert.match(onboarding, /level_approval_status: 'approved'/);
-  assert.match(onboarding, /\['pending', 'rejected'\]/);
+test('learners can change programmes through the validated self-service assignment workflow', () => {
+  assert.doesNotMatch(onboarding, /Changing your approved learning programme requires an administrator-reviewed curriculum change request/);
+  assert.doesNotMatch(onboarding, /Your curriculum selection requires administrator review before it can be changed/);
+  assert.match(onboarding, /apply_self_service_learning_assignment/);
+  assert.match(selfServiceAssignment, /request\.jwt\.claim\.role/);
+  assert.match(selfServiceAssignment, /and service_key = 'learn'/);
+  assert.match(selfServiceAssignment, /catalog\.country_code = country_code/);
+  assert.match(selfServiceAssignment, /catalog\.status = 'active'/);
+  assert.match(selfServiceAssignment, /catalog_group\.curriculum_group_id = p_group_id/);
+  assert.match(selfServiceAssignment, /p_study_unit_id is not null/);
+  assert.match(selfServiceAssignment, /active_level_id = p_level_id/);
+  assert.match(selfServiceAssignment, /active_curriculum_catalog_id = p_catalog_id/);
+  assert.match(selfServiceAssignment, /status = 'cancelled'/);
+  assert.match(selfServiceAssignment, /revoke all on function public\.apply_self_service_learning_assignment/i);
+  assert.match(selfServiceAssignment, /to service_role/i);
 });
 
 test('public learning cards are limited to active catalogue groups', () => {
