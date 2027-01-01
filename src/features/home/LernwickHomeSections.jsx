@@ -66,9 +66,9 @@ function PublicPathways({ user }) {
                         type="button"
                         onClick={() => beginLearning(level.id)}
                         aria-label={`Select ${title} level`}
-                        className="absolute bottom-[5.2%] left-[48.7%] z-20 inline-flex h-[9.8%] w-[35.5%] -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-primary-900 bg-primary-900 px-2 text-[clamp(0.58rem,1.05vw,0.9rem)] font-bold leading-tight text-white shadow-sm transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
+                        className="absolute bottom-[5.2%] left-[48.7%] z-20 inline-flex h-[10.2%] w-[40%] -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-primary-900 bg-primary-900 px-2 text-[clamp(0.58rem,1.05vw,0.9rem)] font-bold leading-tight text-white shadow-sm transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
                       >
-                        Select this level <span aria-hidden="true">→</span>
+                        Select this level <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 shrink-0"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </button>
                     </div>
                   ) : (
@@ -151,7 +151,7 @@ export function LearningPathways() {
                 </div>
                 <p className="mt-4 text-sm leading-6 text-slate-700">{stage.description}</p>
                 <Link to={stage.destination} className="ab-home-action mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold">
-                  {stage.action}<span aria-hidden="true">↗</span>
+                  {stage.action}<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 shrink-0"><path d="M6 14 14 6M7 6h7v7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </Link>
               </article>
             </li>
