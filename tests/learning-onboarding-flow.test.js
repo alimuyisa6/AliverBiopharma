@@ -71,6 +71,18 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.doesNotMatch(cards, /activeLevelName|activeGroupName/);
 });
 
+test('existing learners automatically restore unambiguous curriculum selections from saved profile data', () => {
+  assert.match(onboarding, /active_level_id, active_group_id, active_study_unit_id, class_name/);
+  assert.match(onboarding, /profile\?\.active_level_id === level_id/);
+  assert.match(onboarding, /profile\.class_name/);
+  assert.match(onboarding, /levelGroups\.length === 1/);
+  assert.match(onboarding, /auto_selected_group_id/);
+  assert.match(onboarding, /auto_selected_study_id/);
+  assert.match(setup, /result\.auto_selected_group_id/);
+  assert.match(setup, /result\.auto_selected_study_id/);
+  assert.match(setup, /result\.studies\?\.some\(\(study\) => study\.id === current\)/);
+});
+
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
