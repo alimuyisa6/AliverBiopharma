@@ -26,6 +26,7 @@ import Container from '../components/Container/Container';
 import ProgressBar, { ProgressRing } from '../components/ProgressBar/ProgressBar';
 import { useI18n } from '../contexts/I18nContext';
 import ReferralDashboard from '../features/referrals/ReferralDashboard';
+import ClassSwitcher from '../components/ClassSwitcher/ClassSwitcher';
 
 const pageWrap = 'mx-auto w-full max-w-7xl space-y-7 px-3 py-6 sm:px-6 sm:py-10 lg:px-8';
 const cardBase = 'overflow-hidden rounded-2xl border shadow-card transition-shadow hover:shadow-card-hover';
@@ -512,6 +513,7 @@ export default function Dashboard() {
                 <Icon name="clipboard-check" /> Mark essay submissions
               </Link>
             )}
+            {user?.profile?.role === 'student' && <div className="mt-5 max-w-sm"><ClassSwitcher /></div>}
           </div>
         </section>
 
