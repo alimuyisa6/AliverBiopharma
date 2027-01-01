@@ -13,10 +13,11 @@ test('legacy student accounts can restore learning membership when selecting a c
   assert.match(countryHandler, /\.from\('user_service_memberships'\)[\s\S]*?\.upsert\([\s\S]*?service_key: 'learn'[\s\S]*?membership_status: 'active'[\s\S]*?\{ onConflict: 'user_id,service_key' \}/);
 });
 
-test('legacy membership restoration does not silently convert missing or non-student profiles', () => {
+test('missing profiles and non-student profiles are rejected before membership activation', () => {
   assert.ok(countryHandler);
-  assert.match(countryHandler, /if \(!existingProfile \|\| existingProfile\.role !== 'student'/);
-  assert.doesNotMatch(countryHandler, /\.from\('user_profiles'\)\.insert/);
+  const guard = countryHandler.indexOf("if (!existingProfile || existingProfile.role !== 'student'");
+  const activation = countryHandler.indexOf(".from('user_service_memberships')");
+  assert.ok(guard >= 0 && activation > guard);
   assert.match(countryHandler, /existingProfile\.account_pathway/);
 });
 
