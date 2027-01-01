@@ -28,7 +28,7 @@ test('learning programme changes are validated against the selected country on t
   assert.match(profile, /group\.level_id !== profile\.active_level_id/);
   assert.match(profile, /level_approval_status !== 'approved'/);
   assert.match(onboarding, /one unambiguous active curriculum version for your country/i);
-  assert.match(onboarding, /levelConfig\.level/);
+  assert.match(selfServiceAssignment, /from public\.level_ui_config/i);
   assert.doesNotMatch(onboarding, /TRACK_BY_LEVEL_ID/);
   assert.doesNotMatch(profile, /levelByTrack|trackByLevelId/);
   assert.doesNotMatch(onboarding, /country\.code ===|level\.id === 'O Level'/);
