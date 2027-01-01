@@ -66,10 +66,8 @@ function PublicPathways({ user }) {
                         type="button"
                         onClick={() => beginLearning(level.id)}
                         aria-label={`Select ${title} level`}
-                        className="absolute bottom-0 left-1/2 z-20 inline-flex h-[10%] w-[38%] -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-primary-500 bg-primary-500 px-2 text-[clamp(0.58rem,1.05vw,0.9rem)] font-bold leading-tight text-on-primary shadow-sm transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
-                      >
-                        Select this level <span aria-hidden="true">→</span>
-                      </button>
+                        className="absolute bottom-[5.2%] left-[48.7%] z-20 h-[9.8%] w-[35.5%] -translate-x-1/2 rounded-full bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+                      />
                     </div>
                   ) : (
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
