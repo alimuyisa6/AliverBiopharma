@@ -26,10 +26,11 @@ test('learner registration does not require curriculum or country selection duri
 test('country and curriculum selection are handled after sign-in in the protected learning setup', () => {
   assert.match(app, /path="\/learning\/setup" element=\{<ProtectedRoute><LearningSetup \/><\/ProtectedRoute>\}/);
   assert.match(app, /function PlatformOnboardingEntry\(\)/);
-  assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>\} \/>/);
+  assert.match(app, /<Route path="\/onboarding" element=\{<PlatformOnboardingEntry \/>} \/>/);
   assert.match(onboarding, /getCountryCatalogAssignments\(country\.code\)/);
   assert.match(onboarding, /visibleGroups\.filter\(\(group\) => group\.level_id === level\.id\)/);
-  assert.doesNotMatch(onboarding, /country\.code ===|default_group_id/);
+  assert.doesNotMatch(onboarding, /country\.code ===/);
+  assert.match(onboarding, /default_group_id/);
   assert.doesNotMatch(learningSetup, /default_group_id/);
   assert.match(app, /function LearningSetupEntryRedirect/);
   assert.match(app, /user\.profile\?\.learning_setup_required/);
@@ -40,4 +41,15 @@ test('country and curriculum selection are handled after sign-in in the protecte
   assert.match(learningSetup, /select_learning_country/);
   assert.match(learningSetup, /select_learning_path/);
   assert.match(onboarding, /requireAuth\(ctx\)/);
+});
+
+test('legacy learner selections are restored from profile data and database configuration', () => {
+  assert.match(onboarding, /active_level_id, active_group_id, active_study_unit_id, class_name, track/);
+  assert.match(onboarding, /legacyLevelId/);
+  assert.match(onboarding, /config\.level/);
+  assert.match(onboarding, /default_group_id/);
+  assert.match(onboarding, /auto_selected_group_id/);
+  assert.match(onboarding, /auto_selected_study_id/);
+  assert.match(learningSetup, /auto_selected_group_id/);
+  assert.match(learningSetup, /auto_selected_study_id/);
 });

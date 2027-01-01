@@ -67,7 +67,12 @@ export default function LearningSetup() {
       .then((result) => {
         if (active) {
           setCatalogue((current) => ({ ...current, ...result }));
-          setGroupId((current) => result.groups?.some((group) => group.id === current) ? current : '');
+          setGroupId((current) => result.groups?.some((group) => group.id === current)
+            ? current
+            : result.auto_selected_group_id || '');
+          setStudyId((current) => result.studies?.some((study) => study.id === current)
+            ? current
+            : result.auto_selected_study_id || '');
         }
       })
       .catch((loadError) => {

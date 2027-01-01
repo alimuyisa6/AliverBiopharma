@@ -15,6 +15,7 @@ const dashboard = await readFile(new URL('../src/pages/Dashboard.jsx', import.me
 const classSwitcher = await readFile(new URL('../src/components/ClassSwitcher/ClassSwitcher.jsx', import.meta.url), 'utf8');
 const assignmentGuard = await readFile(new URL('../supabase/migrations/20261231090849_validate_country_scoped_learning_assignments.sql', import.meta.url), 'utf8');
 const selfServiceAssignment = await readFile(new URL('../supabase/migrations/20270101054023_enable_self_service_learning_programme_changes.sql', import.meta.url), 'utf8');
+const defaultCurriculumGroup = await readFile(new URL('../supabase/migrations/20270101061500_add_default_curriculum_group_configuration.sql', import.meta.url), 'utf8');
 
 test('learning programme changes are validated against the selected country on the server', () => {
   assert.match(profile, /curriculum_catalogs/);
@@ -69,6 +70,20 @@ test('homepage learning cards and authentication preserve the selected level', (
   assert.doesNotMatch(home, /isPharmacy|isALevel|activeLevelName.*pharmacy|activeGroupName.*pharmacy|Biology topic|Course Units/);
   assert.doesNotMatch(cards, /isPharmacy|isALevel|Form 5|Form 6|O-Level/);
   assert.doesNotMatch(cards, /activeLevelName|activeGroupName/);
+});
+
+test('existing learners automatically restore unambiguous curriculum selections from saved profile data', () => {
+  assert.match(onboarding, /active_level_id, active_group_id, active_study_unit_id, class_name, track/);
+  assert.match(onboarding, /legacyLevelId/);
+  assert.match(onboarding, /config\.level/);
+  assert.match(onboarding, /legacyLevelId === level_id/);
+  assert.match(onboarding, /profile\.class_name/);
+  assert.match(onboarding, /levelGroups\.length === 1/);
+  assert.match(onboarding, /auto_selected_group_id/);
+  assert.match(onboarding, /auto_selected_study_id/);
+  assert.match(setup, /result\.auto_selected_group_id/);
+  assert.match(setup, /result\.auto_selected_study_id/);
+  assert.match(setup, /result\.studies\?\.some\(\(study\) => study\.id === current\)/);
 });
 
 test('learning setup completion and resource selection remain server-submitted', () => {
