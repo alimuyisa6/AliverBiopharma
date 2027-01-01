@@ -49,8 +49,8 @@ export default function ClassSwitcher({ className = '' }) {
   return (
     <div className={`relative z-30 w-full min-w-0 max-w-full sm:w-auto sm:max-w-[15rem] ${safeClassName}`.trim()}>
       <div className="mb-2.5">
-        <h2 className="text-lg font-extrabold leading-tight text-primary-950 sm:text-xl">{heading}</h2>
-        <p className="mt-1 text-sm leading-5 text-slate-600">Choose where you want to study.</p>
+        <h2 className="text-lg font-extrabold leading-tight text-white sm:text-xl">{heading}</h2>
+        <p className="mt-1 text-sm font-medium leading-5 text-primary-100">Choose where you want to study.</p>
       </div>
       <button
         type="button"
