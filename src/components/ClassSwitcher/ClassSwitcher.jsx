@@ -93,7 +93,7 @@ export default function ClassSwitcher({ className = '' }) {
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 text-amber-700" aria-hidden="true">
                 <Icon name="security" size="sm" />
               </span>
-              <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">Changing to another curriculum level requires administrator approval.</small></span>
+              <span className="min-w-0"><strong className="block">Your learning pathway</strong><small className="mt-1 block text-amber-900">Your selected curriculum level stays the same when you change class or programme.</small></span>
             </div>
           </div>
         </>
