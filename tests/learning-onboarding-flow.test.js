@@ -72,7 +72,9 @@ test('homepage learning cards and authentication preserve the selected level', (
 });
 
 test('existing learners automatically restore unambiguous curriculum selections from saved profile data', () => {
-  assert.match(onboarding, /active_level_id, active_group_id, active_study_unit_id, class_name/);
+  assert.match(onboarding, /active_level_id, active_group_id, active_study_unit_id, class_name, track/);
+  assert.match(onboarding, /legacyLevelId/);
+  assert.match(onboarding, /config\.level/);
   assert.match(onboarding, /profile\?\.active_level_id === level_id/);
   assert.match(onboarding, /profile\.class_name/);
   assert.match(onboarding, /levelGroups\.length === 1/);
