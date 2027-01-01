@@ -67,7 +67,7 @@ export default function LearningSetup() {
       .then((result) => {
         if (active) {
           setCatalogue((current) => ({ ...current, ...result }));
-          setGroupId((current) => result.groups?.some((group) => group.id === current)
+          setGroupId((current) => result.groups?.some((group) => group.id === current && group.level_id === levelId)
             ? current
             : result.auto_selected_group_id || '');
           setStudyId((current) => result.studies?.some((study) => study.id === current)
@@ -88,7 +88,8 @@ export default function LearningSetup() {
   }, [levelId, countryCode]);
 
   useEffect(() => {
-    if (!levelId || !groupId) {
+    const selectedGroupIsValid = catalogue.groups.some((group) => group.id === groupId && group.level_id === levelId);
+    if (!levelId || !groupId || !selectedGroupIsValid) {
       setCatalogue((current) => ({ ...current, studies: [] }));
       return undefined;
     }
@@ -101,7 +102,12 @@ export default function LearningSetup() {
     getRequest('onboarding', 'learning_options', { level_id: levelId, group_id: groupId, country_code: countryCode })
       .then((result) => {
         if (active) {
-          setCatalogue((current) => ({ ...current, ...result }));
+          setCatalogue((current) => ({
+            ...current,
+            studies: result.studies || [],
+            selected_group: result.selected_group || current.selected_group,
+            study_label: result.study_label || current.study_label
+          }));
           setStudyId((current) => result.studies?.some((study) => study.id === current) ? current : '');
         }
       })
@@ -115,7 +121,7 @@ export default function LearningSetup() {
     return () => {
       active = false;
     };
-  }, [levelId, groupId, countryCode]);
+  }, [levelId, groupId, countryCode, catalogue.groups]);
 
   async function saveLearningSetup() {
     const selectedStudy = catalogue.studies.find((study) => study.id === studyId);
@@ -168,6 +174,9 @@ export default function LearningSetup() {
                 const previousCountry = countryCode;
                 const nextCountry = event.target.value;
                 setCountryCode(nextCountry);
+                setGroupId('');
+                setStudyId('');
+                setCatalogue((current) => ({ ...current, groups: [], studies: [], selected_group: undefined }));
                 setError('');
                 if (!nextCountry) return;
                 setCountrySaving(true);
@@ -187,13 +196,11 @@ export default function LearningSetup() {
                       ...current,
                       country: result?.country,
                       levels: result?.levels || [],
-                      ...(!levelId ? { groups: [], studies: [] } : {}),
+                      groups: [],
+                      studies: [],
+                      selected_group: undefined,
                     }));
-                    if (!result?.levels?.some((level) => level.id === levelId)) {
-                      setLevelId('');
-                      setGroupId('');
-                      setStudyId('');
-                    }
+                    if (!result?.levels?.some((level) => level.id === levelId)) setLevelId('');
                   })
                   .catch((loadError) => setError(loadError?.message || 'No curriculum could be loaded for this country.'))
                   .finally(() => setLoading(false));

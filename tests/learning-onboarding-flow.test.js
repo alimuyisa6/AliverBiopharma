@@ -86,6 +86,14 @@ test('existing learners automatically restore unambiguous curriculum selections 
   assert.match(setup, /result\.studies\?\.some\(\(study\) => study\.id === current\)/);
 });
 
+test('stale legacy groups cannot cross into a different selected learning programme', () => {
+  assert.match(setup, /group\.id === groupId && group\.level_id === levelId/);
+  assert.match(setup, /\[levelId, groupId, countryCode, catalogue\.groups\]/);
+  assert.match(setup, /setGroupId\(''\)/);
+  assert.match(onboarding, /const groups = visibleGroups\.filter\(\(group\) => group\.level_id === level\.id\)/);
+  assert.match(onboarding, /if \(!selectedGroup\) throw new SecurityError\('Learning group is not available for the selected country'/);
+});
+
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
