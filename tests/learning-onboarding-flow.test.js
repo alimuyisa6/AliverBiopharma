@@ -74,11 +74,11 @@ test('homepage learning cards and authentication preserve the selected level', (
 test('learning setup completion and resource selection remain server-submitted', () => {
   assert.match(setup, /apiCall\('onboarding', 'select_learning_path'/);
   assert.match(onboarding, /getCountryCatalogAssignments\(profileCountry\.code\)/);
-  assert.match(onboarding, /active_curriculum_catalog_id: selectedCatalogId/);
+  assert.match(onboarding, /p_catalog_id: selectedCatalogId/);
   assert.match(onboarding, /invalidateLearningCountryScope\(ctx\.userId\)/);
   assert.match(onboarding, /entry\.catalog_id === profile\.active_curriculum_catalog_id/);
   assert.match(setup, /catalog_id: selectedGroup\?\.catalog_id/);
-  assert.match(onboarding, /active_study_unit_id: study\.id/);
+  assert.match(onboarding, /p_study_unit_id: study\.id/);
 });
 
 test('learners can change programmes through the validated self-service assignment workflow', () => {
@@ -86,7 +86,7 @@ test('learners can change programmes through the validated self-service assignme
   assert.doesNotMatch(onboarding, /Your curriculum selection requires administrator review before it can be changed/);
   assert.match(onboarding, /apply_self_service_learning_assignment/);
   assert.match(selfServiceAssignment, /request\.jwt\.claim\.role/);
-  assert.match(selfServiceAssignment, /membership\.service_key = 'learn'/);
+  assert.match(selfServiceAssignment, /and service_key = 'learn'/);
   assert.match(selfServiceAssignment, /catalog\.country_code = country_code/);
   assert.match(selfServiceAssignment, /catalog\.status = 'active'/);
   assert.match(selfServiceAssignment, /catalog_group\.curriculum_group_id = p_group_id/);
