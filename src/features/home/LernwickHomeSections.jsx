@@ -66,7 +66,7 @@ function PublicPathways({ user }) {
                         type="button"
                         onClick={() => beginLearning(level.id)}
                         aria-label={`Explore ${title}`}
-                        className="absolute bottom-[14.5%] left-[3.5%] z-10 inline-flex h-[8.5%] w-[35%] items-center justify-center gap-1 rounded-full bg-transparent px-2 text-[clamp(0.65rem,1.2vw,0.9rem)] font-extrabold text-primary-900 transition hover:bg-primary-50/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
+                        className="absolute bottom-[15%] left-[3.5%] z-10 inline-flex h-[8%] w-[35%] items-center justify-center gap-1 rounded-full bg-transparent px-2 text-[clamp(0.65rem,1.2vw,0.9rem)] font-extrabold text-primary-900 transition hover:bg-primary-50/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 sm:gap-2"
                       >
                         Explore <span aria-hidden="true">→</span>
                       </button>
