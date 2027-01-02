@@ -4,6 +4,9 @@ const PROGRESS_RING_PALETTE = [
   'var(--color-success)',
   'var(--color-warning-text)',
   'var(--color-danger)',
+  'var(--color-violet-500)',
+  'var(--color-teal-500)',
+  'var(--color-amber-500)',
 ];
 
 function hashProgressKey(value) {
@@ -53,7 +56,7 @@ export default function ProgressBar({ value = 0, max = 100, variant = 'primary',
   const numericValue = Number(value);
   const pct = Math.min(100, Math.max(0, (Number.isFinite(numericValue) ? numericValue : 0) / safeMax * 100));
   const variantKey = variant.replace(/^progress-/, '');
-  const supportedVariants = ['primary', 'secondary', 'success', 'warning', 'danger', 'info'];
+  const supportedVariants = ['primary', 'secondary', 'success', 'warning', 'danger', 'info', 'violet', 'teal', 'amber'];
   const colorVariant = supportedVariants.includes(variantKey) ? variantKey : 'primary';
   return (
     <div className={`ab-progress-shell ${size === 'sm' ? 'ab-progress-shell--small' : ''}`}>
