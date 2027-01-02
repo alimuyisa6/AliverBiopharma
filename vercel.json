@@ -1,13 +1,28 @@
- {
+{
   "functions": {
     "api/server.js": {
       "includeFiles": "lib/**"
+    },
+    "api/public-info.js": {
+      "includeFiles": "dist/**"
     }
   },
   "regions": [
     "dub1"
   ],
   "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/api/public-info?section=about"
+    },
+    {
+      "source": "/terms",
+      "destination": "/api/public-info?section=terms"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/public-info?section=privacy"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "/api/server.js?module=seo&path=sitemap"
