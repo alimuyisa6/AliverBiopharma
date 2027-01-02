@@ -47,6 +47,10 @@ const PAGE_METADATA = [
   { match: /^\/(?:login|register)(?:\/|$)/, title: 'Your AliverBiopharm account', description: 'Sign in or create an account to continue learning with AliverBiopharm.' }
 ];
 
+const SITE_ORIGIN = 'https://aliver-biopharma.vercel.app';
+
+const PRIVATE_ROUTE = /^\/(?:dashboard|profile|onboarding|login|register|learning\/setup|tutor\/dashboard|referrals\/activity|advertise\/(?:create|payment))(?:\/|$)/;
+
 export default function Seo() {
   const { platform, siteName, level } = useLayout();
   const location = useLocation();
@@ -56,37 +60,57 @@ export default function Seo() {
     const page = PAGE_METADATA.find((entry) => entry.match.test(location.pathname));
     const title = page ? `${page.title} | ${siteTitle}` : siteTitle;
     const description = page?.description || platform?.description || 'Study biology and pharmacy with clear notes, useful revision tools and exam practice.';
+    const canonicalPath = location.pathname === '/'
+      ? '/'
+      : location.pathname.replace(/\\/+$/, '') || '/';
+    const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+    const image = platform?.og_image_url || `${SITE_ORIGIN}/images/logo.svg`;
 
     document.title = title;
 
     const setMeta = (name, content) => {
-      if (!content) return;
       let element = document.querySelector(`meta[name="${name}"]`);
       if (!element) {
         element = document.createElement('meta');
         element.setAttribute('name', name);
         document.head.appendChild(element);
       }
-      element.setAttribute('content', content);
+      element.setAttribute('content', content || '');
     };
 
     const setProperty = (property, content) => {
-      if (!content) return;
       let element = document.querySelector(`meta[property="${property}"]`);
       if (!element) {
         element = document.createElement('meta');
         element.setAttribute('property', property);
         document.head.appendChild(element);
       }
-      element.setAttribute('content', content);
+      element.setAttribute('content', content || '');
     };
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
 
     setMeta('description', description);
     setMeta('keywords', platform?.keywords || '');
+    setMeta('robots', PRIVATE_ROUTE.test(location.pathname)
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large');
     setProperty('og:title', title);
     setProperty('og:description', description);
-    setProperty('og:image', platform?.og_image_url || '');
+    setProperty('og:image', image);
+    setProperty('og:url', canonicalUrl);
+    setProperty('og:site_name', siteTitle);
     setProperty('og:type', 'website');
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', description);
+    setMeta('twitter:image', image);
 
     const favicon = document.querySelector('link[rel="icon"]');
     if (favicon && platform?.favicon_url) favicon.href = platform.favicon_url;
