@@ -59,7 +59,8 @@ const MODULE_MAP = {
   'career-hub-registry': () => import('../lib/career-hub-registry.js'),
   'career-hub-employer-documents': () => import('../lib/career-hub-employer-documents.js'),
   'career-hub-opportunities': () => import('../lib/career-hub-opportunities.js'),
-  maintenance: () => import('../lib/maintenance.js')
+  maintenance: () => import('../lib/maintenance.js'),
+  seo: () => import('../lib/seo.js')
 };
 
 const CACHE_TTL_SECONDS = {
@@ -67,7 +68,9 @@ const CACHE_TTL_SECONDS = {
   'site-sections:get_all_site_sections': 300,
   'subscriptions:plans': 300,
   'interactions:get_public_stats': 120,
-  'maintenance:status': 15
+  'maintenance:status': 15,
+  'seo:sitemap': 300,
+  'seo:robots': 3600
 };
 
 function applyCachePolicy(req, res, moduleName, path) {
