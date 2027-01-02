@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { getPublicInfoPage } from '../lib/site.js';
 
 const SITE_ORIGIN = 'https://aliver-biopharma.vercel.app';
-const ALLOWED_PAGES = new Set(['about', 'terms', 'privacy']);
+const ALLOWED_PAGES = new Set(['about', 'terms', 'privacy', 'faq']);
 
 function escapeAttribute(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -47,7 +47,7 @@ function renderShell(template, page, section) {
     </footer>
   </div>`;
 
-  const structuredData = JSON.stringify({
+  const structuredData = JSON.stringify(page.structuredData || {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: title,
