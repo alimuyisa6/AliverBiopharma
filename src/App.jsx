@@ -67,8 +67,7 @@ const NotesPage = lazyLoad(() => import('./pages/NotesPage'));
 const PdfLibraryPage = lazyLoad(() => import('./pages/PdfLibraryPage'));
 const Glossary = lazyLoad(() => import('./pages/Glossary'));
 const Recall = lazyLoad(() => import('./pages/Recall'));
-const AboutPage = lazyLoad(() => import('./pages/AboutPage'));
-const LegalPage = lazyLoad(() => import('./pages/LegalPage'));
+const ServerRenderedInfoPage = lazyLoad(() => import('./pages/ServerRenderedInfoPage'));
 const Auth = lazyLoad(() => import('./pages/Auth'));
 const TutorApply = lazyLoad(() => import('./pages/TutorApply'));
 const TutorDashboard = lazyLoad(() => import('./pages/TutorDashboard'));
@@ -304,9 +303,9 @@ function AppRoutes() {
             <Route path="/pdfs" element={<ProtectedRoute><ResourcePageRoute resourceType="pdfs" /></ProtectedRoute>} />
             <Route path="/glossary/:slug" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
             <Route path="/glossary" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/terms" element={<LegalPage type="terms" />} />
-            <Route path="/privacy" element={<LegalPage type="privacy" />} />
+            <Route path="/about" element={<ServerRenderedInfoPage section="about" />} />
+            <Route path="/terms" element={<ServerRenderedInfoPage section="terms" />} />
+            <Route path="/privacy" element={<ServerRenderedInfoPage section="privacy" />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
