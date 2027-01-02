@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getRequest } from '../api/client';
 import Icon from '../components/Icon/Icon';
 
-const RESOURCE_TITLES = {
+const RESOURCE_TONES = {\n  notes: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',\n  question_bank: 'bg-teal-100 text-teal-800 ring-1 ring-teal-200',\n  past_papers: 'bg-amber-100 text-amber-900 ring-1 ring-amber-200'\n};\n\nconst RESOURCE_TITLES = {
   notes: 'Study notes',
   question_bank: 'Question bank',
   past_papers: 'Past papers'
@@ -75,7 +75,7 @@ export default function GuestResourcePreview() {
             {(preview?.items || []).map((item) => (
               <article key={item.id} className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-800">{item.kind}</span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${RESOURCE_TONES[resourceType] || "bg-primary-50 text-primary-800"}`}>{item.kind}</span>
                   <span className="text-xs font-semibold text-muted">{item.subject} · {item.level}</span>
                 </div>
                 <h2 className="mt-4 text-2xl font-bold leading-snug text-primary-900">{item.title}</h2>
