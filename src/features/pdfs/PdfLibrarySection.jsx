@@ -14,7 +14,7 @@ export function PdfLibrarySection({ pdfs, onPreview }) {
 
       {safePdfs.length === 0 ? (
         <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-white px-6 py-12 text-center">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700"><Icon name="document" size="xl" /></span>
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-teal-800"><Icon name="document" size="xl" /></span>
           <p className="text-sm font-semibold text-primary-900">No PDF resources are available for your selected level yet.</p>
           <span className="text-sm text-muted">New study materials will appear here when they’re available.</span>
         </div>
@@ -27,7 +27,7 @@ export function PdfLibrarySection({ pdfs, onPreview }) {
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {safePdfs.filter((pdf) => (pdf.topic || 'General') === topic).map((pdf) => (
                     <article key={pdf.id} className="grid min-w-0 gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700"><Icon name="document" size="lg" /></span>
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-100 text-teal-800"><Icon name="document" size="lg" /></span>
                       <h4 className="text-base font-bold leading-6 text-primary-900">{pdf.title && pdf.title.length > 45 ? `${pdf.title.substring(0, 42)}...` : pdf.title || 'Untitled'}</h4>
                       <p className="text-sm text-muted">{pdf.author || 'Unknown'}</p>
                       <button type="button" className="mt-2 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-primary-800 px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-900" onClick={() => onPreview?.(pdf)}>
@@ -39,7 +39,7 @@ export function PdfLibrarySection({ pdfs, onPreview }) {
               </section>
             ))}
           </div>
-          <aside className="grid gap-3 rounded-2xl bg-primary-50 p-4 lg:sticky lg:top-24">
+          <aside className="grid gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4 lg:sticky lg:top-24">
             <h3 className="text-sm font-extrabold uppercase tracking-wide text-primary-900">Browse learning areas</h3>
             <nav className="grid gap-2" aria-label="PDF topics">
               {topics.map((topic) => (

@@ -9,19 +9,19 @@ import { getResourceOverview } from '../../api/client';
 
 const CATEGORY_PRESENTATION = {
   all: {
-    badge: 'bg-primary-50 text-primary-800',
+    badge: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',
   },
   learn: {
-    badge: 'bg-primary-50 text-primary-800',
+    badge: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',
   },
   practise: {
-    badge: 'bg-accent-soft text-text',
+    badge: 'bg-teal-100 text-teal-800 ring-1 ring-teal-200',
   },
   apply: {
-    badge: 'bg-emerald-50 text-emerald-800',
+    badge: 'bg-amber-100 text-amber-800 ring-1 ring-amber-200',
   },
   review: {
-    badge: 'bg-primary-50 text-primary-800',
+    badge: 'bg-secondary-100 text-secondary-800 ring-1 ring-secondary-200',
   },
 };
 

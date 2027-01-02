@@ -125,7 +125,7 @@ export default function TutorMarketplace() {
   return (
     <main className="min-h-screen w-full bg-background text-foreground">
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <header className="mb-8 grid items-center gap-7 bg-secondary-50 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.72fr)] lg:gap-12">
+        <header className="mb-8 grid items-center gap-7 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.72fr)] lg:gap-12">
           <div className="grid gap-4">
                         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-primary-900 sm:text-5xl lg:text-6xl">Find a tutor who gets it.</h1>
             <p className="max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">Search by subject, level or teaching style.</p>
@@ -133,7 +133,7 @@ export default function TutorMarketplace() {
           <img src={tutorHeroImage} alt="Tutor supporting a learner" className="aspect-[5/4] max-h-[360px] w-full rounded-2xl object-cover object-center" loading="lazy" />
         </header>
 
-        <section className="mb-8 grid gap-3 bg-primary-50 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.4fr)_minmax(12rem,0.4fr)]" aria-label="Tutor filters">
+        <section className="mb-8 grid gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.4fr)_minmax(12rem,0.4fr)]" aria-label="Tutor filters">
           <Input
             type="text"
             aria-label={level === 'Pharmacy' ? 'Search tutors by name, specialty, or course unit' : 'Search tutors by name, specialty, or subject'}
@@ -171,7 +171,7 @@ export default function TutorMarketplace() {
           </select>
         </section>
 
-        <section className="mb-4 flex flex-wrap items-center justify-between gap-3 bg-secondary-50 px-4 py-3" aria-labelledby="available-tutors-heading">
+        <section className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3" aria-labelledby="available-tutors-heading">
           <div><h2 id="available-tutors-heading" className="text-xl font-bold text-primary-900">Available tutors</h2><p className="mt-1 text-sm text-slate-500" role="status">{tutors.length} {tutors.length === 1 ? "tutor" : "tutors"} match your search</p></div>
           {(search || subjectFilter || formatFilter) && <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-primary-700 transition hover:bg-primary-50" onClick={() => { setSearch(""); setSubjectFilter(""); setFormatFilter(""); }}>Clear filters <span aria-hidden="true">×</span></button>}
         </section>
@@ -200,7 +200,7 @@ export default function TutorMarketplace() {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 gap-5 bg-secondary-50 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 rounded-2xl bg-violet-50/70 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3">
             {tutors.map((tutor) => (
               <TutorCard
                 key={tutor.id}

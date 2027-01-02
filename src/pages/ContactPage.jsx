@@ -40,7 +40,7 @@ export default function ContactPage() {
   }, [contactForm]);
 
   return (
-    <main className="w-full bg-primary-50">
+    <main className="w-full bg-background">
       <section className="relative isolate overflow-hidden bg-primary-900 bg-cover bg-[center_40%] text-white max-md:bg-[60%_center] bg-[url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d')] px-5 py-16 sm:py-24">
         <div className="absolute inset-0 bg-primary-900/90" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
@@ -49,7 +49,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="w-full bg-secondary-50 px-5 py-12 sm:py-16">
+      <section className="w-full border-y border-teal-200 bg-teal-50 px-5 py-12 sm:py-16">
         <ContactSection
           contactForm={contactForm}
           contactStatus={contactStatus}

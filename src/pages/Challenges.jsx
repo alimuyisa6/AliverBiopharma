@@ -84,7 +84,7 @@ function EmptyState({ onScope, signedIn = true }) {
         subtitle="Try a short challenge based on what you're studying."
         className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
       />
-      <section className="w-full bg-primary-50 py-7 sm:py-10">
+      <section className="w-full border-y border-violet-200 bg-violet-50 py-7 sm:py-10">
         <div className={UI.container}>
           <div className="grid min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-sm lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)]">
             <div className="flex min-w-0 flex-col items-start justify-center p-6 sm:p-9 lg:p-10">
@@ -107,7 +107,7 @@ function EmptyState({ onScope, signedIn = true }) {
                 </button>
               )}
             </div>
-            <div className="flex min-h-[260px] items-center justify-center bg-primary-100 px-5 py-7 sm:min-h-[340px] sm:px-8 lg:min-h-[420px]">
+            <div className="flex min-h-[260px] items-center justify-center bg-violet-100 px-5 py-7 sm:min-h-[340px] sm:px-8 lg:min-h-[420px]">
               <StorysetIllustration
                 name="onlineTest"
                 alt="Learner getting ready to complete a daily knowledge challenge"
@@ -169,7 +169,7 @@ export default function Challenges() {
           ))}
         </div>
       )}
-      <section className="w-full bg-secondary-50 py-6 sm:py-8">
+      <section className="w-full border-y border-teal-200 bg-teal-50 py-6 sm:py-8">
         <div className={UI.container}>
           <ChallengeCard challenge={data.challenge} onOpen={(route, id) => navigate(route + '?challenge_id=' + encodeURIComponent(id))} />
         </div>

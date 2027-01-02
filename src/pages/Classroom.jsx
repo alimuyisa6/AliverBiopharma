@@ -157,16 +157,16 @@ export default function Classroom() {
 
         <div className="p-5 sm:p-7 lg:p-8">
           <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
+            <div className="flex items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="radio" size="1.25rem" /></span>
               <div><p className="m-0 text-2xl font-extrabold text-text">{liveCount}</p><p className="m-0 text-xs font-semibold text-foreground">Live sessions</p></div>
             </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="calendar-clock" size="1.25rem" /></span>
+            <div className="flex items-center gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-violet-800 shadow-sm"><Icon name="calendar-clock" size="1.25rem" /></span>
               <div><p className="m-0 text-2xl font-extrabold text-text">{upcomingCount}</p><p className="m-0 text-xs font-semibold text-muted">Upcoming sessions</p></div>
             </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary-700 shadow-sm"><Icon name="users" size="1.25rem" /></span>
+            <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-900 shadow-sm"><Icon name="users" size="1.25rem" /></span>
               <div><p className="m-0 text-2xl font-extrabold text-text">{rooms.length}</p><p className="m-0 text-xs font-semibold text-muted">Available rooms</p></div>
             </div>
           </div>

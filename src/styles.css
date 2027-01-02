@@ -28,6 +28,39 @@
   --color-success: #477A45;
   --color-warning: #F37F29;
   --color-danger: #C62828;
+  --color-violet-50: #F5F2FC;
+  --color-violet-100: #EAE5F8;
+  --color-violet-200: #D4C9F1;
+  --color-violet-300: #B8A6E6;
+  --color-violet-400: #967DD8;
+  --color-violet-500: #7357C8;
+  --color-violet-600: #5F45AD;
+  --color-violet-700: #4E3990;
+  --color-violet-800: #3E2E70;
+  --color-violet-900: #302653;
+  --color-violet-ink: var(--color-violet-800);
+  --color-teal-50: #EFF9F9;
+  --color-teal-100: #DDF1F1;
+  --color-teal-200: #BCE3E4;
+  --color-teal-300: #8BCFD1;
+  --color-teal-400: #54B3B7;
+  --color-teal-500: #168A91;
+  --color-teal-600: #12747A;
+  --color-teal-700: #105F64;
+  --color-teal-800: #104D51;
+  --color-teal-900: #103F42;
+  --color-teal-ink: var(--color-teal-800);
+  --color-amber-50: #FFFAEB;
+  --color-amber-100: #FFF1CC;
+  --color-amber-200: #FBE29B;
+  --color-amber-300: #F3CE69;
+  --color-amber-400: #E6B947;
+  --color-amber-500: #D5A52B;
+  --color-amber-600: #B78620;
+  --color-amber-700: #93671D;
+  --color-amber-800: #78531D;
+  --color-amber-900: #64451D;
+  --color-amber-ink: var(--color-amber-800);
   --color-danger-text: var(--color-danger);
   --color-warning-text: color-mix(in srgb, var(--color-warning) 55%, var(--color-text));
   --color-on-warning: #2E2020;
@@ -71,6 +104,9 @@
   --color-section-primary: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
   --color-section-accent: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface));
   --color-section-orange: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+  --color-section-violet: color-mix(in srgb, var(--color-violet-500) 9%, var(--color-surface));
+  --color-section-teal: color-mix(in srgb, var(--color-teal-500) 9%, var(--color-surface));
+  --color-section-amber: color-mix(in srgb, var(--color-amber-500) 12%, var(--color-surface));
   --color-section-deep: #231718;
 
   --shadow-card: none;
@@ -127,6 +163,9 @@
     --color-section-primary: color-mix(in srgb, var(--color-primary) 12%, var(--color-background));
     --color-section-accent: color-mix(in srgb, var(--color-accent) 12%, var(--color-background));
     --color-section-orange: color-mix(in srgb, var(--color-warning) 14%, var(--color-background));
+    --color-section-violet: color-mix(in srgb, var(--color-violet-500) 18%, var(--color-background));
+    --color-section-teal: color-mix(in srgb, var(--color-teal-500) 18%, var(--color-background));
+    --color-section-amber: color-mix(in srgb, var(--color-amber-500) 18%, var(--color-background));
     --color-section-deep: #120909;
   }
 }
@@ -1223,6 +1262,9 @@ html {
 .ab-progress-bar--warning { --ab-progress-color: var(--color-warning-text); }
 .ab-progress-bar--danger { --ab-progress-color: var(--color-danger-text); }
 .ab-progress-bar--info { --ab-progress-color: var(--color-primary-ink); }
+.ab-progress-bar--violet { --ab-progress-color: var(--color-violet-500); }
+.ab-progress-bar--teal { --ab-progress-color: var(--color-teal-500); }
+.ab-progress-bar--amber { --ab-progress-color: var(--color-amber-500); }
 
 .ab-progress-label {
   position: absolute;
