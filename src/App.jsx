@@ -304,9 +304,9 @@ function AppRoutes() {
             <Route path="/pdfs" element={<ProtectedRoute><ResourcePageRoute resourceType="pdfs" /></ProtectedRoute>} />
             <Route path="/glossary/:slug" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
             <Route path="/glossary" element={<ProtectedRoute><FeatureRoute feature="glossary"><Glossary /></FeatureRoute></ProtectedRoute>} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/terms" element={<LegalPage type="terms" />} />
-            <Route path="/privacy" element={<LegalPage type="privacy" />} />
+            <Route path="/about" element={<ServerRenderedInfoPage section="about" />} />
+            <Route path="/terms" element={<ServerRenderedInfoPage section="terms" />} />
+            <Route path="/privacy" element={<ServerRenderedInfoPage section="privacy" />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
