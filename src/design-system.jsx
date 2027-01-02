@@ -186,6 +186,12 @@ export function Icon({ name, size = 'md', className = '', strokeWidth = 2, ...pr
 }
 
 /** Reusable Tailwind v4 class contracts. Keep class names literal for scanning. */
+export const SECTION_TONES = Object.freeze({
+  violet: { surface: 'bg-violet-50', soft: 'bg-violet-100', border: 'border-violet-200', decorative: 'bg-violet-300', marker: 'bg-violet-400 text-violet-950', accent: 'bg-violet-500', interactive: 'hover:bg-violet-600', body: 'text-violet-700', heading: 'text-violet-800', deep: 'bg-violet-900 text-white' },
+  teal: { surface: 'bg-teal-50', soft: 'bg-teal-100', border: 'border-teal-200', decorative: 'bg-teal-300', marker: 'bg-teal-400 text-teal-950', accent: 'bg-teal-500', interactive: 'hover:bg-teal-600', body: 'text-teal-700', heading: 'text-teal-800', deep: 'bg-teal-900 text-white' },
+  amber: { surface: 'bg-amber-50', soft: 'bg-amber-100', border: 'border-amber-200', decorative: 'bg-amber-300', marker: 'bg-amber-400 text-amber-950', accent: 'bg-amber-500', interactive: 'hover:bg-amber-600', body: 'text-amber-700', heading: 'text-amber-800', deep: 'bg-amber-900 text-white' }
+});
+
 export const UI = Object.freeze({
   page: 'mx-auto w-full max-w-7xl min-w-0 px-4 py-6 sm:px-6 sm:py-9 lg:px-8',
   section: 'min-w-0 space-y-6',
