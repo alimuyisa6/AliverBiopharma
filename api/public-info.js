@@ -54,17 +54,17 @@ function renderShell(template, page, section) {
     description,
     url: canonical,
     isPartOf: { '@type': 'WebSite', name: 'AliverBiopharm', url: SITE_ORIGIN }
-  }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+  }).replace(/</g, '\u003c').replace(/>/g, '\u003e').replace(/&/g, '\u0026');
   const headTags = [
-    [/<meta\\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${escapeAttribute(description)}">`],
-    [/<link\\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonical}">`],
-    [/<meta\\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${escapeAttribute(title)}">`],
-    [/<meta\\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${escapeAttribute(description)}">`],
-    [/<meta\\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${canonical}">`],
-    [/<meta\\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${escapeAttribute(title)}">`],
-    [/<meta\\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${escapeAttribute(description)}">`]
+    [/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${escapeAttribute(description)}">`],
+    [/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonical}">`],
+    [/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${escapeAttribute(title)}">`],
+    [/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${escapeAttribute(description)}">`],
+    [/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${canonical}">`],
+    [/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${escapeAttribute(title)}">`],
+    [/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${escapeAttribute(description)}">`]
   ];
-  let document = template.replace(/<title>[\\s\\S]*?<\\/title>/i, `<title>${escapeAttribute(title)}</title>`);
+  let document = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(title)}</title>`);
   const missingTags = [];
   for (const [tagPattern, tag] of headTags) {
     if (tagPattern.test(document)) document = document.replace(tagPattern, tag);
