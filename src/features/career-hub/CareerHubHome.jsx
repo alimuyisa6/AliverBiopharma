@@ -64,16 +64,16 @@ export default function CareerHubHome() {
         <p>We look beyond job titles. Your skills, experience, work preferences and salary expectations all matter.</p>
       </section>
       <section className="career-hub-principles" aria-label="How Career Hub works">
-        <article className="career-hub-principle">
-          <h3>Find work in your field</h3>
+        <article className="career-hub-principle rounded-xl border border-violet-200 bg-violet-50">
+          <h3 className="text-violet-800">Find work in your field</h3>
           <p>See jobs related to your training and experience.</p>
         </article>
         <article className="career-hub-principle">
-          <h3>Know the details</h3>
+          <h3 className="text-violet-800">Know the details</h3>
           <p>Check the duties, qualifications, work setup and pay before you apply.</p>
         </article>
         <article className="career-hub-principle">
-          <h3>You're in control</h3>
+          <h3 className="text-violet-800">You're in control</h3>
           <p>Employers don't see your identity or private documents until you agree to an introduction.</p>
         </article>
       </section>
