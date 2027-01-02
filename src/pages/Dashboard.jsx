@@ -38,6 +38,11 @@ const cardAmber = `${cardBase} border-amber-200 bg-amber-50`;
 const panelHeaderViolet = 'flex flex-wrap items-center justify-between gap-3 border-b border-violet-200 bg-violet-100 px-3 py-4 sm:px-6';
 const panelHeaderTeal = 'flex flex-wrap items-center justify-between gap-3 border-b border-teal-200 bg-teal-100 px-3 py-4 sm:px-6';
 const panelHeaderAmber = 'flex flex-wrap items-center justify-between gap-3 border-b border-amber-200 bg-amber-100 px-3 py-4 sm:px-6';
+const paletteEmphasis = {
+  violet: 'text-violet-800',
+  teal: 'text-teal-800',
+  amber: 'text-amber-800'
+};
 const panelHeader = 'flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-50/70 px-3 py-4 sm:px-6';
 const panelBody = 'space-y-4 p-3 sm:p-6';
 const panelTitle = 'text-xl font-extrabold text-primary-950 sm:text-2xl';
@@ -1370,7 +1375,7 @@ export default function Dashboard() {
                   )}
                   {recentActivityMix.some((item) => item.value > 0) && (
                     <div className={insightChart}>
-                      <ChartBlock><DonutChart data={recentActivityMix.map((item) => item.value)} labels={recentActivityMix.map((item) => item.label)} segmentColors={['var(--color-primary-600)', 'var(--color-secondary-600)', 'var(--color-success)', 'var(--color-accent-orange)']} title="Learning Activity Distribution" subtitle="A view of your recent reading, quiz, recall, and flashcard activity." height={220} /></ChartBlock>
+                      <ChartBlock><DonutChart data={recentActivityMix.map((item) => item.value)} labels={recentActivityMix.map((item) => item.label)} segmentColors={['var(--color-violet-500)', 'var(--color-teal-500)', 'var(--color-amber-500)', 'var(--color-secondary-500)']} title="Learning Activity Distribution" subtitle="A view of your recent reading, quiz, recall, and flashcard activity." height={220} /></ChartBlock>
                       <p className={graphGuide}>Each segment represents a type of learning activity recorded recently. Compare the segments to see how your recent study time is distributed across reading, quizzes, recall practice, and flashcards.</p>
                     </div>
                   )}
