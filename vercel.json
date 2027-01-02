@@ -24,6 +24,10 @@
       "destination": "/api/public-info?section=privacy"
     },
     {
+      "source": "/faq",
+      "destination": "/api/public-info?section=faq"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/server.js?module=seo&path=sitemap"
     },
