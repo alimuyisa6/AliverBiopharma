@@ -32,6 +32,9 @@ jobs:
       - name: Check backend JavaScript syntax
         run: |
           node --check api/server.js
+          node --check api/public-info.js
+          node --check lib/site.js
+          node --check lib/seo.js
           node --check lib/auth.js
           node --check lib/onboarding.js
           node --check lib/classroom.js
