@@ -10,7 +10,7 @@ export function FlashcardSection({ headingTitle, headingSubtitle, onStartStudy, 
   ];
 
   return (
-    <section id="flashcards" className="w-full bg-primary-50 px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="flashcards-intro-title">
+    <section id="flashcards" className="w-full bg-violet-50 px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-labelledby="flashcards-intro-title">
       <div className="mx-auto grid w-full max-w-7xl gap-7">
         <header className="grid gap-3"><h2 id="flashcards-intro-title" className="text-3xl font-extrabold leading-tight text-primary-900 sm:text-4xl">{headingTitle || 'Transform the way you retain complex scientific concepts through active recall'}</h2><p className="max-w-3xl text-sm leading-7 text-muted sm:text-base">{headingSubtitle || 'Flip cards, typed answers, multiple choice and structure identification — all in one adaptive system.'}</p></header>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
