@@ -11,6 +11,7 @@ alter table public.testimonials
   add column if not exists consented_at timestamptz,
   add column if not exists verified_at timestamptz,
   add column if not exists reviewed_at timestamptz,
+  add column if not exists reviewed_at timestamptz,
   add column if not exists verification_snapshot jsonb not null default '{}'::jsonb,
   add column if not exists moderation_reason text,
   add column if not exists withdrawn_at timestamptz,
