@@ -493,11 +493,10 @@ headings
 
 export async function getInfoSection(section) {
   const { getCached, setCache } = await import('../utils/cache');
-  const cacheKey = section === 'about' ? 'about_page' : `legal_${section}`;
+  const cacheKey = `server_html_info_v2_${section}`;
   const cached = getCached(cacheKey);
 
-  if (cached) {
-    // Cache-first: public informational pages render immediately. Refresh in the background.
+  if (cached?.html) {
     getRequest('site-sections', 'get_info_section', { section })
       .then((data) => setCache(cacheKey, data))
       .catch(() => {});
@@ -505,6 +504,7 @@ export async function getInfoSection(section) {
   }
 
   const data = await getRequest('site-sections', 'get_info_section', { section });
+  if (!data?.html) throw new Error('Page content is unavailable.');
   setCache(cacheKey, data);
   return data;
 }
