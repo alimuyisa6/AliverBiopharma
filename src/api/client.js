@@ -496,20 +496,8 @@ export async function getInfoSection(section) {
 }
 
 export async function getInfoSectionHtml(section) {
-  const { getCached, setCache } = await import('../utils/cache');
-  const cacheKey = `server_html_info_v3_${section}`;
-  const cached = getCached(cacheKey);
-
-  if (cached?.html) {
-    getRequest('site-sections', 'get_info_section_html', { section })
-      .then((data) => setCache(cacheKey, data))
-      .catch(() => {});
-    return cached;
-  }
-
   const data = await getRequest('site-sections', 'get_info_section_html', { section });
   if (!data?.html) throw new Error('Page content is unavailable.');
-  setCache(cacheKey, data);
   return data;
 }
 
