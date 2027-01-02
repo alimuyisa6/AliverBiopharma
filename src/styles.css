@@ -1262,6 +1262,9 @@ html {
 .ab-progress-bar--warning { --ab-progress-color: var(--color-warning-text); }
 .ab-progress-bar--danger { --ab-progress-color: var(--color-danger-text); }
 .ab-progress-bar--info { --ab-progress-color: var(--color-primary-ink); }
+.ab-progress-bar--violet { --ab-progress-color: var(--color-violet-500); }
+.ab-progress-bar--teal { --ab-progress-color: var(--color-teal-500); }
+.ab-progress-bar--amber { --ab-progress-color: var(--color-amber-500); }
 
 .ab-progress-label {
   position: absolute;
