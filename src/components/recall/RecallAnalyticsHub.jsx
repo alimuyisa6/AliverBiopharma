@@ -16,7 +16,7 @@ const GRAPH_TYPES = [
     key: 'weekly_xp',
     title: 'Weekly XP Progress',
     icon: 'chart-line',
-    color: 'var(--color-primary-500)',
+    color: 'var(--color-violet-500)',
     description: 'Track your XP earnings over the last 7 days. This shows your learning momentum and consistency.',
     insight: 'Consistent daily practice leads to steady XP growth. Aim for at least 20 XP per day to maintain your streak.'
   },
@@ -32,7 +32,7 @@ const GRAPH_TYPES = [
     key: 'topic_mastery',
     title: 'Topic Mastery Radar',
     icon: 'bullseye',
-    color: 'var(--color-primary-900)',
+    color: 'var(--color-teal-700)',
     description: 'Compare your mastery across all biology topics. Each axis represents a topic, and the shape shows your strengths.',
     insight: 'A balanced shape means well-rounded knowledge. If one side is flat, focus more on that topic.'
   },
@@ -40,7 +40,7 @@ const GRAPH_TYPES = [
     key: 'questions_per_topic',
     title: 'Questions per Topic',
     icon: 'chart-bar',
-    color: 'var(--color-secondary-600)',
+    color: 'var(--color-amber-600)',
     description: 'See how many questions you have answered in each topic. This shows where you spend your study time.',
     insight: 'Make sure your study time is distributed. Over-focusing on one topic may leave gaps elsewhere.'
   }
