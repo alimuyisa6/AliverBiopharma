@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getInfoSection } from '../api/client';
+import { getInfoSectionHtml } from '../api/client';
 
 export default function ServerRenderedInfoPage({ section }) {
   const [page, setPage] = useState(null);
@@ -11,7 +11,7 @@ export default function ServerRenderedInfoPage({ section }) {
     let active = true;
     setLoading(true);
     setFailed(false);
-    getInfoSection(section)
+    getInfoSectionHtml(section)
       .then((result) => {
         if (!active) return;
         setPage(result);
