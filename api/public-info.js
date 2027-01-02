@@ -47,6 +47,14 @@ function renderShell(template, page, section) {
     </footer>
   </div>`;
 
+  const structuredData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'AliverBiopharm', url: SITE_ORIGIN }
+  }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   return template
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${escapeAttribute(description)}">`)
@@ -56,6 +64,7 @@ function renderShell(template, page, section) {
     .replace(/<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${canonical}">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/i, `<meta name="twitter:title" content="${escapeAttribute(title)}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/i, `<meta name="twitter:description" content="${escapeAttribute(description)}">`)
+    .replace('</head>', '<script type="application/ld+json">' + structuredData + '</script></head>')
     .replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
     .replace(/\s*<link[^>]+rel="modulepreload"[^>]*>/gi, '')
     .replace(/\s*<script[^>]+src="\/js\/bootstrap\.js"[^>]*><\/script>/i, '')
