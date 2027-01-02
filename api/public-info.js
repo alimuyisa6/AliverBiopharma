@@ -57,6 +57,7 @@ function renderShell(template, page, section) {
     .replace(/<meta name="twitter:title" content="[^"]*">/i, `<meta name="twitter:title" content="${escapeAttribute(title)}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/i, `<meta name="twitter:description" content="${escapeAttribute(description)}">`)
     .replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+    .replace(/\s*<link[^>]+rel="modulepreload"[^>]*>/gi, '')
     .replace(/\s*<script[^>]+src="\/js\/bootstrap\.js"[^>]*><\/script>/i, '')
     .replace(/\s*<script[^>]+type="module"[^>]*><\/script>/i, '');
 }
@@ -80,6 +81,7 @@ export default async function handler(req, res) {
     return res.status(200).send(document);
   } catch (error) {
     console.error('[PUBLIC_INFO_RENDER_ERROR]', error?.message || 'Render failed');
-    return res.status(error?.statusCode || 503).setHeader('Cache-Control', 'no-store').send('This page is temporarily unavailable. Please try again shortly.');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(error?.statusCode || 503).send('This page is temporarily unavailable. Please try again shortly.');
   }
 }
