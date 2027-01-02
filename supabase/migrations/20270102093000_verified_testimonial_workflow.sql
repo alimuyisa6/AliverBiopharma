@@ -54,10 +54,10 @@ comment on column public.testimonials.display_name_consent is
 comment on column public.testimonials.institution_consent is
   'Separate permission to publish the supplied institution name.';
 
-revoke insert, update, delete on table public.testimonials from anon, authenticated;
+revoke all on table public.testimonials from anon, authenticated;
+grant all on table public.testimonials to service_role;
 
 create schema if not exists private;
-revoke all on schema private from public, anon, authenticated;
 
 create or replace function private.log_testimonial_status_change()
 returns trigger
