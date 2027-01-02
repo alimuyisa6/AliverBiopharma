@@ -48,7 +48,7 @@ export default function Advertise() {
         </div>
       </section>
 
-      <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="advertise-programmes-title">
+      <section className="w-full border-y border-amber-200 bg-amber-50 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="advertise-programmes-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="advertise-programmes-title" className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{copy.audiences_heading?.title}</h2>
@@ -63,7 +63,7 @@ export default function Advertise() {
         </div>
       </section>
 
-      <section className="w-full bg-secondary-50 px-5 py-16 sm:px-8 sm:py-20" id="how-it-works" aria-labelledby="advertise-benefits-title">
+      <section className="w-full border-y border-teal-200 bg-teal-50 px-5 py-16 sm:px-8 sm:py-20" id="how-it-works" aria-labelledby="advertise-benefits-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="advertise-benefits-title" className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">{copy.benefits_heading?.title}</h2>
@@ -71,7 +71,7 @@ export default function Advertise() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {content.benefits.map(benefit=><article className="rounded-2xl border border-border bg-white p-7  transition  hover:" key={benefit.content_key}>
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent"><AdStepIcon name={benefit.icon_key} size={28} /></div>
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-teal-800"><AdStepIcon name={benefit.icon_key} size={28} /></div>
               <h3 className="mt-5 text-xl font-bold text-primary-900">{benefit.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{benefit.description}</p>
             </article>)}
@@ -79,12 +79,12 @@ export default function Advertise() {
         </div>
       </section>
 
-      <section className="w-full bg-primary-50 px-5 py-16 sm:px-8 sm:py-20" id="start">
+      <section className="w-full border-y border-violet-200 bg-violet-50 px-5 py-16 sm:px-8 sm:py-20" id="start">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
           <div className="max-w-2xl">
                         <h2 className="mt-3 text-3xl font-extrabold text-primary-900 sm:text-4xl">{copy.cta_heading?.title}</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">{copy.cta_heading?.description}</p>
-            <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-secondary-500 px-6 py-3 font-bold text-white  transition hover:bg-secondary-600">{copy.cta_action?.title} <Icon name="arrow-right" /></Link>
+            <Link to="/advertise/create" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-violet-700 px-6 py-3 font-bold text-white transition hover:bg-violet-800">{copy.cta_action?.title} <Icon name="arrow-right" /></Link>
           </div>
           <div className="flex gap-4 rounded-2xl border border-border bg-white p-6 ">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary-700"><AdStepIcon name={copy.trust_heading?.icon_key || "review"} size={34} /></span>
