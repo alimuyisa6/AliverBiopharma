@@ -49,7 +49,7 @@ const PAGE_METADATA = [
 
 const SITE_ORIGIN = 'https://aliver-biopharma.vercel.app';
 
-const PRIVATE_ROUTE = /^\/(?:dashboard|profile|onboarding|login|register|learning|notes|pdfs|flashcards|recall|question-bank|quiz|past-papers|glossary|curriculum|career-hub|classroom|challenges|clinical-simulations|referrals|community|c|tutor\/(?:dashboard|apply)|advertise\/(?:create|payment)|resources\/(?!preview(?:\/|$)))(?:\/|$)/;
+const PRIVATE_ROUTE = /^\/(?:dashboard|profile|onboarding|login|register|learning|notes|pdfs|flashcards|recall|question-bank|quiz|past-papers|glossary|curriculum|career-hub|classroom|challenges|clinical-simulations|referrals|community|c|tutor\/(?:dashboard|apply)|advertise\/(?:create|payment))(?:\/|$)|^\/resources\/(?!preview(?:\/|$))[^/]+(?:\/|$)/;
 
 export default function Seo() {
   const { platform, siteName, level } = useLayout();
