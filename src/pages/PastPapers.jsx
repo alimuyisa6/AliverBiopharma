@@ -563,7 +563,7 @@ export default function PastPapers() {
 
   return (
     <ResourcePageShell mainClassName="min-h-screen bg-background text-foreground" contentClassName="w-full p-0">
-      <div className="w-full bg-primary-50 px-4 py-10 sm:px-6 lg:py-14">
+      <div className="w-full border-y border-violet-200 bg-violet-50 px-4 py-10 sm:px-6 lg:py-14">
         <div className="mx-auto max-w-7xl">
           <div className="grid max-w-4xl gap-4">
             <div className="flex items-center justify-between gap-6">
@@ -852,7 +852,7 @@ export default function PastPapers() {
                 className={`relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${paper.is_premium ? 'border-secondary-300' : 'border-border hover:border-primary-300'}`}
               >
                 <span className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-bold ${paper.is_premium ? 'bg-secondary-100 text-secondary-900' : 'bg-success-soft text-secondary-800'}`} aria-label={paper.is_premium ? 'Premium resource' : 'Free resource'}>{paper.is_premium ? 'Premium' : 'Free'}</span>
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-violet-100">
                   <img
                     src={paper.cover_image_url || paper.thumbnail_url || paper.image_url || 'https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop'}
                     alt={paper.subject ? `${paper.subject} past paper` : paper.title}
