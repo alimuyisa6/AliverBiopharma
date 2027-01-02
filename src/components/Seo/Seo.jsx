@@ -62,7 +62,7 @@ export default function Seo() {
     const description = page?.description || platform?.description || 'Study biology and pharmacy with clear notes, useful revision tools and exam practice.';
     const canonicalPath = location.pathname === '/'
       ? '/'
-      : location.pathname.replace(/\\/+$/, '') || '/';
+      : location.pathname.replace(/\/+$/, '') || '/';
     const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
     const image = platform?.og_image_url || `${SITE_ORIGIN}/images/logo.svg`;
 
