@@ -3,7 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { getRequest } from '../api/client';
 import Icon from '../components/Icon/Icon';
 
-const RESOURCE_TONES = {\n  notes: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',\n  question_bank: 'bg-teal-100 text-teal-800 ring-1 ring-teal-200',\n  past_papers: 'bg-amber-100 text-amber-900 ring-1 ring-amber-200'\n};\n\nconst RESOURCE_TITLES = {
+const RESOURCE_TONES = {
+  notes: 'bg-violet-100 text-violet-800 ring-1 ring-violet-200',
+  question_bank: 'bg-teal-100 text-teal-800 ring-1 ring-teal-200',
+  past_papers: 'bg-amber-100 text-amber-900 ring-1 ring-amber-200'
+};
+
+const RESOURCE_TITLES = {
   notes: 'Study notes',
   question_bank: 'Question bank',
   past_papers: 'Past papers'
