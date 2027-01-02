@@ -135,10 +135,10 @@ const learningStages = [
 
 export function LearningPathways() {
   const stagePalette = {
-    violet: { card: 'border-violet-200 bg-violet-50 ring-1 ring-violet-300', wash: 'bg-violet-100', marker: 'bg-violet-400 text-violet-900', progress: 'bg-violet-500', action: 'text-violet-600 hover:bg-violet-600 hover:text-white focus-visible:outline-violet-500', number: 'bg-violet-900 text-white', title: 'text-violet-800', body: 'text-violet-700', deep: 'bg-violet-900 text-white' },
-    teal: { card: 'border-teal-200 bg-teal-50 ring-1 ring-teal-300', wash: 'bg-teal-100', marker: 'bg-teal-400 text-teal-900', progress: 'bg-teal-500', action: 'text-teal-600 hover:bg-teal-600 hover:text-white focus-visible:outline-teal-500', number: 'bg-teal-900 text-white', title: 'text-teal-800', body: 'text-teal-700', deep: 'bg-teal-900 text-white' },
-    amber: { card: 'border-amber-200 bg-amber-50 ring-1 ring-amber-300', wash: 'bg-amber-100', marker: 'bg-amber-400 text-amber-900', progress: 'bg-amber-500', action: 'text-amber-600 hover:bg-amber-600 hover:text-white focus-visible:outline-amber-500', number: 'bg-amber-900 text-white', title: 'text-amber-800', body: 'text-amber-700', deep: 'bg-amber-900 text-white' },
-    green: { card: 'border-secondary-200 bg-secondary-50', wash: 'bg-secondary-100', marker: 'bg-secondary-400 text-secondary-900', progress: 'bg-secondary-500', action: 'text-secondary-600 hover:bg-secondary-600 hover:text-white focus-visible:outline-secondary-500', number: 'bg-secondary-900 text-white', title: 'text-secondary-800', body: 'text-secondary-700', deep: 'bg-secondary-900 text-white' }
+    violet: { card: 'border-violet-200 bg-violet-50 ring-1 ring-violet-300', wash: 'bg-violet-100', marker: 'bg-violet-400 text-violet-900', progress: 'bg-violet-500', action: 'text-violet-600 hover:bg-violet-600 hover:text-white focus-visible:outline-violet-500', number: 'bg-violet-900 text-white', title: 'text-violet-800', body: 'text-violet-700' },
+    teal: { card: 'border-teal-200 bg-teal-50 ring-1 ring-teal-300', wash: 'bg-teal-100', marker: 'bg-teal-400 text-teal-900', progress: 'bg-teal-500', action: 'text-teal-600 hover:bg-teal-600 hover:text-white focus-visible:outline-teal-500', number: 'bg-teal-900 text-white', title: 'text-teal-800', body: 'text-teal-700' },
+    amber: { card: 'border-amber-200 bg-amber-50 ring-1 ring-amber-300', wash: 'bg-amber-100', marker: 'bg-amber-400 text-amber-900', progress: 'bg-amber-500', action: 'text-amber-600 hover:bg-amber-600 hover:text-white focus-visible:outline-amber-500', number: 'bg-amber-900 text-white', title: 'text-amber-800', body: 'text-amber-700' },
+    green: { card: 'border-secondary-200 bg-secondary-50', wash: 'bg-secondary-100', marker: 'bg-secondary-400 text-secondary-900', progress: 'bg-secondary-500', action: 'text-secondary-600 hover:bg-secondary-600 hover:text-white focus-visible:outline-secondary-500', number: 'bg-secondary-900 text-white', title: 'text-secondary-800', body: 'text-secondary-700' }
   };
   const stages = learningStages;
   return (
@@ -157,8 +157,10 @@ export function LearningPathways() {
                     <span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-extrabold tabular-nums ${stagePalette[stage.palette].number}`}>{stage.number}</span>
                     <h3 className={`mt-3 text-xl font-extrabold ${stagePalette[stage.palette].title}`}>{stage.title}</h3>
                   </div>
-                  <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-white/80 ${stagePalette[stage.palette].marker}`}>
-                    <img src={stage.image} alt="" aria-hidden="true" className="h-10 w-10 object-contain" loading="lazy" decoding="async" />
+                  <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 ${stagePalette[stage.palette].wash} ${stagePalette[stage.palette].card.split(' ')[0].replace('border-', 'border-')}`}>
+                    <span className={`grid h-10 w-10 place-items-center rounded-xl ${stagePalette[stage.palette].marker}`}>
+                      <img src={stage.image} alt="" aria-hidden="true" className="h-8 w-8 object-contain" loading="lazy" decoding="async" />
+                    </span>
                   </span>
                 </div>
                 <div className={`mt-4 h-1.5 w-16 rounded-full ${stagePalette[stage.palette].progress}`} aria-hidden="true" />
