@@ -53,3 +53,46 @@ comment on column public.testimonials.display_name_consent is
   'Separate permission to publish the learner display name.';
 comment on column public.testimonials.institution_consent is
   'Separate permission to publish the supplied institution name.';
+
+revoke insert, update, delete on table public.testimonials from anon, authenticated;
+
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
+create or replace function private.log_testimonial_status_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.status is distinct from new.status
+    and new.status in ('approved', 'rejected')
+    and new.reviewed_by is not null then
+    insert into public.testimonial_moderation_events (
+      testimonial_id,
+      moderator_id,
+      previous_status,
+      new_status,
+      reason,
+      metadata
+    ) values (
+      new.id,
+      new.reviewed_by,
+      old.status,
+      new.status,
+      new.moderation_reason,
+      jsonb_build_object('source', 'database_status_trigger')
+    );
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function private.log_testimonial_status_change() from public, anon, authenticated;
+
+drop trigger if exists testimonials_status_audit_trigger on public.testimonials;
+create trigger testimonials_status_audit_trigger
+after update of status on public.testimonials
+for each row
+execute function private.log_testimonial_status_change();
