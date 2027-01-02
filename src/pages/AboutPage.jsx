@@ -248,12 +248,12 @@ export default function AboutPage() {
           )}
 
           {page?.contact && (
-            <section className="grid gap-4 rounded-2xl bg-secondary-50 p-6 sm:p-8">
+            <section className="grid gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
               {page.contact.heading && <h2 className="mb-5 text-2xl font-bold text-primary-900 sm:text-3xl">{page.contact.heading}</h2>}
               {page.contact.subtext && <p className="max-w-3xl text-base leading-7 text-slate-800"><RichText text={page.contact.subtext} /></p>}
               <div className="flex flex-wrap gap-3">
                 {page.contact.email && (
-                  <a href={`mailto:${page.contact.email}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm font-semibold text-primary-900 no-underline">
+                  <a href={`mailto:${page.contact.email}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-amber-200 bg-white px-3 py-2 text-sm font-semibold text-primary-900 no-underline">
                     <Icon name="emailBrand" size={16} /> {page.contact.email}
                   </a>
                 )}
