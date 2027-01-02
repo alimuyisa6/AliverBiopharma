@@ -130,6 +130,13 @@ const learningStages = [
 ];
 
 export function LearningPathways() {
+  const stageStyles = [
+    'border-violet-200 bg-violet-50',
+    'border-teal-200 bg-teal-50',
+    'border-amber-200 bg-amber-50',
+    'border-secondary-200 bg-secondary-50'
+  ];
+  const stageNumberStyles = ['text-violet-700', 'text-teal-700', 'text-amber-700', 'text-secondary-700'];
   const stages = learningStages;
   return (
     <section className="w-full ab-section-surface-primary py-10 sm:py-12" id="learning-pathways" aria-labelledby="lernwick-learning-title">
@@ -140,11 +147,11 @@ export function LearningPathways() {
         </div>
         <ol className="grid grid-cols-1 gap-x-7 sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning stages">
           {stages.map((stage) => (
-            <li key={stage.number} className="min-w-0 border-t border-secondary-200 py-5">
+            <li key={stage.number} className={`min-w-0 border-t-2 py-5 ${stageStyles[Number(stage.number) - 1]}`}>
               <article className="flex h-full flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-sm font-semibold tabular-nums text-muted">{stage.number}</span>
+                    <span className={`text-sm font-extrabold tabular-nums ${stageNumberStyles[Number(stage.number) - 1]}`}>{stage.number}</span>
                     <h3 className="mt-2 text-xl font-extrabold text-primary-900">{stage.title}</h3>
                   </div>
                   <img src={stage.image} alt="" aria-hidden="true" className="h-16 w-16 shrink-0 object-contain" loading="lazy" decoding="async" />
