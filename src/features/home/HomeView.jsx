@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
 const StatsGrid = lazy(() => import('./StatsGrid').then((module) => ({ default: module.StatsGrid })));
 const InteractiveMaterialRankings = lazy(() => import('./StatsGrid').then((module) => ({ default: module.InteractiveMaterialRankings })));
-const TestimonialSlider = lazy(() => import('./TestimonialSlider').then((module) => ({ default: module.TestimonialSlider })));
 const ChatWidget = lazy(() => import('../chat/ChatWidget').then((module) => ({ default: module.ChatWidget })));
 const NewsletterForm = lazy(() => import('./NewsletterForm').then((module) => ({ default: module.NewsletterForm })));
 import LernwickHomeHero from './LernwickHomeHero';
@@ -46,15 +45,6 @@ function DeferredHomeContent({ children, className = '' }) {
   return <div ref={containerRef} className={className}>{isReady ? children : null}</div>;
 }
 
-function filterClassTestimonials(quotes, groupName, groupId, requireGroupMatch = false) {
-  if (!Array.isArray(quotes)) return [];
-  return quotes.filter((quote) => {
-    if (quote.group_id && String(quote.group_id) !== String(groupId || '')) return false;
-    const taggedGroup = quote.group_name || quote.class_name || quote.class || quote.group;
-    if (taggedGroup) return Boolean(groupName) && String(taggedGroup).trim().toLowerCase() === String(groupName).trim().toLowerCase();
-    return !requireGroupMatch;
-  });
-}
 
 function ContinueLearningRail({ items, navigate }) {
   if (!items?.length) return null;
@@ -217,7 +207,6 @@ function ChallengeTreasureCard({ challenge, onOpen }) {
 
 export default function HomeView(props) {
   const { sections, user, navigate, activeLevelName, activeGroupName, activeGroupId, publicStats, chatOpen, chatMessages, chatInput, adminOnline, newsletterEmail, newsletterStatus, newsletterLoading, chatRequestLoading, chatSending, chatDeletingId, handleNewsletterSubmit, sendChat, deleteChatMsg, setChatOpen, setChatInput, setNewsletterEmail, chatBodyRef, continueLearning, dailyChallenge, moodSelected, moodMessage, moodSubmitted, moodSubmitting, onMoodSelect, onMoodMessageChange, onMoodSubmit, onOpenChallenge } = props;
-  const testimonialQuotes = filterClassTestimonials(sections?.testimonials?.quotes, activeGroupName, activeGroupId, Boolean(user && activeGroupId));
 
   return (
     <div className="ab-home-page min-h-screen w-full min-w-0 max-w-full overflow-x-clip bg-background text-foreground">
@@ -243,9 +232,7 @@ export default function HomeView(props) {
         <ChallengeTreasureCard challenge={dailyChallenge} onOpen={onOpenChallenge} />
       </section>}
 
-      {sections?.testimonials?.quotes?.length > 0 && <section className="w-full" id="testimonials">
-        <DeferredHomeContent className="min-h-[28rem]"><Suspense fallback={null}><TestimonialSlider quotes={filterClassTestimonials(sections.testimonials.quotes, activeGroupName, activeGroupId)} /></Suspense></DeferredHomeContent>
-      </section>}
+      {sections?.testimonials?.html && <div dangerouslySetInnerHTML={{ __html: sections.testimonials.html }} />}
 
       {(!user || activeGroupId) && <section className="w-full bg-background" aria-label="Platform statistics.">
         <DeferredHomeContent className="min-h-[13rem]"><Suspense fallback={null}><StatsGrid stats={publicStats || {}} scopeLabel={activeGroupName || activeLevelName || 'All learning levels'} /></Suspense></DeferredHomeContent>
