@@ -29,6 +29,7 @@ const MODULE_MAP = {
   'past-papers': () => import('../lib/past-papers.js'),
   'payments-escrow': () => import('../lib/payments-escrow.js'),
   platform: () => import('../lib/platform.js'),
+  testimonials: () => import('../lib/testimonials.js'),
   premium: () => import('../lib/premium.js'),
   profile: () => import('../lib/profile.js'),
   'profile-picture': () => import('../lib/profile-picture.js'),
