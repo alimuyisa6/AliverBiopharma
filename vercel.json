@@ -9,6 +9,14 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/server.js?module=seo&path=sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/server.js?module=seo&path=robots"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/server.js"
     },
